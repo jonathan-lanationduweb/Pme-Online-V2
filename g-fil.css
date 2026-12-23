@@ -44,8 +44,8 @@
 .gfi-publier { background: var(--neige); border: 1px solid var(--filet-fort); border-radius: var(--r-panneau); padding: 20px; display: grid; gap: 14px; box-shadow: var(--ombre); }
 .gfi-publier-tete { display: flex; gap: 12px; align-items: center; }
 .gfi-publier-titre { font-family: var(--titre); font-size: 22px; line-height: 1.2; }
-.gfi-intentions { border: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.gfi-intentions label { position: relative; display: grid; justify-items: start; gap: 6px; padding: 10px 12px; border: 1px solid var(--filet); border-radius: var(--r-controle); font-size: 14px; font-weight: 500; line-height: 1.25; cursor: pointer; }
+.gfi-intentions { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.gfi-intentions label { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--filet); border-radius: var(--r-controle); font-size: 14px; font-weight: 500; line-height: 1.25; cursor: pointer; }
 .gfi-intentions input { position: absolute; opacity: 0; }
 .gfi-intentions svg { color: var(--bleu); }
 .gfi-intentions label:has(input:checked) { background: var(--nuit); color: var(--neige); border-color: var(--nuit); }
@@ -73,7 +73,7 @@
 .gfi-pub-titre { font-size: 19px; font-weight: 600; line-height: 1.3; }
 .gfi-pub-titre a { text-decoration: none; }
 .gfi-pub-titre a:hover { text-decoration: underline; text-decoration-color: var(--bleu); }
-.gfi-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.gfi-photo { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 12px; }
 
 .gfi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-top: 8px; border-top: 1px solid var(--filet); }
 .gfi-actions .gfi-meta { display: inline; }
@@ -179,3 +179,12 @@
   .gfi-travail-cote .gfi-photo { aspect-ratio: 16 / 10; height: auto; }
   .gfi-signaler { margin-left: 0; }
 }
+
+/* Version courte : publication repliée, fil limité */
+.gfi-publier { gap: 12px; padding: 16px 18px; }
+.gfi-publier-titre { font-size: 19px; }
+.gfi-replie .gfi-publier-bas, .gfi-replie .gfi-vers-forum { display: none; }
+.gfi-replie textarea { min-height: 44px; resize: none; }
+.gfi-pub.gfi-cache { display: none; }
+.gfi-plus { display: flex; margin: 4px auto 0; }
+.gfi-plus[hidden] { display: none; }

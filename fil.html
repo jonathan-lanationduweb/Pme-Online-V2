@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fil d'activité · PME-Online</title>
 <link rel="stylesheet" href="socle.css?v=52">
-<link rel="stylesheet" href="g-fil.css">
+<link rel="stylesheet" href="g-fil.css?v=2">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -92,7 +92,7 @@
         <button class="gfi-fermer" type="button" aria-label="Masquer ce message"><svg width="16" height="16"><use href="#i-croix"/></svg></button>
       </div>
 
-      <form class="gfi-publier entree-2" id="publier" onsubmit="return false" aria-labelledby="gfi-publier-titre">
+      <form class="gfi-publier gfi-replie entree-2" id="publier" onsubmit="return false" aria-labelledby="gfi-publier-titre">
         <div class="gfi-publier-tete">
           <span class="avatar">CM</span>
           <label class="gfi-publier-titre" id="gfi-publier-titre" for="gfi-texte">Qu'avez-vous à montrer ou à demander aux PME autour de vous ?</label>
@@ -104,7 +104,7 @@
           <label><input type="radio" name="intention" value="rdv"><svg width="18" height="18" aria-hidden="true"><use href="#f-agenda"/></svg>Proposer un rendez-vous</label>
           <label><input type="radio" name="intention" value="question"><svg width="18" height="18" aria-hidden="true"><use href="#f-question"/></svg>Poser une question</label>
         </fieldset>
-        <textarea class="saisie" id="gfi-texte" rows="3" placeholder="Un chantier terminé, une réalisation, une nouvelle machine, avec une ou plusieurs photos"></textarea>
+        <textarea class="saisie" id="gfi-texte" rows="1" placeholder="Un chantier terminé, une réalisation, une nouvelle machine, avec une ou plusieurs photos"></textarea>
         <p class="gfi-vers-forum" hidden>Les questions vont sur le forum : les réponses y restent consultables par toutes les PME. <a class="lien" href="nouveau-sujet.html">Écrire sur le forum</a></p>
         <div class="gfi-publier-bas">
           <label class="gfi-portee"><span>Visible par</span>
@@ -223,7 +223,8 @@
           </div>
         </article>
 
-        <p class="gfi-fin">Vous avez tout vu depuis votre dernière visite. <a class="lien" href="reseau.html">Développer mon réseau</a></p>
+        <button class="btn btn-contour gfi-plus" type="button" id="gfi-plus">Afficher plus de publications</button>
+        <p class="gfi-fin" hidden>Vous avez tout vu depuis votre dernière visite. <a class="lien" href="reseau.html">Développer mon réseau</a></p>
       </div>
       <p class="fictif">Entreprises, personnes, lieux et chiffres fictifs.</p>
     </div>
@@ -317,12 +318,25 @@
     texte.placeholder = aides[e.target.value];
     forum.hidden = e.target.value !== 'question';
   });
+  /* Zone de publication repliée : elle s'ouvre au premier clic */
+  function ouvrir() { form.classList.remove('gfi-replie'); texte.rows = 3; }
+  texte.addEventListener('focus', ouvrir);
+  form.querySelector('.gfi-intentions').addEventListener('click', ouvrir);
+  /* Fil : quatre publications d'abord */
+  var pubs = [].slice.call(document.querySelectorAll('.gfi-pub'));
+  var plus = document.getElementById('gfi-plus');
+  pubs.forEach(function (x, i) { if (i >= 4) x.classList.add('gfi-cache'); });
+  plus.addEventListener('click', function () {
+    pubs.forEach(function (x) { x.classList.remove('gfi-cache'); });
+    plus.hidden = true; document.querySelector('.gfi-fin').hidden = false;
+  });
   document.querySelector('.gfi-fermer').addEventListener('click', function () { document.getElementById('gfi-accueil').hidden = true; });
   var puces = document.querySelectorAll('.gfi-tri .puce');
   puces.forEach(function (b) {
     b.addEventListener('click', function () {
       puces.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      document.querySelectorAll('.gfi-pub').forEach(function (p) { p.hidden = b.dataset.type !== 'tout' && p.dataset.type !== b.dataset.type; });
+      document.querySelectorAll('.gfi-pub').forEach(function (p) { p.hidden = b.dataset.type !== 'tout' && p.dataset.type !== b.dataset.type; if (b.dataset.type !== 'tout') p.classList.remove('gfi-cache'); });
+      if (b.dataset.type !== 'tout') { plus.hidden = true; }
     });
   });
   document.querySelectorAll('[data-compte]').forEach(function (b) {
