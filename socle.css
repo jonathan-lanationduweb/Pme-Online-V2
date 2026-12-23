@@ -250,3 +250,37 @@ html[data-compte="visiteur"] .membre-seul, html:not([data-compte="visiteur"]) .v
 .lndw-clair p { color: var(--t2); }
 .pied .bas a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .lndw { grid-template-columns: auto minmax(0, 1fr); } .lndw-actions { grid-column: 1 / -1; } .lndw-actions .btn { flex: 1; justify-content: center; } }
+
+/* ---------- Mobile : corrections générales ---------- */
+html, body { overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+@media (max-width: 720px) {
+  /* Pied de page en 2 x 2 */
+  .pied { margin-top: 56px; padding: 36px 0 calc(24px + env(safe-area-inset-bottom)); font-size: 14px; }
+  .pied .conteneur { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .pied .conteneur > div:first-child p { font-size: 13px; }
+  .pied h2 { margin-bottom: 8px; }
+  .pied li + li { margin-top: 6px; }
+  .pied .bas { flex-direction: column; gap: 6px; padding-top: 18px; font-size: 12px; }
+  body.membre .pied { padding-bottom: 24px; }
+
+  /* Initiales du compte visibles dans l'en-tête */
+  body.membre .entete .avatar { display: inline-grid; width: 34px; height: 34px; }
+  .entete .compte-menu { position: fixed !important; top: 76px !important; left: 12px !important; right: 12px !important; min-width: 0; max-height: calc(100vh - 160px); overflow: auto; }
+
+  /* Onglets et filtres : sur plusieurs lignes au lieu de glisser sur le côté */
+  :is(.ge-onglets, .gr-onglets, .gr-fil-onglets, .gfm-onglets, .gce-onglets, .gaol-onglets, .gaod-onglets, .gve-onglets, .gpa-onglets, .gpr-ancres, .gno-filtres, .gf-index ol):is(div, nav, ol) { flex-wrap: wrap; overflow: visible; }
+  .gaod-onglets { gap: 4px 20px; }
+  .ge-onglets button, .gce-onglets button { padding: 12px 10px; font-size: 14px; }
+  .gfm-onglets a, .gaol-onglets a, .gr-onglets button, .gr-fil-onglets button { padding: 10px 10px 8px; font-size: 14px; }
+  .gve-onglets button { flex: 1 1 auto; }
+
+  /* Tableaux : jamais plus larges que l'écran */
+  table { max-width: 100%; }
+}
+@media (max-width: 380px) {
+  .entete .logo { font-size: 16px; gap: 6px; }
+  .entete .outils .btn-action { padding-inline: 10px; font-size: 13px; white-space: nowrap; }
+  body:not(.membre) .entete .bulle-recherche { display: none; }
+  .conteneur { width: min(1240px, 100% - 24px); }
+}
