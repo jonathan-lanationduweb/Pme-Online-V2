@@ -1,0 +1,34 @@
+/* Page introuvable · gabarit « page d'erreur plein cadre » · préfixe g4- */
+
+.g4-cadre { position: relative; isolation: isolate; min-height: calc(100svh - 68px); display: grid; align-items: center; padding: 64px 0; background: var(--nuit); color: var(--c1); overflow: hidden; }
+.g4-cadre::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgb(182 224 248 / .14) 1.5px, transparent 1.5px); background-size: 18px 18px; mask-image: radial-gradient(ellipse at 30% 45%, var(--nuit) 0%, transparent 70%); }
+.g4-grille { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "code texte" "code raccourcis"; gap: 40px 64px; align-items: center; }
+.g4-code { grid-area: code; font-size: clamp(140px, 24vw, 360px); line-height: .8; letter-spacing: -.04em; color: var(--bleu); font-variant-numeric: lining-nums; }
+.g4-texte { grid-area: texte; display: grid; gap: 16px; align-self: end; }
+.g4-sur { color: var(--glace); }
+.g4-titre { font-size: clamp(32px, 3.6vw, 48px); }
+.g4-chapeau { color: var(--c2); font-size: 17px; max-width: 46ch; }
+.g4-cherche { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 8px; padding: 6px; border-radius: var(--r-carte); border: 1px solid var(--filet-clair); background: rgb(254 249 253 / .06); }
+.g4-cherche > svg { position: absolute; left: 18px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--c3); }
+.g4-cherche input { min-height: 44px; padding: 8px 12px 8px 40px; border: 0; background: transparent; color: var(--c1); }
+.g4-cherche input::placeholder { color: var(--c3); }
+.g4-cherche input:focus-visible { outline-color: var(--glace); outline-offset: 0; }
+.g4-raccourcis { grid-area: raccourcis; display: grid; gap: 8px; align-self: start; }
+.g4-raccourcis a { display: grid; grid-template-columns: 24px minmax(0, 1fr) 16px; gap: 16px; align-items: center; padding: 16px 20px; border-radius: var(--r-carte); border: 1px solid var(--filet-clair); text-decoration: none; transition: border-color .2s var(--courbe), background-color .2s var(--courbe); }
+.g4-raccourcis a:hover { border-color: var(--glace); background: rgb(254 249 253 / .06); }
+.g4-raccourcis svg { width: 22px; height: 22px; color: var(--glace); }
+.g4-raccourcis span { display: grid; font-size: 14px; color: var(--c3); }
+.g4-raccourcis strong { font-size: 16px; font-weight: 600; color: var(--c1); }
+.g4-fleche { width: 16px !important; height: 16px !important; transition: translate .2s var(--courbe); }
+.g4-raccourcis a:hover .g4-fleche { translate: 4px 0; }
+.g4-page + .pied { margin-top: 0; border-top: 1px solid var(--filet-clair); }
+
+@media (max-width: 900px) {
+  .g4-grille { grid-template-columns: 1fr; grid-template-areas: "code" "texte" "raccourcis"; gap: 28px; }
+  .g4-code { font-size: clamp(120px, 38vw, 220px); }
+}
+@media (max-width: 720px) {
+  .g4-cadre { padding: 40px 0 56px; min-height: 0; }
+  .g4-cherche { grid-template-columns: 1fr; }
+  .g4-cherche > svg { top: 28px; }
+}

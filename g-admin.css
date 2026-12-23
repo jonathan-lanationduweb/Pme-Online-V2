@@ -1,0 +1,95 @@
+/* Administration (E27, E28, E29) · gabarit : tableau de bord. Préfixe gad- */
+[hidden] { display: none !important; }
+.gad-bandeau { background: var(--nuit); color: var(--c1); }
+.gad-bandeau-int { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 32px 0 28px; border-top: 1px solid var(--filet-clair); }
+.gad-role { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--glace); }
+.gad-role svg { width: 14px; height: 14px; }
+.gad-bandeau h1 { font-size: 40px; color: var(--neige); margin-top: 6px; }
+.gad-maj { font-size: 12px; color: var(--c3); }
+.gad-page { display: grid; gap: 24px; padding-top: 28px; }
+
+/* Chiffres */
+.gad-chiffres { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.gad-chiffre { display: grid; gap: 4px; align-content: start; padding: 20px; border-radius: var(--r-carte); border: 1px solid var(--filet); border-top: 3px solid var(--bleu); text-decoration: none; font-size: 14px; color: var(--t2); }
+.gad-n { font-family: var(--mono); font-size: 34px; line-height: 1.1; color: var(--nuit); font-variant-numeric: tabular-nums; }
+.gad-lien { transition: border-color .2s var(--courbe), background-color .2s var(--courbe); }
+.gad-lien:hover { background: var(--glace-voile); border-color: var(--nuit); }
+.gad-alerte { border-top-color: var(--amarante); }
+.gad-alerte .gad-n { color: var(--amarante); }
+
+/* Files côte à côte */
+.gad-files { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.gad-file, .gad-journal { border: 1px solid var(--filet); border-radius: var(--r-panneau); padding: 24px; display: grid; gap: 16px; min-width: 0; scroll-margin-top: 92px; }
+.gad-file-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.gad-file-tete h2 { font-size: 20px; font-weight: 600; }
+.gad-file-tete .mono { font-size: 12px; color: var(--t2); }
+.gad-lignes { display: grid; }
+.gad-ligne { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 0; border-top: 1px solid var(--filet); }
+.gad-ligne > div:nth-child(2) { grid-column: 1 / -1; display: grid; }
+.gad-ligne small, .gad-lignes small { font-size: 13px; color: var(--t2); }
+.gad-type { font-size: 12px; font-weight: 600; color: var(--amarante); }
+.gad-age { font-size: 12px; color: var(--t2); text-align: right; }
+.gad-ligne .gad-age { grid-row: 1; grid-column: 2; }
+.gad-ligne .etat { grid-column: 1; }
+.gad-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.gad-ligne .gad-btns { grid-column: 1 / -1; }
+.gad-file-pied { font-size: 13px; color: var(--t2); padding-top: 12px; border-top: 1px solid var(--filet); }
+
+.gad-dossier { border-radius: var(--r-carte); background: var(--surface); padding: 16px; }
+.gad-dossier summary { display: flex; gap: 12px; align-items: center; cursor: pointer; list-style: none; }
+.gad-dossier summary::-webkit-details-marker { display: none; }
+.gad-dossier summary > span:last-child, .gad-lignes-courtes li > span:nth-child(2) { display: grid; min-width: 0; }
+.gad-dossier[open] summary { margin-bottom: 14px; }
+.gad-dossier > :not(summary) + * { margin-top: 14px; }
+.gad-logo { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 13px; font-weight: 700; }
+.gad-logo-am { background: var(--amarante); }
+.gad-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gad-compare > div { background: var(--neige); border: 1px solid var(--filet); border-radius: var(--r-controle); padding: 12px 14px; }
+.gad-col-tete { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.gad-compare dl { display: grid; gap: 4px; font-size: 14px; }
+.gad-compare dl div { display: grid; grid-template-columns: 72px 1fr; gap: 8px; }
+.gad-compare dt { color: var(--t2); }
+.gad-controles { display: grid; gap: 6px; }
+.gad-controles .case { font-size: 14px; }
+.gad-lignes-courtes li { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--filet); }
+
+/* Priorité LNDW, hypothèse */
+.gad-lndw { border: 2px dashed var(--amarante); border-radius: var(--r-panneau); padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 40px; background: rgb(137 4 61 / .03); }
+.gad-lndw header { display: grid; gap: 10px; align-content: start; }
+.gad-hypo { justify-self: start; padding: 4px 10px; border-radius: 8px; background: var(--amarante); color: var(--neige); font-size: 13px; font-weight: 600; }
+.gad-lndw h2 { font-size: 34px; }
+.gad-lndw header p:last-child { font-size: 15px; color: var(--t2); }
+.gad-lndw-corps { display: grid; gap: 16px; }
+.gad-lndw-compteurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gad-lndw-compteurs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 16px; border-radius: var(--r-carte); background: var(--neige); border: 1px solid var(--filet); }
+.gad-lndw-compteurs dt { font-size: 13px; color: var(--t2); }
+.gad-lndw-compteurs dd { font-size: 30px; line-height: 1.1; }
+.gad-lndw-reglages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gad-lndw-reglages li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--r-controle); border: 1px solid var(--filet-fort); background: var(--surface); font-size: 14px; color: var(--t2); }
+.gad-adefinir { font-family: var(--mono); font-size: 12px; color: var(--amarante); white-space: nowrap; }
+.gad-lndw-pied { grid-column: 1 / -1; font-size: 12px; color: var(--t2); }
+
+/* Journal */
+.gad-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.gad-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--t2); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--filet-fort); }
+.gad-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--filet); vertical-align: top; }
+.gad-table td.mono { color: var(--t2); white-space: nowrap; }
+
+@media (max-width: 1080px) {
+  .gad-chiffres { grid-template-columns: repeat(3, 1fr); }
+  .gad-files, .gad-lndw { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .gad-bandeau h1 { font-size: 32px; }
+  .gad-chiffres { grid-template-columns: 1fr 1fr; }
+  .gad-chiffre { padding: 16px; }
+  .gad-chiffre:last-child { grid-column: 1 / -1; }
+  .gad-n { font-size: 28px; }
+  .gad-file, .gad-journal, .gad-lndw { padding: 18px 16px; }
+  .gad-compare, .gad-lndw-compteurs, .gad-lndw-reglages { grid-template-columns: 1fr; }
+  .gad-table thead { display: none; }
+  .gad-table, .gad-table tbody, .gad-table tr, .gad-table td { display: block; }
+  .gad-table tr { padding: 12px 0; border-bottom: 1px solid var(--filet); }
+  .gad-table td { border: 0; padding: 2px 0; display: grid; grid-template-columns: 88px 1fr; gap: 8px; }
+  .gad-table td::before { content: attr(data-l); font-size: 12px; font-weight: 600; color: var(--t2); font-family: var(--interface); }
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PME-Online · l'annuaire gratuit et vérifié des PME françaises</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-index.css?v=9">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+
+  <!-- 1. Héros plein écran -->
+  <section class="gi-heros" aria-labelledby="gi-titre">
+    <img class="gi-heros-img" src="images/heros.webp" alt="" width="1600" height="900" fetchpriority="high">
+    <div class="conteneur gi-heros-grille">
+      <div class="gi-heros-texte">
+        <p class="gi-surtitre entree">Annuaire gratuit des entreprises françaises</p>
+        <h1 class="titre gi-titre entree" id="gi-titre">Trouver une PME. <em>Savoir qu'elle existe.</em> Lui écrire.</h1>
+        <p class="gi-chapeau entree-2">PME-Online réunit les petites et moyennes entreprises dans un annuaire relié au registre public, avec un badge bleu qui prouve qui est qui. On s'y trouve, on s'y parle, on s'y envoie des devis et des appels d'offres.</p>
+        <form class="gi-cherche entree-2" role="search" action="annuaire.html">
+          <div class="gi-cherche-champ"><label for="gi-q">Métier ou nom</label><input id="gi-q" name="q" placeholder="Menuiserie, expert-comptable…"></div>
+          <div class="gi-cherche-champ"><label for="gi-ou">Ville ou département</label><input id="gi-ou" name="ou" placeholder="Lyon, 69…"></div>
+          <button class="btn btn-clair" type="submit"><svg><use href="#i-loupe"/></svg>Rechercher</button>
+        </form>
+        <p class="gi-heros-actions entree-3"><a class="btn btn-action" href="inscription.html">Créer la fiche de mon entreprise</a><a class="lien gi-lien-clair" href="annuaire.html">Parcourir l'annuaire</a></p>
+      </div>
+
+      <aside class="gi-fiche entree-3" aria-label="Exemple de fiche vérifiée">
+        <div class="gi-fiche-haut"><span class="gi-logo">AM</span><div><p class="gi-fiche-nom">Atelier Morel SARL <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></p><p class="gi-fiche-meta">Menuiserie et agencement · Lyon 7e</p></div></div>
+        <p class="gi-fiche-preuve">Entreprise vérifiée : existence et mandat contrôlés le 12/11/2026.</p>
+        <dl class="gi-fiche-donnees mono"><div><dt>SIREN</dt><dd>123 456 789</dd></div><div><dt>Réponse</dt><dd>48 h</dd></div><div><dt>AO ouverts</dt><dd>2</dd></div></dl>
+        <p class="fictif">Entreprise fictive</p>
+      </aside>
+    </div>
+    <ul class="conteneur gi-faits" aria-label="En bref">
+      <li><span class="gi-fait-chiffre mono">0 €</span>la fiche, le badge, la messagerie</li>
+      <li><span class="gi-fait-chiffre mono">SIREN</span>contrôlé à l'inscription</li>
+      <li><span class="gi-fait-chiffre mono">2 à 5 j</span>délai indicatif du badge bleu</li>
+    </ul>
+  </section>
+
+  <!-- 2. Les problèmes des PME -->
+  <section class="gi-constat" aria-labelledby="gi-constat-titre">
+    <div class="conteneur">
+      <div class="gi-entete-section">
+        <p class="surtitre">Pourquoi ce site</p>
+        <h2 class="titre gi-h2" id="gi-constat-titre">Une PME passe trop de temps à chercher, vérifier et relancer.</h2>
+        <p class="muet">Cinq difficultés reviennent chez les dirigeants que nous avons écoutés. Chacune a sa réponse sur PME-Online.</p>
+      </div>
+      <ol class="gi-registre">
+        <li>
+          <span class="gi-num mono">01</span>
+          <div class="gi-mal"><h3>On ne vous trouve pas.</h3><p>Les annuaires sont payants, incomplets ou remplis de fiches abandonnées.</p></div>
+          <div class="gi-remede"><p class="gi-remede-tag">Sur PME-Online</p><p>Une fiche gratuite, reliée au registre public, que vous tenez à jour vous-même.</p><a class="lien" href="annuaire.html">L'annuaire</a></div>
+        </li>
+        <li>
+          <span class="gi-num mono">02</span>
+          <div class="gi-mal"><h3>On ne sait pas à qui on parle.</h3><p>Faux fournisseur, faux client, faux RIB : la fraude vise aussi les petites entreprises.</p></div>
+          <div class="gi-remede"><p class="gi-remede-tag">Sur PME-Online</p><p>Le badge bleu : l'existence de l'entreprise et le droit de la personne à la représenter sont contrôlés.</p><a class="lien" href="#gi-badge">Le badge bleu</a></div>
+        </li>
+        <li>
+          <span class="gi-num mono">03</span>
+          <div class="gi-mal"><h3>Les devis arrivent dans tous les formats.</h3><p>Un PDF, un appel, un message vocal : impossible de comparer sereinement.</p></div>
+          <div class="gi-remede"><p class="gi-remede-tag">Sur PME-Online</p><p>Une seule demande, des réponses rangées côte à côte : montant, délai, conditions.</p><a class="lien" href="devis.html">Demander un devis</a></div>
+        </li>
+        <li>
+          <span class="gi-num mono">04</span>
+          <div class="gi-mal"><h3>Les marchés privés circulent entre initiés.</h3><p>Le donneur d'ordre appelle les trois entreprises qu'il connaît déjà.</p></div>
+          <div class="gi-remede"><p class="gi-remede-tag">Sur PME-Online</p><p>Des appels d'offres entre entreprises, publiés avec une date limite et ouverts à la réponse.</p><a class="lien" href="appels-d-offres.html">Les appels d'offres</a></div>
+        </li>
+        <li>
+          <span class="gi-num mono">05</span>
+          <div class="gi-mal"><h3>On reste seul face aux questions.</h3><p>Statut, premier salarié, facture électronique : chacun cherche de son côté.</p></div>
+          <div class="gi-remede"><p class="gi-remede-tag">Sur PME-Online</p><p>Un forum entre dirigeants vérifiés, un guide pour les nouvelles entreprises et des formations courtes.</p><a class="lien" href="forum.html">Le forum</a></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. Ce qu'on y fait -->
+  <section class="gi-usages" aria-labelledby="gi-usages-titre">
+    <div class="conteneur">
+      <div class="gi-usages-tete">
+        <h2 class="titre gi-h2" id="gi-usages-titre">Sept usages, un seul compte.</h2>
+        <p>Tout ce qui suit est gratuit. Les échanges se font entre entreprises dont l'identité est connue.</p>
+      </div>
+      <div class="gi-bento">
+        <a class="gi-tuile gi-t-annuaire" href="annuaire.html">
+          <img src="images/entrepot.webp" alt="" loading="lazy" width="800" height="600">
+          <div class="gi-tuile-corps">
+            <p class="gi-tuile-tag">Annuaire</p>
+            <h3>Toutes les PME de France, gratuitement, avec des filtres qui servent : métier, région, taille, vérifiée.</h3>
+            <ul class="gi-mini-liste" aria-label="Exemple de résultats">
+              <li><span class="gi-mini-logo">BV</span>Bois et Volumes <svg class="sceau"><use href="#i-sceau"/></svg><span class="mono">Grenoble</span></li>
+              <li><span class="gi-mini-logo gi-mini-a">MR</span>Métallerie Rocher <svg class="sceau"><use href="#i-sceau"/></svg><span class="mono">Nantes</span></li>
+              <li><span class="gi-mini-logo">CA</span>Cabinet Aubry Conseil <svg class="sceau"><use href="#i-sceau"/></svg><span class="mono">Toulouse</span></li>
+            </ul>
+            <span class="gi-tuile-lien">Ouvrir l'annuaire <svg><use href="#i-fleche"/></svg></span>
+          </div>
+        </a>
+        <a class="gi-tuile gi-t-reseau" href="reseau.html">
+          <p class="gi-tuile-tag">Réseau</p>
+          <h3>Se relier aux entreprises voisines, rejoindre un cercle de métier.</h3>
+          <p class="gi-tuile-note">Suggestions à 20 km, invitations, cercles d'achat groupé.</p>
+          <span class="gi-tuile-lien">Le réseau <svg><use href="#i-fleche"/></svg></span>
+        </a>
+        <a class="gi-tuile gi-t-forum" href="forum.html">
+          <img src="images/forum.webp" alt="" loading="lazy" width="800" height="600">
+          <div class="gi-tuile-corps">
+            <p class="gi-tuile-tag">Forum</p>
+            <h3>Entre dirigeants, sans anonymes.</h3>
+            <p class="gi-tuile-note">Lecture ouverte à tous. Seuls les comptes vérifiés publient.</p>
+            <span class="gi-tuile-lien">Le forum <svg><use href="#i-fleche"/></svg></span>
+          </div>
+        </a>
+        <a class="gi-tuile gi-t-devis" href="devis.html">
+          <p class="gi-tuile-tag">Devis</p>
+          <h3>Une demande, jusqu'à cinq réponses comparables.</h3>
+          <table class="gi-mini-table mono">
+            <caption class="sr">Exemple de comparaison de devis</caption>
+            <tr><th scope="row">Atelier Morel</th><td>3 sem.</td><td>14 800 €</td></tr>
+            <tr><th scope="row">Bois et Volumes</th><td>5 sem.</td><td>16 250 €</td></tr>
+            <tr><th scope="row">Menuiserie Arnaud</th><td>6 sem.</td><td>13 900 €</td></tr>
+          </table>
+          <p class="gi-tuile-note">Montants HT, exemple fictif.</p>
+        </a>
+        <a class="gi-tuile gi-t-ao" href="appels-d-offres.html">
+          <p class="gi-tuile-tag">Appels d'offres</p>
+          <h3>Des marchés publiés par des PME, pour des PME, et la possibilité d'y répondre.</h3>
+          <ul class="gi-mini-ao">
+            <li><span>Agencement de bureaux, 180 m²</span><span class="mono">J-5</span></li>
+            <li><span>Transport de palettes, 2 tournées par semaine</span><span class="mono">J-12</span></li>
+          </ul>
+          <p class="gi-tuile-note">Appels d'offres fictifs.</p>
+        </a>
+        <a class="gi-tuile gi-t-guide" href="guide.html">
+          <p class="gi-tuile-tag">Guide PME</p>
+          <h3>Créer, gérer, recruter : des articles et tutoriels pour les nouvelles entreprises.</h3>
+          <p class="gi-tuile-note">Relus par des professionnels, enrichis par les questions du forum.</p>
+          <span class="gi-tuile-lien">Le guide <svg><use href="#i-fleche"/></svg></span>
+        </a>
+        <a class="gi-tuile gi-t-academie" href="academie.html">
+          <p class="gi-tuile-tag">Académie</p>
+          <h3>Des formations courtes pour prospecter, chiffrer et répondre.</h3>
+          <p class="gi-tuile-note"><span class="mono">4 modules</span> · Répondre à un appel d'offres</p>
+          <span class="gi-tuile-lien">L'académie <svg><use href="#i-fleche"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Comment ça marche -->
+  <section class="gi-etapes" aria-labelledby="gi-etapes-titre">
+    <div class="conteneur">
+      <div class="gi-entete-section">
+        <p class="surtitre">Comment ça marche</p>
+        <h2 class="titre gi-h2" id="gi-etapes-titre">De l'inscription au premier échange, en trois étapes.</h2>
+      </div>
+      <ol class="gi-frise">
+        <li>
+          <span class="gi-pastille-num" aria-hidden="true">1</span>
+          <h3>Créez votre compte</h3>
+          <p>Une adresse e-mail et un mot de passe. Vous pouvez déjà lire le forum, le guide et l'annuaire.</p>
+          <p class="gi-duree mono">2 minutes</p>
+          <p class="gi-etape-action"><a class="btn btn-action" href="inscription.html">Commencer l'inscription <svg><use href="#i-fleche"/></svg></a></p>
+        </li>
+        <li>
+          <span class="gi-pastille-num" aria-hidden="true">2</span>
+          <h3>Rattachez et vérifiez votre entreprise</h3>
+          <p>Saisissez le SIREN : les données publiques arrivent seules. Puis prouvez que vous pouvez la représenter.</p>
+          <div class="gi-api">
+            <p class="gi-api-tete mono">API Recherche d'entreprises · réponse</p>
+            <dl class="mono"><div><dt>SIREN</dt><dd>123 456 789</dd></div><div><dt>Nom</dt><dd>Atelier Morel</dd></div><div><dt>Forme</dt><dd>SARL</dd></div><div><dt>NAF</dt><dd>43.32A</dd></div><div><dt>Siège</dt><dd>69007 Lyon</dd></div></dl>
+            <p class="fictif">Réponse fictive, pour la maquette</p>
+          </div>
+        </li>
+        <li>
+          <span class="gi-pastille-num" aria-hidden="true">3</span>
+          <h3>Échangez</h3>
+          <p>Message privé, demande de devis, réponse à un appel d'offres, sujet au forum : tout porte votre badge bleu.</p>
+          <p class="gi-duree mono">Badge en 2 à 5 jours</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Le badge bleu -->
+  <section class="gi-badge" id="gi-badge" aria-labelledby="gi-badge-titre">
+    <div class="conteneur gi-badge-grille">
+      <div class="gi-badge-visuel" aria-hidden="true">
+        <svg class="gi-grand-sceau"><use href="#i-sceau"/></svg>
+        <div class="gi-badge-carte">
+          <p class="gi-badge-carte-nom">Métallerie Rocher <svg class="sceau"><use href="#i-sceau"/></svg></p>
+          <p class="mono">SIREN 512 340 118 · Nantes</p>
+          <p class="gi-badge-carte-date mono">Mandat vérifié le 03/10/2026 · prochain contrôle 10/2027</p>
+        </div>
+      </div>
+      <div>
+        <p class="surtitre">Le badge bleu</p>
+        <h2 class="titre gi-h2" id="gi-badge-titre">Une preuve, pas une note.</h2>
+        <p class="gi-badge-intro">Il atteste deux faits, contrôlés par une personne puis à nouveau chaque année.</p>
+        <ul class="gi-badge-faits">
+          <li><svg class="sceau"><use href="#i-sceau"/></svg><div><h3>L'entreprise existe</h3><p>Son SIREN est contrôlé auprès du registre public des entreprises.</p></div></li>
+          <li><svg class="sceau"><use href="#i-sceau"/></svg><div><h3>Son représentant en a le droit</h3><p>Dirigeant inscrit, délégation signée, code reçu au siège ou adresse sur le domaine officiel. Les pièces restent confidentielles.</p></div></li>
+        </ul>
+        <p class="gi-badge-non"><strong>Le badge bleu ne s'achète pas.</strong> Il ne dépend d'aucun avis et ne juge pas la qualité du travail.</p>
+        <a class="lien" href="faq.html#badge">Les questions sur le badge</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Aperçu de l'annuaire et du forum -->
+  <section class="gi-apercu" aria-labelledby="gi-apercu-titre">
+    <div class="conteneur gi-apercu-grille">
+      <div>
+        <div class="gi-apercu-tete">
+          <h2 class="titre gi-h2" id="gi-apercu-titre">Elles sont déjà dans l'annuaire.</h2>
+          <a class="lien" href="annuaire.html">Parcourir l'annuaire</a>
+        </div>
+        <ul class="gi-cartes">
+          <li><a class="gi-carte" href="entreprise.html"><img src="images/etabli.webp" alt="" loading="lazy" width="600" height="400"><div><span class="gi-logo">AM</span><p class="gi-carte-nom">Atelier Morel SARL <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></p><p class="muet">Menuiserie et agencement</p><p class="gi-carte-lieu"><svg><use href="#i-lieu"/></svg>Lyon 7e</p></div></a></li>
+          <li><a class="gi-carte" href="entreprise.html"><img src="images/metallerie.webp" alt="" loading="lazy" width="600" height="400"><div><span class="gi-logo gi-logo-a">MR</span><p class="gi-carte-nom">Métallerie Rocher <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></p><p class="muet">Serrurerie et métallerie</p><p class="gi-carte-lieu"><svg><use href="#i-lieu"/></svg>Nantes</p></div></a></li>
+          <li><a class="gi-carte" href="entreprise.html"><img src="images/boulangerie.webp" alt="" loading="lazy" width="600" height="400"><div><span class="gi-logo">FL</span><p class="gi-carte-nom">Fournil Lebrun</p><p class="muet">Boulangerie, plateaux pour entreprises</p><p class="gi-carte-lieu"><svg><use href="#i-lieu"/></svg>Lille</p></div></a></li>
+        </ul>
+        <p class="fictif">Entreprises fictives</p>
+      </div>
+      <aside class="gi-forum" aria-labelledby="gi-forum-titre">
+        <h2 id="gi-forum-titre">Au forum cette semaine</h2>
+        <ul>
+          <li><a href="sujet.html">Facturation électronique : quelle plateforme choisir ?</a><span class="mono">14 réponses · résolu</span></li>
+          <li><a href="sujet.html">Calculer un tarif horaire de sous-traitance</a><span class="mono">9 réponses</span></li>
+          <li><a href="sujet.html">Premier alternant : vos retours d'expérience</a><span class="mono">22 réponses</span></li>
+          <li><a href="sujet.html">Assurance décennale pour un agenceur : à quel prix ?</a><span class="mono">6 réponses</span></li>
+        </ul>
+        <a class="btn btn-contour btn-petit" href="forum.html">Ouvrir le forum</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 7. Mini FAQ -->
+  <section class="gi-faq" aria-labelledby="gi-faq-titre">
+    <div class="conteneur gi-faq-grille">
+      <div>
+        <h2 class="titre gi-h2" id="gi-faq-titre">Vous vous demandez peut-être</h2>
+        <a class="lien" href="faq.html">Toutes les questions fréquentes</a>
+      </div>
+      <div class="gi-faq-liste">
+        <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. La fiche, le badge, la messagerie, les devis, les appels d'offres, le forum et le guide sont gratuits. Des options payantes pourront arriver plus tard pour la prospection ; elles seront annoncées à l'avance et l'essentiel restera gratuit.</p></details>
+        <details><summary>Qui peut s'inscrire ?</summary><p>Toute personne qui travaille pour une entreprise immatriculée en France, y compris une entreprise individuelle. Sans badge, vous pouvez lire et préparer votre fiche ; pour publier au forum ou répondre à un appel d'offres, l'entreprise doit être vérifiée.</p></details>
+        <details><summary>Que deviennent mes justificatifs ?</summary><p>Ils ne sont vus que par vous et par l'équipe de vérification, puis supprimés au plus tard 30 jours après la décision. Seul le résultat est conservé.</p></details>
+        <details><summary>En quoi est-ce différent d'un réseau social ?</summary><p>Ici, on parle d'entreprise à entreprise, et chaque compte est rattaché à une entreprise réelle. Pas de publicité ciblée, pas de fil sans fin : on vient pour trouver, échanger et conclure.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Appel final -->
+  <section class="gi-final" aria-labelledby="gi-final-titre">
+    <div class="conteneur gi-final-grille">
+      <h2 class="titre" id="gi-final-titre">Votre entreprise mérite d'être trouvée.</h2>
+      <div>
+        <p>La fiche est gratuite et le badge bleu se demande ensuite, en quelques minutes. Rien n'est payant aujourd'hui.</p>
+        <p class="gi-final-actions"><a class="btn btn-clair" href="inscription.html">Créer un compte</a><a class="btn btn-fantome" href="offres.html">Voir les offres</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+</body>
+</html>

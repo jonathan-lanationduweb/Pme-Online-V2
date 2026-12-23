@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publier un appel d'offres · PME-Online</title>
+<meta name="description" content="Publiez un appel d'offres au nom de votre entreprise vérifiée : description, lots, conditions, visibilité.">
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-publier.css">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="gp">
+  <div class="conteneur gp-tete entree">
+    <div>
+      <p class="surtitre">Opportunités · nouvel appel d'offres</p>
+      <h1 class="titre gp-titre">Publier un appel d'offres</h1>
+      <p class="gp-auteur"><span class="gp-logo">AM</span>Au nom de <strong>Atelier Morel SARL</strong> <span class="verifiee"><svg class="sceau"><use href="#i-sceau"/></svg>Vérifiée</span></p>
+    </div>
+    <p class="gp-brouillon"><span class="mono" id="gp-heure">Brouillon enregistré à 10 h 42</span><a class="btn btn-contour btn-petit" href="appels-d-offres.html">Enregistrer et quitter</a></p>
+  </div>
+
+  <div class="conteneur gp-plan">
+    <nav class="gp-som entree-2" aria-label="Sections du formulaire">
+      <p class="gp-som-titre">Sommaire</p>
+      <ol>
+        <li><a href="#desc" data-sec="desc"><span class="gp-etat" aria-hidden="true"></span>Description<small>À compléter</small></a></li>
+        <li><a href="#lots" data-sec="lots"><span class="gp-etat" aria-hidden="true"></span>Lots<small>À compléter</small></a></li>
+        <li><a href="#cond" data-sec="cond"><span class="gp-etat" aria-hidden="true"></span>Conditions<small>À compléter</small></a></li>
+        <li><a href="#crit" data-sec="crit"><span class="gp-etat" aria-hidden="true"></span>Critères et pièces<small>À compléter</small></a></li>
+        <li><a href="#visi" data-sec="visi"><span class="gp-etat" aria-hidden="true"></span>Visibilité<small>À compléter</small></a></li>
+        <li><a href="#apercu" data-sec="apercu"><span class="gp-etat" aria-hidden="true"></span>Aperçu et publication<small>Dernière étape</small></a></li>
+      </ol>
+      <div class="gp-avance"><span class="gp-avance-barre"><span id="gp-avance"></span></span><span class="mono" id="gp-avance-txt">0 sur 5</span></div>
+    </nav>
+
+    <form class="gp-form" id="gp-form" action="appel-d-offres.html" novalidate>
+      <section id="desc" class="gp-sec entree-2" data-sec="desc">
+        <h2><span class="mono">01</span>Description</h2>
+        <div class="champ"><label for="p-titre">Titre de l'appel d'offres</label><input class="saisie" id="p-titre" required value="Mise aux normes électriques de l'atelier"><span class="aide">Un titre concret : la prestation et son ampleur.</span></div>
+        <div class="champ"><label for="p-secteur">Secteur</label><select class="saisie" id="p-secteur" required><option value="">Choisir</option><option selected>Bâtiment et agencement</option><option>Informatique</option><option>Services aux entreprises</option><option>Transport</option></select></div>
+        <div class="champ"><label for="p-desc">Description du besoin</label><textarea class="saisie" id="p-desc" required>Atelier de menuiserie de 600 m² : remplacement du tableau général, reprise des circuits machines et passage de l'éclairage en LED. Activité maintenue pendant les travaux.</textarea></div>
+      </section>
+
+      <section id="lots" class="gp-sec" data-sec="lots">
+        <h2><span class="mono">02</span>Lots</h2>
+        <p class="gp-aide">Découpez le besoin si plusieurs métiers sont concernés. Une entreprise pourra répondre à un seul lot.</p>
+        <div class="gp-lot"><span class="mono">Lot 1</span><input class="saisie" required value="Tableau général et circuits machines" aria-label="Intitulé du lot 1"></div>
+        <div class="gp-lot"><span class="mono">Lot 2</span><input class="saisie" required value="" placeholder="Intitulé du lot" aria-label="Intitulé du lot 2"></div>
+        <button class="btn btn-contour btn-petit gp-ajout" type="button"><svg><use href="#i-plus"/></svg>Ajouter un lot</button>
+      </section>
+
+      <section id="cond" class="gp-sec" data-sec="cond">
+        <h2><span class="mono">03</span>Conditions</h2>
+        <div class="gp-grille">
+          <div class="champ"><label for="p-bmin">Budget indicatif HT, minimum</label><input class="saisie" id="p-bmin" required inputmode="numeric" value="9 000 €"></div>
+          <div class="champ"><label for="p-bmax">Maximum</label><input class="saisie" id="p-bmax" required inputmode="numeric" value="14 000 €"></div>
+          <div class="champ"><label for="p-zone">Lieu d'exécution</label><input class="saisie" id="p-zone" required value="Lyon 7e (69007)"></div>
+          <div class="champ"><label for="p-date">Date limite de réponse</label><input class="saisie" id="p-date" type="date" required value="2027-01-06"><span class="aide">Au moins 10 jours après la publication.</span></div>
+        </div>
+      </section>
+
+      <section id="crit" class="gp-sec" data-sec="crit">
+        <h2><span class="mono">04</span>Critères et pièces</h2>
+        <p class="gp-aide">Indiquez le poids de chaque critère. Le total doit faire 100 %.</p>
+        <div class="gp-criteres">
+          <label><span>Prix</span><input class="saisie mono" type="number" min="0" max="100" value="50" required></label>
+          <label><span>Délai</span><input class="saisie mono" type="number" min="0" max="100" value="20" required></label>
+          <label><span>Références</span><input class="saisie mono" type="number" min="0" max="100" value="" required></label>
+          <label><span>Méthode</span><input class="saisie mono" type="number" min="0" max="100" value="" required></label>
+        </div>
+        <p class="gp-total mono" id="gp-total">Total : 70 %</p>
+        <label class="gp-depot"><svg aria-hidden="true"><use href="#i-document"/></svg><span><strong>Ajouter des pièces</strong> · cahier des charges, plans, bordereau</span><input type="file" multiple class="sr"></label>
+      </section>
+
+      <section id="visi" class="gp-sec" data-sec="visi">
+        <h2><span class="mono">05</span>Visibilité</h2>
+        <fieldset class="gp-visi">
+          <legend class="sr">Qui peut voir et répondre</legend>
+          <label><input type="radio" name="visi" required><span><strong>Tous les membres</strong>Les entreprises non vérifiées voient l'appel d'offres mais ne peuvent pas répondre.</span></label>
+          <label><input type="radio" name="visi"><span><strong>Entreprises vérifiées seulement</strong>Recommandé : seules les entreprises au badge bleu le voient.</span></label>
+          <label><input type="radio" name="visi"><span><strong>Entreprises invitées</strong>Vous choisissez les destinataires dans l'annuaire ou votre réseau.</span></label>
+        </fieldset>
+      </section>
+
+      <section id="apercu" class="gp-sec gp-apercu" data-sec="apercu">
+        <h2><span class="mono">06</span>Aperçu et publication</h2>
+        <article class="gp-carte" aria-label="Aperçu de l'appel d'offres">
+          <p class="mono gp-carte-ref">AO-0018 · aperçu</p>
+          <h3 class="titre" id="gp-ap-titre">Mise aux normes électriques de l'atelier</h3>
+          <p class="gp-carte-ach">Atelier Morel SARL <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></p>
+          <dl>
+            <div><dt>Secteur</dt><dd id="gp-ap-secteur">Bâtiment et agencement</dd></div>
+            <div><dt>Lieu</dt><dd id="gp-ap-zone">Lyon 7e (69007)</dd></div>
+            <div><dt>Budget HT</dt><dd class="mono" id="gp-ap-budget">9 000 € – 14 000 €</dd></div>
+            <div><dt>Clôture</dt><dd class="mono" id="gp-ap-date">2027-01-06</dd></div>
+          </dl>
+        </article>
+        <ul class="gp-regles">
+          <li>PME-Online n'intervient ni dans le contrat ni dans le paiement.</li>
+          <li>Vous ne pouvez demander ni paiement ni donnée sensible aux entreprises qui répondent.</li>
+          <li>Les pièces déposées par les répondants servent uniquement à évaluer leur offre.</li>
+        </ul>
+        <label class="case"><input type="checkbox" required id="gp-engage"> Je m'engage à respecter ces règles.</label>
+        <p class="gp-manque" id="gp-manque" role="status"></p>
+        <div class="gp-actions"><button class="btn btn-action" type="submit">Publier l'appel d'offres</button><a class="btn btn-contour" href="appels-d-offres.html">Enregistrer le brouillon</a></div>
+      </section>
+
+      <section class="gp-sec gp-fini" id="gp-fini" hidden>
+        <p class="gp-fini-num mono">AO-0018 <span class="fictif">(fictif)</span></p>
+        <h2 class="titre">Votre appel d'offres est publié</h2>
+        <p class="muet">Les entreprises concernées sont prévenues. Vous serez notifié à chaque réponse.</p>
+        <div class="gp-actions"><a class="btn btn-action" href="appel-d-offres.html">Voir mon appel d'offres</a><a class="btn btn-contour" href="appels-d-offres.html">Retour aux appels d'offres</a></div>
+      </section>
+    </form>
+  </div>
+</main>
+<script>
+(() => {
+  const form = document.getElementById('gp-form');
+  const secs = ['desc', 'lots', 'cond', 'crit', 'visi'];
+  const v = id => document.getElementById(id).value;
+  const maj = () => {
+    let faits = 0;
+    secs.forEach(s => {
+      const sec = document.getElementById(s);
+      let ok = [...sec.querySelectorAll('[required]')].every(c => c.type === 'radio' ? sec.querySelector('input:checked') : c.value.trim());
+      if (s === 'crit') { const t = [...sec.querySelectorAll('input[type=number]')].reduce((a, c) => a + (+c.value || 0), 0); document.getElementById('gp-total').textContent = `Total : ${t} %`; ok = ok && t === 100; }
+      const lien = document.querySelector(`.gp-som a[data-sec="${s}"]`);
+      lien.dataset.etat = ok ? 'ok' : 'non'; lien.querySelector('small').textContent = ok ? 'Complet' : 'À compléter';
+      if (ok) faits++;
+    });
+    document.getElementById('gp-avance').style.width = faits / 5 * 100 + '%';
+    document.getElementById('gp-avance-txt').textContent = `${faits} sur 5`;
+    document.getElementById('gp-ap-titre').textContent = v('p-titre') || 'Titre à compléter';
+    document.getElementById('gp-ap-secteur').textContent = v('p-secteur') || 'À compléter';
+    document.getElementById('gp-ap-zone').textContent = v('p-zone');
+    document.getElementById('gp-ap-budget').textContent = `${v('p-bmin')} – ${v('p-bmax')}`;
+    document.getElementById('gp-ap-date').textContent = v('p-date').split('-').reverse().join('/');
+    return faits;
+  };
+  let minute = 42;
+  form.addEventListener('input', () => { maj(); document.getElementById('gp-heure').textContent = `Brouillon enregistré à 10 h ${Math.min(++minute, 59)}`; });
+  form.addEventListener('change', maj);
+  document.querySelector('.gp-ajout').onclick = e => {
+    const n = document.querySelectorAll('.gp-lot').length + 1, d = document.createElement('div');
+    d.className = 'gp-lot'; d.innerHTML = `<span class="mono">Lot ${n}</span><input class="saisie" placeholder="Intitulé du lot" aria-label="Intitulé du lot ${n}">`;
+    e.currentTarget.before(d);
+  };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const manque = secs.filter(s => document.querySelector(`.gp-som a[data-sec="${s}"]`).dataset.etat !== 'ok');
+    const engage = document.getElementById('gp-engage').checked;
+    const msg = document.getElementById('gp-manque');
+    if (manque.length || !engage) { msg.textContent = manque.length ? `Sections à compléter : ${manque.map(s => document.querySelector(`.gp-som a[data-sec="${s}"]`).firstChild.nextSibling.textContent).join(', ')}.` : 'Cochez l\'engagement pour publier.'; return; }
+    document.querySelectorAll('.gp-sec:not(#gp-fini)').forEach(s => s.hidden = true);
+    document.getElementById('gp-fini').hidden = false;
+    document.querySelector('.gp-som a[data-sec="apercu"]').dataset.etat = 'ok';
+    scrollTo({ top: 0 });
+  };
+  maj();
+})();
+</script>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html" aria-current="page"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+</body>
+</html>

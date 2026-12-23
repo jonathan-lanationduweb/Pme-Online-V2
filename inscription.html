@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un compte · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-inscription.css">
+<style>
+.requis { color: var(--amarante); font-weight: 700; margin-left: 2px; }
+.facultatif { font-size: 12px; font-weight: 500; color: var(--t2); margin-left: 4px; }
+.gi-legende { font-size: 13px; color: var(--t2); margin: -4px 0 4px; }
+.gi-type { border: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gi-type legend { font-size: 14px; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.gi-type-choix { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--filet-fort); border-radius: var(--r-controle); cursor: pointer; transition: border-color .2s var(--courbe), background-color .2s var(--courbe); }
+.gi-type-choix:has(input:checked) { border-color: var(--amarante); background: var(--glace-voile); }
+.gi-type-choix input { margin-top: 3px; accent-color: var(--amarante); }
+.gi-type-choix strong { display: block; font-size: 15px; }
+.gi-type-choix small { display: block; font-size: 13px; color: var(--t2); line-height: 1.4; }
+#gi-mdp2-aide[data-etat="erreur"] { color: var(--amarante); font-weight: 600; }
+#gi-mdp2-aide[data-etat="ok"] { color: var(--nuit); }
+#gi-mdp2-aide[data-etat="ok"]::before { content: "✓ "; color: var(--bleu); font-weight: 700; }
+@media (max-width: 560px) { .gi-type { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+<div class="gi-scinde">
+  <section class="gi-form entree" aria-labelledby="gi-titre">
+    <div class="gi-form-int">
+      <p class="surtitre">Inscription gratuite</p>
+      <h1 class="titre" id="gi-titre">Créer votre compte</h1>
+      <p class="muet gi-intro">Trois étapes, environ cinq minutes. Aucune carte bancaire n'est demandée.</p>
+
+      <ol class="gi-etapes" aria-label="Progression">
+        <li data-pas="1" aria-current="step"><span class="mono">1</span>Compte</li>
+        <li data-pas="2"><span class="mono">2</span>Entreprise</li>
+        <li data-pas="3"><span class="mono">3</span>Confirmation</li>
+      </ol>
+      <div class="gi-jauge" aria-hidden="true"><span id="gi-jauge"></span></div>
+
+      <!-- Étape 1 : compte (E02a) -->
+      <form class="gi-etape" data-etape="1" onsubmit="event.preventDefault();giEtape1()">
+        <h2 class="gi-h2">Vous</h2>
+        <p class="gi-legende">Les champs marqués d'un astérisque<span class="requis" aria-hidden="true">*</span> sont obligatoires.</p>
+        <fieldset class="gi-type">
+          <legend>Vous vous inscrivez comme<span class="requis" aria-hidden="true">*</span></legend>
+          <label class="gi-type-choix"><input type="radio" name="gi-type" value="entreprise" required checked><span><strong>Entreprise</strong><small>Fiche dans l'annuaire, badge bleu, réponses aux devis et aux appels d'offres</small></span></label>
+          <label class="gi-type-choix"><input type="radio" name="gi-type" value="client" required><span><strong>Client</strong><small>Demander des devis, publier un appel d'offres, écrire aux entreprises</small></span></label>
+        </fieldset>
+        <div class="gi-duo">
+          <div class="champ"><label for="gi-prenom">Prénom<span class="requis" aria-hidden="true">*</span></label><input class="saisie" id="gi-prenom" autocomplete="given-name" required></div>
+          <div class="champ"><label for="gi-nom">Nom<span class="requis" aria-hidden="true">*</span></label><input class="saisie" id="gi-nom" autocomplete="family-name" required></div>
+        </div>
+        <div class="champ"><label for="gi-mail">Adresse e-mail<span class="requis" aria-hidden="true">*</span></label><input class="saisie" id="gi-mail" type="email" autocomplete="email" placeholder="prenom@votre-entreprise.fr" required><span class="aide">Une adresse sur le domaine de l'entreprise accélère le badge bleu.</span></div>
+        <div class="champ">
+          <label for="gi-mdp">Mot de passe<span class="requis" aria-hidden="true">*</span></label>
+          <div class="gi-mdp"><input class="saisie" id="gi-mdp" type="password" autocomplete="new-password" minlength="12" required aria-describedby="gi-mdp-aide"><button type="button" class="gi-afficher" aria-controls="gi-mdp" aria-pressed="false">Afficher</button></div>
+          <div class="gi-solidite" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <span class="aide" id="gi-mdp-aide"><span id="gi-solidite-txt">Au moins 12 caractères.</span></span>
+        </div>
+        <div class="champ">
+          <label for="gi-mdp2">Confirmer le mot de passe<span class="requis" aria-hidden="true">*</span></label>
+          <div class="gi-mdp"><input class="saisie" id="gi-mdp2" type="password" autocomplete="new-password" required aria-describedby="gi-mdp2-aide"><button type="button" class="gi-afficher" aria-controls="gi-mdp2" aria-pressed="false">Afficher</button></div>
+          <span class="aide" id="gi-mdp2-aide" aria-live="polite">Saisissez le même mot de passe une deuxième fois.</span>
+        </div>
+        <div class="champ gi-pour-entreprise"><label for="gi-fonction">Votre fonction dans l'entreprise <span class="facultatif">facultatif</span></label>
+          <select class="saisie" id="gi-fonction"><option>Dirigeant ou dirigeante</option><option>Associé ou associée</option><option>Salarié ou salariée</option><option>Autre</option></select></div>
+        <label class="case gi-accord"><input type="checkbox" id="gi-cgu" required> <span>J'accepte les <a class="lien" href="conditions.html" target="_blank">conditions d'utilisation</a> et la <a class="lien" href="confidentialite.html" target="_blank">politique de confidentialité</a><span class="requis" aria-hidden="true">*</span></span></label>
+        <label class="case"><input type="checkbox"> <span>Recevoir la lettre mensuelle du Guide PME <span class="facultatif">facultatif</span></span></label>
+        <div class="gi-actions">
+          <a class="lien" href="connexion.html">J'ai déjà un compte</a>
+          <button class="btn btn-action" type="submit">Continuer <svg><use href="#i-fleche"/></svg></button>
+        </div>
+      </form>
+
+      <!-- Étape 2 : entreprise (E02b) -->
+      <form class="gi-etape" data-etape="2" hidden onsubmit="event.preventDefault();giChercher()">
+        <h2 class="gi-h2">Votre entreprise</h2>
+        <p class="muet">Nous retrouvons votre entreprise dans le registre public grâce à l'API Recherche d'entreprises. C'est le contrôle d'existence.</p>
+        <div class="champ">
+          <label for="gi-siren">Nom, SIREN ou SIRET<span class="requis" aria-hidden="true">*</span></label>
+          <div class="gi-recherche"><input class="saisie" required id="gi-siren" inputmode="search" value="Atelier Morel"><button class="btn btn-contour" type="submit"><svg><use href="#i-loupe"/></svg>Rechercher</button></div>
+          <span class="aide">Le SIREN compte 9 chiffres. Il figure sur vos factures et votre extrait d'immatriculation.</span>
+        </div>
+
+        <div class="gi-resultats" id="gi-resultats" hidden>
+          <p class="gi-source mono">Réponse de l'API Recherche d'entreprises · 3 résultats · données fictives</p>
+          <ul role="list">
+            <li><button type="button" class="gi-res" data-choix="0">
+              <span class="gi-logo">AM</span>
+              <span><strong>Atelier Morel SARL</strong><span class="mono">SIREN 123 456 789</span><span class="gi-meta">Lyon 7e · Menuiserie et agencement (16.23Z)</span></span>
+              <span class="etat">Active</span></button></li>
+            <li><button type="button" class="gi-res" data-choix="1">
+              <span class="gi-logo gi-logo-am">MB</span>
+              <span><strong>Morel Bâtiment SAS</strong><span class="mono">SIREN 987 654 321</span><span class="gi-meta">Villeurbanne · Maçonnerie générale (43.99C)</span></span>
+              <span class="etat">Active</span></button></li>
+            <li><button type="button" class="gi-res" disabled aria-describedby="gi-cesse">
+              <span class="gi-logo">AM</span>
+              <span><strong>Atelier Morel et fils</strong><span class="mono">SIREN 111 222 333</span><span class="gi-meta" id="gi-cesse">Givors · cessée le 30/06/2021, choix impossible</span></span>
+              <span class="etat etat-alerte">Cessée</span></button></li>
+          </ul>
+        </div>
+
+        <div class="gi-recap" id="gi-recap" hidden>
+          <p class="mono gi-recap-sur">Entreprise choisie · fictive</p>
+          <h3 id="gi-recap-nom">Atelier Morel SARL</h3>
+          <dl>
+            <div><dt>SIREN</dt><dd class="mono" id="gi-recap-siren">123 456 789</dd></div>
+            <div><dt>Siège</dt><dd id="gi-recap-siege">14 rue de Gerland, 69007 Lyon</dd></div>
+            <div><dt>Activité</dt><dd id="gi-recap-act">Menuiserie et agencement</dd></div>
+            <div><dt>État</dt><dd>Active au registre</dd></div>
+          </dl>
+          <p class="gi-note"><svg class="sceau"><use href="#i-sceau"/></svg>Existence contrôlée. Vous prouverez plus tard que vous agissez pour cette entreprise, pour obtenir le badge bleu.</p>
+        </div>
+
+        <details class="gi-cas">
+          <summary>Autres cas</summary>
+          <ul>
+            <li><strong>Aucun résultat.</strong> « Aucune entreprise trouvée. Vérifiez le numéro. »</li>
+            <li><strong>Le registre ne répond pas.</strong> Vous pouvez continuer et rattacher votre entreprise plus tard.</li>
+            <li><strong>L'entreprise a déjà un espace.</strong> Une demande de rattachement part vers son administrateur.</li>
+          </ul>
+        </details>
+
+        <div class="gi-actions">
+          <button class="btn btn-contour" type="button" onclick="giAller(1)">Retour</button>
+          <button class="btn btn-action" type="button" id="gi-continuer" disabled onclick="giAller(3)">C'est mon entreprise, continuer</button>
+        </div>
+        <p class="gi-creation"><button type="button" class="lien gi-lienbtn" onclick="giAller(3)">Mon entreprise n'est pas encore immatriculée</button> <span class="fictif">(statut « en création », hypothèse)</span></p>
+      </form>
+
+      <!-- Étape 3 : confirmation (E02c) -->
+      <div class="gi-etape" data-etape="3" hidden>
+        <div class="gi-boite" aria-hidden="true"><svg><use href="#i-coche"/></svg></div>
+        <h2 class="gi-h2">Vérifiez votre boîte e-mail</h2>
+        <p>Un lien de confirmation a été envoyé à <strong class="mono">c•••@exemple.fr</strong>. Il reste valable 24 heures <span class="fictif">(proposition, à valider)</span>.</p>
+        <ul class="gi-conseils">
+          <li>Rien reçu après quelques minutes ? Regardez dans le courrier indésirable.</li>
+          <li>Le message vient de l'adresse « ne-pas-repondre » de PME-Online.</li>
+          <li>Après confirmation, vous arrivez sur votre fil avec une invitation à vérifier votre entreprise.</li>
+        </ul>
+        <div class="gi-actions">
+          <button class="btn btn-contour" type="button" onclick="giAller(1)">Modifier l'adresse</button>
+          <button class="btn btn-contour" type="button" disabled>Renvoyer l'e-mail <span class="mono">00:45</span></button>
+        </div>
+        <p class="gi-demo"><a class="btn btn-action" href="fil.html" id="gi-fin">Ouvrir le lien reçu (démonstration) <svg><use href="#i-fleche"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="gi-panneau sur-sombre entree-2" aria-label="Ce que vous gagnez">
+    <img src="images/metallerie.webp" alt="" width="720" height="480" loading="lazy">
+    <div class="gi-panneau-int">
+      <h2 class="titre">Ce que vous gagnez, gratuitement</h2>
+      <ul class="gi-gains">
+        <li><svg><use href="#i-annuaire"/></svg><span><strong>Une fiche dans l'annuaire</strong>Trouvée par métier, par ville et par SIREN.</span></li>
+        <li><svg class="sceau"><use href="#i-sceau"/></svg><span><strong>Le badge bleu</strong>Une preuve contrôlée que votre entreprise existe et que vous la représentez.</span></li>
+        <li><svg><use href="#i-mallette"/></svg><span><strong>Devis et appels d'offres</strong>Recevez des demandes et répondez aux consultations.</span></li>
+        <li><svg><use href="#i-bulle"/></svg><span><strong>Réseau et forum</strong>Des échanges entre entreprises vérifiées.</span></li>
+      </ul>
+      <p class="gi-zero"><span class="mono">0 €</span> aujourd'hui. Des options payantes sont à l'étude, rien n'est vendu.</p>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+
+<script>
+const giData = [
+  { nom: "Atelier Morel SARL", siren: "123 456 789", siege: "14 rue de Gerland, 69007 Lyon", act: "Menuiserie et agencement" },
+  { nom: "Morel Bâtiment SAS", siren: "987 654 321", siege: "3 cours Émile-Zola, 69100 Villeurbanne", act: "Maçonnerie générale" }
+];
+function giAller(n) {
+  document.querySelectorAll(".gi-etape").forEach(e => e.hidden = e.dataset.etape != n);
+  document.querySelectorAll(".gi-etapes li").forEach(li => {
+    const p = +li.dataset.pas;
+    li.toggleAttribute("data-fait", p < n);
+    if (p === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+  });
+  document.getElementById("gi-jauge").style.width = (n / 3 * 100) + "%";
+  document.getElementById("gi-titre").scrollIntoView({ block: "nearest" });
+}
+function giChercher() { document.getElementById("gi-resultats").hidden = false; }
+document.querySelectorAll(".gi-res:not([disabled])").forEach(b => b.addEventListener("click", () => {
+  const d = giData[b.dataset.choix];
+  document.querySelectorAll(".gi-res").forEach(x => x.removeAttribute("aria-pressed"));
+  b.setAttribute("aria-pressed", "true");
+  document.getElementById("gi-recap-nom").textContent = d.nom;
+  document.getElementById("gi-recap-siren").textContent = d.siren;
+  document.getElementById("gi-recap-siege").textContent = d.siege;
+  document.getElementById("gi-recap-act").textContent = d.act;
+  document.getElementById("gi-recap").hidden = false;
+  document.getElementById("gi-continuer").disabled = false;
+}));
+const giMdp = document.getElementById("gi-mdp"), giMdp2 = document.getElementById("gi-mdp2");
+document.querySelectorAll(".gi-afficher").forEach(b => b.addEventListener("click", e => {
+  const champ = document.getElementById(b.getAttribute("aria-controls"));
+  const vis = champ.type === "password";
+  champ.type = vis ? "text" : "password";
+  b.textContent = vis ? "Masquer" : "Afficher";
+  b.setAttribute("aria-pressed", vis);
+}));
+function giVerifierMdp() {
+  const aide = document.getElementById("gi-mdp2-aide");
+  if (!giMdp2.value) { giMdp2.setCustomValidity(""); aide.textContent = "Saisissez le même mot de passe une deuxième fois."; aide.removeAttribute("data-etat"); return; }
+  const ok = giMdp2.value === giMdp.value;
+  giMdp2.setCustomValidity(ok ? "" : "Les deux mots de passe ne sont pas identiques.");
+  aide.textContent = ok ? "Les deux mots de passe sont identiques." : "Les deux mots de passe ne sont pas identiques.";
+  aide.dataset.etat = ok ? "ok" : "erreur";
+}
+giMdp.addEventListener("input", giVerifierMdp);
+giMdp2.addEventListener("input", giVerifierMdp);
+function giType() { return document.querySelector('input[name="gi-type"]:checked').value; }
+document.querySelectorAll('input[name="gi-type"]').forEach(r => r.addEventListener("change", () => {
+  document.querySelector(".gi-pour-entreprise").hidden = giType() === "client";
+  document.querySelector('.gi-etapes li[data-pas="2"]').hidden = giType() === "client";
+}));
+function giEtape1() {
+  giVerifierMdp();
+  const f = document.querySelector('.gi-etape[data-etape="1"]');
+  if (!f.reportValidity()) return;
+  giAller(giType() === "client" ? 3 : 2);
+}
+document.getElementById("gi-fin").addEventListener("click", e => {
+  e.preventDefault();
+  const prenom = document.getElementById("gi-prenom").value.trim() || "Nouveau", nom = document.getElementById("gi-nom").value.trim() || "membre";
+  const ent = document.getElementById("gi-recap-nom").textContent.trim();
+  try {
+    localStorage.setItem("pme-profil", JSON.stringify({ type: giType(), nom: prenom + " " + nom, ini: (prenom[0] + nom[0]).toUpperCase(), role: giType() === "client" ? "Compte client" : (ent || "Mon entreprise") }));
+  } catch (err) {}
+  PME.connecter(giType(), true);
+});
+giMdp.addEventListener("input", () => {
+  const v = giMdp.value, s = (v.length >= 12) + /[A-Z]/.test(v) + /\d/.test(v) + /[^\w]/.test(v);
+  document.querySelector(".gi-solidite").dataset.niveau = v ? s : 0;
+  document.getElementById("gi-solidite-txt").textContent = !v ? "Au moins 12 caractères." : ["Trop faible.", "Faible.", "Moyen.", "Solide.", "Très solide."][s];
+});
+giAller(1);
+</script>
+</body>
+</html>

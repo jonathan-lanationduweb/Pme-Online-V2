@@ -1,0 +1,31 @@
+/* Connexion (E03) · gabarit : carte centrée sur image plein écran. Préfixe gco- */
+[hidden] { display: none !important; }
+.gco-scene { position: relative; min-height: calc(100vh - 68px); display: grid; place-items: center; padding: 64px 16px; overflow: hidden; isolation: isolate; }
+.gco-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.gco-scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgb(28 48 65 / .9), rgb(28 48 65 / .72) 55%, rgb(137 4 61 / .55)); }
+.gco-carte { width: min(440px, 100%); background: var(--neige); border-radius: var(--r-panneau); padding: 40px; box-shadow: 0 24px 64px rgb(28 48 65 / .35); display: grid; gap: 16px; }
+.gco-marque { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; color: var(--nuit); }
+.gco-marque .sceau { width: 22px; height: 22px; }
+.gco-carte h1 { font-size: 40px; margin-top: 8px; }
+.gco-form { display: grid; gap: 16px; margin-top: 8px; }
+.gco-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.gco-petit { font-size: 14px; }
+.gco-mdp { position: relative; }
+.gco-mdp .saisie { padding-right: 96px; }
+.gco-afficher { position: absolute; right: 6px; top: 50%; translate: 0 -50%; min-height: 32px; padding: 4px 12px; border: 0; border-radius: 8px; background: var(--glace-voile); font-size: 13px; font-weight: 600; cursor: pointer; }
+.gco-afficher:hover { background: var(--glace); }
+.gco-plein { width: 100%; }
+.gco-erreur { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--r-controle); background: rgb(137 4 61 / .08); color: var(--amarante); font-size: 14px; font-weight: 600; }
+.gco-erreur svg { width: 16px; height: 16px; }
+.gco-2fa { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 14px 16px; border-radius: var(--r-controle); background: var(--glace-voile); font-size: 14px; }
+.gco-2fa svg { width: 18px; height: 18px; margin-top: 3px; color: var(--nuit); }
+.gco-creer { text-align: center; font-size: 15px; padding-top: 16px; border-top: 1px solid var(--filet); }
+.gco-note { text-align: center; }
+@keyframes gco-secoue { 0%, 100% { translate: 0; } 25% { translate: -6px; } 75% { translate: 6px; } }
+.gco-secoue { animation: gco-secoue .3s var(--courbe); }
+body:has(.gco-scene) .pied { margin-top: 0; }
+@media (max-width: 720px) {
+  .gco-scene { padding: 32px 16px; min-height: 0; }
+  .gco-carte { padding: 28px 20px; }
+  .gco-carte h1 { font-size: 34px; }
+}

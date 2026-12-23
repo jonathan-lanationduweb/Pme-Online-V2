@@ -1,0 +1,82 @@
+/* Mon profil entreprise (E20) · gabarit : éditeur + aperçu en direct. Préfixe gpr- */
+[hidden] { display: none !important; }
+.gpr-barre { background: var(--glace-voile); border-bottom: 1px solid var(--filet); }
+.gpr-barre-int { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: center; padding: 28px 0; }
+.gpr-barre h1 { font-size: 36px; margin-top: 4px; }
+.gpr-jauge { display: grid; grid-template-columns: auto 160px; gap: 4px 12px; align-items: center; }
+.gpr-jauge .mono { font-size: 20px; }
+.gpr-jauge > div { height: 6px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.gpr-jauge > div span { display: block; height: 100%; background: var(--bleu); animation: gpr-remplit 1s var(--courbe) both; transform-origin: left; }
+@keyframes gpr-remplit { from { transform: scaleX(0); } }
+.gpr-jauge small { grid-column: 1 / -1; font-size: 13px; color: var(--t2); }
+.gpr-barre-actions { display: flex; gap: 8px; }
+
+.gpr-scinde { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; align-items: start; padding-top: 40px; }
+.gpr-editeur { display: grid; gap: 20px; }
+.gpr-ancres { display: flex; gap: 4px; flex-wrap: wrap; position: sticky; top: 68px; z-index: 5; background: var(--neige); padding: 10px 0; border-bottom: 1px solid var(--filet); }
+.gpr-ancres a { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--t2); }
+.gpr-ancres a:hover { background: var(--glace-voile); color: var(--nuit); }
+.gpr-section { border: 1px solid var(--filet); border-radius: var(--r-panneau); padding: 24px 28px 28px; display: grid; gap: 16px; min-width: 0; scroll-margin-top: 140px; }
+.gpr-section legend { font-size: 18px; font-weight: 600; padding: 0 8px; margin-left: -8px; }
+.gpr-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gpr-registre { background: var(--surface); border-radius: var(--r-carte); padding: 16px 18px; display: grid; gap: 10px; }
+.gpr-registre-tete { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.gpr-registre-tete svg { width: 16px; height: 16px; }
+.gpr-registre dl { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 24px; justify-content: start; }
+.gpr-registre dt { font-size: 12px; color: var(--t2); }
+.gpr-registre dd { font-size: 15px; }
+.gpr-petit { font-size: 14px; }
+.gpr-liste { display: grid; gap: 8px; }
+.gpr-liste li { display: grid; grid-template-columns: 1fr 44px; gap: 8px; }
+.gpr-retirer { display: grid; place-items: center; border: 1px solid var(--filet-fort); border-radius: var(--r-controle); background: transparent; cursor: pointer; }
+.gpr-retirer:hover { border-color: var(--amarante); color: var(--amarante); }
+.gpr-retirer svg { width: 14px; height: 14px; }
+.gpr-section > .btn { justify-self: start; }
+.gpr-equipe { display: grid; }
+.gpr-equipe li { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--filet); }
+.gpr-equipe li > span:nth-child(2) { display: grid; min-width: 0; }
+.gpr-equipe strong { font-weight: 600; overflow-wrap: anywhere; }
+.gpr-equipe small { font-size: 13px; color: var(--t2); }
+.gpr-demande { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-carte); border-left: 3px solid var(--amarante); background: var(--surface); font-size: 15px; }
+.gpr-boutons { display: flex; gap: 8px; }
+
+/* Aperçu */
+.gpr-apercu { position: sticky; top: 92px; display: grid; gap: 12px; }
+.gpr-apercu-tete { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+.gpr-apercu-tete .mono { font-size: 12px; font-weight: 400; color: var(--t2); }
+.gpr-fiche { border-radius: var(--r-panneau); overflow: hidden; background: var(--neige); box-shadow: var(--ombre); border: 1px solid var(--filet); }
+.gpr-banniere { height: 120px; background: var(--nuit); }
+.gpr-banniere img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.gpr-fiche-corps { padding: 0 24px 24px; display: grid; gap: 10px; }
+.gpr-logo { display: grid; place-items: center; width: 64px; height: 64px; margin-top: -32px; border-radius: var(--r-carte); background: var(--amarante); color: var(--neige); font-weight: 700; font-size: 20px; box-shadow: 0 0 0 4px var(--neige); }
+.gpr-fiche h2 { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.gpr-fiche h2 .sceau { width: 20px; height: 20px; }
+.gpr-meta { font-size: 14px; color: var(--t2); }
+.gpr-desc { font-size: 15px; }
+.gpr-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.gpr-tags li { padding: 4px 10px; border-radius: 8px; background: var(--glace-voile); font-size: 13px; }
+.gpr-liens { display: grid; gap: 4px; font-size: 14px; }
+.gpr-liens li { display: flex; gap: 8px; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+.gpr-liens svg { width: 14px; height: 14px; color: var(--bleu); flex: none; }
+.gpr-fiche-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+.gpr-fiche-actions .btn { cursor: default; }
+.gpr-equipe-n { font-size: 14px; color: var(--t2); }
+.gpr-toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 70; background: var(--nuit); color: var(--neige); padding: 12px 20px; border-radius: var(--r-controle); font-weight: 600; box-shadow: var(--ombre); animation: monte .3s var(--courbe) both; }
+
+@media (max-width: 1080px) {
+  .gpr-barre-int { grid-template-columns: 1fr; gap: 16px; }
+  .gpr-scinde { grid-template-columns: minmax(0, 1fr); }
+  .gpr-apercu { position: static; order: -1; }
+}
+@media (max-width: 720px) {
+  .gpr-barre h1 { font-size: 30px; }
+  .gpr-jauge { grid-template-columns: auto 1fr; }
+  .gpr-scinde { padding-top: 24px; gap: 28px; }
+  .gpr-section { padding: 18px 16px 20px; }
+  .gpr-duo, .gpr-registre dl { grid-template-columns: 1fr; }
+  .gpr-ancres { flex-wrap: nowrap; overflow-x: auto; }
+  .gpr-ancres a { white-space: nowrap; }
+  .gpr-equipe li { grid-template-columns: 36px 1fr; }
+  .gpr-equipe li > :last-child { grid-column: 2; }
+  .gpr-toast { bottom: 88px; }
+}

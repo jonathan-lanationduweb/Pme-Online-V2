@@ -1,0 +1,98 @@
+/* Inscription (E02 a-c) · gabarit : écran scindé avec étapes. Préfixe gi- */
+[hidden] { display: none !important; }
+.gi-scinde { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); min-height: calc(100vh - 68px); }
+.gi-form { display: flex; justify-content: center; padding: 56px 32px 64px; }
+.gi-form-int { width: min(560px, 100%); display: grid; gap: 20px; align-content: start; }
+.gi-form h1 { font-size: 48px; }
+.gi-intro { margin-top: -8px; }
+.gi-h2 { font-size: 20px; font-weight: 600; }
+
+/* Étapes */
+.gi-etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.gi-etapes li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--t2); }
+.gi-etapes .mono { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--filet-fort); font-size: 13px; }
+.gi-etapes li[aria-current] { color: var(--nuit); font-weight: 600; }
+.gi-etapes li[aria-current] .mono { background: var(--nuit); color: var(--neige); border-color: var(--nuit); }
+.gi-etapes li[data-fait] .mono { background: var(--glace); border-color: var(--glace); color: var(--nuit); }
+.gi-jauge { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.gi-jauge span { display: block; height: 100%; width: 33%; background: var(--bleu); transition: width .5s var(--courbe); }
+
+.gi-etape { display: grid; gap: 20px; animation: monte .45s var(--courbe) both; }
+.gi-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gi-mdp { position: relative; }
+.gi-mdp .saisie { padding-right: 96px; }
+.gi-afficher { position: absolute; right: 6px; top: 50%; translate: 0 -50%; min-height: 32px; padding: 4px 12px; border: 0; border-radius: 8px; background: var(--glace-voile); font-size: 13px; font-weight: 600; cursor: pointer; }
+.gi-afficher:hover { background: var(--glace); }
+.gi-solidite { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.gi-solidite span { height: 4px; border-radius: 4px; background: var(--surface-2); }
+.gi-solidite[data-niveau="1"] span:nth-child(-n+1),
+.gi-solidite[data-niveau="2"] span:nth-child(-n+2) { background: var(--amarante); }
+.gi-solidite[data-niveau="3"] span:nth-child(-n+3),
+.gi-solidite[data-niveau="4"] span { background: var(--bleu); }
+.gi-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; }
+.gi-lienbtn { background: none; border: 0; padding: 0; cursor: pointer; font-size: 15px; }
+.gi-creation { font-size: 15px; }
+
+/* Recherche au registre */
+.gi-recherche { display: flex; gap: 8px; }
+.gi-recherche .saisie { flex: 1; min-width: 0; }
+.gi-source { font-size: 12px; color: var(--t2); margin-bottom: 8px; }
+.gi-resultats ul { display: grid; gap: 8px; }
+.gi-res { width: 100%; display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); cursor: pointer; transition: border-color .2s var(--courbe), background-color .2s var(--courbe); }
+.gi-res:hover:not([disabled]) { border-color: var(--nuit); }
+.gi-res[aria-pressed="true"] { border-color: var(--nuit); background: var(--glace-voile); box-shadow: inset 3px 0 0 var(--bleu); }
+.gi-res[disabled] { cursor: not-allowed; background: var(--surface); }
+.gi-res[disabled] strong { color: var(--t2); }
+.gi-res > span:nth-child(2) { display: grid; min-width: 0; }
+.gi-res .mono { font-size: 12px; color: var(--t2); }
+.gi-meta { font-size: 13px; color: var(--t2); }
+.gi-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 13px; font-weight: 700; }
+.gi-logo-am { background: var(--amarante); }
+
+.gi-recap { border-radius: var(--r-carte); background: var(--glace-voile); padding: 20px 24px; display: grid; gap: 12px; animation: monte .4s var(--courbe) both; }
+.gi-recap-sur { font-size: 12px; color: var(--t2); }
+.gi-recap h3 { font-size: 20px; font-weight: 600; }
+.gi-recap dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.gi-recap dt { font-size: 13px; color: var(--t2); }
+.gi-recap dd { font-weight: 500; }
+.gi-note { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.gi-note .sceau { margin-top: 4px; }
+.gi-cas { font-size: 14px; border-top: 1px solid var(--filet); padding-top: 12px; }
+.gi-cas summary { cursor: pointer; font-weight: 600; }
+.gi-cas ul { display: grid; gap: 6px; margin-top: 10px; color: var(--t2); }
+
+/* Confirmation */
+.gi-boite { width: 56px; height: 56px; border-radius: 50%; background: var(--glace); display: grid; place-items: center; color: var(--nuit); }
+.gi-boite svg { width: 28px; height: 28px; }
+.gi-conseils { display: grid; gap: 8px; padding-left: 16px; border-left: 2px solid var(--bleu); font-size: 15px; color: var(--t2); }
+.gi-demo { padding-top: 8px; border-top: 1px solid var(--filet); }
+
+body:has(.gi-scinde) .pied { margin-top: 0; }
+/* Panneau nuit */
+.gi-panneau { background: var(--nuit); color: var(--c1); display: grid; grid-template-rows: 280px auto; }
+.gi-panneau img { width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+.gi-panneau-int { padding: 40px 48px 48px; display: grid; gap: 24px; align-content: start; }
+.gi-panneau h2 { font-size: 34px; color: var(--neige); }
+.gi-gains { display: grid; gap: 18px; }
+.gi-gains li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; color: var(--c2); font-size: 15px; }
+.gi-gains svg { width: 22px; height: 22px; color: var(--glace); }
+.gi-gains .sceau { width: 22px; height: 22px; color: var(--bleu); --coche: var(--neige); }
+.gi-gains strong { display: block; color: var(--c1); font-weight: 600; }
+.gi-zero { padding-top: 20px; border-top: 1px solid var(--filet-clair); color: var(--c2); }
+.gi-zero .mono { font-size: 22px; color: var(--glace); margin-right: 6px; }
+
+@media (max-width: 960px) {
+  .gi-scinde { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .gi-panneau { grid-template-rows: 200px auto; }
+}
+@media (max-width: 720px) {
+  .gi-form { padding: 32px 16px 40px; }
+  .gi-form h1 { font-size: 36px; }
+  .gi-duo, .gi-recap dl { grid-template-columns: 1fr; }
+  .gi-etapes li { font-size: 13px; gap: 6px; }
+  .gi-recherche { flex-wrap: wrap; }
+  .gi-recherche .btn { width: 100%; }
+  .gi-panneau-int { padding: 28px 16px 36px; }
+  .gi-panneau h2 { font-size: 28px; }
+  .gi-actions .btn { flex: 1 1 auto; }
+}

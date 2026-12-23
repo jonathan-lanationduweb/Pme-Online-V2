@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification de l'entreprise · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-verification.css">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+<div class="conteneur gve-page">
+  <header class="gve-dossier entree">
+    <div class="gve-id">
+      <span class="gve-logo">AM</span>
+      <div>
+        <p class="mono gve-ref">Dossier V-2026-0412 · fictif</p>
+        <h1 class="titre">Vérification d'Atelier Morel SARL</h1>
+        <p class="muet">Méthode : dirigeant inscrit au registre et pièce d'identité · déposé le <span class="mono">19/12/2026</span></p>
+      </div>
+    </div>
+    <div class="gve-delai"><span class="mono">2 à 3 jours</span><span>délai indicatif <span class="fictif">(délai provisoire)</span></span></div>
+  </header>
+
+  <ol class="gve-frise entree-2" aria-label="État du dossier">
+    <li data-etat="fait"><span class="gve-pt"><svg><use href="#i-coche"/></svg></span><strong>Déposé</strong><span class="mono">19/12/2026</span></li>
+    <li data-etat="actif" aria-current="step"><span class="gve-pt"></span><strong>En revue</strong><span class="mono">depuis le 20/12</span></li>
+    <li><span class="gve-pt"></span><strong>Vérifié</strong><span class="mono">badge valable 12 mois</span></li>
+    <li><span class="gve-pt"></span><strong>À renouveler</strong><span class="mono">12/2027</span></li>
+  </ol>
+
+  <div class="gve-grille">
+    <div class="gve-principal">
+      <section class="gve-bloc entree-2" aria-labelledby="gve-pieces">
+        <div class="gve-bloc-tete"><h2 id="gve-pieces">Justificatifs</h2><span class="mono gve-compte">2 sur 3 contrôlés</span></div>
+        <ul class="gve-pieces">
+          <li>
+            <span class="gve-num mono">1</span>
+            <div><strong>Existence de l'entreprise</strong><p class="muet">Registre public, consulté automatiquement à l'inscription. Entreprise active.</p></div>
+            <span class="etat">Contrôlé le 18/12</span>
+          </li>
+          <li>
+            <span class="gve-num mono">2</span>
+            <div><strong>Nom du dirigeant inscrit</strong><p class="muet">« Claire Morel, gérante » trouvée parmi les représentants légaux.</p></div>
+            <span class="etat">Concordant</span>
+          </li>
+          <li>
+            <span class="gve-num mono">3</span>
+            <div><strong>Pièce d'identité</strong><p class="muet">carte-identite.pdf · 1,2 Mo · transmise chiffrée, vue seulement par l'équipe de vérification</p></div>
+            <span class="etat etat-attente">En revue</span>
+          </li>
+        </ul>
+        <div class="gve-actions">
+          <label class="btn btn-contour btn-petit"><input type="file" class="sr"><svg><use href="#i-plus"/></svg>Ajouter un document</label>
+          <button class="btn btn-contour btn-petit" type="button">Annuler ma demande</button>
+        </div>
+      </section>
+
+      <section class="gve-bloc entree-3" aria-labelledby="gve-methodes">
+        <h2 id="gve-methodes">Changer de méthode de preuve</h2>
+        <p class="muet">Votre mandat se prouve d'une des quatre façons suivantes. Les délais sont provisoires.</p>
+        <ul class="gve-methodes">
+          <li aria-current="true"><strong>Dirigeant inscrit au registre</strong><span>Pièce d'identité comparée au registre.</span><span class="mono">≈ 2 jours · badge et administration</span></li>
+          <li><strong>Délégation signée par un dirigeant</strong><span>Modèle fourni, signé par un dirigeant inscrit.</span><span class="mono">≈ 3 jours · badge et administration</span></li>
+          <li><strong>Code reçu par courrier au siège</strong><span>Un code à saisir ici, envoyé à l'adresse du registre.</span><span class="mono">5 à 8 jours · badge seul</span></li>
+          <li><strong>E-mail sur le domaine officiel</strong><span>Un code envoyé à une adresse du domaine du site.</span><span class="mono">quelques minutes · badge seul</span></li>
+        </ul>
+      </section>
+
+      <section class="gve-bloc gve-etats" aria-labelledby="gve-etats-titre">
+        <h2 id="gve-etats-titre">Aperçu des cinq états du badge</h2>
+        <div class="gve-onglets" role="tablist" aria-label="États du badge">
+          <button role="tab" aria-selected="true" aria-controls="gve-e1" id="gve-t1">En attente</button>
+          <button role="tab" aria-selected="false" aria-controls="gve-e2" id="gve-t2" tabindex="-1">Vérifié</button>
+          <button role="tab" aria-selected="false" aria-controls="gve-e3" id="gve-t3" tabindex="-1">Refusé</button>
+          <button role="tab" aria-selected="false" aria-controls="gve-e4" id="gve-t4" tabindex="-1">À renouveler</button>
+          <button role="tab" aria-selected="false" aria-controls="gve-e5" id="gve-t5" tabindex="-1">Retiré</button>
+        </div>
+        <div class="gve-panneau" role="tabpanel" id="gve-e1" aria-labelledby="gve-t1">
+          <h3>Votre demande est en revue</h3>
+          <p>Votre fiche reste visible sans badge. Vous pouvez déjà recevoir des messages. Si un vérificateur demande un complément, son message s'affiche ici avec « Ajouter un document ».</p>
+          <p class="gve-cas"><strong>Méthode courrier :</strong> un champ « Valider le code » apparaît à la place des pièces.</p>
+        </div>
+        <div class="gve-panneau" role="tabpanel" id="gve-e2" aria-labelledby="gve-t2" hidden>
+          <h3><span class="verifiee"><svg class="sceau"><use href="#i-sceau"/></svg>Entreprise vérifiée</span></h3>
+          <p>Vérifiée le <span class="mono">22/12/2026</span> par la méthode « dirigeant inscrit ». Prochain contrôle le <span class="mono">22/12/2027</span>. Vous êtes administratrice de l'entreprise.</p>
+          <div class="gve-boutons"><a class="btn btn-action btn-petit" href="entreprise.html">Voir ma fiche</a><a class="btn btn-contour btn-petit" href="profil.html">Inviter des collègues</a></div>
+        </div>
+        <div class="gve-panneau" role="tabpanel" id="gve-e3" aria-labelledby="gve-t3" hidden>
+          <h3>Demande refusée</h3>
+          <p><strong>Motif :</strong> le nom sur la pièce ne correspond pas au dirigeant inscrit. Envoyez une délégation signée, ou une pièce au nom de la gérante.</p>
+          <div class="gve-boutons"><button class="btn btn-action btn-petit" type="button">Refaire une demande</button><a class="btn btn-contour btn-petit" href="parametres.html#recours">Contester</a><a class="lien" href="inscription.html">Ce n'est pas la bonne entreprise</a></div>
+        </div>
+        <div class="gve-panneau" role="tabpanel" id="gve-e4" aria-labelledby="gve-t4" hidden>
+          <h3>Badge à renouveler</h3>
+          <p>Le contrôle annuel arrive à échéance. Le badge reste affiché pendant la période de grâce.</p>
+          <p class="gve-rebours"><span class="mono">21</span> jours restants sur 30</p>
+          <div class="gve-boutons"><button class="btn btn-action btn-petit" type="button">Renouveler</button></div>
+        </div>
+        <div class="gve-panneau" role="tabpanel" id="gve-e5" aria-labelledby="gve-t5" hidden>
+          <h3>Badge retiré</h3>
+          <p><strong>Motif :</strong> non-renouvellement. Les membres repassent non vérifiés. Vos contenus restent en ligne, sans badge.</p>
+          <div class="gve-boutons"><button class="btn btn-action btn-petit" type="button">Refaire une demande</button><a class="btn btn-contour btn-petit" href="parametres.html#recours">Contester</a></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="gve-rail">
+      <section class="gve-garantie sur-sombre">
+        <svg class="gve-grand-sceau"><use href="#i-sceau"/></svg>
+        <h2>Ce que vérifie le badge</h2>
+        <ol>
+          <li><span class="mono">01</span>L'entreprise existe et est active au registre public.</li>
+          <li><span class="mono">02</span>La personne qui écrit a le droit de la représenter.</li>
+        </ol>
+        <p>Il ne note pas la qualité du travail. Il ne s'achète pas.</p>
+      </section>
+
+      <section class="gve-api">
+        <p class="gve-api-tete"><svg><use href="#i-document"/></svg>API Recherche d'entreprises</p>
+        <p class="mono gve-api-date">Réponse du 18/12/2026 à 10:14 · données fictives</p>
+        <dl>
+          <div><dt>Dénomination</dt><dd>Atelier Morel SARL</dd></div>
+          <div><dt>SIREN</dt><dd class="mono">123 456 789</dd></div>
+          <div><dt>Siège</dt><dd>14 rue de Gerland, 69007 Lyon</dd></div>
+          <div><dt>Activité</dt><dd>16.23Z · Menuiserie</dd></div>
+          <div><dt>État</dt><dd><span class="etat">Active</span></dd></div>
+          <div><dt>Dirigeants</dt><dd>Claire Morel, gérante</dd></div>
+        </dl>
+      </section>
+
+      <p class="gve-prive"><svg><use href="#i-cadenas"/></svg>Vos justificatifs ne sont vus que par l'équipe de vérification. Ils ne sont jamais affichés sur votre fiche.</p>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+<script>
+const gveTabs = [...document.querySelectorAll('.gve-onglets [role="tab"]')];
+function gveChoisir(t) {
+  gveTabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+gveTabs.forEach((t, i) => {
+  t.addEventListener("click", () => gveChoisir(t));
+  t.addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d) { const n = gveTabs[(i + d + gveTabs.length) % gveTabs.length]; n.focus(); gveChoisir(n); }
+  });
+});
+</script>
+</body>
+</html>

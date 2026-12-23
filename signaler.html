@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signaler un contenu · PME-Online</title>
+<meta name="description" content="Signaler un contenu ou un compte sur PME-Online, avec ou sans compte.">
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-signaler.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="gs">
+  <div class="gs-colonne">
+    <header class="gs-tete entree">
+      <span class="gs-icone"><svg aria-hidden="true"><use href="#i-drapeau"/></svg></span>
+      <h1 class="titre gs-titre">Signaler un contenu</h1>
+      <p class="muet">Ouvert à tous, avec ou sans compte. Votre identité n'est jamais communiquée à la personne signalée.</p>
+    </header>
+
+    <form class="gs-form entree-2" id="gs-form" action="signaler.html" novalidate>
+      <fieldset class="gs-q">
+        <legend><span class="gs-n mono">1</span>Quoi</legend>
+        <div class="gs-objet">
+          <svg aria-hidden="true"><use href="#i-document"/></svg>
+          <span><strong>Sujet du forum : « Facturer un acompte avant le début du chantier ? »</strong><span class="mono">pme-online.example/forum/sujet-2187</span></span>
+        </div>
+        <p class="gs-aide">Pré-rempli depuis la page d'où vous venez. <button type="button" class="gs-lien-btn" id="gs-changer">Changer</button></p>
+        <div class="champ gs-autre" id="gs-autre" hidden><label for="gs-url">Adresse de la page ou du profil</label><input class="saisie" id="gs-url" placeholder="Collez le lien ici"></div>
+      </fieldset>
+
+      <fieldset class="gs-q">
+        <legend><span class="gs-n mono">2</span>Pourquoi</legend>
+        <div class="gs-motifs" id="gs-motifs">
+          <label><input type="radio" name="motif" value="illegal" required>Contenu illégal</label>
+          <label><input type="radio" name="motif">Arnaque ou fraude, dont faux appel d'offres</label>
+          <label><input type="radio" name="motif">Usurpation d'identité ou d'entreprise</label>
+          <label><input type="radio" name="motif">Hameçonnage</label>
+          <label><input type="radio" name="motif">Démarchage abusif ou spam</label>
+          <label><input type="radio" name="motif">Harcèlement ou propos injurieux</label>
+          <label><input type="radio" name="motif">Données personnelles</label>
+          <label><input type="radio" name="motif">Hors sujet</label>
+          <label><input type="radio" name="motif">Autre</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="gs-q">
+        <legend><span class="gs-n mono">3</span>Précisions</legend>
+        <div class="champ">
+          <label for="gs-texte" class="sr">Expliquez ce qui pose problème</label>
+          <textarea class="saisie" id="gs-texte" placeholder="Ce qui pose problème, et où exactement dans la page"></textarea>
+          <span class="aide" id="gs-texte-aide">Facultatif, sauf pour un contenu illégal : précisez alors pourquoi il l'est selon vous.</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="gs-q">
+        <legend><span class="gs-n mono">4</span>Votre adresse e-mail</legend>
+        <div class="champ">
+          <label for="gs-email" class="sr">Adresse e-mail</label>
+          <input class="saisie" id="gs-email" type="email" autocomplete="email" required placeholder="vous@entreprise.fr">
+          <span class="aide">Obligatoire sans compte : vous y recevrez l'accusé de réception et la suite donnée. <a class="lien" href="connexion.html">Se connecter</a> évite cette étape.</span>
+        </div>
+        <label class="case"><input type="checkbox" id="gs-foi" required> Je signale de bonne foi. Les signalements abusifs répétés peuvent être sanctionnés.</label>
+      </fieldset>
+
+      <p class="gs-erreur" id="gs-erreur" role="alert"></p>
+      <div class="gs-actions">
+        <button class="btn btn-action" type="submit">Envoyer le signalement</button>
+        <a class="btn btn-contour" href="sujet.html">Annuler</a>
+      </div>
+    </form>
+
+    <section class="gs-recu" id="gs-recu" hidden aria-labelledby="gs-recu-t">
+      <span class="gs-icone gs-icone-ok"><svg aria-hidden="true"><use href="#i-coche"/></svg></span>
+      <h2 class="titre" id="gs-recu-t">Signalement reçu</h2>
+      <p>Numéro <span class="mono">S-0123</span> <span class="fictif">(fictif)</span>. Un e-mail de confirmation vous a été envoyé.</p>
+      <a class="btn btn-contour" href="sujet.html">Revenir à la page</a>
+    </section>
+
+    <section class="gs-suite entree-3" aria-labelledby="gs-suite-t">
+      <h2 id="gs-suite-t">Ce qui se passe ensuite</h2>
+      <ol>
+        <li><span class="mono">1</span><span><strong>Accusé de réception</strong>Par e-mail, avec un numéro de suivi.</span></li>
+        <li><span class="mono">2</span><span><strong>Examen par la modération</strong>Une personne lit le contenu et décide : rejet, masquage, avertissement ou suspension.</span></li>
+        <li><span class="mono">3</span><span><strong>Information</strong>Vous êtes informé de la suite donnée. L'auteur reçoit une décision motivée et peut faire un recours.</span></li>
+      </ol>
+      <p class="gs-contact">Point de contact unique : signalement@pme-online.example <span class="fictif">(fictif)</span></p>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const form = document.getElementById('gs-form'), err = document.getElementById('gs-erreur');
+  document.getElementById('gs-changer').onclick = () => { document.getElementById('gs-autre').hidden = false; document.getElementById('gs-url').focus(); };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const motif = form.querySelector('input[name="motif"]:checked'), mail = document.getElementById('gs-email');
+    const manque = [];
+    if (!motif) manque.push('un motif');
+    if (motif && motif.value === 'illegal' && !document.getElementById('gs-texte').value.trim()) manque.push('une explication (obligatoire pour un contenu illégal)');
+    if (!mail.value.trim()) manque.push('votre adresse e-mail'); else if (!mail.checkValidity()) manque.push('une adresse e-mail valide');
+    if (!document.getElementById('gs-foi').checked) manque.push('la case de bonne foi');
+    if (manque.length) { err.textContent = 'Il manque ' + manque.join(', ') + '.'; return; }
+    form.hidden = true; document.getElementById('gs-recu').hidden = false; scrollTo({ top: 0 });
+  };
+})();
+</script>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-messages.css">
+<style>.gm-cible { box-shadow: inset 3px 0 0 var(--amarante); }</style>
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m-trombone" viewBox="0 0 16 16"><path d="M13 7.5 8.2 12.3a3.2 3.2 0 0 1-4.5-4.5L8.6 2.9a2.1 2.1 0 0 1 3 3L6.8 10.7a1 1 0 0 1-1.5-1.5L9.6 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="m-retour" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="m-envoyer" viewBox="0 0 16 16"><path d="M2 8 14 2.5 10.5 14 8 9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="m-boite" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 9.5 3.8 3h8.4L14 9.5V13H2z"/><path d="M2 9.5h3.5l1 1.5h3l1-1.5H14"/></g></symbol>
+</svg>
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="gm-page">
+  <div class="gm-cadre entree" id="gm-cadre">
+
+    <!-- Volet 1 : liste des conversations -->
+    <section class="gm-liste" aria-labelledby="gm-t-liste">
+      <div class="gm-liste-tete">
+        <h1 class="gm-titre titre" id="gm-t-liste">Messages</h1>
+        <a class="btn btn-action btn-petit" href="annuaire.html"><svg><use href="#i-plus"/></svg>Nouveau</a>
+      </div>
+      <label class="gm-cherche"><svg><use href="#i-loupe"/></svg><span class="sr">Rechercher une conversation</span><input class="saisie" type="search" id="gm-q" placeholder="Nom, entreprise, devis"></label>
+      <div class="gm-onglets" role="group" aria-label="Filtrer les conversations">
+        <button class="puce" type="button" aria-pressed="true" data-f="tout">Toutes</button>
+        <button class="puce" type="button" aria-pressed="false" data-f="nonlu">Non lues <span class="mono">3</span></button>
+        <button class="puce" type="button" aria-pressed="false" data-f="demande">Demandes <span class="mono">1</span></button>
+      </div>
+      <ul class="gm-convs" id="gm-convs">
+        <li data-etat="lu" data-c="bonnard"><a class="gm-conv" href="#gm-conv" aria-current="true">
+          <span class="gm-carre" aria-hidden="true">FB</span>
+          <span class="gm-conv-corps"><span class="gm-conv-ligne"><strong>Hélène Bonnard</strong><time class="mono">10:42</time></span><span class="gm-conv-ent">Fermetures Bonnard <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><span class="gm-extrait">Parfait, je vous envoie la version signée.</span></span>
+        </a></li>
+        <li data-etat="nonlu" data-c="vasseur"><a class="gm-conv gm-nonlu" href="#gm-conv">
+          <span class="gm-carre gm-carre-amarante" aria-hidden="true">EV</span>
+          <span class="gm-conv-corps"><span class="gm-conv-ligne"><strong>Thomas Vasseur</strong><time class="mono">09:15</time></span><span class="gm-conv-ent">Ébénisterie Vasseur <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><span class="gm-extrait">Pour le chêne, on peut mutualiser la livraison avec…</span></span>
+          <span class="gm-pastille mono" aria-label="2 non lus">2</span>
+        </a></li>
+        <li data-etat="nonlu" data-c="vidal"><a class="gm-conv gm-nonlu" href="#gm-conv">
+          <span class="gm-carre gm-carre-glace" aria-hidden="true"><svg width="18" height="18"><use href="#m-boite"/></svg></span>
+          <span class="gm-conv-corps"><span class="gm-conv-ligne"><strong>Cabinet Vidal Conseil</strong><time class="mono">hier</time></span><span class="gm-conv-ent">Boîte de l'entreprise · 3 membres</span><span class="gm-extrait">Appel d'offres AO-0117 : une question sur le lot 2</span></span>
+          <span class="gm-pastille mono" aria-label="1 non lu">1</span>
+        </a></li>
+        <li data-etat="demande" data-c="lefort"><div class="gm-conv gm-demande">
+          <span class="avatar" aria-hidden="true">ML</span>
+          <span class="gm-conv-corps"><span class="gm-conv-ligne"><strong>Marc Lefort</strong><time class="mono">hier</time></span><span class="gm-conv-ent">Sécurité Pro Rhône · non vérifiée</span><span class="gm-extrait">Demande de contact : « Bonjour, nous installons des alarmes… »</span>
+            <span class="gm-demande-actions"><button class="btn btn-contour btn-petit" type="button" data-rep="Demande acceptée">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="Demande refusée">Refuser</button></span></span>
+        </div></li>
+        <li data-etat="lu" data-c="duclos"><a class="gm-conv" href="#gm-conv">
+          <span class="gm-carre" aria-hidden="true">MD</span>
+          <span class="gm-conv-corps"><span class="gm-conv-ligne"><strong>Julien Duclos</strong><time class="mono">18/12</time></span><span class="gm-conv-ent">Métallerie Duclos <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><span class="gm-extrait">Pièce jointe : plan-garde-corps.pdf</span></span>
+        </a></li>
+        <li data-etat="lu" data-c="transports"><a class="gm-conv" href="#gm-conv">
+          <span class="gm-carre gm-carre-amarante" aria-hidden="true">TR</span>
+          <span class="gm-conv-corps"><span class="gm-conv-ligne"><strong>Transports Rhodaniens</strong><time class="mono">15/12</time></span><span class="gm-conv-ent">Boîte de l'entreprise</span><span class="gm-extrait">Vous : Merci pour la place en entrepôt.</span></span>
+        </a></li>
+      </ul>
+      <p class="gm-vide" id="gm-vide" hidden>Aucune conversation ne correspond. <a class="lien" href="annuaire.html">Trouver une entreprise dans l'annuaire</a></p>
+      <p class="gm-note">Messages visibles par les seuls participants. La modération n'y accède que sur signalement.</p>
+    </section>
+
+    <!-- Volet 2 : conversation -->
+    <section class="gm-conv-vue" id="gm-conv" aria-labelledby="gm-t-conv">
+      <header class="gm-conv-tete">
+        <button class="gm-retour" type="button" id="gm-retour" aria-label="Retour à la liste"><svg width="18" height="18"><use href="#m-retour"/></svg></button>
+        <span class="gm-carre" aria-hidden="true">FB</span>
+        <div class="gm-conv-qui">
+          <h2 id="gm-t-conv">Hélène Bonnard</h2>
+          <p class="verifiee">Fermetures Bonnard <svg class="sceau"><use href="#i-sceau"/></svg> <span class="gm-meta">gérante</span></p>
+        </div>
+        <a class="btn btn-contour btn-petit gm-fiche-btn" href="entreprise.html">Fiche</a>
+      </header>
+      <a class="gm-contexte" href="mes-devis.html"><svg width="16" height="16"><use href="#i-document"/></svg><span>À propos du devis <span class="mono">D-0042</span> · Remplacement de 6 fenêtres d'atelier</span><svg width="16" height="16"><use href="#i-fleche"/></svg></a>
+
+      <div class="gm-fil" id="gm-fil" aria-live="polite">
+        <p class="gm-jour"><span>Mardi 22 décembre</span></p>
+        <div class="gm-bulle gm-eux"><p>Bonjour Claire, nous avons bien reçu votre demande pour les fenêtres de l'atelier. Je peux passer mesurer jeudi matin, vers 9 h ?</p><span class="gm-heure mono">16:05</span></div>
+        <div class="gm-bulle gm-moi"><p>Bonjour Hélène, jeudi 9 h c'est parfait. L'accès se fait par la cour, côté rue de Gerland.</p><span class="gm-heure mono">16:20 · lu</span></div>
+        <p class="gm-jour"><span>Aujourd'hui</span></p>
+        <div class="gm-bulle gm-eux"><p>Voici le devis après visite. J'ai ajouté l'option vitrage feuilleté pour les deux fenêtres côté rue.</p>
+          <a class="gm-piece" href="mes-devis.html"><svg width="18" height="18"><use href="#i-document"/></svg><span><strong>devis-D-0042.pdf</strong><span class="mono">212 Ko · fictif</span></span></a>
+          <span class="gm-heure mono">10:31</span></div>
+        <div class="gm-bulle gm-moi"><p>Merci, l'option nous convient. Je valide de mon côté dans l'espace devis.</p><span class="gm-heure mono">10:38 · lu</span></div>
+        <div class="gm-bulle gm-eux"><p>Parfait, je vous envoie la version signée.</p><span class="gm-heure mono">10:42</span></div>
+      </div>
+
+      <form class="gm-repondre" id="gm-repondre" onsubmit="return false">
+        <button class="gm-joindre" type="button" aria-label="Joindre un fichier"><svg width="18" height="18"><use href="#m-trombone"/></svg></button>
+        <label class="sr" for="gm-texte">Votre message</label>
+        <textarea class="saisie" id="gm-texte" rows="1" placeholder="Écrire à Hélène Bonnard"></textarea>
+        <button class="btn btn-action" type="submit" id="gm-envoyer"><svg><use href="#m-envoyer"/></svg><span>Envoyer</span></button>
+      </form>
+    </section>
+
+    <!-- Volet 3 : carte de l'entreprise interlocutrice -->
+    <aside class="gm-carte" aria-label="Entreprise interlocutrice">
+      <div class="gm-carte-haut sur-sombre">
+        <span class="gm-logo" aria-hidden="true">FB</span>
+        <p class="gm-carte-nom">Fermetures Bonnard</p>
+        <p class="verifiee"><svg class="sceau"><use href="#i-sceau"/></svg>Vérifiée le <span class="mono">14/10/2026</span></p>
+      </div>
+      <dl class="gm-infos">
+        <div><dt>Métier</dt><dd>Menuiseries extérieures</dd></div>
+        <div><dt>Lieu</dt><dd>Bron, <span class="mono">5,6 km</span></dd></div>
+        <div><dt>Effectif</dt><dd><span class="mono">22</span> salariés</dd></div>
+        <div><dt>SIREN</dt><dd class="mono">912 345 678</dd></div>
+      </dl>
+      <p class="fictif">Entreprise et SIREN fictifs.</p>
+      <div class="gm-carte-actions">
+        <a class="btn btn-glace btn-petit" href="entreprise.html">Voir la fiche</a>
+        <a class="btn btn-contour btn-petit" href="devis.html">Demander un devis</a>
+      </div>
+      <div class="gm-carte-bas">
+        <button class="gm-lien-discret" type="button" id="gm-bloquer"><svg width="16" height="16"><use href="#i-cadenas"/></svg>Bloquer ce contact</button>
+        <a class="gm-lien-discret" href="signaler.html"><svg width="16" height="16"><use href="#i-drapeau"/></svg>Signaler la conversation</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html" aria-current="page"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+
+<script>
+(function () {
+  var cadre = document.getElementById('gm-cadre');
+  var convs = document.querySelectorAll('#gm-convs li');
+  var vide = document.getElementById('gm-vide');
+  var filtre = 'tout';
+  function appliquer() {
+    var q = document.getElementById('gm-q').value.toLowerCase();
+    var n = 0;
+    convs.forEach(function (li) {
+      var ok = (filtre === 'tout' || li.dataset.etat === filtre) && li.textContent.toLowerCase().indexOf(q) > -1;
+      li.hidden = !ok; if (ok) n++;
+    });
+    vide.hidden = n > 0;
+  }
+  document.querySelectorAll('.gm-onglets .puce').forEach(function (b, i, tous) {
+    b.addEventListener('click', function () {
+      tous.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      filtre = b.dataset.f; appliquer();
+    });
+  });
+  document.getElementById('gm-q').addEventListener('input', appliquer);
+  document.querySelectorAll('a.gm-conv').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.querySelectorAll('a.gm-conv').forEach(function (x) { x.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current', 'true');
+      a.classList.remove('gm-nonlu');
+      var p = a.querySelector('.gm-pastille'); if (p) p.remove();
+      cadre.classList.add('gm-voir');
+      document.getElementById('gm-texte').focus({ preventScroll: true });
+    });
+  });
+  document.getElementById('gm-retour').addEventListener('click', function () { cadre.classList.remove('gm-voir'); });
+  document.querySelectorAll('[data-rep]').forEach(function (b) {
+    b.addEventListener('click', function () { b.parentNode.outerHTML = '<span class="gm-meta">' + b.dataset.rep + '</span>'; });
+  });
+  var fil = document.getElementById('gm-fil');
+  var texte = document.getElementById('gm-texte');
+  document.getElementById('gm-repondre').addEventListener('submit', function () {
+    var v = texte.value.trim(); if (!v) return;
+    var d = document.createElement('div');
+    d.className = 'gm-bulle gm-moi gm-nouvelle';
+    var p = document.createElement('p'); p.textContent = v;
+    var h = document.createElement('span'); h.className = 'gm-heure mono'; h.textContent = 'à l’instant · envoyé';
+    d.appendChild(p); d.appendChild(h); fil.appendChild(d);
+    texte.value = ''; fil.scrollTop = fil.scrollHeight;
+  });
+  texte.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('gm-envoyer').click(); } });
+  document.getElementById('gm-bloquer').addEventListener('click', function () {
+    if (confirm('Bloquer Hélène Bonnard ? Elle ne pourra plus vous écrire.')) { this.lastChild.textContent = 'Contact bloqué'; }
+  });
+  fil.scrollTop = fil.scrollHeight;
+  /* Lien direct depuis la bulle de l'en-tête : messages.html#c=nom */
+  function ouvrirDepuisAdresse() {
+    var m = location.hash.match(/^#c=([\w-]+)/); if (!m) return;
+    var li = document.querySelector('#gm-convs li[data-c="' + m[1] + '"]'); if (!li) return;
+    var a = li.querySelector('a.gm-conv');
+    if (a) a.click(); else { li.scrollIntoView({ block: 'center' }); li.classList.add('gm-cible'); }
+  }
+  ouvrirDepuisAdresse();
+  window.addEventListener('hashchange', ouvrirDepuisAdresse);
+})();
+</script>
+</body>
+</html>

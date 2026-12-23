@@ -1,0 +1,85 @@
+/* publier.html · E16 · Formulaire long à sommaire (préfixe gp-) */
+.gp { padding-top: 40px; }
+.gp-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 32px; border-bottom: 1px solid var(--filet); }
+.gp-titre { font-size: clamp(36px, 4.4vw, 52px); margin: 4px 0 12px; }
+.gp-auteur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.gp-logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--nuit); color: var(--neige); font-size: 12px; font-weight: 700; }
+.gp-brouillon { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.gp-brouillon .mono { color: var(--t2); }
+
+.gp-plan { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; margin-top: 40px; }
+
+/* Sommaire collant */
+.gp-som { position: sticky; top: 92px; display: grid; gap: 16px; }
+.gp-som-titre { font-size: 13px; font-weight: 600; color: var(--t2); }
+.gp-som ol { display: grid; gap: 2px; counter-reset: s; }
+.gp-som a { display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; padding: 10px 12px; border-radius: var(--r-controle); text-decoration: none; font-weight: 600; font-size: 15px; transition: background-color .2s var(--courbe); }
+.gp-som a:hover { background: var(--surface); }
+.gp-som small { grid-column: 2; font-size: 13px; font-weight: 500; color: var(--t2); }
+.gp-etat { grid-row: 1 / span 2; align-self: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--filet-fort); }
+.gp-som a[data-etat="ok"] .gp-etat { border: 0; background: var(--bleu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.3 2.3 2.3 4.7-5' fill='none' stroke='%231C3041' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.gp-som a[data-etat="non"] .gp-etat { border: 1.5px solid var(--amarante); }
+.gp-som a[data-etat="non"] small { color: var(--amarante); }
+.gp-avance { display: grid; gap: 6px; padding: 12px; border-radius: var(--r-controle); background: var(--surface); }
+.gp-avance-barre { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.gp-avance-barre span { display: block; height: 100%; width: 0; background: var(--bleu); transition: width .3s var(--courbe); }
+.gp-avance .mono { font-size: 12px; color: var(--t2); }
+
+/* Sections */
+.gp-form { display: grid; gap: 24px; max-width: 760px; }
+.gp-sec { display: grid; gap: 16px; padding: 32px; border: 1px solid var(--filet); border-radius: var(--r-panneau); scroll-margin-top: 92px; }
+.gp-sec[hidden] { display: none; }
+.gp-sec h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--titre); font-weight: 400; font-size: 28px; line-height: 1.2; }
+.gp-sec h2 .mono { font-size: 14px; color: var(--amarante); }
+.gp-aide { font-size: 15px; color: var(--t2); }
+.gp-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gp-lot { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; }
+.gp-lot .mono { color: var(--t2); }
+.gp-ajout { justify-self: start; }
+.gp-criteres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.gp-criteres label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.gp-total { font-size: 15px; }
+.gp-depot { display: flex; align-items: center; gap: 12px; padding: 20px; border: 1.5px dashed var(--filet-fort); border-radius: var(--r-carte); cursor: pointer; }
+.gp-depot:hover { border-color: var(--nuit); }
+.gp-depot svg { width: 22px; height: 22px; color: var(--bleu); flex: none; }
+.gp-visi { border: 0; padding: 0; display: grid; gap: 10px; }
+.gp-visi label { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border: 1px solid var(--filet-fort); border-radius: var(--r-carte); cursor: pointer; }
+.gp-visi label:has(input:checked) { border-color: var(--nuit); background: var(--glace-voile); }
+.gp-visi input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--amarante); flex: none; }
+.gp-visi span { display: grid; font-size: 14px; color: var(--t2); }
+.gp-visi strong { font-size: 16px; font-weight: 600; color: var(--nuit); }
+
+/* Aperçu */
+.gp-apercu { background: var(--surface); border-color: transparent; }
+.gp-carte { display: grid; gap: 8px; padding: 24px; border-radius: var(--r-carte); background: var(--neige); box-shadow: var(--ombre); border-top: 4px solid var(--bleu); }
+.gp-carte-ref { color: var(--t2); }
+.gp-carte .titre { font-size: 26px; }
+.gp-carte-ach { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.gp-carte dl { display: grid; grid-template-columns: repeat(4, auto); gap: 16px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--filet); }
+.gp-carte dt { font-size: 12px; color: var(--t2); }
+.gp-carte dd { font-size: 15px; font-weight: 500; }
+.gp-regles { display: grid; gap: 6px; font-size: 15px; }
+.gp-regles li { padding-left: 20px; position: relative; }
+.gp-regles li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 2px; background: var(--amarante); }
+.gp-manque { font-size: 15px; font-weight: 600; color: var(--amarante); }
+.gp-manque:empty { display: none; }
+.gp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gp-fini { text-align: center; justify-items: center; padding: 56px 32px; background: var(--glace-voile); border-color: transparent; }
+.gp-fini .titre { font-size: 34px; }
+.gp-fini-num { font-size: 22px; }
+
+@media (max-width: 960px) {
+  .gp-plan { grid-template-columns: 1fr; gap: 24px; }
+  .gp-som { position: static; }
+  .gp-som ol { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 720px) {
+  .gp { padding-top: 24px; }
+  .gp-som ol { grid-template-columns: 1fr 1fr; }
+  .gp-som a { padding: 8px; font-size: 14px; grid-template-columns: 22px 1fr; column-gap: 8px; }
+  .gp-sec { padding: 20px; }
+  .gp-grille, .gp-criteres { grid-template-columns: 1fr 1fr; }
+  .gp-grille .champ { grid-column: 1 / -1; }
+  .gp-carte dl { grid-template-columns: 1fr 1fr; }
+  .gp-lot { grid-template-columns: 1fr; gap: 4px; }
+}

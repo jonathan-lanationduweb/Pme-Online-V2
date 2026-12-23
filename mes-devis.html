@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes devis · PME-Online</title>
+<meta name="description" content="Suivez vos demandes de devis, comparez les réponses et répondez aux demandes reçues.">
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-mes-devis.css">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="gmd">
+  <div class="conteneur gmd-tete entree">
+    <div>
+      <p class="surtitre">Opportunités</p>
+      <h1 class="titre gmd-titre">Mes devis</h1>
+    </div>
+    <div class="gmd-onglets" role="tablist" aria-label="Type de demandes">
+      <button class="gmd-onglet" role="tab" id="t-env" aria-controls="p-env" aria-selected="true">Mes demandes <span class="mono">6</span></button>
+      <button class="gmd-onglet" role="tab" id="t-rec" aria-controls="p-rec" aria-selected="false" tabindex="-1">Demandes reçues <span class="mono">2</span></button>
+    </div>
+    <a class="btn btn-action" href="devis.html"><svg><use href="#i-plus"/></svg>Nouvelle demande</a>
+  </div>
+
+  <!-- Mes demandes : tableau en colonnes -->
+  <section id="p-env" role="tabpanel" aria-labelledby="t-env">
+    <div class="conteneur gmd-tableau entree-2">
+      <div class="gmd-col">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-env"></span>Envoyées <span class="mono">2</span></h2>
+        <button class="gmd-carte gmd-carte-brouillon" data-num="D-0046" data-titre="Peinture de la cage d'escalier, 4 niveaux" data-statut="Brouillon · non envoyé" data-rep="0" data-lieu="Lyon 7e" data-date="(brouillon)">
+          <span class="mono">D-0046 · brouillon</span><span class="gmd-carte-titre">Peinture de la cage d'escalier</span><span class="gmd-carte-meta">À terminer avant l'envoi</span>
+        </button>
+        <button class="gmd-carte" data-num="D-0045" data-titre="Contrat de nettoyage des bureaux, 3 passages par semaine" data-statut="Envoyée · en attente de réponses" data-rep="0" data-lieu="Villeurbanne" data-date="21/12/2026">
+          <span class="mono">D-0045 · 21/12</span><span class="gmd-carte-titre">Contrat de nettoyage des bureaux</span><span class="gmd-carte-meta">4 entreprises sollicitées · 0 réponse</span>
+        </button>
+      </div>
+      <div class="gmd-col">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-rep"></span>Réponses reçues <span class="mono">1</span></h2>
+        <button class="gmd-carte" data-num="D-0044" data-titre="Remplacement de l'éclairage de l'atelier en LED" data-statut="Réponses reçues" data-rep="2" data-lieu="Lyon 7e" data-date="17/12/2026">
+          <span class="mono">D-0044 · 17/12</span><span class="gmd-carte-titre">Éclairage LED de l'atelier</span><span class="gmd-carte-meta">2 réponses sur 3</span>
+        </button>
+      </div>
+      <div class="gmd-col">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-cmp"></span>Comparer <span class="mono">1</span></h2>
+        <button class="gmd-carte" aria-current="true" data-num="D-0042" data-titre="Agencement d'un plateau de bureaux de 180 m²" data-statut="Toutes les réponses reçues · à comparer" data-rep="3" data-lieu="Lyon 3e" data-date="12/12/2026">
+          <span class="mono">D-0042 · 12/12</span><span class="gmd-carte-titre">Agencement d'un plateau de 180 m²</span><span class="gmd-carte-meta">3 réponses sur 3 · prêt à comparer</span>
+        </button>
+      </div>
+      <div class="gmd-col">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-ret"></span>Choisi <span class="mono">1</span></h2>
+        <button class="gmd-carte" data-num="D-0039" data-titre="Maintenance informatique de 12 postes" data-statut="Entreprise retenue : Numéris Conseil" data-rep="4" data-lieu="Lyon 2e" data-date="28/11/2026">
+          <span class="mono">D-0039 · 28/11</span><span class="gmd-carte-titre">Maintenance de 12 postes</span><span class="gmd-carte-meta">Retenue : Numéris Conseil</span>
+        </button>
+      </div>
+      <div class="gmd-col">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-clos"></span>Clos <span class="mono">1</span></h2>
+        <button class="gmd-carte gmd-carte-close" data-num="D-0031" data-titre="Transport de deux machines vers Saint-Étienne" data-statut="Close · expirée sans choix" data-rep="1" data-lieu="Vénissieux" data-date="03/11/2026">
+          <span class="mono">D-0031 · 03/11</span><span class="gmd-carte-titre">Transport de deux machines</span><span class="gmd-carte-meta">Expirée sans choix</span>
+        </button>
+        <p class="gmd-vide">Les demandes closes restent consultables 12 mois.</p>
+      </div>
+    </div>
+
+    <!-- E13a : détail d'une demande -->
+    <section class="conteneur gmd-detail entree-3" id="detail" aria-labelledby="gmd-d-titre" aria-live="polite">
+      <header class="gmd-detail-tete">
+        <div>
+          <p class="mono" id="gmd-d-num">D-0042 · envoyée le 12/12/2026 · Lyon 3e</p>
+          <h2 class="titre gmd-d-titre" id="gmd-d-titre">Agencement d'un plateau de bureaux de 180 m²</h2>
+          <p class="etat" id="gmd-d-statut">Toutes les réponses reçues · à comparer</p>
+        </div>
+        <div class="gmd-detail-actions">
+          <a class="btn btn-contour btn-petit" href="devis.html">Modifier</a>
+          <button class="btn btn-contour btn-petit" type="button">Clore la demande</button>
+        </div>
+      </header>
+
+      <div class="gmd-comparer" id="gmd-comparer">
+        <table class="gmd-table">
+          <caption class="sr">Comparaison des réponses</caption>
+          <thead>
+            <tr><th scope="col">Entreprise</th><th scope="col">Montant HT</th><th scope="col">Délai</th><th scope="col">Acompte</th><th scope="col">Validité</th><th scope="col">Message</th><th scope="col"><span class="sr">Actions</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">AM</span><span>Atelier Morel SARL <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">31 400 €</td><td data-l="Délai" class="mono">3 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">60 jours</td>
+              <td data-l="Message">Visite faite le 15/12. Cloisons acoustiques 40 dB. <a class="lien" href="#detail">devis-morel.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo gmd-logo-a">BV</span><span>Bois et Volumes <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">28 900 €</td><td data-l="Délai" class="mono">5 semaines</td><td data-l="Acompte" class="mono">40 %</td><td data-l="Validité" class="mono">30 jours</td>
+              <td data-l="Message">Rangements en mélaminé chêne, pas en massif. <a class="lien" href="#detail">devis-bv.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">CR</span><span>Cloisons Rhône <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">36 200 €</td><td data-l="Délai" class="mono">2 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">45 jours</td>
+              <td data-l="Message">Pose possible en janvier, équipe de 4. <a class="lien" href="#detail">devis-cr.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="fictif">Entreprises et montants fictifs. Retenir une entreprise lui transmet vos coordonnées et prévient les autres.</p>
+      </div>
+      <div class="gmd-attente" id="gmd-attente" hidden>
+        <p class="titre">Pas encore de réponse</p>
+        <p class="muet">Les entreprises sollicitées sont prévenues. Vous recevrez une notification à chaque devis.</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- Demandes reçues (MV et AE) -->
+  <section id="p-rec" role="tabpanel" aria-labelledby="t-rec" class="conteneur gmd-recues" hidden>
+    <p class="gmd-r2"><svg class="sceau"><use href="#i-sceau"/></svg>Vous voyez cet onglet parce que votre entreprise est vérifiée. Les coordonnées du demandeur vous sont transmises s'il retient votre devis.</p>
+    <article class="gmd-recue">
+      <div class="gmd-recue-tete"><span class="mono">D-0047 · reçue le 22/12/2026</span><span class="etat etat-alerte">À répondre avant le 05/01</span></div>
+      <h2 class="gmd-recue-titre">Fabrication de 20 présentoirs en bois pour une boulangerie</h2>
+      <p class="muet">Saint-Priest · budget 5 000 à 15 000 € HT · début février 2027 · 1 pièce jointe</p>
+      <details class="gmd-repondre">
+        <summary class="btn btn-action btn-petit">Répondre à la demande</summary>
+        <form class="gmd-form" action="mes-devis.html">
+          <div class="champ"><label for="r-montant">Montant HT</label><input class="saisie" id="r-montant" inputmode="decimal" placeholder="Ex. 9 800 €"></div>
+          <div class="champ"><label for="r-delai">Délai</label><input class="saisie" id="r-delai" placeholder="Ex. 4 semaines"></div>
+          <div class="champ"><label for="r-valid">Validité</label><select class="saisie" id="r-valid"><option>30 jours</option><option>45 jours</option><option>60 jours</option></select></div>
+          <div class="champ gmd-large"><label for="r-msg">Message</label><textarea class="saisie" id="r-msg"></textarea></div>
+          <div class="champ gmd-large"><label for="r-pj">Devis en pièce jointe</label><input class="saisie" id="r-pj" type="file"></div>
+          <div class="gmd-large gmd-form-actions"><button class="btn btn-action" type="submit">Envoyer ma réponse</button><a class="btn btn-contour" href="messages.html">Poser une question</a></div>
+        </form>
+      </details>
+      <button class="gmd-decliner" type="button">Ne pas répondre</button>
+    </article>
+    <article class="gmd-recue">
+      <div class="gmd-recue-tete"><span class="mono">D-0046 · reçue le 20/12/2026</span><span class="etat">Réponse envoyée</span></div>
+      <h2 class="gmd-recue-titre">Rayonnages sur mesure pour une réserve de 40 m²</h2>
+      <p class="muet">Lyon 8e · votre devis : 6 250 € HT · 3 semaines · valable 45 jours</p>
+    </article>
+    <p class="fictif">Demandes fictives.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const onglets = document.querySelectorAll('.gmd-onglet');
+  onglets.forEach(o => o.onclick = () => onglets.forEach(x => { const s = x === o; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !s; }));
+  const cartes = document.querySelectorAll('.gmd-carte');
+  cartes.forEach(c => c.onclick = () => {
+    cartes.forEach(x => x.removeAttribute('aria-current')); c.setAttribute('aria-current', 'true');
+    const d = c.dataset;
+    document.getElementById('gmd-d-num').textContent = `${d.num} · envoyée le ${d.date} · ${d.lieu}`;
+    document.getElementById('gmd-d-titre').textContent = d.titre;
+    document.getElementById('gmd-d-statut').textContent = d.statut;
+    document.getElementById('gmd-comparer').hidden = d.rep === '0';
+    document.getElementById('gmd-attente').hidden = d.rep !== '0';
+    document.getElementById('detail').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  document.querySelectorAll('.gmd-table .btn-action').forEach(b => b.onclick = () => {
+    const l = b.closest('tr'); l.classList.add('gmd-retenue'); b.textContent = 'Retenue';
+    document.getElementById('gmd-d-statut').textContent = 'Entreprise retenue · les autres sont prévenues';
+  });
+})();
+</script>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html" aria-current="page"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+</body>
+</html>

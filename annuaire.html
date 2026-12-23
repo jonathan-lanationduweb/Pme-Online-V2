@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annuaire des entreprises · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-annuaire.css?v=7">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="ga-page">
+  <div class="ga-tete">
+    <div class="conteneur ga-tete-grille entree">
+      <div>
+        <h1 class="titre ga-titre">Annuaire des entreprises</h1>
+        <p class="muet">Gratuit, pour toutes les PME de France. Les données légales viennent du registre public ; le badge bleu signale une entreprise vérifiée.</p>
+      </div>
+      <p class="ga-total"><span class="mono">2 418</span> entreprises inscrites<span class="fictif">chiffre fictif</span></p>
+    </div>
+  </div>
+
+  <form class="ga-filtres" id="ga-filtres" role="search" aria-label="Filtrer l'annuaire">
+    <div class="conteneur ga-filtres-grille">
+      <div class="ga-cherche"><svg><use href="#i-loupe"/></svg><label class="sr" for="ga-q">Nom, métier ou SIREN</label><input class="saisie" id="ga-q" name="q" placeholder="Nom, métier ou SIREN"></div>
+      <div class="ga-select"><label for="ga-metier">Métier</label><select class="saisie" id="ga-metier" name="metier">
+        <option value="">Tous les métiers</option><option value="batiment">Bâtiment et agencement</option><option value="industrie">Industrie et fabrication</option><option value="alimentation">Alimentation</option><option value="services">Services aux entreprises</option><option value="numerique">Numérique</option><option value="transport">Transport et logistique</option>
+      </select></div>
+      <div class="ga-select"><label for="ga-region">Région</label><select class="saisie" id="ga-region" name="region">
+        <option value="">Toute la France</option><option value="ara">Auvergne-Rhône-Alpes</option><option value="bre">Bretagne</option><option value="ge">Grand Est</option><option value="hdf">Hauts-de-France</option><option value="idf">Île-de-France</option><option value="naq">Nouvelle-Aquitaine</option><option value="occ">Occitanie</option><option value="pdl">Pays de la Loire</option><option value="paca">Provence-Alpes-Côte d'Azur</option>
+      </select></div>
+      <div class="ga-select"><label for="ga-taille">Taille</label><select class="saisie" id="ga-taille" name="taille">
+        <option value="">Toutes tailles</option><option value="tpe">Moins de 10 salariés</option><option value="pe">10 à 49 salariés</option><option value="me">50 à 249 salariés</option>
+      </select></div>
+      <label class="ga-bascule"><input type="checkbox" name="verifiees"><span><svg class="sceau"><use href="#i-sceau"/></svg>Vérifiées uniquement</span></label>
+      <label class="ga-bascule"><input type="checkbox" name="ao"><span>Appels d'offres en cours</span></label>
+    </div>
+  </form>
+
+  <div class="conteneur ga-corps">
+    <section class="ga-carte" id="ga-carte" aria-labelledby="ga-carte-titre">
+      <div class="ga-carte-tete">
+        <h2 id="ga-carte-titre">Sur la carte</h2>
+        <ul class="ga-legende"><li><span class="ga-l-v"></span>Vérifiée</li><li><span class="ga-l-i"></span>Inscrite</li><li><span class="ga-l-d"></span>Zone dense</li></ul>
+      </div>
+<svg class="ga-carte-svg" viewBox="0 0 1020 1000" role="img" aria-label="Carte de France des résultats : chaque point coloré est une entreprise de la liste">
+<path class="ga-pt" d="M503 23h0M518 23h0M533 23h0M488 38h0M503 38h0M533 38h0M473 53h0M488 53h0M503 53h0M518 53h0M548 53h0M473 68h0M488 68h0M503 68h0M518 68h0M563 68h0M593 68h0M473 83h0M488 83h0M503 83h0M518 83h0M548 83h0M578 83h0M593 83h0M608 83h0M623 83h0M473 98h0M488 98h0M503 98h0M518 98h0M563 98h0M578 98h0M593 98h0M608 98h0M623 98h0M458 113h0M473 113h0M488 113h0M503 113h0M518 113h0M533 113h0M548 113h0M563 113h0M578 113h0M593 113h0M608 113h0M623 113h0M638 113h0M683 113h0M443 128h0M458 128h0M473 128h0M488 128h0M503 128h0M518 128h0M533 128h0M548 128h0M563 128h0M578 128h0M593 128h0M608 128h0M623 128h0M638 128h0M653 128h0M668 128h0M683 128h0M398 143h0M428 143h0M443 143h0M458 143h0M473 143h0M488 143h0M503 143h0M548 143h0M563 143h0M578 143h0M593 143h0M608 143h0M623 143h0M638 143h0M653 143h0M668 143h0M683 143h0M233 158h0M248 158h0M263 158h0M383 158h0M398 158h0M428 158h0M458 158h0M473 158h0M533 158h0M548 158h0M578 158h0M593 158h0M608 158h0M623 158h0M638 158h0M653 158h0M668 158h0M683 158h0M698 158h0M713 158h0M728 158h0M233 173h0M248 173h0M263 173h0M278 173h0M368 173h0M383 173h0M428 173h0M593 173h0M608 173h0M623 173h0M638 173h0M653 173h0M668 173h0M683 173h0M698 173h0M713 173h0M728 173h0M743 173h0M758 173h0M773 173h0M788 173h0M248 188h0M263 188h0M278 188h0M293 188h0M308 188h0M323 188h0M368 188h0M383 188h0M413 188h0M458 188h0M473 188h0M488 188h0M518 188h0M548 188h0M668 188h0M683 188h0M698 188h0M713 188h0M728 188h0M743 188h0M773 188h0M803 188h0M248 203h0M263 203h0M278 203h0M293 203h0M308 203h0M353 203h0M368 203h0M383 203h0M398 203h0M413 203h0M428 203h0M443 203h0M488 203h0M593 203h0M623 203h0M653 203h0M668 203h0M683 203h0M698 203h0M713 203h0M728 203h0M743 203h0M803 203h0M818 203h0M248 218h0M263 218h0M278 218h0M293 218h0M308 218h0M323 218h0M338 218h0M368 218h0M383 218h0M398 218h0M413 218h0M563 218h0M578 218h0M623 218h0M638 218h0M653 218h0M668 218h0M683 218h0M698 218h0M713 218h0M728 218h0M743 218h0M758 218h0M773 218h0M803 218h0M818 218h0M833 218h0M848 218h0M863 218h0M893 218h0M248 233h0M263 233h0M278 233h0M293 233h0M308 233h0M323 233h0M338 233h0M353 233h0M368 233h0M383 233h0M398 233h0M413 233h0M488 233h0M503 233h0M533 233h0M578 233h0M623 233h0M638 233h0M653 233h0M668 233h0M683 233h0M698 233h0M713 233h0M728 233h0M743 233h0M758 233h0M773 233h0M788 233h0M803 233h0M818 233h0M833 233h0M848 233h0M863 233h0M878 233h0M893 233h0M98 248h0M113 248h0M128 248h0M143 248h0M263 248h0M278 248h0M293 248h0M308 248h0M323 248h0M338 248h0M353 248h0M368 248h0M383 248h0M398 248h0M413 248h0M428 248h0M608 248h0M623 248h0M638 248h0M653 248h0M668 248h0M683 248h0M698 248h0M713 248h0M728 248h0M743 248h0M758 248h0M773 248h0M788 248h0M803 248h0M818 248h0M833 248h0M848 248h0M878 248h0M53 263h0M68 263h0M83 263h0M98 263h0M113 263h0M128 263h0M143 263h0M158 263h0M188 263h0M203 263h0M218 263h0M248 263h0M263 263h0M278 263h0M293 263h0M308 263h0M323 263h0M338 263h0M353 263h0M368 263h0M383 263h0M398 263h0M413 263h0M428 263h0M473 263h0M503 263h0M533 263h0M623 263h0M638 263h0M653 263h0M668 263h0M683 263h0M698 263h0M713 263h0M728 263h0M743 263h0M758 263h0M773 263h0M788 263h0M803 263h0M818 263h0M833 263h0M848 263h0M863 263h0M68 278h0M83 278h0M98 278h0M113 278h0M128 278h0M143 278h0M158 278h0M173 278h0M188 278h0M203 278h0M218 278h0M233 278h0M263 278h0M293 278h0M308 278h0M323 278h0M338 278h0M353 278h0M368 278h0M383 278h0M398 278h0M413 278h0M428 278h0M488 278h0M503 278h0M548 278h0M593 278h0M608 278h0M623 278h0M638 278h0M653 278h0M668 278h0M683 278h0M698 278h0M713 278h0M728 278h0M743 278h0M758 278h0M773 278h0M788 278h0M803 278h0M818 278h0M833 278h0M848 278h0M863 278h0M878 278h0M68 293h0M83 293h0M98 293h0M113 293h0M128 293h0M143 293h0M158 293h0M173 293h0M188 293h0M233 293h0M293 293h0M308 293h0M323 293h0M338 293h0M353 293h0M368 293h0M383 293h0M398 293h0M413 293h0M428 293h0M443 293h0M473 293h0M548 293h0M563 293h0M608 293h0M623 293h0M638 293h0M653 293h0M668 293h0M683 293h0M698 293h0M713 293h0M728 293h0M743 293h0M758 293h0M773 293h0M788 293h0M803 293h0M818 293h0M833 293h0M848 293h0M863 293h0M878 293h0M68 308h0M83 308h0M98 308h0M113 308h0M128 308h0M143 308h0M158 308h0M173 308h0M188 308h0M218 308h0M293 308h0M308 308h0M323 308h0M338 308h0M353 308h0M383 308h0M398 308h0M413 308h0M428 308h0M443 308h0M458 308h0M518 308h0M548 308h0M578 308h0M593 308h0M608 308h0M623 308h0M638 308h0M653 308h0M668 308h0M683 308h0M698 308h0M713 308h0M728 308h0M743 308h0M758 308h0M773 308h0M788 308h0M803 308h0M818 308h0M833 308h0M848 308h0M863 308h0M878 308h0M53 323h0M68 323h0M83 323h0M98 323h0M113 323h0M128 323h0M143 323h0M158 323h0M173 323h0M188 323h0M218 323h0M233 323h0M248 323h0M263 323h0M278 323h0M293 323h0M308 323h0M323 323h0M338 323h0M353 323h0M398 323h0M413 323h0M428 323h0M443 323h0M458 323h0M473 323h0M533 323h0M563 323h0M578 323h0M593 323h0M608 323h0M623 323h0M638 323h0M653 323h0M668 323h0M683 323h0M698 323h0M713 323h0M728 323h0M743 323h0M758 323h0M773 323h0M788 323h0M803 323h0M818 323h0M833 323h0M848 323h0M863 323h0M878 323h0M113 338h0M128 338h0M143 338h0M158 338h0M173 338h0M188 338h0M233 338h0M248 338h0M278 338h0M293 338h0M308 338h0M323 338h0M338 338h0M353 338h0M368 338h0M398 338h0M413 338h0M428 338h0M443 338h0M473 338h0M503 338h0M518 338h0M533 338h0M548 338h0M563 338h0M578 338h0M593 338h0M608 338h0M623 338h0M638 338h0M653 338h0M668 338h0M683 338h0M698 338h0M713 338h0M728 338h0M743 338h0M758 338h0M773 338h0M788 338h0M803 338h0M818 338h0M833 338h0M848 338h0M863 338h0M143 353h0M158 353h0M173 353h0M188 353h0M203 353h0M233 353h0M278 353h0M293 353h0M323 353h0M338 353h0M353 353h0M368 353h0M383 353h0M398 353h0M428 353h0M443 353h0M458 353h0M473 353h0M488 353h0M503 353h0M518 353h0M533 353h0M548 353h0M563 353h0M578 353h0M593 353h0M608 353h0M623 353h0M638 353h0M653 353h0M668 353h0M683 353h0M698 353h0M713 353h0M728 353h0M743 353h0M758 353h0M773 353h0M788 353h0M803 353h0M818 353h0M833 353h0M848 353h0M863 353h0M878 353h0M143 368h0M173 368h0M188 368h0M203 368h0M218 368h0M233 368h0M278 368h0M308 368h0M338 368h0M353 368h0M368 368h0M383 368h0M398 368h0M413 368h0M428 368h0M443 368h0M458 368h0M473 368h0M488 368h0M503 368h0M518 368h0M533 368h0M548 368h0M563 368h0M578 368h0M593 368h0M608 368h0M623 368h0M638 368h0M653 368h0M668 368h0M698 368h0M713 368h0M728 368h0M743 368h0M758 368h0M773 368h0M788 368h0M803 368h0M818 368h0M833 368h0M848 368h0M188 383h0M233 383h0M248 383h0M308 383h0M323 383h0M338 383h0M353 383h0M368 383h0M383 383h0M428 383h0M443 383h0M458 383h0M473 383h0M488 383h0M503 383h0M518 383h0M533 383h0M548 383h0M563 383h0M578 383h0M593 383h0M608 383h0M623 383h0M638 383h0M653 383h0M668 383h0M728 383h0M743 383h0M758 383h0M773 383h0M803 383h0M818 383h0M833 383h0M218 398h0M233 398h0M323 398h0M338 398h0M353 398h0M368 398h0M383 398h0M398 398h0M413 398h0M428 398h0M443 398h0M458 398h0M473 398h0M488 398h0M503 398h0M518 398h0M533 398h0M548 398h0M563 398h0M578 398h0M593 398h0M608 398h0M623 398h0M638 398h0M653 398h0M668 398h0M683 398h0M713 398h0M728 398h0M743 398h0M758 398h0M788 398h0M818 398h0M218 413h0M233 413h0M278 413h0M293 413h0M323 413h0M338 413h0M353 413h0M368 413h0M383 413h0M398 413h0M413 413h0M428 413h0M443 413h0M458 413h0M473 413h0M488 413h0M503 413h0M518 413h0M533 413h0M548 413h0M563 413h0M578 413h0M593 413h0M608 413h0M623 413h0M638 413h0M653 413h0M668 413h0M683 413h0M713 413h0M728 413h0M743 413h0M773 413h0M788 413h0M803 413h0M218 428h0M263 428h0M278 428h0M308 428h0M323 428h0M338 428h0M353 428h0M368 428h0M383 428h0M398 428h0M413 428h0M428 428h0M443 428h0M458 428h0M473 428h0M488 428h0M503 428h0M518 428h0M533 428h0M548 428h0M563 428h0M578 428h0M593 428h0M608 428h0M623 428h0M638 428h0M653 428h0M668 428h0M683 428h0M698 428h0M713 428h0M728 428h0M743 428h0M758 428h0M773 428h0M788 428h0M218 443h0M248 443h0M293 443h0M308 443h0M323 443h0M338 443h0M353 443h0M368 443h0M398 443h0M413 443h0M428 443h0M443 443h0M458 443h0M473 443h0M488 443h0M503 443h0M518 443h0M533 443h0M548 443h0M563 443h0M578 443h0M593 443h0M608 443h0M623 443h0M638 443h0M653 443h0M668 443h0M683 443h0M698 443h0M713 443h0M728 443h0M743 443h0M758 443h0M773 443h0M788 443h0M233 458h0M248 458h0M263 458h0M278 458h0M293 458h0M308 458h0M323 458h0M338 458h0M353 458h0M368 458h0M398 458h0M413 458h0M428 458h0M443 458h0M458 458h0M473 458h0M488 458h0M503 458h0M518 458h0M533 458h0M548 458h0M563 458h0M578 458h0M593 458h0M608 458h0M623 458h0M638 458h0M653 458h0M668 458h0M683 458h0M698 458h0M713 458h0M728 458h0M743 458h0M758 458h0M773 458h0M248 473h0M263 473h0M278 473h0M293 473h0M308 473h0M323 473h0M338 473h0M398 473h0M413 473h0M428 473h0M443 473h0M458 473h0M473 473h0M488 473h0M503 473h0M518 473h0M533 473h0M548 473h0M563 473h0M578 473h0M593 473h0M608 473h0M623 473h0M638 473h0M653 473h0M668 473h0M683 473h0M698 473h0M713 473h0M728 473h0M743 473h0M758 473h0M773 473h0M263 488h0M278 488h0M293 488h0M308 488h0M323 488h0M338 488h0M353 488h0M368 488h0M383 488h0M398 488h0M413 488h0M428 488h0M443 488h0M458 488h0M473 488h0M488 488h0M503 488h0M518 488h0M533 488h0M548 488h0M563 488h0M578 488h0M593 488h0M608 488h0M623 488h0M638 488h0M653 488h0M668 488h0M698 488h0M728 488h0M743 488h0M758 488h0M278 503h0M293 503h0M308 503h0M323 503h0M338 503h0M353 503h0M368 503h0M383 503h0M398 503h0M413 503h0M428 503h0M443 503h0M458 503h0M473 503h0M488 503h0M503 503h0M518 503h0M533 503h0M548 503h0M563 503h0M578 503h0M593 503h0M608 503h0M623 503h0M638 503h0M653 503h0M668 503h0M683 503h0M698 503h0M728 503h0M758 503h0M773 503h0M788 503h0M803 503h0M818 503h0M293 518h0M308 518h0M323 518h0M338 518h0M353 518h0M368 518h0M383 518h0M398 518h0M413 518h0M428 518h0M458 518h0M473 518h0M488 518h0M503 518h0M518 518h0M533 518h0M548 518h0M563 518h0M578 518h0M593 518h0M608 518h0M623 518h0M653 518h0M683 518h0M743 518h0M758 518h0M773 518h0M788 518h0M803 518h0M818 518h0M293 533h0M308 533h0M323 533h0M338 533h0M353 533h0M368 533h0M383 533h0M398 533h0M413 533h0M428 533h0M458 533h0M473 533h0M488 533h0M503 533h0M518 533h0M533 533h0M578 533h0M593 533h0M608 533h0M623 533h0M698 533h0M713 533h0M728 533h0M743 533h0M758 533h0M773 533h0M788 533h0M803 533h0M818 533h0M293 548h0M308 548h0M323 548h0M338 548h0M353 548h0M368 548h0M383 548h0M398 548h0M413 548h0M458 548h0M473 548h0M488 548h0M503 548h0M518 548h0M533 548h0M548 548h0M608 548h0M653 548h0M668 548h0M758 548h0M773 548h0M788 548h0M803 548h0M818 548h0M293 563h0M308 563h0M323 563h0M338 563h0M353 563h0M368 563h0M383 563h0M398 563h0M413 563h0M428 563h0M443 563h0M473 563h0M488 563h0M503 563h0M518 563h0M533 563h0M548 563h0M578 563h0M593 563h0M608 563h0M623 563h0M728 563h0M758 563h0M773 563h0M788 563h0M803 563h0M818 563h0M833 563h0M293 578h0M323 578h0M338 578h0M353 578h0M368 578h0M383 578h0M398 578h0M413 578h0M428 578h0M443 578h0M458 578h0M473 578h0M488 578h0M503 578h0M518 578h0M533 578h0M548 578h0M563 578h0M578 578h0M593 578h0M608 578h0M623 578h0M638 578h0M653 578h0M713 578h0M743 578h0M758 578h0M788 578h0M803 578h0M818 578h0M833 578h0M293 593h0M323 593h0M338 593h0M353 593h0M368 593h0M383 593h0M398 593h0M413 593h0M428 593h0M443 593h0M458 593h0M473 593h0M488 593h0M503 593h0M518 593h0M533 593h0M548 593h0M563 593h0M578 593h0M593 593h0M608 593h0M623 593h0M638 593h0M653 593h0M683 593h0M698 593h0M713 593h0M728 593h0M773 593h0M788 593h0M803 593h0M818 593h0M833 593h0M383 608h0M398 608h0M413 608h0M428 608h0M443 608h0M458 608h0M473 608h0M488 608h0M503 608h0M518 608h0M533 608h0M548 608h0M563 608h0M578 608h0M593 608h0M608 608h0M623 608h0M638 608h0M653 608h0M668 608h0M683 608h0M728 608h0M788 608h0M803 608h0M818 608h0M293 623h0M308 623h0M353 623h0M383 623h0M398 623h0M413 623h0M428 623h0M443 623h0M458 623h0M473 623h0M488 623h0M503 623h0M518 623h0M533 623h0M548 623h0M563 623h0M578 623h0M593 623h0M608 623h0M623 623h0M638 623h0M653 623h0M668 623h0M683 623h0M698 623h0M713 623h0M728 623h0M743 623h0M758 623h0M788 623h0M803 623h0M818 623h0M278 638h0M293 638h0M338 638h0M368 638h0M383 638h0M398 638h0M413 638h0M428 638h0M443 638h0M458 638h0M473 638h0M488 638h0M503 638h0M518 638h0M533 638h0M548 638h0M563 638h0M578 638h0M593 638h0M608 638h0M623 638h0M638 638h0M653 638h0M668 638h0M683 638h0M698 638h0M713 638h0M728 638h0M743 638h0M758 638h0M773 638h0M788 638h0M803 638h0M818 638h0M833 638h0M278 653h0M323 653h0M353 653h0M368 653h0M383 653h0M398 653h0M413 653h0M428 653h0M443 653h0M458 653h0M473 653h0M488 653h0M503 653h0M518 653h0M533 653h0M548 653h0M563 653h0M578 653h0M593 653h0M608 653h0M623 653h0M638 653h0M653 653h0M668 653h0M683 653h0M698 653h0M713 653h0M728 653h0M743 653h0M758 653h0M773 653h0M788 653h0M803 653h0M818 653h0M833 653h0M323 668h0M353 668h0M368 668h0M383 668h0M398 668h0M413 668h0M428 668h0M443 668h0M458 668h0M473 668h0M488 668h0M503 668h0M518 668h0M533 668h0M548 668h0M563 668h0M578 668h0M593 668h0M608 668h0M623 668h0M638 668h0M653 668h0M668 668h0M683 668h0M698 668h0M713 668h0M728 668h0M743 668h0M758 668h0M773 668h0M788 668h0M803 668h0M818 668h0M833 668h0M278 683h0M308 683h0M323 683h0M353 683h0M368 683h0M383 683h0M398 683h0M413 683h0M428 683h0M443 683h0M458 683h0M473 683h0M488 683h0M503 683h0M518 683h0M533 683h0M548 683h0M563 683h0M578 683h0M593 683h0M608 683h0M623 683h0M638 683h0M653 683h0M668 683h0M683 683h0M698 683h0M713 683h0M728 683h0M743 683h0M758 683h0M773 683h0M788 683h0M803 683h0M818 683h0M833 683h0M278 698h0M293 698h0M308 698h0M323 698h0M338 698h0M353 698h0M368 698h0M383 698h0M398 698h0M413 698h0M428 698h0M443 698h0M458 698h0M473 698h0M488 698h0M503 698h0M518 698h0M533 698h0M548 698h0M563 698h0M578 698h0M593 698h0M608 698h0M623 698h0M638 698h0M653 698h0M668 698h0M683 698h0M698 698h0M713 698h0M728 698h0M743 698h0M758 698h0M773 698h0M788 698h0M803 698h0M818 698h0M833 698h0M848 698h0M278 713h0M293 713h0M308 713h0M323 713h0M338 713h0M353 713h0M368 713h0M383 713h0M398 713h0M413 713h0M458 713h0M473 713h0M503 713h0M518 713h0M533 713h0M548 713h0M563 713h0M578 713h0M593 713h0M608 713h0M653 713h0M668 713h0M683 713h0M698 713h0M713 713h0M728 713h0M743 713h0M758 713h0M773 713h0M788 713h0M803 713h0M818 713h0M833 713h0M863 713h0M878 713h0M278 728h0M293 728h0M308 728h0M323 728h0M338 728h0M353 728h0M368 728h0M383 728h0M398 728h0M413 728h0M428 728h0M443 728h0M458 728h0M473 728h0M488 728h0M503 728h0M518 728h0M533 728h0M548 728h0M563 728h0M578 728h0M593 728h0M608 728h0M623 728h0M638 728h0M653 728h0M668 728h0M683 728h0M698 728h0M713 728h0M728 728h0M743 728h0M758 728h0M773 728h0M788 728h0M803 728h0M818 728h0M833 728h0M863 728h0M263 743h0M278 743h0M293 743h0M308 743h0M323 743h0M338 743h0M353 743h0M368 743h0M383 743h0M398 743h0M413 743h0M428 743h0M443 743h0M458 743h0M473 743h0M488 743h0M503 743h0M518 743h0M533 743h0M548 743h0M563 743h0M578 743h0M593 743h0M608 743h0M623 743h0M638 743h0M668 743h0M683 743h0M698 743h0M773 743h0M788 743h0M803 743h0M263 758h0M278 758h0M293 758h0M308 758h0M323 758h0M338 758h0M353 758h0M368 758h0M383 758h0M398 758h0M413 758h0M428 758h0M443 758h0M473 758h0M503 758h0M518 758h0M533 758h0M548 758h0M563 758h0M578 758h0M638 758h0M668 758h0M683 758h0M728 758h0M743 758h0M758 758h0M788 758h0M803 758h0M818 758h0M833 758h0M848 758h0M263 773h0M278 773h0M293 773h0M308 773h0M323 773h0M338 773h0M368 773h0M383 773h0M398 773h0M413 773h0M428 773h0M458 773h0M473 773h0M488 773h0M518 773h0M533 773h0M548 773h0M563 773h0M578 773h0M593 773h0M608 773h0M668 773h0M698 773h0M758 773h0M773 773h0M788 773h0M803 773h0M818 773h0M248 788h0M263 788h0M278 788h0M293 788h0M308 788h0M353 788h0M368 788h0M383 788h0M398 788h0M413 788h0M458 788h0M473 788h0M488 788h0M503 788h0M518 788h0M533 788h0M548 788h0M563 788h0M578 788h0M593 788h0M743 788h0M758 788h0M773 788h0M788 788h0M803 788h0M818 788h0M278 803h0M293 803h0M308 803h0M323 803h0M338 803h0M353 803h0M368 803h0M383 803h0M398 803h0M413 803h0M443 803h0M458 803h0M488 803h0M503 803h0M518 803h0M533 803h0M548 803h0M563 803h0M758 803h0M773 803h0M788 803h0M293 818h0M308 818h0M323 818h0M353 818h0M368 818h0M383 818h0M398 818h0M413 818h0M428 818h0M443 818h0M473 818h0M488 818h0M503 818h0M518 818h0M533 818h0M548 818h0M563 818h0M338 833h0M353 833h0M368 833h0M383 833h0M398 833h0M413 833h0M428 833h0M443 833h0M458 833h0M473 833h0M488 833h0M503 833h0M518 833h0M533 833h0M548 833h0M563 833h0M443 848h0M458 848h0M473 848h0M488 848h0M503 848h0M518 848h0M533 848h0M473 863h0M488 863h0M503 863h0M518 863h0M533 863h0M548 863h0M563 863h0M968 863h0M983 863h0M998 863h0M518 878h0M533 878h0M953 878h0M968 878h0M983 878h0M998 878h0M1013 878h0M953 893h0M968 893h0M983 893h0M998 893h0M1013 893h0M953 908h0M968 908h0M983 908h0M998 908h0M1013 908h0M983 923h0M998 923h0M968 938h0M983 938h0M998 938h0M968 953h0M983 953h0M998 953h0M983 968h0"/>
+<path class="ga-pt-dense" d="M518 143h0M533 143h0M488 158h0M503 158h0M518 158h0M563 158h0M473 173h0M488 173h0M503 173h0M518 173h0M533 173h0M548 173h0M563 173h0M578 173h0M443 188h0M503 188h0M533 188h0M563 188h0M578 188h0M593 188h0M473 203h0M503 203h0M518 203h0M533 203h0M548 203h0M563 203h0M578 203h0M428 218h0M443 218h0M458 218h0M473 218h0M488 218h0M503 218h0M518 218h0M533 218h0M548 218h0M593 218h0M608 218h0M428 233h0M443 233h0M458 233h0M473 233h0M518 233h0M548 233h0M563 233h0M593 233h0M608 233h0M443 248h0M458 248h0M473 248h0M488 248h0M503 248h0M518 248h0M533 248h0M548 248h0M563 248h0M578 248h0M593 248h0M443 263h0M458 263h0M488 263h0M518 263h0M548 263h0M563 263h0M578 263h0M593 263h0M608 263h0M443 278h0M458 278h0M473 278h0M518 278h0M533 278h0M563 278h0M578 278h0M458 293h0M488 293h0M503 293h0M518 293h0M533 293h0M578 293h0M593 293h0M473 308h0M503 308h0M533 308h0M563 308h0M488 323h0M503 323h0M518 323h0M548 323h0M683 488h0M713 488h0M713 503h0M743 503h0M638 518h0M668 518h0M698 518h0M713 518h0M728 518h0M638 533h0M653 533h0M668 533h0M683 533h0M623 548h0M638 548h0M683 548h0M698 548h0M713 548h0M728 548h0M743 548h0M638 563h0M653 563h0M668 563h0M683 563h0M698 563h0M713 563h0M743 563h0M668 578h0M683 578h0M698 578h0M728 578h0M668 593h0M698 608h0M713 743h0M728 743h0M743 743h0M758 743h0M698 758h0M713 758h0M773 758h0M683 773h0M713 773h0M728 773h0M743 773h0M728 788h0M428 713h0M443 713h0M488 713h0M458 758h0M488 758h0M443 773h0M503 773h0M428 788h0M443 788h0M428 803h0M473 803h0M458 818h0M218 353h0M263 353h0M248 368h0M263 368h0M293 368h0M203 383h0M218 383h0M263 383h0M278 383h0M293 383h0M248 398h0M263 398h0M278 398h0M293 398h0M248 413h0M263 413h0M308 413h0M233 428h0M248 428h0M293 428h0M233 443h0M263 443h0M278 443h0M518 38h0M548 38h0M533 53h0M563 53h0M578 53h0M533 68h0M548 68h0M578 68h0M533 83h0M563 83h0M533 98h0M548 98h0M308 578h0M308 593h0M293 608h0M308 608h0M323 608h0M338 608h0M353 608h0M368 608h0M323 623h0M338 623h0M368 623h0M308 638h0M323 638h0M353 638h0M293 653h0M308 653h0M338 653h0M278 668h0M293 668h0M308 668h0M338 668h0M293 683h0M338 683h0M878 218h0M908 233h0M863 248h0M893 248h0M878 263h0M893 263h0M233 263h0M248 278h0M278 278h0M203 293h0M218 293h0M248 293h0M263 293h0M278 293h0M203 308h0M233 308h0M248 308h0M263 308h0M278 308h0M203 323h0M203 338h0M218 338h0M263 338h0M248 353h0M623 713h0M638 713h0M653 743h0M593 758h0M608 758h0M623 758h0M653 758h0M653 773h0M848 713h0M848 728h0M818 743h0M833 743h0M848 743h0M863 743h0M773 578h0M743 593h0M758 593h0M713 608h0M743 608h0M758 608h0M773 608h0M773 623h0M683 368h0M683 383h0M698 383h0M713 383h0M698 398h0M698 413h0M548 533h0M563 533h0M563 548h0M578 548h0M593 548h0M563 563h0M413 143h0M413 158h0M443 158h0M398 173h0M413 173h0M443 173h0M458 173h0M398 188h0M428 188h0M458 203h0M413 353h0M398 383h0M413 383h0M38 278h0M53 278h0M53 293h0M53 308h0M608 188h0M623 188h0M638 188h0M653 188h0M608 203h0M638 203h0M443 518h0M443 533h0M428 548h0M443 548h0M458 563h0M488 308h0M458 338h0M488 338h0M353 188h0M323 203h0M338 203h0M353 218h0M758 188h0M788 188h0M758 203h0M773 203h0M788 203h0M788 218h0M788 383h0M773 398h0M803 398h0M758 413h0M383 443h0M383 458h0M353 473h0M368 473h0M383 473h0M353 773h0M323 788h0M338 788h0M338 818h0M308 353h0M323 368h0M308 398h0M368 308h0M368 323h0M383 323h0M383 338h0M548 848h0M563 848h0M548 878h0M563 878h0M953 923h0M968 923h0"/>
+<g class="ga-pin ga-pin-v" data-pin="morel" transform="translate(691 544)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin ga-pin-v" data-pin="volumes" transform="translate(751 601)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin ga-pin-v" data-pin="rocher" transform="translate(251 398)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin" data-pin="lebrun" transform="translate(568 57)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin ga-pin-v" data-pin="garnier" transform="translate(516 130)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin ga-pin-v" data-pin="rance" transform="translate(242 309)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin ga-pin-v" data-pin="aubry" transform="translate(457 760)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin" data-pin="marcel" transform="translate(318 636)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin ga-pin-v" data-pin="fabre" transform="translate(891 262)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g><g class="ga-pin ga-pin-v" data-pin="sudfroid" transform="translate(727 790)"><circle class="ga-halo" r="26"/><circle class="ga-point" r="11"/></g>
+</svg>
+      <p class="fictif">Répartition fictive. Touchez un point pour retrouver l'entreprise dans la liste.</p>
+    </section>
+
+    <section class="ga-liste" aria-labelledby="ga-liste-titre">
+      <div class="ga-liste-tete">
+        <h2 id="ga-liste-titre" aria-live="polite"><span class="mono" id="ga-compte">10</span> <span id="ga-compte-mot">résultats</span></h2>
+        <div class="ga-liste-outils">
+          <button class="btn btn-contour btn-petit ga-voir-carte" type="button" aria-controls="ga-carte" aria-expanded="false"><svg><use href="#i-lieu"/></svg><span>Voir la carte</span></button>
+          <label class="ga-tri"><span>Trier par</span><select class="saisie" id="ga-tri" form="ga-filtres"><option value="pertinence">Pertinence</option><option value="nom">Nom</option><option value="recentes">Plus récentes</option></select></label>
+          <button class="btn btn-contour btn-petit" type="reset" form="ga-filtres">Réinitialiser les filtres</button>
+        </div>
+      </div>
+
+      <ol class="ga-resultats" id="ga-resultats">
+        <li class="ga-res" data-id="morel" data-metier="batiment" data-region="ara" data-taille="pe" data-v="1" data-ao="1" data-an="2009" data-ordre="0">
+          <article>
+            <span class="ga-logo" aria-hidden="true">AM</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Atelier Morel SARL</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></h3>
+              <p class="ga-res-act">Menuiserie et agencement</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Lyon 7e (69)</span><span>10 à 19 salariés</span><span class="mono">créée en 2009</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Agencement de bureaux</li><li>Boutiques</li><li>Sur mesure</li></ul>
+              <span class="ga-ao"><svg><use href="#i-mallette"/></svg>1 appel d'offres ouvert</span>
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="messages.html"><svg><use href="#i-bulle"/></svg>Message</a><a class="btn btn-glace btn-petit" href="devis.html">Demander un devis</a><p class="mono ga-delai">Répond en 48 h</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="volumes" data-metier="batiment" data-region="ara" data-taille="tpe" data-v="1" data-ao="0" data-an="2016" data-ordre="1">
+          <article>
+            <span class="ga-logo ga-logo-a" aria-hidden="true">BV</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Bois et Volumes</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></h3>
+              <p class="ga-res-act">Agencement de commerces</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Grenoble (38)</span><span>6 à 9 salariés</span><span class="mono">créée en 2016</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Comptoirs</li><li>Vitrines</li><li>Pose de nuit</li></ul>
+              
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="messages.html"><svg><use href="#i-bulle"/></svg>Message</a><a class="btn btn-glace btn-petit" href="devis.html">Demander un devis</a><p class="mono ga-delai">Répond en 3 j</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="rocher" data-metier="industrie" data-region="pdl" data-taille="pe" data-v="1" data-ao="1" data-an="2004" data-ordre="2">
+          <article>
+            <span class="ga-logo ga-logo-a" aria-hidden="true">MR</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Métallerie Rocher</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></h3>
+              <p class="ga-res-act">Serrurerie et métallerie</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Nantes (44)</span><span>20 à 49 salariés</span><span class="mono">créée en 2004</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Garde-corps</li><li>Portails</li><li>Structures acier</li></ul>
+              <span class="ga-ao"><svg><use href="#i-mallette"/></svg>1 appel d'offres ouvert</span>
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="messages.html"><svg><use href="#i-bulle"/></svg>Message</a><a class="btn btn-glace btn-petit" href="devis.html">Demander un devis</a><p class="mono ga-delai">Répond en 24 h</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="lebrun" data-metier="alimentation" data-region="hdf" data-taille="tpe" data-v="0" data-ao="0" data-an="2021" data-ordre="3">
+          <article>
+            <span class="ga-logo" aria-hidden="true">FL</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Fournil Lebrun</a> <span class="ga-inscrite">Inscrite, non vérifiée</span></h3>
+              <p class="ga-res-act">Boulangerie, plateaux pour entreprises</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Lille (59)</span><span>3 à 5 salariés</span><span class="mono">créée en 2021</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Petits-déjeuners</li><li>Plateaux-repas</li><li>Livraison</li></ul>
+              
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="entreprise.html">Voir la fiche</a><p class="ga-delai-txt">Ne peut pas encore recevoir de demandes</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="garnier" data-metier="transport" data-region="hdf" data-taille="me" data-v="1" data-ao="1" data-an="1998" data-ordre="4">
+          <article>
+            <span class="ga-logo" aria-hidden="true">TG</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Transports Garnier</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></h3>
+              <p class="ga-res-act">Transport et logistique</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Amiens (80)</span><span>50 à 99 salariés</span><span class="mono">créée en 1998</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Palettes</li><li>Stockage</li><li>Hayon</li></ul>
+              <span class="ga-ao"><svg><use href="#i-mallette"/></svg>1 appel d'offres ouvert</span>
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="messages.html"><svg><use href="#i-bulle"/></svg>Message</a><a class="btn btn-glace btn-petit" href="devis.html">Demander un devis</a><p class="mono ga-delai">Répond en 24 h</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="rance" data-metier="numerique" data-region="bre" data-taille="tpe" data-v="1" data-ao="0" data-an="2019" data-ordre="5">
+          <article>
+            <span class="ga-logo ga-logo-a" aria-hidden="true">SR</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Studio Rance</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></h3>
+              <p class="ga-res-act">Agence numérique</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Rennes (35)</span><span>4 à 9 salariés</span><span class="mono">créée en 2019</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Sites web</li><li>Facture électronique</li><li>Maintenance</li></ul>
+              
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="messages.html"><svg><use href="#i-bulle"/></svg>Message</a><a class="btn btn-glace btn-petit" href="devis.html">Demander un devis</a><p class="mono ga-delai">Répond en 48 h</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="aubry" data-metier="services" data-region="occ" data-taille="pe" data-v="1" data-ao="0" data-an="2011" data-ordre="6">
+          <article>
+            <span class="ga-logo" aria-hidden="true">CA</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Cabinet Aubry Conseil</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></h3>
+              <p class="ga-res-act">Expertise comptable</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Toulouse (31)</span><span>10 à 19 salariés</span><span class="mono">créée en 2011</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Création d'entreprise</li><li>Paie</li><li>Fiscalité</li></ul>
+              
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="messages.html"><svg><use href="#i-bulle"/></svg>Message</a><a class="btn btn-glace btn-petit" href="devis.html">Demander un devis</a><p class="mono ga-delai">Répond en 48 h</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="marcel" data-metier="industrie" data-region="naq" data-taille="tpe" data-v="0" data-ao="0" data-an="1987" data-ordre="7">
+          <article>
+            <span class="ga-logo ga-logo-a" aria-hidden="true">IM</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Imprimerie Marcel</a> <span class="ga-inscrite">Inscrite, non vérifiée</span></h3>
+              <p class="ga-res-act">Imprimerie et signalétique</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Bordeaux (33)</span><span>6 à 9 salariés</span><span class="mono">créée en 1987</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Offset</li><li>Signalétique</li><li>Étiquettes</li></ul>
+              
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="entreprise.html">Voir la fiche</a><p class="ga-delai-txt">Ne peut pas encore recevoir de demandes</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="fabre" data-metier="industrie" data-region="ge" data-taille="pe" data-v="1" data-ao="1" data-an="2007" data-ordre="8">
+          <article>
+            <span class="ga-logo" aria-hidden="true">MF</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Mécanique Fabre</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></h3>
+              <p class="ga-res-act">Usinage et sous-traitance mécanique</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Strasbourg (67)</span><span>10 à 19 salariés</span><span class="mono">créée en 2007</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Usinage CN</li><li>Petites séries</li><li>Prototypes</li></ul>
+              <span class="ga-ao"><svg><use href="#i-mallette"/></svg>1 appel d'offres ouvert</span>
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="messages.html"><svg><use href="#i-bulle"/></svg>Message</a><a class="btn btn-glace btn-petit" href="devis.html">Demander un devis</a><p class="mono ga-delai">Répond en 3 j</p></div>
+          </article>
+        </li>
+        <li class="ga-res" data-id="sudfroid" data-metier="batiment" data-region="paca" data-taille="pe" data-v="1" data-ao="0" data-an="2013" data-ordre="9">
+          <article>
+            <span class="ga-logo ga-logo-a" aria-hidden="true">SF</span>
+            <div class="ga-res-corps">
+              <h3><a href="entreprise.html">Sud Froid Services</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg></h3>
+              <p class="ga-res-act">Froid commercial et climatisation</p>
+              <p class="ga-res-meta"><span><svg><use href="#i-lieu"/></svg>Marseille (13)</span><span>10 à 19 salariés</span><span class="mono">créée en 2013</span></p>
+              <ul class="ga-services" aria-label="Services"><li>Chambres froides</li><li>Dépannage</li><li>Entretien</li></ul>
+              
+            </div>
+            <div class="ga-res-actions"><a class="btn btn-contour btn-petit" href="messages.html"><svg><use href="#i-bulle"/></svg>Message</a><a class="btn btn-glace btn-petit" href="devis.html">Demander un devis</a><p class="mono ga-delai">Répond en 24 h</p></div>
+          </article>
+        </li>
+      </ol>
+
+      <div class="ga-vide" id="ga-vide" hidden>
+        <h3>Aucune entreprise ne correspond</h3>
+        <p>Essayez d'élargir la zone, de retirer un filtre ou de chercher un métier voisin.</p>
+        <button class="btn btn-contour btn-petit" type="reset" form="ga-filtres">Réinitialiser les filtres</button>
+      </div>
+
+      <nav class="ga-pages" aria-label="Pages de résultats">
+        <span class="ga-page-cour" aria-current="page">1</span><a href="annuaire.html">2</a><a href="annuaire.html">3</a><span aria-hidden="true">…</span><a href="annuaire.html">242</a>
+        <a class="btn btn-contour btn-petit" href="annuaire.html">Page suivante <svg><use href="#i-fleche"/></svg></a>
+      </nav>
+
+      <aside class="ga-inscription">
+        <div>
+          <h2>Votre entreprise n'y est pas encore ?</h2>
+          <p>La fiche est gratuite. Elle est publiée dès qu'un membre de l'entreprise est vérifié.</p>
+        </div>
+        <a class="btn btn-action" href="inscription.html">Créer un compte</a>
+      </aside>
+    </section>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+<script>
+// Annuaire : filtres et tri sur place, lien liste <-> carte (données fictives).
+const f = document.getElementById('ga-filtres');
+const liste = document.getElementById('ga-resultats');
+const cartes = [...liste.children];
+const pin = id => document.querySelector(`[data-pin="${id}"]`);
+const q0 = new URLSearchParams(location.search).get('q');
+if (q0) f.q.value = q0;
+
+function maj() {
+  const q = f.q.value.trim().toLowerCase();
+  let n = 0;
+  cartes.forEach(c => {
+    const d = c.dataset;
+    const ok = (!f.metier.value || d.metier === f.metier.value) && (!f.region.value || d.region === f.region.value)
+      && (!f.taille.value || d.taille === f.taille.value) && (!f.verifiees.checked || d.v === '1')
+      && (!f.ao.checked || d.ao === '1') && (!q || c.textContent.toLowerCase().includes(q));
+    c.hidden = !ok;
+    pin(d.id).classList.toggle('ga-pin-off', !ok);
+    if (ok) n++;
+  });
+  document.getElementById('ga-compte').textContent = n;
+  document.getElementById('ga-compte-mot').textContent = n > 1 ? 'résultats' : 'résultat';
+  document.getElementById('ga-vide').hidden = n > 0;
+  const tri = document.getElementById('ga-tri').value;
+  const cle = { pertinence: c => +c.dataset.ordre, nom: c => c.querySelector('h3 a').textContent, recentes: c => -c.dataset.an }[tri];
+  [...cartes].sort((a, b) => { const x = cle(a), y = cle(b); return x < y ? -1 : x > y ? 1 : 0; }).forEach(c => liste.append(c));
+}
+f.addEventListener('input', maj);
+document.getElementById('ga-tri').addEventListener('change', maj);
+f.addEventListener('reset', () => setTimeout(maj));
+f.addEventListener('submit', e => { e.preventDefault(); maj(); });
+
+cartes.forEach(c => {
+  const p = pin(c.dataset.id);
+  c.addEventListener('mouseenter', () => p.classList.add('ga-pin-actif'));
+  c.addEventListener('mouseleave', () => p.classList.remove('ga-pin-actif'));
+  c.addEventListener('focusin', () => p.classList.add('ga-pin-actif'));
+  c.addEventListener('focusout', () => p.classList.remove('ga-pin-actif'));
+  p.addEventListener('click', () => { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); c.querySelector('h3 a').focus({ preventScroll: true }); });
+});
+
+const voir = document.querySelector('.ga-voir-carte');
+voir.addEventListener('click', () => {
+  const o = voir.getAttribute('aria-expanded') !== 'true';
+  voir.setAttribute('aria-expanded', String(o));
+  voir.querySelector('span').textContent = o ? 'Voir la liste' : 'Voir la carte';
+  document.querySelector('.ga-corps').classList.toggle('ga-carte-ouverte', o);
+});
+maj();
+</script>
+</body>
+</html>

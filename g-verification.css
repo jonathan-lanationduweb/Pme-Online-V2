@@ -1,0 +1,95 @@
+/* Vérification (E19, a-e) · gabarit : suivi de dossier. Préfixe gve- */
+[hidden] { display: none !important; }
+.gve-page { padding-top: 48px; display: grid; gap: 32px; }
+.gve-dossier { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--filet); }
+.gve-id { display: flex; gap: 20px; align-items: flex-start; min-width: 0; }
+.gve-logo { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--r-carte); background: var(--nuit); color: var(--neige); font-weight: 700; font-size: 20px; }
+.gve-ref { font-size: 12px; color: var(--t2); }
+.gve-dossier h1 { font-size: 40px; margin: 6px 0 8px; }
+.gve-delai { display: grid; text-align: right; font-size: 14px; color: var(--t2); }
+.gve-delai .mono { font-size: 24px; color: var(--nuit); }
+
+/* Frise horizontale */
+.gve-frise { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.gve-frise li { position: relative; display: grid; justify-items: center; text-align: center; gap: 6px; padding: 0 8px; }
+.gve-frise li::before { content: ""; position: absolute; top: 15px; left: calc(-50% + 20px); right: calc(50% + 20px); height: 2px; background: var(--filet-fort); }
+.gve-frise li:first-child::before { display: none; }
+.gve-frise li[data-etat]::before { background: var(--bleu); }
+.gve-pt { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--filet-fort); background: var(--neige); color: var(--nuit); }
+.gve-pt svg { width: 16px; height: 16px; }
+.gve-frise [data-etat="fait"] .gve-pt { background: var(--bleu); border-color: var(--bleu); color: var(--neige); }
+.gve-frise [data-etat="actif"] .gve-pt { border-color: var(--bleu); box-shadow: inset 0 0 0 6px var(--neige); background: var(--bleu); }
+.gve-frise strong { font-size: 15px; font-weight: 600; }
+.gve-frise li:not([data-etat]) strong { color: var(--t2); font-weight: 500; }
+.gve-frise .mono { font-size: 12px; color: var(--t2); }
+
+.gve-grille { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+.gve-principal { display: grid; gap: 24px; }
+.gve-bloc { border: 1px solid var(--filet); border-radius: var(--r-panneau); padding: 28px; display: grid; gap: 16px; }
+.gve-bloc h2 { font-size: 20px; font-weight: 600; }
+.gve-bloc-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.gve-compte { color: var(--t2); }
+.gve-pieces { display: grid; }
+.gve-pieces li { display: grid; grid-template-columns: 32px 1fr auto; gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--filet); }
+.gve-pieces p { font-size: 14px; }
+.gve-num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--glace-voile); font-size: 13px; }
+.gve-pieces .etat { white-space: nowrap; padding-top: 4px; }
+.gve-actions, .gve-boutons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.gve-actions label { cursor: pointer; }
+
+.gve-methodes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gve-methodes li { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--filet); border-radius: var(--r-carte); font-size: 14px; }
+.gve-methodes li[aria-current] { border-color: var(--nuit); box-shadow: inset 3px 0 0 var(--amarante); }
+.gve-methodes strong { font-size: 15px; font-weight: 600; }
+.gve-methodes span:not(.mono) { color: var(--t2); }
+.gve-methodes .mono { font-size: 12px; color: var(--nuit); }
+
+.gve-onglets { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); overflow-x: auto; }
+.gve-onglets button { flex: 1 0 auto; border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--t2); cursor: pointer; }
+.gve-onglets button[aria-selected="true"] { background: var(--neige); color: var(--nuit); font-weight: 600; box-shadow: var(--ombre); }
+.gve-panneau { display: grid; gap: 12px; padding: 4px 4px 0; }
+.gve-panneau h3 { font-size: 18px; font-weight: 600; }
+.gve-panneau .verifiee { font-size: 18px; }
+.gve-panneau .verifiee .sceau { width: 20px; height: 20px; }
+.gve-cas { font-size: 14px; padding: 10px 14px; border-radius: var(--r-controle); background: var(--glace-voile); }
+.gve-rebours .mono { font-size: 32px; color: var(--nuit); margin-right: 6px; }
+
+/* Rail */
+.gve-rail { position: sticky; top: 92px; display: grid; gap: 16px; }
+.gve-garantie { background: var(--nuit); color: var(--c1); border-radius: var(--r-panneau); padding: 28px; display: grid; gap: 14px; }
+.gve-grand-sceau { width: 44px; height: 44px; color: var(--bleu); --coche: var(--neige); }
+.gve-garantie h2 { font-family: var(--titre); font-weight: 400; font-size: 28px; line-height: 1.15; }
+.gve-garantie ol { display: grid; gap: 10px; }
+.gve-garantie li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; color: var(--c2); }
+.gve-garantie li .mono { color: var(--glace); padding-top: 2px; }
+.gve-garantie > p { color: var(--c3); font-size: 14px; padding-top: 12px; border-top: 1px solid var(--filet-clair); }
+.gve-api { border: 1px solid var(--filet); border-left: 3px solid var(--bleu); border-radius: var(--r-carte); padding: 20px; display: grid; gap: 4px; }
+.gve-api-tete { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.gve-api-tete svg { width: 18px; height: 18px; color: var(--bleu); }
+.gve-api-date { font-size: 12px; color: var(--t2); margin-bottom: 8px; }
+.gve-api dl { display: grid; gap: 8px; }
+.gve-api dl div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; font-size: 14px; }
+.gve-api dt { color: var(--t2); }
+.gve-prive { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 13px; color: var(--t2); padding: 0 4px; }
+.gve-prive svg { width: 16px; height: 16px; margin-top: 2px; }
+
+@media (max-width: 1080px) {
+  .gve-grille { grid-template-columns: minmax(0, 1fr); }
+  .gve-rail { position: static; }
+}
+@media (max-width: 720px) {
+  .gve-page { padding-top: 28px; }
+  .gve-dossier h1 { font-size: 30px; }
+  .gve-id { gap: 14px; }
+  .gve-logo { width: 48px; height: 48px; font-size: 16px; }
+  .gve-delai { text-align: left; }
+  .gve-frise { grid-template-columns: 1fr; gap: 14px; }
+  .gve-frise li { grid-template-columns: 32px 1fr; justify-items: start; text-align: left; column-gap: 12px; row-gap: 0; padding: 0; }
+  .gve-frise li .gve-pt { grid-row: span 2; }
+  .gve-frise li::before { display: none; }
+  .gve-bloc { padding: 20px 16px; }
+  .gve-pieces li { grid-template-columns: 32px 1fr; }
+  .gve-pieces .etat { grid-column: 2; padding-top: 0; }
+  .gve-methodes { grid-template-columns: 1fr; }
+  .gve-onglets button { padding: 8px 10px; }
+}

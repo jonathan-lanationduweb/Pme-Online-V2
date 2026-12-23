@@ -1,0 +1,124 @@
+/* devis.html · E12 · Assistant une question par écran (préfixe gd-) */
+.gd { background: linear-gradient(var(--glace-voile), var(--glace-voile)) top / 100% 320px no-repeat; }
+
+/* Barre de progression collée sous l'en-tête */
+.gd-progression { position: sticky; top: 68px; z-index: 20; background: var(--neige); border-bottom: 1px solid var(--filet); }
+.gd-progression-int { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; min-height: 64px; }
+.gd-etape-nom { display: flex; gap: 12px; align-items: baseline; font-weight: 600; }
+.gd-etape-nom .mono { color: var(--t2); }
+.gd-piste { height: 6px; border-radius: 3px; background: var(--glace-voile); overflow: hidden; }
+.gd-piste span { display: block; height: 100%; width: 14.3%; background: var(--bleu); border-radius: 3px; transition: width .35s var(--courbe); }
+
+/* Une question par écran */
+.gd-scene { max-width: 880px; padding: 64px 0 24px; }
+.gd-ecran { display: grid; gap: 16px; }
+.gd-ecran[hidden] { display: none; }
+.gd-question { font-size: clamp(32px, 4.4vw, 52px); max-width: 18ch; }
+.gd-question:focus { outline: none; }
+.gd-aide { font-size: 18px; color: var(--t2); max-width: 56ch; margin-bottom: 16px; }
+.gd-legende { font-weight: 600; margin-bottom: 12px; }
+
+.gd-choix, .gd-mode { border: 0; padding: 0; display: grid; gap: 12px; }
+.gd-choix-6 { grid-template-columns: repeat(3, 1fr); }
+.gd-choix-4 { grid-template-columns: repeat(4, 1fr); }
+.gd-choix-5 { grid-template-columns: repeat(5, 1fr); }
+.gd-mode { grid-template-columns: 1fr 1fr; margin-bottom: 8px; }
+
+.gd-carte { position: relative; display: grid; align-content: start; gap: 6px; min-height: 132px; padding: 20px; border: 1px solid var(--filet-fort); border-radius: var(--r-carte); background: var(--neige); cursor: pointer; transition: border-color .2s var(--courbe), background-color .2s var(--courbe), transform .2s var(--courbe); }
+.gd-carte-court { min-height: 96px; }
+.gd-carte:hover { border-color: var(--nuit); transform: translateY(-2px); }
+.gd-carte input { position: absolute; opacity: 0; pointer-events: none; }
+.gd-carte::after { content: ""; position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--filet-fort); background: var(--neige); }
+.gd-carte:has(input:checked) { border-color: var(--nuit); background: var(--glace-voile); box-shadow: inset 0 0 0 1px var(--nuit); }
+.gd-carte:has(input:checked)::after { border-color: var(--bleu); background: var(--bleu); box-shadow: inset 0 0 0 4px var(--neige); }
+.gd-carte:has(input:focus-visible) { outline: 2px solid var(--bleu); outline-offset: 3px; }
+.gd-carte-titre { font-weight: 600; font-size: 17px; padding-right: 28px; }
+.gd-carte-chiffre { font-family: var(--mono); font-size: 24px; padding-right: 28px; }
+.gd-carte-aide { font-size: 14px; color: var(--t2); }
+
+.gd-champs { display: grid; gap: 16px; margin-top: 16px; }
+.gd-champs-ligne { max-width: 420px; margin: 0 0 8px; }
+.gd-case { margin-top: 12px; }
+
+/* Pièces */
+.gd-depot { display: grid; justify-items: center; gap: 8px; padding: 40px 24px; border: 1.5px dashed var(--filet-fort); border-radius: var(--r-panneau); background: var(--neige); text-align: center; cursor: pointer; }
+.gd-depot:hover { border-color: var(--nuit); }
+.gd-depot svg { width: 32px; height: 32px; color: var(--bleu); }
+.gd-depot .mono { color: var(--t2); }
+.gd-fichiers { display: grid; gap: 8px; }
+.gd-fichiers li { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: var(--r-controle); background: var(--surface); }
+.gd-fichiers li > svg { width: 18px; height: 18px; color: var(--bleu); }
+.gd-fichiers span:not(.mono) { min-width: 0; overflow-wrap: anywhere; }
+.gd-retirer { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.gd-retirer:hover { background: var(--surface-2); }
+.gd-retirer svg { width: 14px; height: 14px; }
+.gd-note { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--t2); }
+.gd-note svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--bleu); }
+.gd-note-fort { padding: 16px; border-radius: var(--r-carte); background: var(--glace-voile); color: var(--nuit); }
+
+/* Entreprises */
+.gd-entreprises { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gd-ent { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); cursor: pointer; }
+.gd-ent:has(input:checked) { border-color: var(--nuit); background: var(--glace-voile); }
+.gd-ent input { width: 18px; height: 18px; accent-color: var(--amarante); }
+.gd-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 13px; font-weight: 700; }
+.gd-logo-a { background: var(--amarante); }
+.gd-ent-txt { display: grid; min-width: 0; }
+.gd-ent-nom { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.gd-ent-meta { font-size: 13px; color: var(--t2); }
+.gd-voir { font-size: 13px; font-weight: 500; color: var(--nuit); text-underline-offset: 3px; text-decoration-color: var(--bleu); }
+.gd-ent-off { cursor: not-allowed; background: var(--surface); border-style: dashed; }
+.gd-ent-off .gd-logo { background: var(--surface-2); color: var(--t2); }
+.gd-ent-off .gd-ent-nom { color: var(--t2); }
+.gd-compte { font-size: 15px; font-weight: 600; }
+
+/* Récapitulatif */
+.gd-recap { display: grid; border-top: 1px solid var(--filet); }
+.gd-recap div { display: grid; grid-template-columns: 160px 1fr auto; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--filet); }
+.gd-recap dt { font-size: 14px; color: var(--t2); }
+.gd-recap dd { font-weight: 500; overflow-wrap: anywhere; }
+.gd-modif { border: 0; background: none; padding: 4px 0; font-size: 14px; font-weight: 600; color: var(--amarante); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Fin */
+.gd-fin { justify-items: center; text-align: center; padding: 24px 0 40px; }
+.gd-coche { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--bleu); color: var(--nuit); animation: gd-coche .5s var(--courbe) both; }
+.gd-coche svg { width: 36px; height: 36px; }
+@keyframes gd-coche { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.gd-numero { font-size: 22px; }
+.gd-fin .gd-aide { margin-inline: auto; }
+.gd-fin-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* Navigation Précédent / Suivant */
+.gd-pied { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--filet); }
+.gd-pied[hidden] { display: none; }
+.gd-pied .btn { min-width: 140px; }
+.gd-pied .btn:disabled { opacity: .45; cursor: default; }
+
+.gd-garanties { max-width: 880px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; padding: 24px; border-radius: var(--r-panneau); background: var(--nuit); color: var(--c2); font-size: 14px; }
+.gd-garanties p { display: flex; gap: 10px; }
+.gd-garanties svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--glace); --coche: var(--nuit); }
+.gd-garanties strong { color: var(--c1); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .gd-choix-6, .gd-choix-4, .gd-choix-5 { grid-template-columns: 1fr 1fr; }
+  .gd-entreprises, .gd-garanties { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .gd-progression { top: 68px; }
+  .gd-progression-int { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+  .gd-brouillon { display: none; }
+  .gd-scene { padding-top: 32px; }
+  .gd-aide { font-size: 16px; }
+  .gd-mode { grid-template-columns: 1fr; }
+  .gd-carte { min-height: 0; }
+  .gd-ent { grid-template-columns: auto auto 1fr; }
+  .gd-voir { grid-column: 3; justify-self: start; }
+  .gd-recap div { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .gd-recap dd:first-of-type { grid-column: 1; }
+  .gd-recap dd:last-of-type { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+  .gd-pied { position: sticky; bottom: 72px; background: var(--neige); padding: 12px 0; margin-inline: -16px; padding-inline: 16px; }
+  .gd-pied .btn { min-width: 0; flex: 1; }
+}
+@media (max-width: 420px) {
+  .gd-choix-6, .gd-choix-4, .gd-choix-5 { grid-template-columns: 1fr; }
+}

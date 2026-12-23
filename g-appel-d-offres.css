@@ -1,0 +1,134 @@
+/* appel-d-offres.html · E15, E15a · Dossier de consultation (préfixe gaod-) */
+.gaod { padding-top: 24px; }
+.gaod-fil { font-size: 14px; color: var(--t2); display: flex; gap: 8px; align-items: center; }
+.gaod-fil a { color: var(--nuit); text-underline-offset: 3px; }
+
+.gaod-tete { padding: 24px 0 32px; display: grid; gap: 12px; }
+.gaod-ref { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.gaod-ref .mono { color: var(--t2); }
+.gaod-titre { font-size: clamp(36px, 4.6vw, 56px); max-width: 20ch; }
+.gaod-acheteur { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; justify-self: start; }
+.gaod-acheteur > span:last-child { display: grid; }
+.gaod-acheteur:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.gaod-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 14px; font-weight: 700; flex: none; }
+.gaod-logo-a { background: var(--amarante); }
+
+.gaod-onglets { display: flex; gap: 24px; border-bottom: 1px solid var(--filet); overflow-x: auto; }
+.gaod-onglets button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 0; border: 0; background: none; font-weight: 600; color: var(--t2); cursor: pointer; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; }
+.gaod-onglets button[aria-selected="true"] { color: var(--nuit); box-shadow: inset 0 -3px 0 var(--amarante); }
+.gaod-auteur { font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: var(--glace-voile); color: var(--nuit); }
+
+/* Plan : document + panneau */
+.gaod-plan { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; margin-top: 32px; }
+.gaod-doc, .gaod-reponses { grid-column: 1; grid-row: 1; }
+.gaod-doc[hidden], .gaod-reponses[hidden] { display: none; }
+.gaod-panneau { grid-column: 2; grid-row: 1; position: sticky; top: 92px; display: grid; gap: 16px; padding: 24px; border: 1px solid var(--filet); border-radius: var(--r-panneau); background: var(--neige); box-shadow: var(--ombre); }
+
+.gaod-som { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 12px 16px; margin-bottom: 8px; border-radius: var(--r-controle); background: var(--surface); font-size: 14px; }
+.gaod-som a { color: var(--nuit); text-decoration: none; }
+.gaod-som a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--bleu); }
+
+.gaod-sec { padding: 32px 0; border-bottom: 1px solid var(--filet); display: grid; gap: 12px; scroll-margin-top: 88px; max-width: 72ch; }
+.gaod-sec h2 { display: flex; align-items: baseline; gap: 14px; font-family: var(--titre); font-weight: 400; font-size: 28px; line-height: 1.2; }
+.gaod-sec h2 > .mono:first-child { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--nuit); color: var(--neige); font-size: 14px; flex: none; transform: translateY(-4px); }
+.gaod-compte { font-size: 14px; color: var(--t2); }
+.gaod-note { font-size: 14px; color: var(--t2); }
+
+.gaod-lots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gaod-lot { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: var(--r-carte); background: var(--glace-voile); }
+.gaod-lot > .mono { color: var(--t2); }
+.gaod-lot h3 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+.gaod-lot ul { display: grid; gap: 4px; font-size: 15px; }
+.gaod-lot li { padding-left: 16px; position: relative; }
+.gaod-lot li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 2px; background: var(--bleu); }
+.gaod-lot-budget { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--filet-fort); font-size: 14px; }
+
+.gaod-criteres { display: grid; gap: 12px; }
+.gaod-criteres li { display: grid; grid-template-columns: 220px 1fr 48px; align-items: center; gap: 16px; }
+.gaod-criteres .mono { text-align: right; font-size: 15px; }
+.gaod-jauge { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.gaod-jauge span { display: block; height: 100%; background: var(--bleu); border-radius: 5px; }
+
+.gaod-pieces { display: grid; gap: 8px; }
+.gaod-pieces li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 12px 12px 12px 16px; border: 1px solid var(--filet); border-radius: var(--r-controle); }
+.gaod-pieces svg { width: 20px; height: 20px; color: var(--bleu); }
+.gaod-pieces span { display: grid; font-weight: 500; }
+.gaod-pieces small { font-size: 12px; color: var(--t2); overflow-wrap: anywhere; }
+
+.gaod-qr { display: grid; gap: 8px; padding: 16px 0; border-top: 1px solid var(--filet); }
+.gaod-q { font-weight: 600; }
+.gaod-r { padding-left: 16px; border-left: 2px solid var(--bleu); }
+.gaod-qui { display: block; font-size: 13px; font-weight: 500; color: var(--t2); }
+.gaod-poser { display: flex; gap: 8px; }
+.gaod-poser .saisie { flex: 1; }
+
+.gaod-sec-reponse { border-bottom: 0; }
+.gaod-depli { border-radius: var(--r-panneau); background: var(--nuit); color: var(--c1); overflow: hidden; }
+.gaod-depli summary { display: flex; align-items: center; gap: 14px; padding: 20px 24px; cursor: pointer; list-style: none; font-family: var(--titre); font-size: 26px; }
+.gaod-depli summary::-webkit-details-marker { display: none; }
+.gaod-depli summary .mono { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--glace); color: var(--nuit); font-size: 14px; flex: none; }
+.gaod-depli summary svg { width: 20px; height: 20px; margin-left: auto; transition: transform .25s var(--courbe); }
+.gaod-depli[open] summary svg { transform: rotate(180deg); }
+.gaod-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px; background: var(--neige); color: var(--nuit); border: 1px solid var(--nuit); border-radius: 0 0 var(--r-panneau) var(--r-panneau); }
+.gaod-large { grid-column: 1 / -1; }
+.gaod-lots-choix { grid-column: 1 / -1; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.gaod-lots-choix legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.gaod-form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gaod-envoye { display: flex; gap: 10px; align-items: center; padding: 16px 20px; border-radius: var(--r-carte); background: var(--glace-voile); }
+.gaod-envoye[hidden], .gaod-depli[hidden] { display: none; }
+.gaod-envoye svg { width: 20px; height: 20px; color: var(--bleu); flex: none; }
+
+/* Panneau */
+.gaod-echeance { padding: 20px; border-radius: var(--r-carte); background: var(--glace); box-shadow: inset 0 4px 0 var(--bleu); }
+.gaod-ech-lib { font-size: 14px; font-weight: 600; }
+.gaod-ech-reb { font-size: 40px; line-height: 1.15; color: var(--nuit); }
+.gaod-ech-date { font-size: 13px; }
+.gaod-faits { display: grid; }
+.gaod-faits div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--filet); font-size: 15px; }
+.gaod-faits dt { color: var(--t2); }
+.gaod-faits dd { text-align: right; }
+.gaod-repondre { width: 100%; }
+.gaod-sec-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gaod-sec-actions .btn { padding-inline: 8px; font-size: 13px; }
+.gaod-partage { display: flex; gap: 16px; }
+.gaod-lien-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; font-size: 14px; font-weight: 500; color: var(--nuit); text-decoration: none; cursor: pointer; }
+.gaod-lien-btn svg { width: 16px; height: 16px; color: var(--bleu); }
+.gaod-lien-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gaod-cadre-txt { font-size: 13px; color: var(--t2); padding-top: 12px; border-top: 1px solid var(--filet); }
+
+/* E15a */
+.gaod-reponses { display: grid; gap: 16px; }
+.gaod-tri { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+.gaod-tri .saisie { width: auto; }
+.gaod-liste { display: grid; border-top: 1px solid var(--filet); }
+.gaod-liste li { display: grid; grid-template-columns: auto minmax(0, 1fr) 90px 60px 130px auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--filet); }
+.gaod-l-nom { display: grid; }
+.gaod-l-nom a { font-weight: 600; color: var(--nuit); text-underline-offset: 3px; }
+.gaod-l-nom small { font-size: 13px; color: var(--t2); }
+.gaod-statut { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); justify-self: start; }
+.gaod-statut-pre { background: var(--glace); }
+.gaod-l-act { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+.gaod-non { border: 0; background: none; font-size: 14px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gaod-ecarte { opacity: .6; }
+.gaod-auteur-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 1080px) {
+  .gaod-plan { grid-template-columns: 1fr; gap: 32px; }
+  .gaod-panneau { grid-column: 1; grid-row: 1; position: static; }
+  .gaod-doc, .gaod-reponses { grid-row: 2; }
+}
+@media (max-width: 720px) {
+  .gaod-lots, .gaod-form { grid-template-columns: 1fr; }
+  .gaod-criteres li { grid-template-columns: 1fr 48px; gap: 6px 12px; }
+  .gaod-criteres li > span:first-child { grid-column: 1 / -1; }
+  .gaod-pieces li { grid-template-columns: auto 1fr; }
+  .gaod-pieces .btn { grid-column: 2; justify-self: start; }
+  .gaod-poser { flex-direction: column; }
+  .gaod-depli summary { font-size: 21px; padding: 16px; }
+  .gaod-form { padding: 16px; }
+  .gaod-liste li { grid-template-columns: auto 1fr auto; gap: 8px 12px; }
+  .gaod-l-nom { grid-column: 2 / -1; }
+  .gaod-liste li > .mono:nth-of-type(1) { grid-column: 2; }
+  .gaod-statut, .gaod-l-act { grid-column: 1 / -1; }
+  .gaod-l-act { justify-content: flex-start; }
+}

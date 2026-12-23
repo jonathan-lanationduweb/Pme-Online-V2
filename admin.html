@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-admin.css">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+<div class="gad-bandeau">
+  <div class="conteneur gad-bandeau-int">
+    <div>
+      <p class="gad-role mono"><svg><use href="#i-cadenas"/></svg>Administration · double authentification active</p>
+      <h1 class="titre">Tableau de bord</h1>
+    </div>
+    <p class="gad-maj mono">Mis à jour le 23/12/2026 à 10:05 · chiffres fictifs</p>
+  </div>
+</div>
+
+<div class="conteneur gad-page">
+  <section class="gad-chiffres entree" aria-label="Indicateurs">
+    <div class="gad-chiffre"><span class="gad-n">128</span><span>inscriptions sur 7 jours</span></div>
+    <div class="gad-chiffre"><span class="gad-n">2 314</span><span>entreprises vérifiées</span></div>
+    <a class="gad-chiffre gad-lien" href="#gad-verifs"><span class="gad-n">17</span><span>vérifications en attente</span></a>
+    <a class="gad-chiffre gad-lien gad-alerte" href="#gad-signalements"><span class="gad-n">9</span><span>signalements ouverts</span></a>
+    <div class="gad-chiffre"><span class="gad-n">46</span><span>devis et appels d'offres en cours</span></div>
+  </section>
+
+  <div class="gad-files">
+    <section class="gad-file entree-2" id="gad-signalements" aria-labelledby="gad-s-titre">
+      <header class="gad-file-tete"><h2 id="gad-s-titre">Signalements</h2><span class="mono">9 ouverts · tri par priorité</span></header>
+      <ul class="gad-lignes">
+        <li class="gad-ligne">
+          <span class="gad-type">Réponse au forum</span>
+          <div><strong>Démarchage répété</strong><small>« Assurer un apprenti sur un chantier » · 4 signalements</small></div>
+          <span class="mono gad-age">il y a 2 h</span>
+          <span class="etat etat-alerte">Nouveau</span>
+          <div class="gad-btns"><button class="btn btn-action btn-petit" type="button">Prendre en charge</button><a class="btn btn-contour btn-petit" href="sujet.html">Voir le sujet</a></div>
+        </li>
+        <li class="gad-ligne">
+          <span class="gad-type">Fiche entreprise</span>
+          <div><strong>Coordonnées trompeuses</strong><small>Nettoyage Express 69 · 1 signalement (visiteur)</small></div>
+          <span class="mono gad-age">il y a 5 h</span>
+          <span class="etat etat-attente">Pris en charge · L. Girard</span>
+          <div class="gad-btns"><a class="btn btn-contour btn-petit" href="entreprise.html">Voir la fiche</a></div>
+        </li>
+        <li class="gad-ligne">
+          <span class="gad-type">Message privé</span>
+          <div><strong>Propos insultants</strong><small>Seul le message signalé est visible · 1 signalement</small></div>
+          <span class="mono gad-age">hier</span>
+          <span class="etat etat-alerte">Nouveau</span>
+          <div class="gad-btns"><button class="btn btn-action btn-petit" type="button">Prendre en charge</button><button class="btn btn-contour btn-petit" type="button">Rejeter</button></div>
+        </li>
+      </ul>
+      <p class="gad-file-pied">Chaque décision demande un motif choisi dans la liste. L'auteur et le signaleur sont informés.</p>
+    </section>
+
+    <section class="gad-file entree-2" id="gad-verifs" aria-labelledby="gad-v-titre">
+      <header class="gad-file-tete"><h2 id="gad-v-titre">Vérifications à revoir</h2><span class="mono">17 en attente · plus anciennes d'abord</span></header>
+      <details class="gad-dossier" open>
+        <summary>
+          <span class="gad-logo">AM</span>
+          <span><strong>Atelier Morel SARL</strong><small>Claire Morel · dirigeant inscrit · déposé il y a 4 jours</small></span>
+        </summary>
+        <div class="gad-compare">
+          <div><p class="gad-col-tete">Registre public <span class="fictif">(API, fictif)</span></p>
+            <dl><div><dt>SIREN</dt><dd class="mono">123 456 789</dd></div><div><dt>État</dt><dd>Active</dd></div><div><dt>Dirigeant</dt><dd>Claire Morel, gérante</dd></div></dl></div>
+          <div><p class="gad-col-tete">Fourni par la demandeuse</p>
+            <dl><div><dt>Nom</dt><dd>Claire Morel</dd></div><div><dt>Fonction</dt><dd>Gérante</dd></div><div><dt>Pièce</dt><dd>Carte d'identité · visionneuse protégée</dd></div></dl></div>
+        </div>
+        <ul class="gad-controles">
+          <li><label class="case"><input type="checkbox" checked> <span>Le nom correspond à un dirigeant inscrit</span></label></li>
+          <li><label class="case"><input type="checkbox" checked> <span>La pièce est lisible et en cours de validité</span></label></li>
+          <li><label class="case"><input type="checkbox"> <span>Aucune demande concurrente sur cette entreprise</span></label></li>
+        </ul>
+        <div class="gad-btns"><button class="btn btn-action btn-petit" type="button">Approuver</button><button class="btn btn-contour btn-petit" type="button">Demander un complément</button><button class="btn btn-contour btn-petit" type="button">Refuser</button></div>
+      </details>
+      <ul class="gad-lignes gad-lignes-courtes">
+        <li><span class="gad-logo gad-logo-am">BL</span><span><strong>Boulangerie Lemaire</strong><small>Courrier au siège · code envoyé le 16/12</small></span><span class="mono gad-age">7 j</span></li>
+        <li><span class="gad-logo">ER</span><span><strong>Électricité Roux</strong><small>Délégation signée · litige d'administration</small></span><span class="mono gad-age">3 j</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="gad-lndw entree-3" aria-labelledby="gad-l-titre">
+    <header>
+      <p class="gad-hypo">Hypothèse · règles non définies</p>
+      <h2 id="gad-l-titre" class="titre">Priorité LNDW</h2>
+      <p>Piste issue des notes du projet : LNDW recevrait en priorité les offres et les demandes. Cette zone ne montre que des compteurs, jamais le contenu des demandes ni les coordonnées des demandeurs. Aucun réglage n'a d'effet dans la maquette.</p>
+    </header>
+    <div class="gad-lndw-corps">
+      <dl class="gad-lndw-compteurs">
+        <div><dt>Demandes de devis récentes</dt><dd class="mono">31</dd></div>
+        <div><dt>Appels d'offres récents</dt><dd class="mono">15</dd></div>
+        <div><dt>Demandes de mise en relation</dt><dd class="mono">58</dd></div>
+      </dl>
+      <ul class="gad-lndw-reglages">
+        <li><span>Déclencheur</span><span class="gad-adefinir">à définir</span></li>
+        <li><span>Destinataires</span><span class="gad-adefinir">à définir</span></li>
+        <li><span>Règle de priorité</span><span class="gad-adefinir">à définir</span></li>
+        <li><span>Visibilité par les autres entreprises</span><span class="gad-adefinir">à définir</span></li>
+      </ul>
+    </div>
+    <p class="gad-lndw-pied mono">Compteurs sur 30 jours · fictifs · décision D12 en attente</p>
+  </section>
+
+  <section class="gad-journal" aria-labelledby="gad-j-titre">
+    <header class="gad-file-tete"><h2 id="gad-j-titre">Journal d'administration</h2><span class="mono">actions sensibles</span></header>
+    <table class="gad-table">
+      <thead><tr><th scope="col">Heure</th><th scope="col">Personne</th><th scope="col">Action</th><th scope="col">Objet</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" data-l="Heure">10:02</td><td data-l="Personne">L. Girard (modération)</td><td data-l="Action">Signalement pris en charge</td><td data-l="Objet">Fiche Nettoyage Express 69</td></tr>
+        <tr><td class="mono" data-l="Heure">09:47</td><td data-l="Personne">M. Petit (vérification)</td><td data-l="Action">Badge accordé, méthode A</td><td data-l="Objet">Menuiserie Dubois</td></tr>
+        <tr><td class="mono" data-l="Heure">09:10</td><td data-l="Personne">M. Petit (vérification)</td><td data-l="Action">Complément demandé</td><td data-l="Objet">Transports Vidal</td></tr>
+        <tr><td class="mono" data-l="Heure">08:31</td><td data-l="Personne">A. Noël (administration)</td><td data-l="Action">Habilitation « vérification » donnée</td><td data-l="Objet">Compte de M. Petit</td></tr>
+        <tr><td class="mono" data-l="Heure">hier</td><td data-l="Personne">A. Noël (administration)</td><td data-l="Action">Recours examiné, décision maintenue</td><td data-l="Objet">Décision M-2026-109</td></tr>
+      </tbody>
+    </table>
+    <p class="fictif">Personnes, entreprises et chiffres fictifs.</p>
+  </section>
+</div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+</body>
+</html>

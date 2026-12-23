@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demander un devis · PME-Online</title>
+<meta name="description" content="Décrivez votre besoin une fois, recevez jusqu'à cinq devis comparables d'entreprises vérifiées.">
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-devis.css">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="gd">
+  <div class="gd-progression">
+    <div class="conteneur gd-progression-int">
+      <p class="gd-etape-nom"><span class="mono" id="gd-compteur">Étape 1 sur 7</span> <span id="gd-nom">Votre besoin</span></p>
+      <div class="gd-piste" role="progressbar" aria-label="Progression de la demande" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span id="gd-barre"></span></div>
+      <a class="btn btn-contour btn-petit gd-brouillon" href="mes-devis.html">Enregistrer le brouillon</a>
+    </div>
+  </div>
+
+  <form class="conteneur gd-scene" id="gd-form" action="mes-devis.html" novalidate>
+
+    <!-- 1. Besoin -->
+    <section class="gd-ecran entree" data-nom="Votre besoin" aria-labelledby="q1">
+      <p class="surtitre">Demande de devis · gratuite, sans engagement</p>
+      <h1 class="titre gd-question" id="q1">Quel métier recherchez-vous ?</h1>
+      <p class="gd-aide">Choisissez la prestation la plus proche. Vous préciserez ensuite.</p>
+      <fieldset class="gd-choix gd-choix-6">
+        <legend class="sr">Métier recherché</legend>
+        <label class="gd-carte"><input type="radio" name="metier" value="Menuiserie et agencement" checked><span class="gd-carte-titre">Menuiserie et agencement</span><span class="gd-carte-aide">Cloisons, rangements, mobilier sur mesure</span></label>
+        <label class="gd-carte"><input type="radio" name="metier" value="Électricité"><span class="gd-carte-titre">Électricité</span><span class="gd-carte-aide">Tableau, éclairage, mise aux normes</span></label>
+        <label class="gd-carte"><input type="radio" name="metier" value="Peinture et revêtements"><span class="gd-carte-titre">Peinture et revêtements</span><span class="gd-carte-aide">Murs, sols, façades</span></label>
+        <label class="gd-carte"><input type="radio" name="metier" value="Nettoyage de locaux"><span class="gd-carte-titre">Nettoyage de locaux</span><span class="gd-carte-aide">Contrat régulier ou remise en état</span></label>
+        <label class="gd-carte"><input type="radio" name="metier" value="Maintenance informatique"><span class="gd-carte-titre">Maintenance informatique</span><span class="gd-carte-aide">Postes, réseau, sauvegardes</span></label>
+        <label class="gd-carte"><input type="radio" name="metier" value="Transport et logistique"><span class="gd-carte-titre">Transport et logistique</span><span class="gd-carte-aide">Livraisons, déménagement, stockage</span></label>
+      </fieldset>
+      <div class="gd-champs">
+        <div class="champ"><label for="gd-titre">Titre de la demande</label><input class="saisie" id="gd-titre" value="Agencement d'un plateau de bureaux de 180 m²"></div>
+        <div class="champ"><label for="gd-desc">Description</label><textarea class="saisie" id="gd-desc">Création de 4 bureaux fermés et d'une salle de réunion en cloisons vitrées, avec rangements sur mesure le long du mur nord. Locaux vides, accès par monte-charge.</textarea><span class="aide">Surface, quantités, contraintes d'accès, matériaux souhaités.</span></div>
+      </div>
+    </section>
+
+    <!-- 2. Lieu -->
+    <section class="gd-ecran" data-nom="Le lieu" aria-labelledby="q2" hidden>
+      <h2 class="titre gd-question" id="q2">Où a lieu l'intervention ?</h2>
+      <p class="gd-aide">Les entreprises voient votre ville, pas votre adresse exacte.</p>
+      <div class="gd-champs gd-champs-ligne">
+        <div class="champ"><label for="gd-cp">Code postal ou ville</label><input class="saisie" id="gd-cp" value="Lyon 3e (69003)"></div>
+      </div>
+      <fieldset class="gd-choix gd-choix-4">
+        <legend class="gd-legende">Jusqu'à quelle distance chercher ?</legend>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="rayon" value="10 km"><span class="gd-carte-chiffre">10 km</span><span class="gd-carte-aide">Quartier et communes voisines</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="rayon" value="30 km" checked><span class="gd-carte-chiffre">30 km</span><span class="gd-carte-aide">Métropole de Lyon</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="rayon" value="80 km"><span class="gd-carte-chiffre">80 km</span><span class="gd-carte-aide">Département et alentours</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="rayon" value="Toute la France"><span class="gd-carte-chiffre">France</span><span class="gd-carte-aide">Prestation à distance</span></label>
+      </fieldset>
+    </section>
+
+    <!-- 3. Délai -->
+    <section class="gd-ecran" data-nom="Le délai" aria-labelledby="q3" hidden>
+      <h2 class="titre gd-question" id="q3">Quand voulez-vous commencer ?</h2>
+      <p class="gd-aide">Une date approximative suffit pour que les entreprises vérifient leur planning.</p>
+      <fieldset class="gd-choix gd-choix-4">
+        <legend class="sr">Début souhaité</legend>
+        <label class="gd-carte"><input type="radio" name="delai" value="Dès que possible"><span class="gd-carte-titre">Dès que possible</span><span class="gd-carte-aide">Sous 15 jours</span></label>
+        <label class="gd-carte"><input type="radio" name="delai" value="Sous un mois"><span class="gd-carte-titre">Sous un mois</span><span class="gd-carte-aide">Janvier 2027</span></label>
+        <label class="gd-carte"><input type="radio" name="delai" value="Février 2027" checked><span class="gd-carte-titre">À une date précise</span><span class="gd-carte-aide">Février 2027</span></label>
+        <label class="gd-carte"><input type="radio" name="delai" value="Date flexible"><span class="gd-carte-titre">Date flexible</span><span class="gd-carte-aide">Je m'adapte</span></label>
+      </fieldset>
+      <label class="case gd-case"><input type="checkbox" checked> J'accepte une visite sur place avant le devis. Les entreprises proposent un créneau par la messagerie.</label>
+    </section>
+
+    <!-- 4. Budget -->
+    <section class="gd-ecran" data-nom="Le budget" aria-labelledby="q4" hidden>
+      <h2 class="titre gd-question" id="q4">Quel budget envisagez-vous ?</h2>
+      <p class="gd-aide">Facultatif. Une fourchette hors taxes aide à proposer une solution adaptée, sans vous engager.</p>
+      <fieldset class="gd-choix gd-choix-5">
+        <legend class="sr">Budget hors taxes</legend>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="Moins de 5 000 €"><span class="gd-carte-chiffre">&lt; 5 000 €</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="5 000 à 15 000 €"><span class="gd-carte-chiffre">5 à 15 k€</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="15 000 à 40 000 €" checked><span class="gd-carte-chiffre">15 à 40 k€</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="Plus de 40 000 €"><span class="gd-carte-chiffre">&gt; 40 k€</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="Non précisé"><span class="gd-carte-titre">Je ne sais pas</span></label>
+      </fieldset>
+    </section>
+
+    <!-- 5. Pièces -->
+    <section class="gd-ecran" data-nom="Les pièces" aria-labelledby="q5" hidden>
+      <h2 class="titre gd-question" id="q5">Avez-vous des plans ou des photos ?</h2>
+      <p class="gd-aide">Facultatif, mais les devis sont souvent plus justes avec un plan.</p>
+      <label class="gd-depot" for="gd-fichiers">
+        <svg aria-hidden="true"><use href="#i-document"/></svg>
+        <span><strong>Glissez vos fichiers ici</strong> ou parcourez votre ordinateur</span>
+        <span class="mono">PDF, JPG, PNG · 10 Mo par fichier</span>
+        <input id="gd-fichiers" type="file" multiple class="sr">
+      </label>
+      <ul class="gd-fichiers">
+        <li><svg aria-hidden="true"><use href="#i-document"/></svg><span>plan-plateau-r2.pdf</span><span class="mono">1,4 Mo</span><button type="button" class="gd-retirer" aria-label="Retirer plan-plateau-r2.pdf"><svg><use href="#i-croix"/></svg></button></li>
+        <li><svg aria-hidden="true"><use href="#i-document"/></svg><span>photos-etat-des-lieux.jpg</span><span class="mono">3,2 Mo</span><button type="button" class="gd-retirer" aria-label="Retirer photos-etat-des-lieux.jpg"><svg><use href="#i-croix"/></svg></button></li>
+      </ul>
+      <p class="gd-note"><svg aria-hidden="true"><use href="#i-cadenas"/></svg>Seules les entreprises que vous choisissez pourront ouvrir ces fichiers.</p>
+    </section>
+
+    <!-- 6. Entreprises -->
+    <section class="gd-ecran" data-nom="Les entreprises" aria-labelledby="q6" hidden>
+      <h2 class="titre gd-question" id="q6">À qui envoyer la demande ?</h2>
+      <p class="gd-aide">Menuiserie et agencement à moins de 30 km de Lyon 3e. Jusqu'à cinq entreprises.</p>
+      <fieldset class="gd-mode">
+        <legend class="sr">Mode de sélection</legend>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="mode" value="Proposées par PME-Online"><span class="gd-carte-titre">Laisser PME-Online proposer</span><span class="gd-carte-aide">Les cinq entreprises vérifiées les plus proches</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="mode" value="Choisies par moi" checked><span class="gd-carte-titre">Choisir moi-même</span><span class="gd-carte-aide">Cochez ci-dessous</span></label>
+      </fieldset>
+      <div class="gd-entreprises" id="gd-entreprises">
+        <label class="gd-ent"><input type="checkbox" name="ent" value="Atelier Morel" checked><span class="gd-logo">AM</span><span class="gd-ent-txt"><span class="gd-ent-nom">Atelier Morel SARL <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span><span class="gd-ent-meta">Lyon 7e · 14 salariés</span></span><a class="gd-voir" href="entreprise.html" target="_blank">Fiche</a></label>
+        <label class="gd-ent"><input type="checkbox" name="ent" value="Bois et Volumes" checked><span class="gd-logo gd-logo-a">BV</span><span class="gd-ent-txt"><span class="gd-ent-nom">Bois et Volumes <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span><span class="gd-ent-meta">Villeurbanne · 22 salariés</span></span><a class="gd-voir" href="entreprise.html" target="_blank">Fiche</a></label>
+        <label class="gd-ent"><input type="checkbox" name="ent" value="Menuiserie Arnaud"><span class="gd-logo">MA</span><span class="gd-ent-txt"><span class="gd-ent-nom">Menuiserie Arnaud <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span><span class="gd-ent-meta">Givors · 6 salariés</span></span><a class="gd-voir" href="entreprise.html" target="_blank">Fiche</a></label>
+        <label class="gd-ent"><input type="checkbox" name="ent" value="Cloisons Rhône" checked><span class="gd-logo gd-logo-a">CR</span><span class="gd-ent-txt"><span class="gd-ent-nom">Cloisons Rhône <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span><span class="gd-ent-meta">Vénissieux · 31 salariés</span></span><a class="gd-voir" href="entreprise.html" target="_blank">Fiche</a></label>
+        <label class="gd-ent"><input type="checkbox" name="ent" value="L'Établi lyonnais"><span class="gd-logo">EL</span><span class="gd-ent-txt"><span class="gd-ent-nom">L'Établi lyonnais <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span><span class="gd-ent-meta">Lyon 9e · 4 salariés</span></span><a class="gd-voir" href="entreprise.html" target="_blank">Fiche</a></label>
+        <label class="gd-ent gd-ent-off"><input type="checkbox" disabled><span class="gd-logo">AD</span><span class="gd-ent-txt"><span class="gd-ent-nom">Agencement Dumas</span><span class="gd-ent-meta">Cette entreprise ne peut pas encore recevoir de demandes</span></span></label>
+      </div>
+      <p class="gd-compte mono" id="gd-compte" aria-live="polite">3 entreprises sur 5</p>
+      <p class="fictif">Entreprises fictives. Une entreprise sans membre vérifié ne peut pas être choisie.</p>
+    </section>
+
+    <!-- 7. Récapitulatif -->
+    <section class="gd-ecran" data-nom="Récapitulatif" aria-labelledby="q7" hidden>
+      <h2 class="titre gd-question" id="q7">Tout est juste ?</h2>
+      <p class="gd-aide">Relisez avant l'envoi. Chaque ligne peut être modifiée.</p>
+      <dl class="gd-recap" id="gd-recap"></dl>
+      <p class="gd-note gd-note-fort"><svg aria-hidden="true"><use href="#i-cadenas"/></svg>Vos coordonnées ne sont transmises qu'aux entreprises choisies, et seulement à leurs membres vérifiés.</p>
+      <label class="case gd-case"><input type="checkbox" id="gd-accord" checked> J'accepte que ma demande soit transmise aux entreprises sélectionnées.</label>
+    </section>
+
+    <!-- 8. Confirmation (E12e) -->
+    <section class="gd-ecran gd-fin" data-nom="Demande envoyée" aria-labelledby="q8" hidden>
+      <span class="gd-coche"><svg aria-hidden="true"><use href="#i-coche"/></svg></span>
+      <h2 class="titre gd-question" id="q8">Demande envoyée</h2>
+      <p class="gd-numero mono">D-0042 <span class="fictif">(fictif)</span></p>
+      <p class="gd-aide">Chaque entreprise est prévenue. Les réponses arrivent en général sous trois jours ouvrés, dans le même format : montant, délai, validité.</p>
+      <div class="gd-fin-actions">
+        <a class="btn btn-action" href="mes-devis.html">Suivre ma demande <svg><use href="#i-fleche"/></svg></a>
+        <a class="btn btn-contour" href="fil.html">Retour au fil</a>
+      </div>
+      <p class="fictif">Maquette : aucune donnée n'a été transmise.</p>
+    </section>
+
+    <div class="gd-pied" id="gd-pied">
+      <button type="button" class="btn btn-contour" id="gd-prec" disabled>Précédent</button>
+      <button type="button" class="btn btn-action" id="gd-suiv">Suivant <svg><use href="#i-fleche"/></svg></button>
+    </div>
+  </form>
+
+  <aside class="conteneur gd-garanties" aria-label="Ce que vous garantit la demande">
+    <p><svg aria-hidden="true"><use href="#i-coche"/></svg><span><strong>Gratuit, sans engagement.</strong> Vous pouvez ne retenir aucun devis.</span></p>
+    <p><svg aria-hidden="true"><use href="#i-sceau"/></svg><span><strong>Entreprises vérifiées.</strong> Seules les entreprises au badge bleu reçoivent la demande.</span></p>
+    <p><svg aria-hidden="true"><use href="#i-bulle"/></svg><span><strong>Échanges dans la messagerie.</strong> Jusqu'à votre choix, personne ne vous appelle.</span></p>
+  </aside>
+</main>
+<script>
+(() => {
+  const ecrans = [...document.querySelectorAll('.gd-ecran')], n = ecrans.length - 1;
+  const prec = document.getElementById('gd-prec'), suiv = document.getElementById('gd-suiv');
+  const val = nom => (document.querySelector(`input[name="${nom}"]:checked`) || {}).value || '';
+  let i = 0;
+  const recap = () => {
+    const ents = [...document.querySelectorAll('input[name="ent"]:checked')].map(e => e.value);
+    const lignes = [['Métier', val('metier'), 0], ['Besoin', document.getElementById('gd-titre').value, 0], ['Lieu', document.getElementById('gd-cp').value + ', ' + val('rayon'), 1], ['Début', val('delai'), 2], ['Budget HT', val('budget'), 3], ['Pièces jointes', document.querySelectorAll('.gd-fichiers li').length + ' fichiers', 4], ['Entreprises', val('mode') === 'Choisies par moi' ? ents.join(', ') : 'Proposées par PME-Online (5)', 5]];
+    document.getElementById('gd-recap').innerHTML = lignes.map(([k, v, e]) => `<div><dt>${k}</dt><dd>${v}</dd><dd><button type="button" class="gd-modif" data-aller="${e}">Modifier</button></dd></div>`).join('');
+  };
+  const montrer = k => {
+    i = k; ecrans.forEach((e, j) => e.hidden = j !== i);
+    if (i === n - 1) recap();
+    const etape = Math.min(i + 1, n);
+    document.getElementById('gd-compteur').textContent = i === n ? 'Terminé' : `Étape ${etape} sur ${n}`;
+    document.getElementById('gd-nom').textContent = ecrans[i].dataset.nom;
+    document.getElementById('gd-barre').style.width = (i === n ? 100 : (etape / n) * 100) + '%';
+    document.querySelector('.gd-piste').setAttribute('aria-valuenow', etape);
+    prec.disabled = i === 0;
+    suiv.innerHTML = i === n - 1 ? 'Envoyer la demande' : 'Suivant <svg><use href="#i-fleche"/></svg>';
+    document.getElementById('gd-pied').hidden = i === n;
+    ecrans[i].classList.remove('entree'); void ecrans[i].offsetWidth; ecrans[i].classList.add('entree');
+    if (k) ecrans[i].querySelector('h1, h2').focus({ preventScroll: true });
+    scrollTo({ top: 0 });
+  };
+  ecrans.forEach(e => e.querySelector('h1, h2').tabIndex = -1);
+  prec.onclick = () => montrer(Math.max(0, i - 1));
+  suiv.onclick = () => montrer(Math.min(n, i + 1));
+  document.getElementById('gd-recap').onclick = e => { const b = e.target.closest('[data-aller]'); if (b) montrer(+b.dataset.aller); };
+  const compte = () => {
+    const c = document.querySelectorAll('input[name="ent"]:checked').length;
+    document.getElementById('gd-compte').textContent = `${c} entreprise${c > 1 ? 's' : ''} sur 5`;
+    document.querySelectorAll('input[name="ent"]:not(:checked)').forEach(x => x.disabled = c >= 5);
+  };
+  document.getElementById('gd-entreprises').addEventListener('change', compte);
+  document.querySelectorAll('.gd-retirer').forEach(b => b.onclick = () => b.closest('li').remove());
+})();
+</script>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html" aria-current="page"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+</body>
+</html>

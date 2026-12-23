@@ -1,0 +1,115 @@
+/* Messagerie (E08 a-b) · gabarit : messagerie à deux volets + carte de l'interlocuteur · préfixe gm- */
+
+.gm-page { padding: 24px 24px 0; }
+.gm-cadre { max-width: 1392px; margin-inline: auto; height: calc(100vh - 68px - 48px); min-height: 560px; display: grid; grid-template-columns: 340px minmax(0, 1fr) 272px; border: 1px solid var(--filet-fort); border-radius: var(--r-panneau); overflow: hidden; background: var(--neige); box-shadow: var(--ombre); }
+.gm-page + .pied { margin-top: 48px; }
+
+/* ---------- Volet liste ---------- */
+.gm-liste { display: flex; flex-direction: column; gap: 14px; padding: 20px 0 0; background: var(--glace-voile); border-right: 1px solid var(--filet); min-height: 0; }
+.gm-liste > * { margin-inline: 20px; }
+.gm-liste-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gm-titre { font-size: 32px; }
+.gm-cherche { position: relative; }
+.gm-cherche svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--t2); }
+.gm-cherche .saisie { padding-left: 36px; }
+.gm-onglets { display: flex; flex-wrap: wrap; gap: 6px; }
+.gm-onglets .mono { font-size: 12px; }
+.gm-convs { flex: 1; overflow-y: auto; margin-inline: 0; padding: 0 8px 8px; display: grid; align-content: start; gap: 2px; }
+.gm-convs li[hidden] { display: none; }
+.gm-conv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px; border-radius: 12px; text-decoration: none; }
+a.gm-conv:hover { background: rgb(254 249 253 / .7); }
+.gm-conv[aria-current="true"] { background: var(--neige); box-shadow: inset 3px 0 0 var(--amarante); }
+.gm-conv-corps { display: grid; gap: 1px; min-width: 0; }
+.gm-conv-ligne { display: flex; justify-content: space-between; gap: 8px; }
+.gm-conv-ligne strong { font-weight: 500; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-nonlu .gm-conv-ligne strong { font-weight: 700; }
+.gm-conv-ligne time { font-size: 12px; color: var(--t2); flex: none; }
+.gm-conv-ent { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--t2); }
+.gm-conv-ent .sceau { width: 13px; height: 13px; }
+.gm-extrait { font-size: 14px; color: var(--t2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-nonlu .gm-extrait { color: var(--nuit); font-weight: 500; }
+.gm-pastille { align-self: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--amarante); color: var(--neige); font-size: 12px; line-height: 22px; text-align: center; }
+.gm-demande { background: var(--neige); border: 1px dashed var(--filet-fort); }
+.gm-demande-actions { display: flex; gap: 8px; margin-top: 8px; }
+.gm-vide { font-size: 14px; }
+.gm-note { font-size: 12px; color: var(--t2); padding: 12px 0 16px; border-top: 1px solid var(--filet); margin-top: auto; }
+
+.gm-carre { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 13px; font-weight: 700; flex: none; }
+.gm-carre-amarante { background: var(--amarante); }
+.gm-carre-glace { background: var(--glace); color: var(--nuit); }
+.gm-conv .avatar { width: 44px; height: 44px; }
+
+/* ---------- Volet conversation ---------- */
+.gm-conv-vue { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.gm-conv-tete { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--filet); }
+.gm-conv-qui { min-width: 0; }
+.gm-conv-qui h2 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+.gm-meta { font-weight: 400; color: var(--t2); }
+.gm-fiche-btn { margin-left: auto; }
+.gm-retour { display: none; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--nuit); cursor: pointer; }
+.gm-retour:hover { background: var(--glace-voile); }
+.gm-contexte { display: flex; align-items: center; gap: 10px; margin: 12px 24px 0; padding: 10px 14px; border-radius: var(--r-controle); background: var(--glace-voile); font-size: 14px; text-decoration: none; }
+.gm-contexte svg { color: var(--bleu); flex: none; }
+.gm-contexte span { flex: 1; min-width: 0; }
+.gm-contexte:hover { background: var(--glace); }
+
+.gm-fil { flex: 1; overflow-y: auto; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+.gm-jour { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; font-size: 12px; color: var(--t2); }
+.gm-jour::before, .gm-jour::after { content: ""; flex: 1; height: 1px; background: var(--filet); }
+.gm-bulle { max-width: min(520px, 80%); display: grid; gap: 6px; padding: 12px 16px; border-radius: 16px; font-size: 15px; line-height: 1.5; }
+.gm-eux { align-self: flex-start; background: var(--glace-voile); border-bottom-left-radius: 4px; }
+.gm-moi { align-self: flex-end; background: var(--nuit); color: var(--c1); border-bottom-right-radius: 4px; }
+.gm-heure { font-size: 11px; color: var(--t2); justify-self: end; }
+.gm-moi .gm-heure { color: var(--c3); }
+.gm-piece { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--neige); border: 1px solid var(--filet); text-decoration: none; }
+.gm-piece svg { color: var(--bleu); flex: none; }
+.gm-piece > span { display: grid; font-size: 14px; line-height: 1.3; }
+.gm-piece .mono { font-size: 12px; color: var(--t2); }
+.gm-nouvelle { animation: monte .25s var(--courbe) both; }
+
+.gm-repondre { display: flex; align-items: flex-end; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--filet); background: var(--neige); }
+.gm-repondre .saisie { min-height: 44px; height: 44px; resize: none; }
+.gm-joindre { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--filet-fort); border-radius: var(--r-controle); background: transparent; color: var(--nuit); cursor: pointer; }
+.gm-joindre:hover { border-color: var(--nuit); }
+.gm-repondre .btn { flex: none; }
+
+/* ---------- Volet carte ---------- */
+.gm-carte { border-left: 1px solid var(--filet); padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+.gm-carte-haut { display: grid; justify-items: start; gap: 6px; padding: 20px; margin: -20px -20px 0; background: var(--nuit); color: var(--c1); }
+.gm-logo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--amarante); color: var(--neige); font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+.gm-carte-nom { font-family: var(--titre); font-size: 24px; line-height: 1.15; }
+.gm-carte-haut .mono { font-size: 12px; }
+.gm-infos { display: grid; gap: 10px; }
+.gm-infos div { display: grid; gap: 0; }
+.gm-infos dt { font-size: 12px; color: var(--t2); }
+.gm-infos dd { font-size: 14px; font-weight: 500; }
+.gm-carte-actions { display: grid; gap: 8px; }
+.gm-carte-bas { display: grid; gap: 4px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--filet); }
+.gm-lien-discret { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; font-size: 14px; color: var(--amarante); text-decoration: none; cursor: pointer; }
+.gm-lien-discret:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .gm-cadre { grid-template-columns: 320px minmax(0, 1fr); }
+  .gm-carte { display: none; }
+}
+@media (max-width: 720px) {
+  .gm-page { padding: 0; }
+  .gm-cadre { grid-template-columns: minmax(0, 1fr); height: calc(100vh - 68px - 72px); height: calc(100dvh - 68px - 72px); min-height: 480px; border: 0; border-radius: 0; box-shadow: none; }
+  .gm-page + .pied { margin-top: 0; }
+  .gm-liste { border-right: 0; padding-top: 16px; }
+  .gm-liste > * { margin-inline: 16px; }
+  .gm-convs { margin-inline: 0; }
+  .gm-conv-vue { display: none; }
+  .gm-voir .gm-liste { display: none; }
+  .gm-voir .gm-conv-vue { display: flex; }
+  .gm-retour { display: grid; }
+  .gm-conv-tete { padding: 10px 12px; gap: 8px; }
+  .gm-conv-tete .gm-carre { width: 36px; height: 36px; }
+  .gm-contexte { margin: 10px 12px 0; }
+  .gm-fil { padding: 12px; }
+  .gm-bulle { max-width: 88%; }
+  .gm-repondre { padding: 10px 12px; gap: 8px; }
+  .gm-repondre .btn span { display: none; }
+  .gm-repondre .btn { padding-inline: 14px; }
+}

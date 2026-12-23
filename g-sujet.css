@@ -1,0 +1,120 @@
+/* Sujet du forum (E10) · gabarit : colonne de lecture centrée · préfixe gs- */
+
+.gs-page { padding-top: 40px; }
+.gs-colonne { width: min(760px, 100% - 64px); margin-inline: auto; display: grid; gap: 28px; }
+.gs-gris { font-size: 13px; font-weight: 400; color: var(--t2); }
+
+.gs-ariane ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--t2); }
+.gs-ariane li + li::before { content: "/"; margin-right: 8px; color: var(--t3); }
+.gs-ariane a { color: var(--nuit); }
+
+.gs-tete { display: grid; gap: 14px; text-align: center; justify-items: center; padding-bottom: 8px; }
+.gs-etats { display: flex; gap: 16px; align-items: center; font-size: 14px; font-weight: 600; }
+.gs-salle { color: var(--amarante); }
+.gs-resolu { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 6px; border-radius: 8px; background: var(--glace-voile); }
+.gs-h1 { font-size: clamp(34px, 4.4vw, 54px); }
+.gs-meta-ligne { color: var(--t2); }
+
+/* Partager */
+.gs-partage { position: sticky; top: 80px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border-radius: var(--r-carte); background: var(--nuit); color: var(--c1); box-shadow: var(--ombre); }
+.gs-partage-titre { display: inline-flex; align-items: center; gap: 8px; padding: 0 8px; font-size: 14px; font-weight: 600; }
+.gs-partage-titre svg { width: 18px; height: 18px; color: var(--glace); }
+.gs-partage-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--filet-clair); background: none; color: var(--c1); font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.gs-partage-btn:hover { border-color: var(--glace); }
+.gs-suivre { margin-left: auto; background: var(--glace); color: var(--nuit); border-color: var(--glace); }
+.gs-suivre:hover { background: var(--neige); }
+
+/* Messages */
+.gs-post { display: grid; gap: 14px; }
+.gs-question { padding-bottom: 28px; border-bottom: 2px solid var(--nuit); }
+.gs-auteur { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.gs-auteur time { font-size: 12px; color: var(--t2); align-self: start; padding-top: 4px; }
+.gs-nom { font-weight: 600; line-height: 1.3; }
+.gs-nom span { font-weight: 400; font-size: 14px; color: var(--t2); }
+.gs-auteur .verifiee { flex-wrap: wrap; }
+.gs-carre { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: var(--nuit); color: var(--neige); font-size: 13px; font-weight: 700; }
+.gs-carre-amarante { background: var(--amarante); }
+.gs-carre-glace { background: var(--glace); color: var(--nuit); }
+
+.gs-preuves { margin-left: 56px; font-size: 14px; }
+.gs-preuves summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; color: var(--nuit); text-decoration: underline; text-decoration-color: var(--bleu); text-decoration-thickness: 2px; text-underline-offset: 4px; list-style: none; }
+.gs-preuves summary::-webkit-details-marker { display: none; }
+.gs-preuves summary::after { content: "+"; font-family: var(--mono); }
+.gs-preuves[open] summary::after { content: "−"; }
+.gs-preuves ul { display: grid; gap: 6px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--glace-voile); }
+.gs-preuves li { display: flex; gap: 8px; align-items: flex-start; }
+.gs-preuves li svg { width: 16px; height: 16px; color: var(--bleu); flex: none; margin-top: 3px; }
+.gs-preuves .fictif { margin-top: 6px; }
+
+.gs-texte { display: grid; gap: 12px; font-size: 18px; line-height: 1.7; }
+.gs-texte ul, .gs-texte ol { display: grid; gap: 6px; padding-left: 22px; }
+.gs-texte ul { list-style: disc; }
+.gs-texte ol { list-style: decimal; }
+.gs-texte li::marker { color: var(--amarante); }
+
+.gs-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gs-action { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--filet); font-size: 14px; font-weight: 500; text-decoration: none; }
+.gs-action:hover { border-color: var(--nuit); }
+.gs-action svg { width: 15px; height: 15px; }
+.gs-signaler { border-color: transparent; color: var(--t2); margin-left: auto; }
+
+/* Meilleure réponse */
+.gs-meilleure { display: grid; gap: 16px; padding: 28px; border-radius: var(--r-panneau); background: var(--glace-voile); border: 2px solid var(--bleu); }
+.gs-meilleure-titre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--titre); font-size: 24px; line-height: 1.2; }
+.gs-meilleure-titre .sceau { width: 22px; height: 22px; }
+.gs-meilleure-titre span { font-family: var(--interface); font-size: 13px; color: var(--t2); }
+.gs-meilleure .gs-preuves ul { background: var(--neige); }
+
+/* Fil */
+.gs-fil { display: grid; gap: 0; }
+.gs-fil-tete { display: flex; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--filet-fort); }
+.gs-fil-tete h2 { font-size: 20px; font-weight: 600; }
+.gs-fil > .gs-post { padding: 24px 0; border-bottom: 1px solid var(--filet); }
+.gs-expert { position: relative; padding-left: 20px !important; border-left: 3px solid var(--amarante); }
+.gs-expert-tag { font-size: 13px; font-weight: 600; color: var(--amarante); }
+.gs-retire { padding: 16px 0; border-bottom: 1px solid var(--filet); font-size: 14px; font-style: italic; color: var(--t2); }
+.gs-plus { justify-self: center; margin-top: 24px; }
+.gs-plus:disabled { opacity: .6; cursor: default; }
+
+/* Pour aller plus loin */
+.gs-loin { display: grid; gap: 16px; padding-top: 24px; border-top: 2px solid var(--nuit); }
+.gs-loin-titre { font-size: 13px; font-weight: 600; color: var(--amarante); }
+.gs-fiche { display: grid; gap: 6px; padding: 24px; border-radius: var(--r-carte); background: var(--nuit); color: var(--c1); text-decoration: none; }
+.gs-fiche .gs-gris { color: var(--c3); }
+.gs-fiche strong { font-size: 30px; color: var(--neige); }
+.gs-fiche:hover { background: var(--amarante); }
+.gs-autres li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--filet); }
+.gs-autres a { font-weight: 500; }
+.gs-autres .mono { color: var(--t2); flex: none; }
+.gs-loin > .lien { justify-self: start; }
+
+/* Réponse collante */
+.gs-repondre { position: sticky; bottom: 0; z-index: 30; margin-top: 40px; padding: 12px 0 16px; background: rgb(254 249 253 / .94); border-top: 1px solid var(--filet-fort); }
+.gs-repondre-cadre { width: min(760px, 100% - 64px); margin-inline: auto; display: grid; gap: 12px; }
+.gs-repondre-ligne { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.gs-repondre-info { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.gs-repondre-info .sceau { width: 20px; height: 20px; }
+.gs-zone { display: grid; gap: 10px; }
+.gs-zone[hidden] { display: none; }
+.gs-zone-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.gs-page + .pied { margin-top: 0; }
+
+.gs-toast { position: fixed; z-index: 70; left: 50%; bottom: 96px; translate: -50% 0; padding: 12px 20px; border-radius: var(--r-controle); background: var(--nuit); color: var(--neige); font-size: 15px; box-shadow: var(--ombre); animation: monte .25s var(--courbe) both; }
+.gs-toast[hidden] { display: none; }
+
+@media (max-width: 720px) {
+  .gs-page { padding-top: 24px; }
+  .gs-colonne, .gs-repondre-cadre { width: min(760px, 100% - 32px); }
+  .gs-tete { text-align: left; justify-items: start; }
+  .gs-partage { top: 76px; }
+  .gs-partage-titre { display: none; }
+  .gs-suivre { margin-left: 0; }
+  .gs-auteur { grid-template-columns: auto minmax(0, 1fr); }
+  .gs-auteur time { grid-column: 2; padding-top: 0; }
+  .gs-preuves { margin-left: 0; }
+  .gs-texte { font-size: 17px; }
+  .gs-meilleure { padding: 18px; margin-inline: -8px; }
+  .gs-meilleure-titre { font-size: 21px; }
+  .gs-repondre-ligne { flex-direction: column; align-items: stretch; gap: 8px; }
+  .gs-fiche strong { font-size: 24px; }
+}

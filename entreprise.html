@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Morel SARL · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-entreprise.css?v=7">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="ge-page">
+  <div class="ge-banniere">
+    <img src="images/etabli.webp" alt="" width="1600" height="900">
+    <nav class="conteneur ge-ariane" aria-label="Fil d'Ariane"><a href="annuaire.html">Annuaire</a><span aria-hidden="true">/</span><a href="annuaire.html">Menuiserie · Rhône</a><span aria-hidden="true">/</span><span aria-current="page">Atelier Morel SARL</span></nav>
+  </div>
+
+  <div class="conteneur ge-identite entree">
+    <span class="ge-logo" aria-hidden="true">AM</span>
+    <div class="ge-identite-texte">
+      <h1 class="titre ge-nom">Atelier Morel SARL
+        <span class="ge-sceau"><button type="button" class="ge-sceau-btn" aria-describedby="ge-infobulle"><svg class="sceau"><use href="#i-sceau"/></svg><span class="sr">Entreprise vérifiée</span></button><span class="ge-infobulle" role="tooltip" id="ge-infobulle">Entreprise vérifiée : existence et mandat contrôlés le 12/11/2026.</span></span>
+      </h1>
+      <p class="ge-meta">Menuiserie et agencement <span aria-hidden="true">·</span> <span class="ge-lieu"><svg><use href="#i-lieu"/></svg>Lyon 7e</span> <span aria-hidden="true">·</span> <span class="mono">SIREN 123 456 789</span> <span aria-hidden="true">·</span> SARL, créée en 2009</p>
+      <p class="ge-signes"><span class="puce">Répond en 48 h</span><span class="puce">2 appels d'offres ouverts</span><span class="puce">Rhône, Loire, Isère, Ain</span><span class="fictif">Entreprise fictive</span></p>
+    </div>
+  </div>
+
+  <div class="conteneur ge-grille">
+    <div class="ge-principal">
+      <div class="ge-onglets" role="tablist" aria-label="Rubriques de la fiche">
+        <button role="tab" id="o-apropos" aria-controls="p-apropos" aria-selected="true">À propos</button>
+        <button role="tab" id="o-services" aria-controls="p-services" aria-selected="false" tabindex="-1">Services et offres</button>
+        <button role="tab" id="o-ao" aria-controls="p-ao" aria-selected="false" tabindex="-1">Appels d'offres <span class="ge-compte mono">2</span></button>
+        <button role="tab" id="o-pub" aria-controls="p-pub" aria-selected="false" tabindex="-1">Publications</button>
+        <button role="tab" id="o-equipe" aria-controls="p-equipe" aria-selected="false" tabindex="-1">Équipe <span class="ge-compte mono">3</span></button>
+      </div>
+
+      <section class="ge-panneau" role="tabpanel" id="p-apropos" aria-labelledby="o-apropos" tabindex="0">
+        <div class="ge-texte">
+          <p class="ge-accroche">Nous dessinons et fabriquons l'agencement de bureaux, de boutiques et de logements, dans notre atelier de Gerland depuis 2009.</p>
+          <p>L'équipe compte quatorze personnes : trois au bureau d'études, neuf à l'atelier, deux poseurs. Nous travaillons surtout le chêne et le contreplaqué de bouleau, avec des panneaux certifiés PEFC.</p>
+          <p>Chaque projet commence par un relevé sur place et un plan coté. Le devis détaille la fourniture, la fabrication et la pose, avec un calendrier par étape. La garantie décennale couvre la pose.</p>
+        </div>
+        <dl class="ge-chiffres">
+          <div><dt>Création</dt><dd class="mono">2009</dd></div>
+          <div><dt>Salariés</dt><dd class="mono">14</dd></div>
+          <div><dt>Délai de réponse médian</dt><dd class="mono">48 h</dd></div>
+          <div><dt>Devis envoyés en 2026</dt><dd class="mono">63</dd></div>
+        </dl>
+        <section class="ge-registre" aria-labelledby="ge-registre-titre">
+          <h2 id="ge-registre-titre"><svg class="sceau"><use href="#i-sceau"/></svg>Identité vérifiée</h2>
+          <dl>
+            <div><dt>Dénomination</dt><dd>Atelier Morel</dd></div>
+            <div><dt>Forme juridique</dt><dd>SARL</dd></div>
+            <div><dt>SIREN</dt><dd class="mono">123 456 789</dd></div>
+            <div><dt>Création</dt><dd class="mono">14/03/2009</dd></div>
+            <div><dt>Effectif</dt><dd>10 à 19 salariés</dd></div>
+            <div><dt>Activité</dt><dd>Travaux de menuiserie bois <span class="mono">43.32A</span></dd></div>
+            <div><dt>Siège</dt><dd>27 rue de Gerland, 69007 Lyon</dd></div>
+          </dl>
+          <p class="fictif">Source : registre public des entreprises (API Recherche d'entreprises), mis à jour le 20/12/2026. Données fictives.</p>
+        </section>
+      </section>
+
+      <section class="ge-panneau" role="tabpanel" id="p-services" aria-labelledby="o-services" tabindex="0" hidden>
+        <ol class="ge-services">
+          <li><span class="mono">01</span><div><h3>Agencement de bureaux</h3><p>Cloisons, rangements, banques d'accueil et postes de travail, du relevé à la pose.</p></div><p class="ge-delai mono">2 à 6 sem.</p></li>
+          <li><span class="mono">02</span><div><h3>Aménagement de boutiques</h3><p>Mobilier de présentation, comptoirs et réserves, posés hors des heures d'ouverture.</p></div><p class="ge-delai mono">3 à 8 sem.</p></li>
+          <li><span class="mono">03</span><div><h3>Menuiserie intérieure sur mesure</h3><p>Bibliothèques, dressings, escaliers droits et habillages muraux.</p></div><p class="ge-delai mono">sur devis</p></li>
+          <li><span class="mono">04</span><div><h3>Sous-traitance d'atelier</h3><p>Usinage à commande numérique pour d'autres menuisiers, à partir de vos fichiers, jusqu'à 3,10 m.</p></div><p class="ge-delai mono">sur devis</p></li>
+        </ol>
+        <article class="ge-offre">
+          <p class="surtitre">Offre publiée par l'entreprise</p>
+          <h3>Relevé et plan coté offerts pour tout agencement de plus de 100 m²</h3>
+          <p>Valable pour les demandes de devis reçues jusqu'au <span class="mono">31/01/2027</span>, dans le Rhône et la Loire.</p>
+          <a class="btn btn-action btn-petit" href="devis.html">Demander un devis</a>
+        </article>
+      </section>
+
+      <section class="ge-panneau" role="tabpanel" id="p-ao" aria-labelledby="o-ao" tabindex="0" hidden>
+        <p class="muet">Marchés publiés par Atelier Morel SARL et ouverts aux réponses. Le détail est réservé aux membres connectés.</p>
+        <ul class="ge-ao">
+          <li><a href="appel-d-offres.html"><span class="ge-ao-j mono">J-9</span><span><strong>Fourniture de panneaux de chêne massif, 40 m³</strong><span class="muet">Achat · Auvergne-Rhône-Alpes · 4 réponses · environ 38 000 € HT</span></span><svg><use href="#i-fleche"/></svg></a></li>
+          <li><a href="appel-d-offres.html"><span class="ge-ao-j mono">J-21</span><span><strong>Pose de cloisons vitrées, chantier de Lyon 3e</strong><span class="muet">Sous-traitance · Rhône · 2 réponses · environ 12 500 € HT</span></span><svg><use href="#i-fleche"/></svg></a></li>
+        </ul>
+        <a class="lien" href="appels-d-offres.html">Voir tous les appels d'offres</a>
+      </section>
+
+      <section class="ge-panneau" role="tabpanel" id="p-pub" aria-labelledby="o-pub" tabindex="0" hidden>
+        <ul class="ge-pubs">
+          <li><time class="mono" datetime="2026-12-15">15/12/2026</time><p>Nous recrutons un poseur confirmé</p></li>
+          <li><time class="mono" datetime="2026-11-28">28/11/2026</time><p>Nouvelle machine à commande numérique à l'atelier</p></li>
+          <li><time class="mono" datetime="2026-10-04">04/10/2026</time><p>Chantier livré : 180 m² de bureaux à Lyon 3e</p></li>
+        </ul>
+        <div class="ge-verrou" data-visiteur-seul>
+          <svg><use href="#i-cadenas"/></svg>
+          <div><h3>Les publications sont réservées aux membres connectés</h3><p>Connectez-vous pour lire les publications de l'entreprise, réagir et les commenter.</p></div>
+          <a class="btn btn-contour btn-petit" href="connexion.html">Connexion</a>
+        </div>
+      </section>
+
+      <section class="ge-panneau" role="tabpanel" id="p-equipe" aria-labelledby="o-equipe" tabindex="0" hidden>
+        <p class="muet">Membres vérifiés rattachés à l'entreprise. Les noms sont abrégés pour les visiteurs, selon le réglage de chacun.</p>
+        <ul class="ge-equipe">
+          <li><span class="avatar">CM</span><div><p class="ge-membre">Claire M. <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></p><p class="muet">Gérante · administratrice de la fiche</p></div><a class="btn btn-contour btn-petit" href="connexion.html">Se connecter</a></li>
+          <li><span class="avatar">JR</span><div><p class="ge-membre">Julien R. <svg class="sceau" aria-label="vérifié"><use href="#i-sceau"/></svg></p><p class="muet">Bureau d'études</p></div><a class="btn btn-contour btn-petit" href="connexion.html">Se connecter</a></li>
+          <li><span class="avatar">SB</span><div><p class="ge-membre">Sofia B. <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></p><p class="muet">Chargée d'affaires</p></div><a class="btn btn-contour btn-petit" href="connexion.html">Se connecter</a></li>
+        </ul>
+        <p class="fictif">Personnes fictives</p>
+      </section>
+    </div>
+
+    <aside class="ge-rail" aria-label="Contacter l'entreprise">
+      <div class="ge-rail-bloc ge-actions">
+        <a class="btn btn-action" href="devis.html">Demander un devis</a>
+        <a class="btn btn-contour" href="messages.html"><svg><use href="#i-bulle"/></svg>Message privé</a>
+        <div class="ge-actions-duo">
+          <button class="btn btn-glace btn-petit ge-suivre" type="button" aria-pressed="false"><svg><use href="#i-plus"/></svg><span>Suivre</span></button>
+          <button class="btn btn-glace btn-petit ge-partager" type="button"><svg><use href="#i-partage"/></svg><span>Partager</span></button>
+        </div>
+        <p class="ge-note">Un compte est demandé pour écrire ou demander un devis.</p>
+      </div>
+
+      <div class="ge-rail-bloc">
+        <h2>Sur le web</h2>
+        <ul class="ge-liens">
+          <li><span class="ge-lien-ico" aria-hidden="true">www</span><span><span class="ge-lien-val">atelier-morel.fr</span><span class="ge-lien-type">Site web</span></span></li>
+          <li><span class="ge-lien-ico" aria-hidden="true">in</span><span><span class="ge-lien-val">Atelier Morel</span><span class="ge-lien-type">LinkedIn</span></span></li>
+          <li><span class="ge-lien-ico" aria-hidden="true">ig</span><span><span class="ge-lien-val">@ateliermorel</span><span class="ge-lien-type">Instagram</span></span></li>
+        </ul>
+        <p class="ge-note">Liens déclarés par l'entreprise (hypothèse V1). Un avertissement s'affiche avant de quitter PME-Online. Adresses fictives.</p>
+      </div>
+
+      <div class="ge-rail-bloc ge-garantie">
+        <h2><svg class="sceau"><use href="#i-sceau"/></svg>Ce que le badge garantit</h2>
+        <ul>
+          <li>L'entreprise existe : SIREN contrôlé au registre public.</li>
+          <li>Ses représentants ici ont le droit d'agir pour elle : mandat vérifié le <span class="mono">12/11/2026</span>.</li>
+        </ul>
+        <p>Il ne juge pas la qualité des travaux et ne s'achète pas. Prochain contrôle en novembre 2027.</p>
+      </div>
+
+      <a class="ge-signaler" href="signaler.html"><svg><use href="#i-drapeau"/></svg>Signaler cette fiche</a>
+    </aside>
+  </div>
+  <p class="ge-message" role="status" aria-live="polite"></p>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+<script>
+// Fiche entreprise : onglets, suivre, partager (copie du lien).
+const onglets = [...document.querySelectorAll('[role=tab]')];
+const choisir = o => onglets.forEach(t => {
+  const oui = t === o;
+  t.setAttribute('aria-selected', String(oui));
+  t.tabIndex = oui ? 0 : -1;
+  document.getElementById(t.getAttribute('aria-controls')).hidden = !oui;
+});
+onglets.forEach((o, i) => {
+  o.addEventListener('click', () => choisir(o));
+  o.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { const n = onglets[(i + d + onglets.length) % onglets.length]; choisir(n); n.focus(); }
+  });
+});
+const message = document.querySelector('.ge-message');
+const annoncer = t => { message.textContent = t; message.classList.add('ge-message-vu'); clearTimeout(annoncer.m); annoncer.m = setTimeout(() => message.classList.remove('ge-message-vu'), 3500); };
+const suivre = document.querySelector('.ge-suivre');
+suivre.addEventListener('click', () => {
+  const oui = suivre.getAttribute('aria-pressed') !== 'true';
+  suivre.setAttribute('aria-pressed', String(oui));
+  suivre.querySelector('span').textContent = oui ? 'Suivie' : 'Suivre';
+  annoncer(oui ? 'Vous suivez Atelier Morel SARL.' : 'Vous ne suivez plus Atelier Morel SARL.');
+});
+document.querySelector('.ge-partager').addEventListener('click', () => {
+  navigator.clipboard?.writeText(location.href).catch(() => {});
+  annoncer('Lien de la fiche copié.');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Récupération (E04, E04a) · gabarit : colonne étroite en frise. Préfixe gre- */
+[hidden] { display: none !important; }
+.gre-colonne { width: min(600px, 100% - 32px); margin: 56px auto 0; display: grid; gap: 40px; }
+.gre-retour { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--t2); }
+.gre-retour svg { width: 16px; height: 16px; rotate: 180deg; }
+.gre-retour:hover { color: var(--nuit); }
+.gre-tete h1 { font-size: 44px; margin: 16px 0 12px; }
+
+/* Frise verticale */
+.gre-frise { position: relative; display: grid; gap: 0; }
+.gre-pas { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 20px; padding-bottom: 36px; }
+.gre-pas:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 48px; bottom: 6px; width: 2px; background: var(--filet-fort); border-radius: 2px; }
+.gre-pas[data-etat="fait"]::before { background: var(--bleu); }
+.gre-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--filet-fort); background: var(--neige); font-size: 15px; color: var(--t2); transition: background-color .3s var(--courbe), border-color .3s var(--courbe); }
+.gre-pas[data-etat="actif"] .gre-num { background: var(--nuit); border-color: var(--nuit); color: var(--neige); }
+.gre-pas[data-etat="fait"] .gre-num { background: var(--glace); border-color: var(--bleu); color: var(--nuit); }
+.gre-corps { display: grid; gap: 14px; padding-top: 8px; }
+.gre-corps h2 { font-size: 20px; font-weight: 600; }
+.gre-pas[data-etat="attente"] .gre-corps { opacity: .55; }
+.gre-pas[data-etat="attente"] .gre-corps > :not(h2) { display: none; }
+.gre-pas[data-etat="fait"] .gre-form { display: none; }
+.gre-form { display: grid; gap: 14px; justify-items: start; }
+.gre-form .champ { width: 100%; }
+.gre-message { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 14px 16px; border-radius: var(--r-controle); background: var(--glace-voile); }
+.gre-message svg { width: 20px; height: 20px; margin-top: 2px; }
+.gre-petit { font-size: 14px; }
+
+/* Encart récupération assistée */
+.gre-assistee { background: var(--nuit); color: var(--c1); border-radius: var(--r-panneau); padding: 32px; display: grid; gap: 14px; }
+.gre-assistee .surtitre { color: var(--glace); }
+.gre-assistee h2 { font-size: 24px; font-weight: 600; line-height: 1.25; }
+.gre-assistee .muet, .gre-assistee .aide { color: var(--c2); }
+.gre-assistee .fictif { color: var(--c3); }
+.gre-option { background: rgb(254 249 253 / .06); border: 1px solid var(--filet-clair); border-radius: var(--r-carte); }
+.gre-option summary { display: flex; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; font-weight: 600; list-style: none; }
+.gre-option summary::-webkit-details-marker { display: none; }
+.gre-option summary .mono { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--glace); color: var(--nuit); }
+.gre-option[open] summary { border-bottom: 1px solid var(--filet-clair); }
+.gre-option .gre-form { padding: 18px; }
+.gre-assistee .saisie { background: var(--neige); color: var(--nuit); border-color: transparent; }
+.gre-assistee .btn-contour { color: var(--c1); border-color: var(--filet-clair); }
+.gre-assistee .btn-contour:hover { border-color: var(--glace); background: transparent; }
+.gre-fichier { cursor: pointer; }
+.gre-delai { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 14px; color: var(--c2); }
+.gre-delai svg { width: 18px; height: 18px; color: var(--glace); margin-top: 2px; }
+.gre-recu { padding: 12px 14px; border-radius: var(--r-controle); background: var(--glace); color: var(--nuit); font-weight: 600; }
+
+@media (max-width: 720px) {
+  .gre-colonne { margin-top: 32px; gap: 32px; }
+  .gre-tete h1 { font-size: 34px; }
+  .gre-pas { grid-template-columns: 36px 1fr; gap: 14px; }
+  .gre-num { width: 36px; height: 36px; }
+  .gre-pas:not(:last-child)::before { left: 17px; top: 40px; }
+  .gre-assistee { padding: 24px 16px; }
+}

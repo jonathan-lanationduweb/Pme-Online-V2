@@ -1,0 +1,181 @@
+/* Fil d'activité (E07) · gabarit : application à 3 colonnes · préfixe gfi- */
+
+.gfi-app { padding-top: 32px; }
+.gfi-grille { display: grid; grid-template-columns: 248px minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+
+/* ---------- Colonne gauche fixe ---------- */
+.gfi-gauche { position: sticky; top: 92px; display: grid; gap: 24px; }
+.gfi-moi { background: var(--nuit); color: var(--c1); border-radius: var(--r-panneau); padding: 20px; display: grid; gap: 14px; }
+.gfi-moi-tete { display: flex; gap: 12px; align-items: center; }
+.gfi-logo { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--amarante); color: var(--neige); font-weight: 700; flex: none; }
+.gfi-moi-nom { font-weight: 600; line-height: 1.3; }
+.gfi-moi-qui { font-size: 13px; color: var(--c2); }
+.gfi-moi-chiffres { display: grid; gap: 6px; padding-block: 12px; border-block: 1px solid var(--filet-clair); }
+.gfi-moi-chiffres div { display: flex; justify-content: space-between; font-size: 14px; color: var(--c2); }
+.gfi-moi-chiffres dd { color: var(--glace); font-size: 14px; }
+.gfi-moi .btn { justify-self: start; }
+
+.gfi-petit-titre { font-size: 13px; font-weight: 600; color: var(--amarante); margin-bottom: 8px; }
+.gfi-raccourcis { display: grid; }
+.gfi-raccourcis a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-inline: -10px; border-radius: var(--r-controle); text-decoration: none; font-size: 15px; }
+.gfi-raccourcis a:hover { background: var(--glace-voile); }
+.gfi-raccourcis svg { width: 18px; height: 18px; color: var(--bleu); flex: none; }
+.gfi-raccourcis .mono { margin-left: auto; font-size: 12px; }
+
+.gfi-cercles ul { display: grid; gap: 4px; margin-bottom: 10px; }
+.gfi-cercles a:not(.lien) { display: flex; align-items: center; gap: 10px; padding: 6px 10px; margin-inline: -10px; border-radius: var(--r-controle); text-decoration: none; font-size: 14px; line-height: 1.3; }
+.gfi-cercles a:not(.lien):hover { background: var(--glace-voile); }
+.gfi-nouveau { margin-left: auto; min-width: 22px; padding: 1px 6px; border-radius: 6px; background: var(--amarante); color: var(--neige); font-size: 12px; text-align: center; }
+.gfi-cercles .lien { font-size: 14px; }
+
+/* Logos carrés */
+.gfi-carre { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 13px; font-weight: 700; flex: none; }
+.gfi-carre-amarante { background: var(--amarante); }
+.gfi-carre-glace { background: var(--glace); color: var(--nuit); }
+.gfi-cercles .gfi-carre { width: 32px; height: 32px; border-radius: 8px; font-size: 11px; }
+
+/* ---------- Centre ---------- */
+.gfi-centre { display: grid; gap: 20px; min-width: 0; }
+.gfi-accueil { display: flex; gap: 16px; align-items: flex-start; padding: 16px 20px; border-radius: var(--r-carte); background: var(--glace-voile); font-size: 15px; }
+.gfi-accueil[hidden] { display: none; }
+.gfi-fermer { margin-left: auto; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--nuit); cursor: pointer; }
+.gfi-fermer:hover { background: var(--glace); }
+
+.gfi-publier { background: var(--neige); border: 1px solid var(--filet-fort); border-radius: var(--r-panneau); padding: 20px; display: grid; gap: 14px; box-shadow: var(--ombre); }
+.gfi-publier-tete { display: flex; gap: 12px; align-items: center; }
+.gfi-publier-titre { font-family: var(--titre); font-size: 22px; line-height: 1.2; }
+.gfi-intentions { border: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.gfi-intentions label { position: relative; display: grid; justify-items: start; gap: 6px; padding: 10px 12px; border: 1px solid var(--filet); border-radius: var(--r-controle); font-size: 14px; font-weight: 500; line-height: 1.25; cursor: pointer; }
+.gfi-intentions input { position: absolute; opacity: 0; }
+.gfi-intentions svg { color: var(--bleu); }
+.gfi-intentions label:has(input:checked) { background: var(--nuit); color: var(--neige); border-color: var(--nuit); }
+.gfi-intentions label:has(input:checked) svg { color: var(--glace); }
+.gfi-intentions label:has(input:focus-visible) { outline: 2px solid var(--bleu); outline-offset: 2px; }
+.gfi-vers-forum { font-size: 14px; padding: 10px 14px; border-left: 3px solid var(--amarante); background: var(--surface); border-radius: 0 8px 8px 0; }
+.gfi-publier-bas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.gfi-portee { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--t2); }
+.gfi-portee .saisie { width: auto; min-height: 40px; padding: 6px 10px; }
+
+.gfi-tri { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.gfi-flux { display: grid; gap: 16px; }
+.gfi-pub { background: var(--neige); border: 1px solid var(--filet); border-radius: var(--r-carte); padding: 20px; display: grid; gap: 12px; }
+.gfi-pub[hidden] { display: none; }
+.gfi-pub-tete { display: flex; align-items: flex-start; gap: 12px; }
+.gfi-pub-tete > div { min-width: 0; }
+.gfi-pub-tete .sceau { display: inline-block; vertical-align: -2px; }
+.gfi-auteur { font-weight: 600; text-decoration: none; }
+.gfi-auteur:hover { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 3px; }
+.gfi-meta { display: block; font-size: 13px; color: var(--t2); }
+.gfi-type { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--amarante); }
+.gfi-pub-tete .gfi-type { margin-left: auto; flex: none; }
+.gfi-type svg { color: var(--amarante); }
+.gfi-pub-titre { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.gfi-pub-titre a { text-decoration: none; }
+.gfi-pub-titre a:hover { text-decoration: underline; text-decoration-color: var(--bleu); }
+.gfi-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+
+.gfi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-top: 8px; border-top: 1px solid var(--filet); }
+.gfi-actions .gfi-meta { display: inline; }
+.gfi-action { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; font-weight: 500; color: var(--nuit); text-decoration: none; cursor: pointer; }
+.gfi-action svg { width: 16px; height: 16px; color: var(--bleu); }
+.gfi-action:hover { background: var(--glace-voile); }
+.gfi-action[aria-pressed="true"] { color: var(--amarante); background: var(--glace-voile); }
+.gfi-action[aria-pressed="true"] svg { color: var(--amarante); }
+.gfi-signaler { margin-left: auto; color: var(--t2); }
+.gfi-signaler svg { color: var(--t3); }
+
+/* Besoin : fiche en trois cases */
+.gfi-besoin { border-left: 4px solid var(--amarante); }
+.gfi-fiche { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--filet); border-radius: 12px; overflow: hidden; }
+.gfi-fiche div { background: var(--neige); padding: 10px 12px; }
+.gfi-fiche dt { font-size: 12px; color: var(--t2); }
+.gfi-fiche dd { font-size: 14px; font-weight: 500; }
+.btn[aria-pressed="true"] { background: var(--nuit); color: var(--neige); border-color: var(--nuit); }
+
+/* Appel d'offres publié */
+.gfi-ao-bloc { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 16px; border-radius: 12px; background: var(--glace-voile); border: 1px solid var(--glace); }
+.gfi-ao-bloc .btn { flex: none; }
+
+/* Rendez-vous : bloc date à gauche */
+.gfi-rdv { grid-template-columns: 76px 1fr; gap: 16px; }
+.gfi-date { display: grid; justify-items: center; align-content: center; gap: 2px; padding: 10px 0; border-radius: 12px; background: var(--nuit); color: var(--glace); font-size: 12px; align-self: start; }
+.gfi-date strong { font-family: var(--titre); font-weight: 400; font-size: 32px; line-height: 1; color: var(--neige); }
+.gfi-rdv-texte { display: grid; gap: 8px; min-width: 0; }
+
+/* Question du forum */
+.gfi-extrait { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--bleu); font-family: var(--titre); font-size: 18px; line-height: 1.45; }
+
+/* Jalon du badge */
+.gfi-jalon { grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; background: var(--nuit); color: var(--c1); border-color: var(--nuit); }
+.gfi-jalon-sceau { width: 40px; height: 40px; color: var(--bleu); --coche: var(--neige); }
+.gfi-action-clair { color: var(--c1); }
+.gfi-action-clair svg { color: var(--glace); }
+.gfi-action-clair:hover, .gfi-action-clair[aria-pressed="true"] { background: rgb(254 249 253 / .1); color: var(--glace); }
+.gfi-action-clair[aria-pressed="true"] svg { color: var(--glace); }
+
+/* Travail avec photo de côté */
+.gfi-travail-cote { grid-template-columns: 180px 1fr; gap: 20px; }
+.gfi-travail-cote .gfi-photo { aspect-ratio: 4 / 5; height: 100%; }
+.gfi-travail-cote > div { display: grid; gap: 10px; align-content: start; }
+
+.gfi-fin { text-align: center; font-size: 14px; color: var(--t2); padding: 16px; }
+
+/* ---------- Rail droit ---------- */
+.gfi-droite { display: grid; gap: 20px; position: sticky; top: 92px; }
+.gfi-bloc { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); }
+.gfi-bloc .lien { font-size: 14px; justify-self: start; }
+.gfi-bloc-titre { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+.gfi-bloc-titre .mono { padding: 1px 7px; border-radius: 6px; background: var(--amarante); color: var(--neige); font-size: 12px; }
+.gfi-badge { background: var(--glace-voile); border-color: transparent; gap: 4px; }
+.gfi-personnes { display: grid; gap: 14px; }
+.gfi-personnes li { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; font-size: 14px; line-height: 1.35; }
+.gfi-personnes li > span:nth-child(2) { display: grid; }
+.gfi-personnes li > .btn, .gfi-personnes li > .gfi-duo, .gfi-personnes li > .gfi-meta { grid-column: 2; justify-self: start; }
+.gfi-duo { display: flex; gap: 8px; }
+.gfi-ao-liste ol { display: grid; }
+.gfi-ao-liste li + li { border-top: 1px solid var(--filet); }
+.gfi-ao-liste a { display: grid; padding: 10px 0; text-decoration: none; font-size: 14px; line-height: 1.35; }
+.gfi-ao-liste a:hover strong { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 3px; }
+.gfi-guide { display: grid; gap: 4px; padding: 20px; border-radius: var(--r-carte); background: var(--amarante); color: var(--neige); text-decoration: none; }
+.gfi-guide .gfi-meta { color: var(--c2); }
+.gfi-guide strong { font-family: var(--titre); font-weight: 400; font-size: 22px; line-height: 1.2; }
+.gfi-guide:hover { background: var(--nuit); }
+
+.gfi-centre > .fictif { text-align: center; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .gfi-grille { grid-template-columns: 220px minmax(0, 1fr); }
+  .gfi-droite { grid-column: 2; position: static; grid-template-columns: 1fr 1fr; }
+  .gfi-guide { grid-column: span 2; }
+}
+@media (max-width: 900px) {
+  .gfi-grille { grid-template-columns: minmax(0, 1fr); }
+  .gfi-gauche, .gfi-droite { position: static; grid-column: auto; }
+  .gfi-gauche { grid-template-columns: 1fr 1fr; }
+  .gfi-raccourcis { display: none; }
+  .gfi-droite { order: 3; }
+}
+@media (max-width: 720px) {
+  .gfi-app { padding-top: 16px; }
+  .gfi-gauche, .gfi-droite { grid-template-columns: minmax(0, 1fr); }
+  .gfi-guide { grid-column: auto; }
+  .gfi-cercles { display: none; }
+  .gfi-moi-chiffres { grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .gfi-moi-chiffres div { display: grid; font-size: 12px; }
+  .gfi-intentions { grid-template-columns: 1fr 1fr; }
+  .gfi-publier { padding: 16px; }
+  .gfi-publier-titre { font-size: 19px; }
+  .gfi-pub { padding: 16px; }
+  .gfi-pub-tete { flex-wrap: wrap; }
+  .gfi-pub-tete .gfi-type { margin-left: 0; order: -1; flex-basis: 100%; }
+  .gfi-fiche { grid-template-columns: 1fr; }
+  .gfi-ao-bloc { flex-direction: column; align-items: flex-start; }
+  .gfi-rdv { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
+  .gfi-jalon { grid-template-columns: auto 1fr; }
+  .gfi-jalon .gfi-action { grid-column: 2; justify-self: start; }
+  .gfi-travail-cote { grid-template-columns: minmax(0, 1fr); }
+  .gfi-travail-cote .gfi-photo { aspect-ratio: 16 / 10; height: auto; }
+  .gfi-signaler { margin-left: 0; }
+}

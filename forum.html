@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum des dirigeants · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-forum.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+  <!-- La question d'abord -->
+  <section class="gfo-question">
+    <div class="conteneur gfo-question-grille">
+      <div class="gfo-question-texte entree">
+        <p class="surtitre">Forum des dirigeants</p>
+        <h1 class="titre gfo-h1">Votre question, un autre dirigeant l'a déjà vécue</h1>
+        <form class="gfo-champ" action="nouveau-sujet.html" aria-label="Poser une question">
+          <label class="sr" for="gfo-q">Votre question</label>
+          <div class="gfo-champ-ligne">
+            <svg aria-hidden="true"><use href="#i-bulle"/></svg>
+            <input id="gfo-q" name="titre" type="text" autocomplete="off" placeholder="Ex. : comment relancer un client qui ne paie pas ?">
+            <button class="btn btn-action" type="submit">Poser la question</button>
+          </div>
+          <div class="gfo-deja" id="gfo-deja" hidden>
+            <p class="gfo-deja-titre"><svg class="sceau"><use href="#i-sceau"/></svg>Déjà résolu sur le forum</p>
+            <ul id="gfo-deja-liste"></ul>
+          </div>
+        </form>
+        <p class="gfo-aide">Tapez quelques mots : les discussions déjà résolues s'affichent avant que vous publiiez.</p>
+      </div>
+      <figure class="gfo-semaine entree-2 sur-sombre">
+        <p class="gfo-semaine-tag">Réponse de la semaine</p>
+        <p class="gfo-semaine-q"><a href="sujet.html">Un client ne paie pas depuis 90 jours. Mise en demeure tout de suite ?</a></p>
+        <blockquote>« Avant la mise en demeure, un appel du dirigeant au dirigeant. Dans 7 cas sur 10 chez nous, ça débloque. Sinon, lettre recommandée le lendemain. »</blockquote>
+        <figcaption><span class="avatar">HB</span><span><strong>Hélène B.</strong> · Fermetures Bonnard <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gfo-meta-clair"><span class="mono">48</span> dirigeants l'ont jugée utile</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Règle : seuls les comptes vérifiés publient -->
+  <div class="conteneur">
+    <aside class="gfo-regle entree-3" aria-label="Qui peut publier">
+      <svg class="gfo-regle-sceau" aria-hidden="true"><use href="#i-sceau"/></svg>
+      <div>
+        <p class="gfo-regle-titre">Ici, seuls les comptes vérifiés publient.</p>
+        <p>Pour poser une question ou répondre, l'entreprise doit porter le badge bleu : SIREN contrôlé auprès du registre public et mandat de la personne prouvé. Chaque message est signé d'un nom et d'une entreprise réels.</p>
+      </div>
+      <dl class="gfo-droits">
+        <div><dt>Lire</dt><dd>Tout le monde <span class="gfo-hyp">hypothèse à valider</span></dd></div>
+        <div><dt>Publier, répondre</dt><dd>Entreprises vérifiées</dd></div>
+      </dl>
+      <a class="btn btn-contour btn-petit" href="verification.html">Obtenir le badge</a>
+    </aside>
+  </div>
+
+  <!-- Salles en mosaïque photo -->
+  <section class="conteneur gfo-salles-bloc" aria-labelledby="gfo-t-salles">
+    <div class="gfo-section-tete">
+      <h2 class="gfo-h2" id="gfo-t-salles">Six salles</h2>
+      <p class="gfo-meta"><span class="mono">2 486</span> discussions · <span class="mono">18 930</span> réponses · fictif</p>
+    </div>
+    <div class="gfo-salles">
+      <a class="gfo-salle gfo-salle-grande" href="#gfo-liste" data-salle="Gestion"><img src="images/devis.webp" width="1536" height="864" alt="" loading="lazy"><span class="gfo-salle-texte"><strong>Gestion</strong><span>Trésorerie, factures, relances, expert-comptable</span><span class="mono">684 discussions · +12 aujourd'hui</span></span></a>
+      <a class="gfo-salle" href="#gfo-liste" data-salle="Juridique"><img src="images/juridique.webp" width="1536" height="1024" alt="" loading="lazy"><span class="gfo-salle-texte"><strong>Juridique</strong><span class="mono">298 · +3</span></span></a>
+      <a class="gfo-salle" href="#gfo-liste" data-salle="Ressources humaines"><img src="images/forum.webp" width="1536" height="864" alt="" loading="lazy"><span class="gfo-salle-texte"><strong>Ressources humaines</strong><span class="mono">512 · +7</span></span></a>
+      <a class="gfo-salle" href="#gfo-liste" data-salle="Commercial"><img src="images/petitdej.webp" width="1536" height="1024" alt="" loading="lazy"><span class="gfo-salle-texte"><strong>Commercial</strong><span class="mono">431 · +5</span></span></a>
+      <a class="gfo-salle" href="#gfo-liste" data-salle="Numérique"><img src="images/numerique.webp" width="1536" height="1024" alt="" loading="lazy"><span class="gfo-salle-texte"><strong>Numérique</strong><span class="mono">327 · +9</span></span></a>
+      <a class="gfo-salle" href="#gfo-liste" data-salle="Création"><img src="images/etabli.webp" width="1536" height="1024" alt="" loading="lazy"><span class="gfo-salle-texte"><strong>Création d'entreprise</strong><span class="mono">234 · +2</span></span></a>
+    </div>
+  </section>
+
+  <!-- Liste filtrable + colonne -->
+  <div class="conteneur gfo-grille">
+    <section id="gfo-liste" aria-labelledby="gfo-t-disc">
+      <div class="gfo-section-tete">
+        <h2 class="gfo-h2" id="gfo-t-disc">Les discussions <span class="gfo-salle-active" id="gfo-salle-active" hidden></span></h2>
+        <a class="btn btn-action btn-petit" href="nouveau-sujet.html"><svg><use href="#i-plus"/></svg>Nouveau sujet</a>
+      </div>
+      <div class="gfo-filtres" role="group" aria-label="Filtrer les discussions">
+        <button class="puce" type="button" aria-pressed="true" data-f="tout">Récentes</button>
+        <button class="puce" type="button" aria-pressed="false" data-f="attente">Sans réponse</button>
+        <button class="puce" type="button" aria-pressed="false" data-f="resolu">Résolues</button>
+      </div>
+      <ol class="gfo-disc-liste">
+        <li class="gfo-disc gfo-epingle" data-etat="resolu" data-salle="Gestion">
+          <div class="gfo-disc-tete"><span class="gfo-salle-nom">Gestion</span><span class="gfo-etat gfo-etat-epingle">Épinglé</span><span class="gfo-etat gfo-etat-resolu">Résolu</span></div>
+          <h3><a href="sujet.html">Facturation électronique : quelle plateforme choisir ?</a></h3>
+          <p class="gfo-meilleure"><svg class="sceau"><use href="#i-sceau"/></svg><span><strong>Meilleure réponse, Karim B. :</strong> vérifiez l'agrément, le connecteur avec votre logiciel de devis et le prix au forfait.</span></p>
+          <div class="gfo-disc-bas"><span>Sophie M. · Imprimerie Marcel <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><span class="mono">14 réponses · il y a 2 h</span><button class="gfo-partager" type="button" data-lien="sujet.html"><svg><use href="#i-partage"/></svg>Partager</button></div>
+        </li>
+        <li class="gfo-disc" data-etat="attente" data-salle="Ressources humaines">
+          <div class="gfo-disc-tete"><span class="gfo-salle-nom">Ressources humaines</span><span class="gfo-etat gfo-etat-attente">Sans réponse depuis 2 jours</span></div>
+          <h3><a href="sujet.html">Un apprenti peut-il conduire le camion de l'entreprise ?</a></h3>
+          <p class="gfo-extrait">Il a 18 ans et le permis B depuis trois mois. Notre assureur ne répond pas clairement.</p>
+          <div class="gfo-disc-bas"><span>Marc B. · Charpentes Bréchard <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><a class="btn btn-glace btn-petit" href="sujet.html">Je connais la réponse</a></div>
+        </li>
+        <li class="gfo-disc" data-etat="cours" data-salle="Gestion">
+          <div class="gfo-disc-tete"><span class="gfo-salle-nom">Gestion</span><span class="gfo-etat">En cours</span></div>
+          <h3><a href="sujet.html">Affacturage ou découvert pour passer l'été ?</a></h3>
+          <div class="gfo-disc-bas"><span>Sophie F. · Boulangerie Fournier <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><span class="mono">8 réponses · il y a 5 h</span><button class="gfo-partager" type="button" data-lien="sujet.html"><svg><use href="#i-partage"/></svg>Partager</button></div>
+        </li>
+        <li class="gfo-disc" data-etat="resolu" data-salle="Juridique">
+          <div class="gfo-disc-tete"><span class="gfo-salle-nom">Juridique</span><span class="gfo-etat gfo-etat-resolu">Résolu</span><span class="gfo-guide">Devenu fiche du Guide</span></div>
+          <h3><a href="sujet.html">Renouvellement du bail commercial : le propriétaire peut-il tout augmenter ?</a></h3>
+          <p class="gfo-meilleure"><svg class="sceau"><use href="#i-sceau"/></svg><span><strong>Meilleure réponse, Claire M. :</strong> le plafonnement s'applique dans la plupart des cas, demandez le calcul par écrit.</span></p>
+          <div class="gfo-disc-bas"><span>Karim H. · Imprimerie Gerland <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><span class="mono">11 réponses · hier</span><button class="gfo-partager" type="button" data-lien="sujet.html"><svg><use href="#i-partage"/></svg>Partager</button></div>
+        </li>
+        <li class="gfo-disc" data-etat="attente" data-salle="Commercial">
+          <div class="gfo-disc-tete"><span class="gfo-salle-nom">Commercial</span><span class="gfo-etat gfo-etat-attente">Sans réponse depuis 1 jour</span></div>
+          <h3><a href="sujet.html">Répondre à un premier marché public : par où commencer ?</a></h3>
+          <div class="gfo-disc-bas"><span>Léa P. · Nettoyage Rhône Services <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><a class="btn btn-glace btn-petit" href="sujet.html">Je connais la réponse</a></div>
+        </li>
+        <li class="gfo-disc" data-etat="cours" data-salle="Création">
+          <div class="gfo-disc-tete"><span class="gfo-salle-nom">Création d'entreprise</span><span class="gfo-etat">En cours</span></div>
+          <h3><a href="sujet.html">SAS ou SARL pour reprendre l'atelier de mon père ?</a></h3>
+          <div class="gfo-disc-bas"><span>Thomas A. · Menuiserie Arnaud <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><span class="mono">19 réponses · hier</span><button class="gfo-partager" type="button" data-lien="sujet.html"><svg><use href="#i-partage"/></svg>Partager</button></div>
+        </li>
+        <li class="gfo-disc" data-etat="resolu" data-salle="Numérique">
+          <div class="gfo-disc-tete"><span class="gfo-salle-nom">Numérique</span><span class="gfo-etat gfo-etat-resolu">Résolu</span></div>
+          <h3><a href="sujet.html">Sauvegarder les données d'une TPE sans service informatique</a></h3>
+          <div class="gfo-disc-bas"><span>Julien R. · Numérique Confluence <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span><span class="mono">7 réponses · lundi</span><button class="gfo-partager" type="button" data-lien="sujet.html"><svg><use href="#i-partage"/></svg>Partager</button></div>
+        </li>
+      </ol>
+      <p class="gfo-vide" id="gfo-vide" hidden>Aucun sujet ici pour l'instant. <a class="lien" href="nouveau-sujet.html">Lancez le premier</a>.</p>
+      <nav class="gfo-pages" aria-label="Pages"><a href="forum.html" aria-current="page">1</a><a href="forum.html">2</a><a href="forum.html">3</a><a href="forum.html">Suivante</a></nav>
+      <p class="fictif">Discussions, personnes, entreprises et chiffres fictifs. Noms abrégés pour les visiteurs.</p>
+    </section>
+
+    <aside class="gfo-cote" aria-label="Autour du forum">
+      <section class="gfo-cote-bloc gfo-aidants sur-sombre">
+        <h2 class="gfo-cote-titre">Ceux qui aident le plus ce mois</h2>
+        <ol>
+          <li><span class="avatar">HB</span><span><strong>Hélène B.</strong><span>Fermetures Bonnard</span></span><span class="mono">63</span></li>
+          <li><span class="avatar">CV</span><span><strong>Camille V.</strong><span>Cabinet Vidal Conseil</span></span><span class="mono">41</span></li>
+          <li><span class="avatar">CM</span><span><strong>Claire M.</strong><span>Atelier Morel SARL</span></span><span class="mono">29</span></li>
+        </ol>
+        <p class="gfo-meta-clair">Nombre de réponses jugées utiles par d'autres dirigeants.</p>
+      </section>
+      <section class="gfo-cote-bloc gfo-fiches">
+        <h2 class="gfo-cote-titre">Devenues fiches du Guide</h2>
+        <p>Une discussion résolue et relue devient une fiche claire, avec les noms de ceux qui ont répondu.</p>
+        <ul>
+          <li><a href="article.html">Relancer un client sans le perdre</a></li>
+          <li><a href="article.html">Plafonnement du loyer commercial</a></li>
+          <li><a href="article.html">Choisir sa plateforme de facture électronique</a></li>
+        </ul>
+        <a class="lien" href="guide.html">Ouvrir le Guide PME</a>
+      </section>
+      <section class="gfo-cote-bloc">
+        <h2 class="gfo-cote-titre">Trois règles</h2>
+        <ol class="gfo-regles">
+          <li>On signe de son nom et de son entreprise.</li>
+          <li>On parle de son expérience, pas de ses produits.</li>
+          <li>Les données d'un client ne sortent pas de chez vous.</li>
+        </ol>
+        <a class="lien" href="conditions.html">Charte complète</a>
+      </section>
+    </aside>
+  </div>
+  <div class="gfo-toast" id="gfo-toast" role="status" hidden>Lien du sujet copié</div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var deja = [
+    ['Relancer un client qui ne paie pas : mise en demeure ou appel ?', 48],
+    ['Facturation électronique : quelle plateforme choisir ?', 14],
+    ['Embaucher un premier salarié : CDI ou CDD ?', 22],
+    ['Renouvellement du bail commercial : le propriétaire peut-il tout augmenter ?', 11],
+    ['Affacturage ou découvert pour passer l’été ?', 8],
+    ['Répondre à un premier marché public', 6],
+    ['Sauvegarder les données d’une TPE', 7]
+  ];
+  var champ = document.getElementById('gfo-q'), boite = document.getElementById('gfo-deja'), liste = document.getElementById('gfo-deja-liste');
+  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  champ.addEventListener('input', function () {
+    var mots = norm(champ.value).split(/[^a-z0-9]+/).filter(function (m) { return m.length > 3; });
+    var trouves = mots.length ? deja.filter(function (d) { var t = norm(d[0]); return mots.some(function (m) { return t.indexOf(m) > -1; }); }).slice(0, 3) : [];
+    liste.innerHTML = trouves.map(function (d) { return '<li><a href="sujet.html">' + d[0] + '</a><span class="mono">' + d[1] + ' rép.</span></li>'; }).join('');
+    boite.hidden = !trouves.length;
+  });
+  var filtre = 'tout', salle = null;
+  function appliquer() {
+    var n = 0;
+    document.querySelectorAll('.gfo-disc').forEach(function (d) {
+      var ok = (filtre === 'tout' || d.dataset.etat === filtre) && (!salle || d.dataset.salle === salle);
+      d.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById('gfo-vide').hidden = n > 0;
+    var s = document.getElementById('gfo-salle-active');
+    s.hidden = !salle; s.innerHTML = salle ? 'en ' + salle + ' <button type="button" aria-label="Retirer le filtre de salle">×</button>' : '';
+    if (salle) s.querySelector('button').addEventListener('click', function () { salle = null; appliquer(); });
+  }
+  document.querySelectorAll('.gfo-filtres .puce').forEach(function (b, i, tous) {
+    b.addEventListener('click', function () { tous.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); filtre = b.dataset.f; appliquer(); });
+  });
+  document.querySelectorAll('.gfo-salle').forEach(function (a) {
+    a.addEventListener('click', function () { salle = a.dataset.salle; appliquer(); });
+  });
+  var toast = document.getElementById('gfo-toast');
+  document.querySelectorAll('.gfo-partager').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var url = new URL(b.dataset.lien, location.href).href;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+      toast.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { toast.hidden = true; }, 3000);
+    });
+  });
+})();
+</script>
+</body>
+</html>

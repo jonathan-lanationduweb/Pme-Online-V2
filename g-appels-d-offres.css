@@ -1,0 +1,71 @@
+/* appels-d-offres.html · E14 · Tableau de données (préfixe gaol-) */
+.gaol-tete { background: var(--nuit); color: var(--c2); padding: 48px 0 56px; }
+.gaol-tete-int { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; }
+.gaol-sur { font-size: 13px; font-weight: 600; color: var(--glace); }
+.gaol-titre { font-size: clamp(40px, 5vw, 60px); color: var(--c1); margin: 4px 0 12px; }
+.gaol-intro { max-width: 52ch; }
+.gaol-chiffres { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--filet-clair); }
+.gaol-chiffres div { padding: 16px 16px 0 0; }
+.gaol-chiffres dt { font-size: 13px; color: var(--c3); }
+.gaol-chiffres dd { font-size: 32px; color: var(--c1); line-height: 1.2; }
+
+.gaol-corps { margin-top: -24px; }
+.gaol-barre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-carte); background: var(--neige); box-shadow: var(--ombre); }
+.gaol-vues, .gaol-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gaol-vues .puce { min-height: 36px; padding-inline: 14px; border: 0; cursor: pointer; font-size: 14px; }
+.gaol-alerte-ok { margin-top: 12px; padding: 12px 16px; border-radius: var(--r-controle); background: var(--glace-voile); font-size: 15px; }
+.gaol-alerte-ok[hidden] { display: none; }
+
+.gaol-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0 16px; }
+.gaol-filtres-lib { font-size: 13px; font-weight: 600; color: var(--t2); margin-right: 4px; }
+.gaol-filtres .puce { border: 1px solid transparent; cursor: pointer; }
+.gaol-filtres .puce[aria-pressed="false"] { background: transparent; border-color: var(--filet-fort); }
+.gaol-filtres .puce[aria-pressed="false"]:hover { border-color: var(--nuit); }
+.gaol-bientot { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 14px; font-weight: 500; cursor: pointer; }
+.gaol-bientot input { width: 18px; height: 18px; accent-color: var(--amarante); }
+
+/* Table */
+.gaol-cadre { border: 1px solid var(--filet); border-radius: var(--r-carte); overflow: hidden; }
+.gaol-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.gaol-table thead th { background: var(--surface-2); text-align: left; padding: 0; }
+.gaol-table thead button { display: inline-flex; align-items: center; gap: 6px; width: 100%; padding: 12px 16px; border: 0; background: none; font-size: 13px; font-weight: 600; color: var(--nuit); cursor: pointer; }
+.gaol-table thead button svg { width: 12px; height: 12px; opacity: .35; transition: transform .2s var(--courbe), opacity .2s; }
+.gaol-table th[aria-sort="ascending"] svg { opacity: 1; color: var(--bleu); transform: rotate(180deg); }
+.gaol-table th[aria-sort="descending"] svg { opacity: 1; color: var(--bleu); }
+.gaol-table thead .gaol-num button { justify-content: flex-end; }
+.gaol-table td { padding: 16px; border-top: 1px solid var(--filet); vertical-align: top; }
+.gaol-table tbody tr { transition: background-color .15s; }
+.gaol-table tbody tr:hover { background: var(--surface); }
+.gaol-num { text-align: right; white-space: nowrap; }
+.gaol-objet { display: block; font-weight: 600; color: var(--nuit); text-decoration: none; }
+.gaol-objet:hover { text-decoration: underline; text-decoration-color: var(--bleu); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.gaol-sous { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; }
+.gaol-ach { display: inline-flex; align-items: center; gap: 6px; }
+.gaol-reb { display: block; font-size: 14px; }
+.gaol-reb-proche { color: var(--amarante); font-weight: 400; }
+.gaol-date { display: block; font-size: 12px; color: var(--t2); }
+.gaol-vide { padding: 48px 24px; text-align: center; }
+.gaol-vide[hidden] { display: none; }
+.gaol-vide-titre { font-family: var(--titre); font-size: 26px; }
+.gaol-pied-table { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.gaol-rappel { display: flex; gap: 10px; align-items: flex-start; margin-top: 32px; padding: 16px 20px; border-radius: var(--r-carte); background: var(--glace-voile); font-size: 15px; }
+.gaol-rappel svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--nuit); }
+
+@media (max-width: 960px) {
+  .gaol-tete-int { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 760px) {
+  .gaol-tete { padding: 32px 0 48px; }
+  .gaol-chiffres dd { font-size: 26px; }
+  .gaol-bientot { margin-left: 0; }
+  .gaol-cadre { border: 0; overflow: visible; }
+  .gaol-table thead { display: none; }
+  .gaol-table, .gaol-table tbody { display: block; }
+  .gaol-table tbody { display: grid; gap: 12px; }
+  .gaol-table tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 16px; border: 1px solid var(--filet); border-radius: var(--r-carte); }
+  .gaol-table tbody tr[hidden] { display: none; }
+  .gaol-table td { display: block; padding: 0; border: 0; text-align: left; }
+  .gaol-table td[data-l="Objet"] { grid-column: 1 / -1; }
+  .gaol-table td[data-l="Clôture"] { grid-column: 2; grid-row: 2 / span 2; text-align: right; }
+  .gaol-table td[data-l="Lieu"]::before, .gaol-table td[data-l="Budget HT"]::before { content: attr(data-l) " · "; font-family: var(--interface); color: var(--t2); font-size: 13px; }
+}

@@ -1,0 +1,148 @@
+/* Fiche entreprise (E06) · gabarit « profil à bannière + onglets + rail collant » · préfixe ge- */
+
+.ge-banniere { position: relative; height: 300px; background: var(--nuit); overflow: hidden; }
+.ge-banniere img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.ge-banniere::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(28 48 65 / .7) 0%, rgb(28 48 65 / 0) 45%, rgb(28 48 65 / .35) 100%); }
+.ge-ariane { position: absolute; top: 20px; left: 0; right: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--c2); }
+.ge-ariane a { color: var(--c1); text-underline-offset: 3px; text-decoration-color: var(--glace); }
+.ge-ariane [aria-current] { color: var(--c2); }
+
+.ge-identite { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start; margin-top: -56px; position: relative; }
+.ge-logo { display: grid; place-items: center; width: 128px; height: 128px; border-radius: var(--r-panneau); background: var(--nuit); color: var(--neige); font-size: 36px; font-weight: 600; box-shadow: 0 0 0 6px var(--neige); }
+.ge-identite-texte { display: grid; gap: 8px; padding-top: 72px; }
+.ge-nom { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: clamp(34px, 4.2vw, 54px); }
+.ge-sceau { position: relative; display: inline-flex; }
+.ge-sceau-btn { display: inline-grid; place-items: center; padding: 4px; border: 0; background: none; cursor: help; border-radius: 50%; }
+.ge-sceau-btn .sceau { width: 30px; height: 30px; }
+.ge-infobulle { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 4px; width: 260px; padding: 10px 14px; border-radius: var(--r-controle); background: var(--nuit); color: var(--c1); font: 500 14px/1.45 var(--interface); letter-spacing: 0; opacity: 0; pointer-events: none; transition: opacity .2s var(--courbe), translate .2s var(--courbe); z-index: 5; }
+.ge-sceau-btn:hover + .ge-infobulle, .ge-sceau-btn:focus-visible + .ge-infobulle { opacity: 1; translate: -50% 0; }
+.ge-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--t2); }
+.ge-lieu { display: inline-flex; align-items: center; gap: 4px; }
+.ge-lieu svg { width: 16px; height: 16px; color: var(--bleu); }
+.ge-signes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.ge-grille { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; margin-top: 40px; }
+
+/* Onglets */
+.ge-onglets { position: sticky; top: 68px; z-index: 10; display: flex; gap: 4px; background: var(--neige); border-bottom: 1px solid var(--filet-fort); overflow-x: auto; scrollbar-width: none; }
+.ge-onglets button { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 16px 14px; border: 0; background: none; font-size: 15px; font-weight: 500; color: var(--t2); cursor: pointer; box-shadow: inset 0 -3px 0 transparent; transition: color .2s var(--courbe), box-shadow .2s var(--courbe); }
+.ge-onglets button:hover { color: var(--nuit); }
+.ge-onglets button[aria-selected="true"] { color: var(--nuit); font-weight: 600; box-shadow: inset 0 -3px 0 var(--amarante); }
+.ge-compte { font-size: 12px; padding: 1px 7px; border-radius: 6px; background: var(--glace-voile); color: var(--nuit); }
+.ge-panneau { padding-top: 32px; display: grid; gap: 28px; align-content: start; }
+.ge-panneau:focus-visible { outline-offset: 8px; }
+.ge-panneau[hidden] { display: none; }
+@keyframes ge-glisse { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.ge-panneau:not([hidden]) { animation: ge-glisse .3s var(--courbe); }
+
+.ge-texte { display: grid; gap: 14px; max-width: 68ch; }
+.ge-accroche { font-family: var(--titre); font-size: 26px; line-height: 1.3; }
+.ge-chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--filet); }
+.ge-chiffres div { padding: 20px 16px 20px 0; }
+.ge-chiffres div + div { padding-left: 16px; border-left: 1px solid var(--filet); }
+.ge-chiffres dt { font-size: 13px; color: var(--t2); }
+.ge-chiffres dd { font-size: 28px; color: var(--nuit); line-height: 1.2; }
+
+.ge-registre { padding: 24px; border-radius: var(--r-carte); background: var(--glace-voile); display: grid; gap: 16px; }
+.ge-registre h2 { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
+.ge-registre h2 .sceau { width: 20px; height: 20px; }
+.ge-registre dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.ge-registre dt { font-size: 13px; color: var(--t2); }
+.ge-registre dd { font-weight: 500; }
+
+.ge-services { display: grid; border-top: 1px solid var(--filet); }
+.ge-services li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--filet); }
+.ge-services li > .mono { color: var(--amarante); padding-top: 3px; }
+.ge-services h3 { font-size: 18px; font-weight: 600; }
+.ge-services p { color: var(--t2); }
+.ge-delai { font-size: 13px; white-space: nowrap; }
+.ge-offre { padding: 24px; border-radius: var(--r-carte); border: 1px solid var(--filet-fort); border-left: 4px solid var(--amarante); display: grid; gap: 8px; justify-items: start; }
+.ge-offre h3 { font-family: var(--titre); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.ge-offre p:not(.surtitre) { color: var(--t2); margin-bottom: 8px; }
+
+.ge-ao { display: grid; gap: 12px; }
+.ge-ao a { display: grid; grid-template-columns: 64px minmax(0, 1fr) 20px; gap: 16px; align-items: center; padding: 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); text-decoration: none; transition: border-color .2s var(--courbe); }
+.ge-ao a:hover { border-color: var(--nuit); }
+.ge-ao a > span:nth-child(2) { display: grid; gap: 2px; }
+.ge-ao strong { font-weight: 600; }
+.ge-ao .muet { font-size: 14px; }
+.ge-ao svg { width: 18px; height: 18px; }
+.ge-ao-j { display: grid; place-items: center; height: 48px; border-radius: var(--r-controle); background: var(--nuit); color: var(--neige); font-size: 15px; }
+.ge-panneau > .lien { justify-self: start; }
+
+.ge-pubs { display: grid; border-top: 1px solid var(--filet); }
+.ge-pubs li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--filet); }
+.ge-pubs time { color: var(--t2); padding-top: 2px; }
+.ge-pubs p { font-weight: 500; }
+.ge-verrou { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 20px 24px; border-radius: var(--r-carte); background: var(--nuit); color: var(--c1); }
+.ge-verrou > svg { width: 24px; height: 24px; color: var(--glace); }
+.ge-verrou h3 { font-size: 16px; font-weight: 600; }
+.ge-verrou p { font-size: 14px; color: var(--c2); }
+.ge-verrou .btn-contour { color: var(--c1); border-color: var(--filet-clair); }
+.ge-verrou .btn-contour:hover { border-color: var(--glace); background: transparent; }
+
+.ge-equipe { display: grid; gap: 12px; }
+.ge-equipe li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); }
+.ge-equipe .avatar { width: 48px; height: 48px; font-size: 15px; }
+.ge-membre { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.ge-equipe .muet { font-size: 14px; }
+
+/* Rail collant */
+.ge-rail { position: sticky; top: 92px; display: grid; gap: 16px; }
+.ge-rail-bloc { padding: 20px; border-radius: var(--r-carte); border: 1px solid var(--filet); display: grid; gap: 12px; }
+.ge-rail-bloc h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.ge-actions { background: var(--nuit); border-color: var(--nuit); }
+.ge-actions .btn-contour { color: var(--c1); border-color: var(--filet-clair); }
+.ge-actions .btn-contour:hover { border-color: var(--glace); background: transparent; }
+.ge-actions-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ge-suivre[aria-pressed="true"] { background: var(--neige); }
+.ge-actions .ge-note { color: var(--c3); }
+.ge-note { font-size: 13px; color: var(--t2); }
+.ge-liens { display: grid; gap: 10px; }
+.ge-liens li { display: flex; align-items: center; gap: 12px; }
+.ge-lien-ico { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--r-controle); background: var(--glace-voile); font: 500 12px var(--mono); }
+.ge-liens li > span:last-child { display: grid; }
+.ge-lien-val { font-weight: 500; text-decoration: underline; text-decoration-color: var(--bleu); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ge-lien-type { font-size: 13px; color: var(--t2); }
+.ge-garantie { background: var(--glace); border-color: var(--glace); }
+.ge-garantie .sceau { width: 18px; height: 18px; color: var(--nuit); --coche: var(--glace); }
+.ge-garantie ul { display: grid; gap: 8px; font-size: 14px; }
+.ge-garantie li { padding-left: 16px; position: relative; }
+.ge-garantie li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--nuit); }
+.ge-garantie p { font-size: 14px; color: var(--t2); }
+.ge-signaler { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 14px; color: var(--t2); padding: 8px 4px; }
+.ge-signaler svg { width: 16px; height: 16px; }
+.ge-signaler:hover { color: var(--amarante); }
+
+.ge-message { position: fixed; left: 50%; bottom: 24px; translate: -50% 16px; z-index: 70; padding: 12px 20px; border-radius: var(--r-controle); background: var(--nuit); color: var(--c1); font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .25s var(--courbe), translate .25s var(--courbe); }
+.ge-message-vu { opacity: 1; translate: -50% 0; }
+
+@media (max-width: 1080px) {
+  .ge-grille { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ge-rail { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .ge-actions { grid-row: span 2; }
+}
+@media (max-width: 720px) {
+  .ge-banniere { height: 200px; }
+  .ge-ariane { font-size: 13px; top: 14px; }
+  .ge-identite { grid-template-columns: 1fr; gap: 16px; margin-top: -48px; }
+  .ge-identite-texte { padding-top: 0; }
+  .ge-logo { width: 88px; height: 88px; font-size: 26px; border-radius: var(--r-carte); }
+  .ge-infobulle { left: auto; right: -8px; translate: 0 4px; width: min(260px, 70vw); }
+  .ge-sceau-btn:hover + .ge-infobulle, .ge-sceau-btn:focus-visible + .ge-infobulle { translate: 0 0; }
+  .ge-grille { margin-top: 28px; }
+  .ge-onglets { margin-inline: -16px; padding-inline: 8px; }
+  .ge-chiffres { grid-template-columns: 1fr 1fr; }
+  .ge-chiffres div:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--filet); }
+  .ge-chiffres div:nth-child(4) { border-top: 1px solid var(--filet); }
+  .ge-registre dl { grid-template-columns: 1fr; }
+  .ge-services li { grid-template-columns: 32px minmax(0, 1fr); }
+  .ge-delai { grid-column: 2; }
+  .ge-ao a { grid-template-columns: 56px minmax(0, 1fr); }
+  .ge-ao a > svg { display: none; }
+  .ge-pubs li { grid-template-columns: 1fr; gap: 2px; }
+  .ge-verrou, .ge-equipe li { grid-template-columns: auto minmax(0, 1fr); }
+  .ge-verrou .btn, .ge-equipe .btn { grid-column: 1 / -1; }
+  .ge-rail { grid-template-columns: 1fr; }
+  .ge-actions { grid-row: auto; }
+}

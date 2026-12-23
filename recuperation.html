@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Récupérer mon compte · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-recuperation.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+<div class="gre-colonne">
+  <header class="gre-tete entree">
+    <a class="gre-retour" href="connexion.html"><svg><use href="#i-fleche"/></svg>Retour à la connexion</a>
+    <h1 class="titre">Retrouver l'accès à votre compte</h1>
+    <p class="muet">Trois étapes. Par sécurité, nous ne disons jamais si une adresse a un compte chez nous.</p>
+  </header>
+
+  <ol class="gre-frise entree-2">
+    <li class="gre-pas" data-etat="actif" id="gre-pas-1">
+      <span class="gre-num mono">1</span>
+      <div class="gre-corps">
+        <h2>Votre adresse e-mail</h2>
+        <form class="gre-form" onsubmit="event.preventDefault();greSuivant(1)">
+          <div class="champ"><label for="gre-mail">Adresse e-mail du compte</label><input class="saisie" id="gre-mail" type="email" autocomplete="email" placeholder="prenom@votre-entreprise.fr" required></div>
+          <button class="btn btn-action" type="submit">Envoyer le lien</button>
+        </form>
+      </div>
+    </li>
+    <li class="gre-pas" data-etat="attente" id="gre-pas-2">
+      <span class="gre-num mono">2</span>
+      <div class="gre-corps">
+        <h2>Le lien de récupération</h2>
+        <p class="gre-message"><svg><use href="#i-bulle"/></svg>Si un compte existe pour cette adresse, un e-mail vient d'être envoyé. Le lien reste valable une heure <span class="fictif">(proposition)</span>.</p>
+        <p class="muet gre-petit">Lien expiré ? Revenez à l'étape 1. Après plusieurs essais, l'envoi est bloqué pendant 15 minutes.</p>
+        <button class="btn btn-contour btn-petit" type="button" onclick="greSuivant(2)">J'ai ouvert le lien (démonstration)</button>
+      </div>
+    </li>
+    <li class="gre-pas" data-etat="attente" id="gre-pas-3">
+      <span class="gre-num mono">3</span>
+      <div class="gre-corps">
+        <h2>Nouveau mot de passe</h2>
+        <form class="gre-form" action="connexion.html">
+          <div class="champ"><label for="gre-mdp1">Nouveau mot de passe</label><input class="saisie" id="gre-mdp1" type="password" autocomplete="new-password" minlength="12"><span class="aide">Au moins 12 caractères.</span></div>
+          <div class="champ"><label for="gre-mdp2">Confirmer le mot de passe</label><input class="saisie" id="gre-mdp2" type="password" autocomplete="new-password"></div>
+          <p class="gre-petit muet">Vos autres appareils seront déconnectés.</p>
+          <a class="btn btn-action" href="connexion.html">Enregistrer le mot de passe</a>
+        </form>
+      </div>
+    </li>
+  </ol>
+
+  <section class="gre-assistee entree-3" id="gre-assistee" aria-labelledby="gre-ass-titre">
+    <p class="surtitre">Récupération assistée</p>
+    <h2 id="gre-ass-titre">Plus accès à votre e-mail ou à votre second facteur</h2>
+    <p class="muet">Deux possibilités. La réponse reste la même que le compte existe ou non.</p>
+
+    <details class="gre-option" open>
+      <summary><span class="mono">A</span>J'ai un code de secours</summary>
+      <form class="gre-form" action="connexion.html">
+        <div class="champ"><label for="gre-code">Code de secours</label><input class="saisie mono" id="gre-code" autocomplete="one-time-code" placeholder="0000-0000"><span class="aide">Un des codes à usage unique enregistrés à l'activation de la double authentification.</span></div>
+        <a class="btn btn-contour" href="connexion.html">Utiliser un code de secours</a>
+      </form>
+    </details>
+
+    <details class="gre-option">
+      <summary><span class="mono">B</span>Je n'ai plus rien</summary>
+      <form class="gre-form">
+        <div class="champ"><label for="gre-nom">Nom et prénom</label><input class="saisie" id="gre-nom" autocomplete="name"></div>
+        <div class="champ"><label for="gre-contact">Adresse e-mail où vous joindre</label><input class="saisie" id="gre-contact" type="email"></div>
+        <div class="champ"><label for="gre-siren">SIREN de l'entreprise (facultatif)</label><input class="saisie mono" id="gre-siren" inputmode="numeric"></div>
+        <div class="champ"><span class="libelle">Preuve du mandat</span><span class="aide">Exigée si le compte porte le badge bleu : délégation signée ou pièce d'identité d'un dirigeant inscrit. PDF, JPG ou PNG.</span><label class="btn btn-contour btn-petit gre-fichier"><input type="file" class="sr">Choisir un fichier</label></div>
+        <p class="gre-delai"><svg><use href="#i-horloge"/></svg>Délai de sécurité de 24 à 72 heures <span class="fictif">(proposition)</span>. L'ancienne adresse est prévenue de la demande.</p>
+        <button class="btn btn-action" type="button" onclick="this.outerHTML='<p class=&quot;gre-recu&quot; role=&quot;status&quot;>Demande reçue. Nous vous répondrons sous 72 heures.</p>'">Envoyer ma demande</button>
+      </form>
+    </details>
+  </section>
+</div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+
+<script>
+function greSuivant(n) {
+  document.getElementById("gre-pas-" + n).dataset.etat = "fait";
+  const s = document.getElementById("gre-pas-" + (n + 1));
+  s.dataset.etat = "actif";
+  s.querySelector("input, button, a")?.focus();
+}
+if (location.hash === "#gre-assistee") document.querySelectorAll(".gre-option")[1].open = true;
+</script>
+</body>
+</html>

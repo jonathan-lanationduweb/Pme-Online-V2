@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-connexion.css">
+<style>
+.gco-demo { margin-top: 20px; padding: 16px; border-radius: var(--r-carte); background: var(--glace-voile); }
+.gco-demo-titre { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.gco-demo-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.gco-demo-btn { display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: var(--r-controle); border: 1px solid var(--filet-fort); background: var(--neige); cursor: pointer; transition: border-color .2s var(--courbe), transform .15s var(--courbe); }
+.gco-demo-btn:hover { border-color: var(--amarante); }
+.gco-demo-btn:active { transform: scale(.98); }
+.gco-demo-btn strong { display: block; font-size: 15px; }
+.gco-demo-btn small { display: block; font-size: 12px; color: var(--t2); line-height: 1.35; }
+.gco-demo-btn[data-demo="client"] .avatar { background: var(--amarante); color: var(--neige); }
+@media (max-width: 480px) { .gco-demo-choix { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+<div class="gco-scene">
+  <img class="gco-fond" src="images/bureaux.webp" alt="" width="1600" height="900">
+  <div class="gco-carte entree">
+    <a class="gco-marque" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+    <h1 class="titre">Bon retour</h1>
+    <p class="muet">Vos devis, vos appels d'offres et vos messages, là où vous les avez laissés.</p>
+
+    <p class="gco-erreur" id="gco-erreur" role="alert" hidden><svg><use href="#i-croix"/></svg>E-mail ou mot de passe incorrect.</p>
+
+    <form class="gco-form" id="gco-form" novalidate>
+      <div class="champ"><label for="gco-mail">Adresse e-mail</label><input class="saisie" id="gco-mail" type="email" autocomplete="username" placeholder="prenom@votre-entreprise.fr"></div>
+      <div class="champ">
+        <div class="gco-ligne"><label for="gco-mdp">Mot de passe</label><a class="lien gco-petit" href="recuperation.html">Mot de passe oublié</a></div>
+        <div class="gco-mdp"><input class="saisie" id="gco-mdp" type="password" autocomplete="current-password"><button type="button" class="gco-afficher" aria-controls="gco-mdp" aria-pressed="false">Afficher</button></div>
+      </div>
+      <label class="case"><input type="checkbox"> <span>Rester connecté sur cet appareil</span></label>
+      <button class="btn btn-action gco-plein" type="submit">Se connecter</button>
+    </form>
+
+    <div class="gco-demo" aria-labelledby="gco-t-demo">
+      <p class="gco-demo-titre" id="gco-t-demo">Comptes de démonstration</p>
+      <div class="gco-demo-choix">
+        <button type="button" class="gco-demo-btn" data-demo="entreprise"><span class="avatar">CM</span><span><strong>Entreprise</strong><small>Claire Morel · Atelier Morel SARL, vérifiée</small></span></button>
+        <button type="button" class="gco-demo-btn" data-demo="client"><span class="avatar">JR</span><span><strong>Client</strong><small>Julien Roux · acheteur, demande des devis</small></span></button>
+      </div>
+      <p class="fictif">Personnes et entreprises fictives. Rien n'est envoyé : la maquette garde le compte choisi dans ce navigateur.</p>
+    </div>
+
+    <div class="gco-2fa">
+      <svg><use href="#i-cadenas"/></svg>
+      <p><strong>Double authentification.</strong> Si vous l'avez activée, un code à 6 chiffres vous est demandé ensuite. Elle est obligatoire pour les comptes de modération et d'administration. <a class="lien" href="recuperation.html#gre-assistee">Second facteur perdu</a></p>
+    </div>
+
+    <p class="gco-creer">Pas encore de compte ? <a class="lien" href="inscription.html">Créer un compte gratuit</a></p>
+    <p class="fictif gco-note">Note de la V1 : la formulation « connexion celle du web » reste à clarifier.</p>
+  </div>
+</div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+
+<script>
+/* Identifiants des deux comptes démo (valeurs de test, voir outils/COMPTES-DEMO.md) */
+const DEMO = {
+  entreprise: ["claire.morel@atelier-morel.example", "Demo-Entreprise-2026"],
+  client: ["julien.roux@client.example", "Demo-Client-2026"]
+};
+const gcoMdp = document.getElementById("gco-mdp");
+document.querySelector(".gco-afficher").addEventListener("click", e => {
+  const vis = gcoMdp.type === "password";
+  gcoMdp.type = vis ? "text" : "password";
+  e.currentTarget.textContent = vis ? "Masquer" : "Afficher";
+  e.currentTarget.setAttribute("aria-pressed", vis);
+});
+document.getElementById("gco-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = document.getElementById("gco-mail").value, c = gcoMdp.value;
+  if (!m || !c) {
+    document.getElementById("gco-erreur").hidden = false;
+    const carte = document.querySelector(".gco-carte");
+    carte.classList.remove("gco-secoue"); void carte.offsetWidth; carte.classList.add("gco-secoue");
+    return;
+  }
+  const t = Object.keys(DEMO).find(k => DEMO[k][0] === m.trim().toLowerCase() && DEMO[k][1] === c);
+  if (!t) {
+    document.getElementById("gco-erreur").hidden = false;
+    return;
+  }
+  PME.connecter(t);
+});
+document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => PME.connecter(b.dataset.demo)));
+</script>
+</body>
+</html>

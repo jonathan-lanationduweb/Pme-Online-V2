@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réseau · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-reseau.css?v=2">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-haut" viewBox="0 0 16 16"><path d="m4 10 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lettre" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="gr-page" data-vue="actualites">
+  <!-- Bandeau sombre compact -->
+  <section class="gr-bandeau sur-sombre" aria-labelledby="gr-h1">
+    <div class="conteneur">
+      <div class="gr-bandeau-haut entree">
+        <div class="gr-bandeau-texte">
+          <p class="gr-sur">Réseau · autour de Lyon 7e</p>
+          <h1 class="titre gr-h1" id="gr-h1">Ce que font les PME d'à côté, et celles avec qui vous travaillez</h1>
+        </div>
+        <dl class="gr-compteurs gr-m">
+          <div><dt>Relations</dt><dd class="mono" id="gr-nb-rel">128</dd></div>
+          <div><dt>Invitations</dt><dd class="mono" data-nb-inv>3</dd></div>
+          <div><dt>Suivis</dt><dd class="mono" id="gr-nb-sui">41</dd></div>
+        </dl>
+        <dl class="gr-compteurs gr-v">
+          <div><dt>Vérifiées à 20 km</dt><dd class="mono">412</dd></div>
+          <div><dt>Publications cette semaine</dt><dd class="mono">236</dd></div>
+        </dl>
+      </div>
+      <ul class="gr-bande entree-2" aria-label="Réalisations récentes d'entreprises proches (fictives)">
+        <li><img src="images/metallerie.webp" width="1024" height="1280" alt="Garde-corps en acier soudé sur un établi"><span>Métallerie Duclos <span class="mono">6,8 km</span></span></li>
+        <li><img src="images/etabli.webp" width="1536" height="1024" alt="Établi de menuisier avec planches de chêne"><span>Ébénisterie Vasseur <span class="mono">1,4 km</span></span></li>
+        <li><img src="images/boulangerie.webp" width="1024" height="1280" alt="Pains de campagne sur des étagères en bois"><span>Boulangerie Fournier <span class="mono">0,6 km</span></span></li>
+        <li><img src="images/entrepot.webp" width="1536" height="864" alt="Entrepôt avec palettes et chariot élévateur"><span>Transports Rhodaniens <span class="mono">11 km</span></span></li>
+        <li><img src="images/bureaux.webp" width="1536" height="1024" alt="Plateau de bureaux avec cloisons en chêne et verre"><span>Bois &amp; Volumes <span class="mono">4,2 km</span></span></li>
+        <li><img src="images/petitdej.webp" width="1536" height="1024" alt="Table de petit-déjeuner face au port fluvial"><span>Dirigeants de Gerland <span>cercle</span></span></li>
+      </ul>
+      <div class="gr-onglets" role="tablist" aria-label="Sections du réseau">
+        <button type="button" role="tab" id="gr-o-actualites" aria-controls="gr-p-actualites" aria-selected="true" data-vue="actualites">Actualités</button>
+        <button type="button" role="tab" id="gr-o-relations" aria-controls="gr-p-relations" aria-selected="false" tabindex="-1" data-vue="relations" class="gr-m">Relations</button>
+        <button type="button" role="tab" id="gr-o-invitations" aria-controls="gr-p-invitations" aria-selected="false" tabindex="-1" data-vue="invitations" class="gr-m">Invitations <span class="gr-nb mono" data-nb-inv>3</span></button>
+        <button type="button" role="tab" id="gr-o-suggestions" aria-controls="gr-p-suggestions" aria-selected="false" tabindex="-1" data-vue="suggestions">Suggestions</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="conteneur gr-corps">
+    <div class="gr-principal">
+      <div class="gr-invite gr-v" data-visiteur-seul>
+        <p><strong>Connectez-vous pour suivre des entreprises et publier.</strong> Le fil se lit sans compte ; réagir, suivre et inviter demandent un compte gratuit.</p>
+        <div class="gr-duo"><a class="btn btn-action btn-petit" href="connexion.html?retour=reseau.html">Se connecter</a><a class="btn btn-contour btn-petit" href="inscription.html">Créer un compte</a></div>
+      </div>
+
+      <!-- ============ Actualités ============ -->
+      <section class="gr-panneau" id="gr-p-actualites" role="tabpanel" aria-labelledby="gr-o-actualites">
+        <h2 class="sr">Actualités du réseau</h2>
+        <div class="gr-stories" aria-label="Vitrines des entreprises">
+          <ul class="gr-stories-liste">
+            <li class="gr-m"><button class="gr-story gr-story-moi" type="button" id="gr-story-moi"><span class="gr-rond"><svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="gr-story-nom">Votre story</span></button></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond gr-neuf"><span class="gr-ini">BQ</span></span><span class="gr-story-nom">Brasserie du Quai</span></a></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond gr-neuf"><span class="gr-ini gr-ini-a">TV</span></span><span class="gr-story-nom">Transports Vasseur</span></a></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond gr-neuf"><span class="gr-ini gr-ini-g">NG</span></span><span class="gr-story-nom">Numérique Garonne</span></a></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond gr-neuf"><span class="gr-ini">DR</span></span><span class="gr-story-nom">Imprimerie des Deux Rives</span></a></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-a">MD</span></span><span class="gr-story-nom">Maison Duval</span></a></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond"><span class="gr-ini">BA</span></span><span class="gr-story-nom">Bureau d'études Aubrac</span></a></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-g">EM</span></span><span class="gr-story-nom">Électricité Marchand</span></a></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-a">DU</span></span><span class="gr-story-nom">Métallerie Duclos</span></a></li>
+            <li><a class="gr-story" href="entreprise.html"><span class="gr-rond"><span class="gr-ini">FB</span></span><span class="gr-story-nom">Fermetures Bonnard</span></a></li>
+          </ul>
+        </div>
+
+        <form class="gr-composer gr-m" id="gr-composer" aria-labelledby="gr-t-compo">
+          <label class="gr-compo-titre" id="gr-t-compo" for="gr-texte">Partagez une actualité, une offre ou une question</label>
+          <textarea class="saisie" id="gr-texte" rows="2" maxlength="500" placeholder="Un chantier livré, une capacité disponible, un besoin. Ajoutez des #hashtags pour être trouvé."></textarea>
+          <div class="gr-compo-bas">
+            <div class="gr-genres" role="radiogroup" aria-label="Type de publication">
+              <label><input type="radio" name="gr-genre" value="Actualité" checked><span>Actualité</span></label>
+              <label><input type="radio" name="gr-genre" value="Offre"><span>Offre</span></label>
+              <label><input type="radio" name="gr-genre" value="Question"><span>Question</span></label>
+            </div>
+            <div class="gr-compo-boutons">
+              <a class="btn btn-contour btn-petit" href="devis.html">Demander un devis</a>
+              <button class="btn btn-glace btn-petit" type="button" id="gr-en-story">Story 24 h</button>
+              <button class="btn btn-action btn-petit" type="submit">Publication</button>
+            </div>
+          </div>
+          <p class="gr-note" id="gr-vers-forum" hidden>Une question technique reçoit plus de réponses sur le forum, où elle reste consultable. <a class="lien" href="nouveau-sujet.html">Poser la question sur le forum</a></p>
+          <p class="gr-note" id="gr-compo-etat" role="status"></p>
+        </form>
+
+        <div class="gr-fil-outils">
+          <div class="gr-fil-onglets" role="group" aria-label="Contenu du fil">
+            <button type="button" aria-pressed="true" data-fil="pour">Pour vous</button>
+            <button type="button" aria-pressed="false" data-fil="abo" class="gr-m">Abonnements</button>
+            <button type="button" aria-pressed="false" data-fil="ao">Appels d'offres</button>
+            <button type="button" aria-pressed="false" data-fil="forum">Forum</button>
+          </div>
+          <form class="gr-tag-form" id="gr-tag-form" role="search" aria-label="Filtrer le fil par hashtag">
+            <label class="sr" for="gr-tag-q">Chercher un hashtag</label>
+            <span class="gr-tag-champ"><span aria-hidden="true">#</span><input class="saisie" id="gr-tag-q" type="text" autocomplete="off" placeholder="recrutement, devis, chantier"></span>
+            <button class="btn btn-action btn-petit" type="submit">Appliquer</button>
+          </form>
+          <div class="gr-chips" aria-label="Hashtags suggérés">
+            <button class="puce" type="button" data-tag="recrutement">#recrutement</button>
+            <button class="puce" type="button" data-tag="devis">#devis</button>
+            <button class="puce" type="button" data-tag="facturationelectronique">#facturationélectronique</button>
+            <button class="puce" type="button" data-tag="chantier">#chantier</button>
+            <button class="puce" type="button" data-tag="maintenanceinformatique">#maintenanceinformatique</button>
+            <button class="puce" type="button" data-tag="creation">#création</button>
+          </div>
+          <p class="gr-actif" id="gr-actif" role="status" hidden></p>
+        </div>
+
+        <div class="gr-fil" id="gr-fil">
+          <!-- 1 · actualité -->
+          <article class="gr-post" id="pub-1" data-type="actu" data-secteur="restauration" data-auteur="bq" data-tags="restauration nantes fournisseur">
+            <div class="gr-tranche"><span class="gr-genre">Actualité</span><time class="mono">il y a 2 h</time></div>
+            <div class="gr-post-corps">
+              <header class="gr-post-tete"><span class="gr-logo" aria-hidden="true">BQ</span><div><a class="gr-nom" href="entreprise.html">Brasserie du Quai</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gr-meta">Restauration · Nantes</span></div><button class="gr-suivre" type="button" data-suivre="bq" aria-pressed="false">Suivre</button></header>
+              <p class="gr-texte">Nouvelle carte d'hiver, et surtout une première : nous cherchons un fournisseur de bois de chauffe local pour les cuves de la salle. Qui livre autour de Nantes ?</p>
+              <img class="gr-visuel" src="images/petitdej.webp" width="1536" height="1024" alt="Salle de la brasserie, tables dressées face au quai" loading="lazy">
+              <p class="gr-tags"><button type="button" data-tag="restauration">#restauration</button><button type="button" data-tag="nantes">#nantes</button><button type="button" data-tag="fournisseur">#fournisseur</button></p>
+              <p class="gr-stats"><span><span class="mono" data-n="u">48</span> utiles · <span class="mono" data-n="i">2</span> inutiles</span><span><span class="mono" data-n="c">12</span> commentaires · <span class="mono" data-n="p">5</span> partages</span></p>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-haut"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+            </div>
+          </article>
+
+          <!-- 2 · appel d'offres -->
+          <article class="gr-post" id="pub-2" data-type="ao" data-secteur="numerique" data-auteur="tv" data-tags="maintenanceinformatique hautsdefrance">
+            <div class="gr-tranche"><span class="gr-genre">Appel d'offres</span><time class="mono">il y a 5 h</time></div>
+            <div class="gr-post-corps">
+              <header class="gr-post-tete"><span class="gr-logo gr-logo-a" aria-hidden="true">TV</span><div><a class="gr-nom" href="entreprise.html">Transports Vasseur &amp; Fils</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gr-meta">Logistique · Amiens</span></div><button class="gr-suivre" type="button" data-suivre="tv" aria-pressed="true">Suivi</button></header>
+              <div class="gr-ao">
+                <h3 class="gr-ao-titre"><a href="appel-d-offres.html">Maintenance du parc informatique, 25 postes</a></h3>
+                <dl class="gr-ao-meta"><div><dt>Secteur</dt><dd>Services numériques</dd></div><div><dt>Zone</dt><dd>Hauts-de-France</dd></div><div><dt>Budget indicatif</dt><dd class="mono">8 000 à 12 000 € / an</dd></div></dl>
+                <div class="gr-jauge" role="img" aria-label="73 % du délai écoulé"><i style="width:73%"></i></div>
+                <div class="gr-ao-bas"><span class="gr-meta">Clôture le <span class="mono">15/01/2027</span> · <span class="mono">7</span> réponses</span><a class="btn btn-action btn-petit" href="appel-d-offres.html">Voir et répondre</a></div>
+              </div>
+              <p class="gr-tags"><button type="button" data-tag="maintenanceinformatique">#maintenanceinformatique</button><button type="button" data-tag="hautsdefrance">#hautsdefrance</button></p>
+              <p class="gr-stats"><span><span class="mono" data-n="u">31</span> utiles · <span class="mono" data-n="i">1</span> inutile</span><span><span class="mono" data-n="c">9</span> commentaires · <span class="mono" data-n="p">3</span> partages</span></p>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-haut"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+            </div>
+          </article>
+
+          <!-- 3 · forum -->
+          <article class="gr-post" id="pub-3" data-type="forum" data-secteur="conseil" data-auteur="cl" data-tags="facturationelectronique comptabilite">
+            <div class="gr-tranche"><span class="gr-genre">Forum</span><time class="mono">il y a 22 h</time></div>
+            <div class="gr-post-corps">
+              <header class="gr-post-tete"><span class="gr-logo gr-logo-a" aria-hidden="true">CL</span><div><a class="gr-nom" href="entreprise.html">Claire Lefèvre</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gr-meta">Cabinet Lefèvre · Lille</span></div><button class="gr-suivre" type="button" data-suivre="cl" aria-pressed="false">Suivre</button></header>
+              <h3 class="gr-question"><a href="sujet.html">Facturation électronique : qui s'y prépare déjà, et avec quel outil ?</a></h3>
+              <p class="gr-texte">Nous accompagnons une quinzaine de TPE et hésitons entre deux plateformes. Vos retours d'expérience m'intéressent.</p>
+              <blockquote class="gr-meilleure"><p class="gr-meilleure-tete"><svg width="14" height="14" aria-hidden="true"><use href="#i-coche"/></svg>Meilleure réponse · Julien Morel, Atelier Morel</p><p>« Nous testons depuis septembre : le plus long a été de nettoyer les fiches clients. »</p><a class="lien" href="sujet.html">Lire les <span class="mono">23</span> réponses</a></blockquote>
+              <p class="gr-tags"><button type="button" data-tag="facturationelectronique">#facturationélectronique</button><button type="button" data-tag="comptabilite">#comptabilité</button></p>
+              <p class="gr-stats"><span><span class="mono" data-n="u">86</span> utiles · <span class="mono" data-n="i">3</span> inutiles</span><span><span class="mono" data-n="c">23</span> réponses · <span class="mono" data-n="p">9</span> partages</span></p>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-haut"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bas"/></svg><span>Inutile</span></button><a href="sujet.html"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Répondre</span></a><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+            </div>
+          </article>
+
+          <!-- 4 · sondage -->
+          <article class="gr-post" id="pub-4" data-type="sondage" data-secteur="numerique" data-auteur="ng" data-tags="devis gestion">
+            <div class="gr-tranche"><span class="gr-genre">Sondage</span><time class="mono">il y a 1 j</time></div>
+            <div class="gr-post-corps">
+              <header class="gr-post-tete"><span class="gr-logo gr-logo-g" aria-hidden="true">NG</span><div><a class="gr-nom" href="entreprise.html">Numérique Garonne</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gr-meta">Informatique · Toulouse</span></div><button class="gr-suivre" type="button" data-suivre="ng" aria-pressed="true">Suivi</button></header>
+              <p class="gr-texte">Petit sondage entre PME : comment préparez-vous vos devis aujourd'hui ?</p>
+              <div class="gr-sondage" role="group" aria-label="Réponses du sondage">
+                <button type="button" data-p="46"><span class="gr-opt"><span>Tableur</span><span class="mono gr-pc"></span></span><span class="gr-barre"><i></i></span></button>
+                <button type="button" data-p="31"><span class="gr-opt"><span>Logiciel de gestion</span><span class="mono gr-pc"></span></span><span class="gr-barre"><i></i></span></button>
+                <button type="button" data-p="14"><span class="gr-opt"><span>Papier et mémoire</span><span class="mono gr-pc"></span></span><span class="gr-barre"><i></i></span></button>
+                <button type="button" data-p="9"><span class="gr-opt"><span>Autre</span><span class="mono gr-pc"></span></span><span class="gr-barre"><i></i></span></button>
+              </div>
+              <p class="gr-meta"><span class="mono">212</span> votes · clôture dans <span class="mono">3</span> jours</p>
+              <p class="gr-tags"><button type="button" data-tag="devis">#devis</button><button type="button" data-tag="gestion">#gestion</button></p>
+              <p class="gr-stats"><span><span class="mono" data-n="u">17</span> utiles · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">17</span> commentaires · <span class="mono" data-n="p">2</span> partages</span></p>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-haut"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+            </div>
+          </article>
+
+          <!-- 5 · actualité recrutement -->
+          <article class="gr-post" id="pub-5" data-type="actu" data-secteur="impression" data-auteur="dr" data-tags="recrutement impression papierrecycle">
+            <div class="gr-tranche"><span class="gr-genre">Actualité</span><time class="mono">il y a 2 j</time></div>
+            <div class="gr-post-corps">
+              <header class="gr-post-tete"><span class="gr-logo" aria-hidden="true">DR</span><div><a class="gr-nom" href="entreprise.html">Imprimerie des Deux Rives</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gr-meta">Impression · Strasbourg</span></div><button class="gr-suivre" type="button" data-suivre="dr" aria-pressed="false">Suivre</button></header>
+              <p class="gr-texte">Nous recrutons un conducteur offset, CDI, avec formation en interne. Et nous passons au papier recyclé sur tous les catalogues de printemps.</p>
+              <p class="gr-tags"><button type="button" data-tag="recrutement">#recrutement</button><button type="button" data-tag="impression">#impression</button><button type="button" data-tag="papierrecycle">#papierrecyclé</button></p>
+              <p class="gr-stats"><span><span class="mono" data-n="u">64</span> utiles · <span class="mono" data-n="i">1</span> inutile</span><span><span class="mono" data-n="c">6</span> commentaires · <span class="mono" data-n="p">14</span> partages</span></p>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-haut"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+            </div>
+          </article>
+
+          <!-- 6 · guide -->
+          <article class="gr-post" id="pub-6" data-type="guide" data-secteur="conseil" data-auteur="gp" data-tags="creation guide">
+            <div class="gr-tranche"><span class="gr-genre">Guide PME</span><time class="mono">il y a 2 j</time></div>
+            <div class="gr-post-corps">
+              <header class="gr-post-tete"><span class="gr-logo gr-logo-a" aria-hidden="true">GP</span><div><a class="gr-nom" href="guide.html">Guide PME</a><span class="gr-meta">Nouvel article · <span class="mono">6</span> min de lecture</span></div></header>
+              <a class="gr-article" href="article.html">
+                <img src="images/bureaux.webp" width="1536" height="1024" alt="" loading="lazy">
+                <span><strong>Créer son entreprise : les sept étapes, dans l'ordre</strong><span class="gr-meta">Statut, banque, assurance, premières factures : la liste à suivre, avec les liens officiels.</span></span>
+              </a>
+              <p class="gr-tags"><button type="button" data-tag="creation">#création</button><button type="button" data-tag="guide">#guide</button></p>
+              <p class="gr-stats"><span><span class="mono" data-n="u">120</span> utiles · <span class="mono" data-n="i">2</span> inutiles</span><span><span class="mono" data-n="c">8</span> commentaires · <span class="mono" data-n="p">31</span> partages</span></p>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-haut"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button></div>
+            </div>
+          </article>
+
+          <!-- 7 · besoin chantier -->
+          <article class="gr-post" id="pub-7" data-type="actu" data-secteur="batiment" data-auteur="ba" data-tags="bureauetudes chantier clermont">
+            <div class="gr-tranche"><span class="gr-genre">Besoin</span><time class="mono">il y a 3 j</time></div>
+            <div class="gr-post-corps">
+              <header class="gr-post-tete"><span class="gr-logo" aria-hidden="true">BA</span><div><a class="gr-nom" href="entreprise.html">Bureau d'études Aubrac</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gr-meta">Ingénierie · Clermont-Ferrand</span></div><button class="gr-suivre" type="button" data-suivre="ba" aria-pressed="false">Suivre</button></header>
+              <p class="gr-texte">Plans validés pour la réhabilitation d'une halle de <span class="mono">900</span> m². Le chantier démarre en février, nous cherchons un électricien du secteur.</p>
+              <img class="gr-visuel" src="images/entrepot.webp" width="1536" height="864" alt="Grande halle avec charpente métallique et palettes" loading="lazy">
+              <p class="gr-tags"><button type="button" data-tag="bureauetudes">#bureauétudes</button><button type="button" data-tag="chantier">#chantier</button><button type="button" data-tag="clermont">#clermont</button></p>
+              <p class="gr-stats"><span><span class="mono" data-n="u">29</span> utiles · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">7</span> commentaires · <span class="mono" data-n="p">3</span> partages</span></p>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-haut"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+            </div>
+          </article>
+
+          <!-- 8 · forum -->
+          <article class="gr-post" id="pub-8" data-type="forum" data-secteur="commerce" data-auteur="em" data-tags="vente devis">
+            <div class="gr-tranche"><span class="gr-genre">Forum</span><time class="mono">il y a 3 j</time></div>
+            <div class="gr-post-corps">
+              <header class="gr-post-tete"><span class="gr-logo gr-logo-g" aria-hidden="true">EM</span><div><a class="gr-nom" href="entreprise.html">Élise Marchand</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gr-meta">Électricité Marchand · Dijon</span></div><button class="gr-suivre" type="button" data-suivre="em" aria-pressed="false">Suivre</button></header>
+              <h3 class="gr-question"><a href="sujet.html">Comment relancer un devis sans passer pour insistant ?</a></h3>
+              <p class="gr-texte">Je perds un devis sur trois faute de relance, mais je n'aime pas harceler. Vos méthodes ?</p>
+              <blockquote class="gr-meilleure"><p class="gr-meilleure-tete"><svg width="14" height="14" aria-hidden="true"><use href="#i-coche"/></svg>Meilleure réponse · Nicolas Garonne, Numérique Garonne</p><p>« Je propose une date de décision dès l'envoi du devis. »</p><a class="lien" href="sujet.html">Lire les <span class="mono">18</span> réponses</a></blockquote>
+              <p class="gr-tags"><button type="button" data-tag="vente">#vente</button><button type="button" data-tag="devis">#devis</button></p>
+              <p class="gr-stats"><span><span class="mono" data-n="u">37</span> utiles · <span class="mono" data-n="i">1</span> inutile</span><span><span class="mono" data-n="c">18</span> réponses · <span class="mono" data-n="p">5</span> partages</span></p>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-haut"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bas"/></svg><span>Inutile</span></button><a href="sujet.html"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Répondre</span></a><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+            </div>
+          </article>
+        </div>
+        <div class="gr-vide" id="gr-vide" hidden>
+          <p id="gr-vide-texte">Aucune publication ne correspond à ces filtres.</p>
+          <button class="btn btn-contour btn-petit" type="button" id="gr-raz">Retirer les filtres</button>
+        </div>
+        <p class="fictif gr-fictif">Entreprises, publications, chiffres et réponses fictifs, pour la démonstration.</p>
+      </section>
+
+      <!-- ============ Relations ============ -->
+      <section class="gr-panneau gr-m" id="gr-p-relations" role="tabpanel" aria-labelledby="gr-o-relations" hidden>
+        <div class="gr-bloc">
+          <div class="gr-bloc-tete">
+            <h2 class="gr-bloc-titre">Mes relations</h2>
+            <label class="gr-cherche"><svg aria-hidden="true"><use href="#i-loupe"/></svg><span class="sr">Filtrer mes relations</span><input class="saisie" type="search" id="gr-q" placeholder="Nom, entreprise, métier"></label>
+          </div>
+          <ul class="gr-rel-grille" id="gr-rel">
+            <li><span class="gr-carre" aria-hidden="true">FB</span><span><a href="entreprise.html">Fermetures Bonnard</a><span class="gr-meta">Hélène Bonnard · menuiseries extérieures</span></span><a class="gr-icone" href="messages.html" aria-label="Écrire à Fermetures Bonnard"><svg><use href="#i-bulle"/></svg></a></li>
+            <li><span class="gr-carre gr-carre-a" aria-hidden="true">BV</span><span><a href="entreprise.html">Bois &amp; Volumes</a><span class="gr-meta">Sarah Lemaire · agencement</span></span><a class="gr-icone" href="messages.html" aria-label="Écrire à Bois et Volumes"><svg><use href="#i-bulle"/></svg></a></li>
+            <li><span class="gr-carre" aria-hidden="true">CV</span><span><a href="entreprise.html">Cabinet Vidal Conseil</a><span class="gr-meta">Camille Vidal · conseil en gestion</span></span><a class="gr-icone" href="messages.html" aria-label="Écrire au Cabinet Vidal Conseil"><svg><use href="#i-bulle"/></svg></a></li>
+            <li><span class="gr-carre gr-carre-g" aria-hidden="true">BF</span><span><a href="entreprise.html">Boulangerie Fournier</a><span class="gr-meta">Sophie Fournier · boulangerie</span></span><a class="gr-icone" href="messages.html" aria-label="Écrire à la Boulangerie Fournier"><svg><use href="#i-bulle"/></svg></a></li>
+            <li><span class="gr-carre gr-carre-a" aria-hidden="true">TR</span><span><a href="entreprise.html">Transports Rhodaniens</a><span class="gr-meta">Karim Haddad · logistique</span></span><a class="gr-icone" href="messages.html" aria-label="Écrire à Transports Rhodaniens"><svg><use href="#i-bulle"/></svg></a></li>
+            <li><span class="gr-carre" aria-hidden="true">CB</span><span><a href="entreprise.html">Charpentes Bréchard</a><span class="gr-meta">Marc Bréchard · charpente</span></span><a class="gr-icone" href="messages.html" aria-label="Écrire à Charpentes Bréchard"><svg><use href="#i-bulle"/></svg></a></li>
+            <li><span class="gr-carre gr-carre-g" aria-hidden="true">NG</span><span><a href="entreprise.html">Numérique Garonne</a><span class="gr-meta">Nicolas Garonne · informatique</span></span><a class="gr-icone" href="messages.html" aria-label="Écrire à Numérique Garonne"><svg><use href="#i-bulle"/></svg></a></li>
+            <li><span class="gr-carre gr-carre-a" aria-hidden="true">EV</span><span><a href="entreprise.html">Ébénisterie Vasseur</a><span class="gr-meta">Thomas Vasseur · ébénisterie</span></span><a class="gr-icone" href="messages.html" aria-label="Écrire à l'Ébénisterie Vasseur"><svg><use href="#i-bulle"/></svg></a></li>
+          </ul>
+          <p class="gr-meta" id="gr-rel-vide" hidden>Aucune relation ne correspond.</p>
+          <a class="lien gr-lien-bas" href="annuaire.html">Voir les <span class="mono">128</span> relations dans l'annuaire</a>
+        </div>
+        <div class="gr-bloc">
+          <h2 class="gr-bloc-titre">Entreprises suivies</h2>
+          <ul class="gr-petite-liste">
+            <li><span><strong>Scierie du Beaujolais</strong><span class="gr-meta">publie ses arrivages de chêne</span></span><button class="gr-suivre" type="button" data-suivre="sb" aria-pressed="true">Suivi</button></li>
+            <li><span><strong>Ville de Lyon, achats</strong><span class="gr-meta">acheteur · appels d'offres</span></span><button class="gr-suivre" type="button" data-suivre="vl" aria-pressed="true">Suivi</button></li>
+            <li><span><strong>Numérique Garonne</strong><span class="gr-meta">informatique · Toulouse</span></span><button class="gr-suivre" type="button" data-suivre="ng" aria-pressed="true">Suivi</button></li>
+            <li><span><strong>Transports Vasseur &amp; Fils</strong><span class="gr-meta">logistique · Amiens</span></span><button class="gr-suivre" type="button" data-suivre="tv" aria-pressed="true">Suivi</button></li>
+          </ul>
+        </div>
+        <p class="fictif">Personnes et entreprises fictives. Une relation se retire depuis la fiche de l'entreprise ; un comportement abusif se <a class="lien" href="signaler.html">signale</a>.</p>
+      </section>
+
+      <!-- ============ Invitations ============ -->
+      <section class="gr-panneau gr-m" id="gr-p-invitations" role="tabpanel" aria-labelledby="gr-o-invitations" hidden>
+        <div class="gr-bloc">
+          <h2 class="gr-bloc-titre">Invitations reçues</h2>
+          <ul class="gr-inv-liste">
+            <li class="gr-inv" data-inv="tv">
+              <div class="gr-qui"><span class="avatar">TV</span><span><strong>Thomas Vasseur</strong><span class="gr-meta">Gérant, Ébénisterie Vasseur <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span></span></div>
+              <p class="gr-mot">« On s'est croisés au cercle du bois. J'aimerais vous proposer notre plaqueuse de chants le samedi. »</p>
+              <p class="gr-meta"><span class="mono">5</span> relations en commun · <span class="mono">1,4 km</span></p>
+              <div class="gr-duo"><button class="btn btn-action btn-petit" type="button" data-rep="acceptée">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="ignorée">Ignorer</button></div>
+            </li>
+            <li class="gr-inv" data-inv="lp">
+              <div class="gr-qui"><span class="avatar">LP</span><span><strong>Léa Perrin</strong><span class="gr-meta">Nettoyage Rhône Services <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span></span></div>
+              <p class="gr-meta"><span class="mono">2</span> relations en commun · <span class="mono">3,4 km</span></p>
+              <div class="gr-duo"><button class="btn btn-action btn-petit" type="button" data-rep="acceptée">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="ignorée">Ignorer</button></div>
+            </li>
+            <li class="gr-inv" data-inv="ml">
+              <div class="gr-qui"><span class="avatar">ML</span><span><strong>Marc Lefort</strong><span class="gr-meta">Sécurité Pro Rhône · non vérifiée</span></span></div>
+              <p class="gr-meta">Aucune relation en commun · <span class="mono">8 km</span></p>
+              <div class="gr-duo"><button class="btn btn-action btn-petit" type="button" data-rep="acceptée">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="ignorée">Ignorer</button></div>
+            </li>
+          </ul>
+        </div>
+        <div class="gr-bloc">
+          <h2 class="gr-bloc-titre">Invitations envoyées</h2>
+          <ul class="gr-petite-liste">
+            <li><span><strong>Imprimerie Gerland</strong><span class="gr-meta">envoyée le <span class="mono">19/12</span></span></span><button class="gr-lien" type="button" data-annule>Annuler</button></li>
+            <li><span><strong>Kessler Climatisation</strong><span class="gr-meta">envoyée le <span class="mono">11/12</span></span></span><button class="gr-lien" type="button" data-annule>Annuler</button></li>
+          </ul>
+        </div>
+        <p class="fictif">Personnes et distances fictives.</p>
+      </section>
+
+      <!-- ============ Suggestions ============ -->
+      <section class="gr-panneau" id="gr-p-suggestions" role="tabpanel" aria-labelledby="gr-o-suggestions" hidden>
+        <div class="gr-intention gr-m">
+          <div>
+            <h2 class="gr-intention-titre">Votre intention affichée</h2>
+            <p>Atelier Morel <strong>cherche un sous-traitant en métallerie</strong> pour des garde-corps, à moins de 30 km.</p>
+          </div>
+          <a class="btn btn-contour btn-petit" href="profil.html">Modifier</a>
+        </div>
+        <div class="gr-bloc">
+          <div class="gr-bloc-tete">
+            <h2 class="gr-bloc-titre">À moins de 20 km</h2>
+            <div class="gr-filtre" role="group" aria-label="Filtrer par intention" data-cible="#gr-sug-grille .gr-sug">
+              <button class="puce" type="button" aria-pressed="true" data-i="tout">Toutes</button>
+              <button class="puce" type="button" aria-pressed="false" data-i="cherche">Cherche</button>
+              <button class="puce" type="button" aria-pressed="false" data-i="propose">Propose</button>
+            </div>
+          </div>
+          <div class="gr-sug-grille" id="gr-sug-grille">
+            <article class="gr-sug" data-i="propose">
+              <img src="images/metallerie.webp" width="1024" height="1280" alt="Atelier de métallerie, soudure en cours" loading="lazy">
+              <div class="gr-sug-texte">
+                <p class="gr-tag">Propose · de la capacité en soudure</p>
+                <h3><a href="entreprise.html">Métallerie Duclos</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></h3>
+                <p class="gr-meta">Vénissieux · <span class="mono">6,8 km</span> · <span class="mono">4</span> en commun</p>
+                <button class="btn btn-glace btn-petit gr-bascule" type="button" aria-pressed="false" data-cle="duclos" data-on="Invitation envoyée">Se connecter</button>
+              </div>
+            </article>
+            <article class="gr-sug" data-i="cherche">
+              <img src="images/numerique.webp" width="1536" height="1024" alt="Poste de travail avec écrans dans un bureau" loading="lazy">
+              <div class="gr-sug-texte">
+                <p class="gr-tag">Cherche · un agenceur pour ses bureaux</p>
+                <h3><a href="entreprise.html">Numérique Confluence</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></h3>
+                <p class="gr-meta">Lyon 2e · <span class="mono">2,9 km</span> · <span class="mono">1</span> en commun</p>
+                <button class="btn btn-glace btn-petit gr-bascule" type="button" aria-pressed="false" data-cle="confluence" data-on="Invitation envoyée">Se connecter</button>
+              </div>
+            </article>
+            <article class="gr-sug" data-i="cherche">
+              <img src="images/devis.webp" width="1536" height="864" alt="Devis papier et échantillons de bois" loading="lazy">
+              <div class="gr-sug-texte">
+                <p class="gr-tag">Cherche · un imprimeur pour ses catalogues</p>
+                <h3><a href="entreprise.html">Parquets de l'Est lyonnais</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></h3>
+                <p class="gr-meta">Meyzieu · <span class="mono">14 km</span> · <span class="mono">3</span> en commun</p>
+                <button class="btn btn-glace btn-petit gr-bascule" type="button" aria-pressed="false" data-cle="parquets" data-on="Invitation envoyée">Se connecter</button>
+              </div>
+            </article>
+            <article class="gr-sug" data-i="propose">
+              <img src="images/entrepot.webp" width="1536" height="864" alt="Entrepôt logistique avec palettes" loading="lazy">
+              <div class="gr-sug-texte">
+                <p class="gr-tag">Propose · des places en entrepôt</p>
+                <h3><a href="entreprise.html">Logistique Corbas</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></h3>
+                <p class="gr-meta">Corbas · <span class="mono">11 km</span> · <span class="mono">2</span> en commun</p>
+                <button class="btn btn-glace btn-petit gr-bascule" type="button" aria-pressed="false" data-cle="corbas" data-on="Invitation envoyée">Se connecter</button>
+              </div>
+            </article>
+          </div>
+        </div>
+        <a class="gr-chiffre" href="annuaire.html">
+          <span class="gr-grand mono">412</span>
+          <span class="gr-chiffre-texte">entreprises vérifiées à moins de 20 km</span>
+          <span class="gr-chiffre-lien">Les voir sur la carte <svg width="20" height="20" aria-hidden="true"><use href="#i-fleche"/></svg></span>
+        </a>
+        <p class="fictif">Entreprises, distances et chiffres fictifs.</p>
+      </section>
+    </div>
+
+    <!-- ============ Rail ============ -->
+    <aside class="gr-rail" aria-label="Compléments du réseau">
+      <section class="gr-r gr-r-adapte" aria-labelledby="gr-t-radapte">
+        <div class="gr-r-tete"><h2 class="gr-r-titre" id="gr-t-radapte">Votre fil s'adapte</h2><span class="mono gr-meta" id="gr-nb-sec"></span></div>
+        <p class="gr-meta">Choisissez vos secteurs : le fil ne montre plus qu'eux. Sans choix, tout s'affiche.</p>
+        <div class="gr-chips" role="group" aria-label="Secteurs">
+          <button class="puce" type="button" aria-pressed="false" data-secteur="batiment">Bâtiment</button>
+          <button class="puce" type="button" aria-pressed="false" data-secteur="numerique">Numérique</button>
+          <button class="puce" type="button" aria-pressed="false" data-secteur="restauration">Restauration</button>
+          <button class="puce" type="button" aria-pressed="false" data-secteur="logistique">Logistique</button>
+          <button class="puce" type="button" aria-pressed="false" data-secteur="impression">Impression</button>
+          <button class="puce" type="button" aria-pressed="false" data-secteur="conseil">Conseil</button>
+          <button class="puce" type="button" aria-pressed="false" data-secteur="commerce">Commerce</button>
+        </div>
+      </section>
+
+      <section class="gr-r" aria-labelledby="gr-t-rsuivre">
+        <div class="gr-r-tete"><h2 class="gr-r-titre" id="gr-t-rsuivre">Entreprises à suivre</h2></div>
+        <ul class="gr-r-liste">
+          <li><span class="gr-carre gr-carre-a" aria-hidden="true">MD</span><span class="gr-r-qui"><a href="entreprise.html">Maison Duval</a><span class="gr-meta">Boulangerie · Rennes</span></span><button class="gr-suivre" type="button" data-suivre="md" aria-pressed="false">Suivre</button></li>
+          <li><span class="gr-carre" aria-hidden="true">BA</span><span class="gr-r-qui"><a href="entreprise.html">Bureau d'études Aubrac</a><span class="gr-meta">Ingénierie · Clermont</span></span><button class="gr-suivre" type="button" data-suivre="ba" aria-pressed="false">Suivre</button></li>
+          <li><span class="gr-carre gr-carre-g" aria-hidden="true">EM</span><span class="gr-r-qui"><a href="entreprise.html">Électricité Marchand</a><span class="gr-meta">Bâtiment · Dijon</span></span><button class="gr-suivre" type="button" data-suivre="em" aria-pressed="false">Suivre</button></li>
+        </ul>
+      </section>
+
+      <section class="gr-r" aria-labelledby="gr-t-rsujets">
+        <div class="gr-r-tete"><h2 class="gr-r-titre" id="gr-t-rsujets">Sujets du moment</h2></div>
+        <ol class="gr-sujets">
+          <li><a href="forum.html"><span class="gr-meta">Forum · en hausse</span><strong>#facturationélectronique</strong><span class="gr-meta"><span class="mono">128</span> messages</span></a></li>
+          <li><a href="forum.html"><span class="gr-meta">Appels d'offres</span><strong>#maintenanceinformatique</strong><span class="gr-meta"><span class="mono">14</span> nouveaux cette semaine</span></a></li>
+          <li><a href="forum.html"><span class="gr-meta">Réseau</span><strong>#recrutement</strong><span class="gr-meta"><span class="mono">96</span> publications</span></a></li>
+        </ol>
+      </section>
+
+      <section class="gr-r gr-r-inv gr-m" aria-labelledby="gr-t-rinv">
+        <div class="gr-r-tete"><h2 class="gr-r-titre" id="gr-t-rinv">Invitations reçues</h2><span class="gr-nb mono" data-nb-inv>3</span></div>
+        <ul class="gr-r-liste">
+          <li data-inv="tv"><span class="avatar">TV</span><span class="gr-r-qui"><strong>Thomas Vasseur</strong><span class="gr-meta">Ébénisterie Vasseur · <span class="mono">5</span> en commun</span></span>
+            <div class="gr-duo"><button class="btn btn-action btn-petit" type="button" data-rep="acceptée">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="ignorée">Ignorer</button></div></li>
+          <li data-inv="lp"><span class="avatar">LP</span><span class="gr-r-qui"><strong>Léa Perrin</strong><span class="gr-meta">Nettoyage Rhône Services · <span class="mono">2</span> en commun</span></span>
+            <div class="gr-duo"><button class="btn btn-action btn-petit" type="button" data-rep="acceptée">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="ignorée">Ignorer</button></div></li>
+        </ul>
+        <button class="gr-lien" type="button" data-aller="invitations">Toutes les invitations</button>
+      </section>
+
+      <section class="gr-r gr-r-sug" aria-labelledby="gr-t-rsug">
+        <div class="gr-r-tete"><h2 class="gr-r-titre" id="gr-t-rsug">À moins de 20 km</h2></div>
+        <div class="gr-filtre" role="group" aria-label="Filtrer par intention" data-cible=".gr-r-sug li">
+          <button class="puce" type="button" aria-pressed="true" data-i="tout">Toutes</button>
+          <button class="puce" type="button" aria-pressed="false" data-i="cherche">Cherche</button>
+          <button class="puce" type="button" aria-pressed="false" data-i="propose">Propose</button>
+        </div>
+        <ul class="gr-r-liste">
+          <li data-i="propose"><span class="gr-carre gr-carre-a" aria-hidden="true">DU</span><span class="gr-r-qui"><a href="entreprise.html">Métallerie Duclos</a><span class="gr-meta">Propose de la soudure · <span class="mono">6,8 km</span></span></span><button class="gr-lien gr-bascule" type="button" aria-pressed="false" data-cle="duclos" data-on="Invitée">Se connecter</button></li>
+          <li data-i="cherche"><span class="gr-carre" aria-hidden="true">NC</span><span class="gr-r-qui"><a href="entreprise.html">Numérique Confluence</a><span class="gr-meta">Cherche un agenceur · <span class="mono">2,9 km</span></span></span><button class="gr-lien gr-bascule" type="button" aria-pressed="false" data-cle="confluence" data-on="Invitée">Se connecter</button></li>
+          <li data-i="cherche"><span class="gr-carre gr-carre-g" aria-hidden="true">PE</span><span class="gr-r-qui"><a href="entreprise.html">Parquets de l'Est lyonnais</a><span class="gr-meta">Cherche un imprimeur · <span class="mono">14 km</span></span></span><button class="gr-lien gr-bascule" type="button" aria-pressed="false" data-cle="parquets" data-on="Invitée">Se connecter</button></li>
+        </ul>
+        <button class="gr-lien" type="button" data-aller="suggestions">Toutes les suggestions</button>
+      </section>
+
+      <section class="gr-r gr-r-cercles sur-sombre gr-m" aria-labelledby="gr-t-rcer">
+        <div class="gr-r-tete"><h2 class="gr-r-titre" id="gr-t-rcer">Mes cercles</h2></div>
+        <ul>
+          <li><a href="cercle.html"><strong>Artisans du bois du Rhône</strong><span><span class="mono">86</span> membres · achat groupé J-6</span></a></li>
+          <li><a href="cercle.html"><strong>Dirigeants de Gerland</strong><span><span class="mono">142</span> membres · rendez-vous le <span class="mono">13/01</span></span></a></li>
+          <li><a href="cercle.html"><strong>Exporter depuis Lyon</strong><span><span class="mono">57</span> membres</span></a></li>
+        </ul>
+        <a class="btn btn-clair btn-petit" href="cercles.html">Découvrir des cercles</a>
+      </section>
+      <p class="fictif">Données fictives.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+
+<script>
+(function () {
+  var html = document.documentElement, main = document.getElementById('contenu');
+  function visiteur() { return html.getAttribute('data-compte') === 'visiteur'; }
+  /* Visiteur : les actions de membre passent par la connexion, puis reviennent ici */
+  function garde() { if (visiteur()) { location.href = 'connexion.html?retour=reseau.html'; return true; } return false; }
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, ''); }
+  function nb(el, d) { el.textContent = Math.max(0, +el.textContent + d); }
+  function moi() { return window.PME && PME.type() ? PME.comptes[PME.type()] : null; }
+
+  /* Onglets de section */
+  var onglets = [].slice.call(document.querySelectorAll('.gr-onglets [role="tab"]'));
+  function vue(v, focus) {
+    if (visiteur() && (v === 'relations' || v === 'invitations')) v = 'actualites';
+    main.setAttribute('data-vue', v);
+    onglets.forEach(function (o) { var on = o.dataset.vue === v; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; if (on && focus) o.focus(); });
+    document.querySelectorAll('.gr-panneau').forEach(function (p) { p.hidden = p.id !== 'gr-p-' + v; });
+  }
+  onglets.forEach(function (o) {
+    o.addEventListener('click', function () { vue(o.dataset.vue); history.replaceState(null, '', '#' + o.dataset.vue); });
+    o.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var vis = onglets.filter(function (x) { return x.offsetParent; }), i = vis.indexOf(o);
+      vue(vis[(i + (e.key === 'ArrowRight' ? 1 : vis.length - 1)) % vis.length].dataset.vue, true);
+    });
+  });
+  document.querySelectorAll('[data-aller]').forEach(function (b) {
+    b.addEventListener('click', function () { vue(b.dataset.aller); document.querySelector('.gr-onglets').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  });
+  var h = location.hash.slice(1);
+  if (/^(actualites|relations|invitations|suggestions)$/.test(h)) vue(h);
+
+  /* Fil : onglets, hashtag, secteurs */
+  var etat = { fil: 'pour', tag: '', lib: '', secteurs: [] }, suivis = { tv: 1, ng: 1, sb: 1, vl: 1 };
+  var fil = document.getElementById('gr-fil'), actif = document.getElementById('gr-actif'), q = document.getElementById('gr-tag-q');
+  function filtrer() {
+    var n = 0;
+    fil.querySelectorAll('.gr-post').forEach(function (p) {
+      var d = p.dataset, ok = etat.fil === 'abo' ? !!suivis[d.auteur] || d.auteur === 'moi' : etat.fil === 'pour' || d.type === etat.fil;
+      if (ok && etat.tag) ok = d.tags.split(' ').map(norm).indexOf(etat.tag) > -1;
+      if (ok && etat.secteurs.length) ok = etat.secteurs.indexOf(d.secteur) > -1 || d.auteur === 'moi';
+      p.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById('gr-vide').hidden = n > 0;
+    document.getElementById('gr-vide-texte').textContent = etat.fil === 'abo' && !etat.tag ? 'Aucune entreprise suivie n\'a publié récemment. Appuyez sur « Suivre » sur une publication.' : 'Aucune publication ne correspond à ces filtres.';
+    actif.hidden = !etat.tag;
+    actif.innerHTML = etat.tag ? 'Fil filtré par <strong></strong> · <span class="mono">' + n + '</span> publication' + (n > 1 ? 's' : '') + ' <button class="gr-lien" type="button" data-retirer>Retirer</button>' : '';
+    if (etat.tag) actif.querySelector('strong').textContent = '#' + etat.lib;
+    document.querySelectorAll('[data-tag]').forEach(function (b) { b.setAttribute('aria-pressed', norm(b.dataset.tag) === etat.tag); });
+  }
+  function appliquer(t) { etat.lib = String(t).replace(/^#/, '').trim(); etat.tag = norm(etat.lib); q.value = etat.lib; filtrer(); }
+  document.getElementById('gr-tag-form').addEventListener('submit', function (e) { e.preventDefault(); appliquer(q.value); });
+  var filBtns = document.querySelectorAll('[data-fil]');
+  filBtns.forEach(function (b) {
+    b.addEventListener('click', function () { filBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); etat.fil = b.dataset.fil; filtrer(); });
+  });
+  document.querySelectorAll('[data-secteur]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = b.dataset.secteur, i = etat.secteurs.indexOf(s);
+      if (i < 0) etat.secteurs.push(s); else etat.secteurs.splice(i, 1);
+      b.setAttribute('aria-pressed', i < 0);
+      document.getElementById('gr-nb-sec').textContent = etat.secteurs.length ? '(' + etat.secteurs.length + ')' : '';
+      filtrer();
+    });
+  });
+  document.getElementById('gr-raz').addEventListener('click', function () {
+    etat.tag = ''; q.value = ''; etat.secteurs = [];
+    document.querySelectorAll('[data-secteur]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    document.getElementById('gr-nb-sec').textContent = '';
+    document.querySelector('[data-fil="pour"]').click();
+  });
+
+  /* Délégation : hashtags, suivre, réactions, partager, commentaires */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tag]'); if (t) { appliquer(t.dataset.tag); return; }
+    if (e.target.closest('[data-retirer]')) { etat.tag = ''; q.value = ''; filtrer(); return; }
+    var s = e.target.closest('[data-suivre]');
+    if (s) {
+      if (garde()) return;
+      var id = s.dataset.suivre, on = !suivis[id];
+      if (on) suivis[id] = 1; else delete suivis[id];
+      document.querySelectorAll('[data-suivre="' + id + '"]').forEach(function (x) { x.setAttribute('aria-pressed', on); x.textContent = on ? 'Suivi' : 'Suivre'; });
+      nb(document.getElementById('gr-nb-sui'), on ? 1 : -1);
+      if (etat.fil === 'abo') filtrer();
+      return;
+    }
+    if (e.target.closest('.gr-actions a[href="messages.html"], .gr-icone') && visiteur()) { e.preventDefault(); garde(); return; }
+    var a = e.target.closest('[data-act]'); if (!a) return;
+    var post = a.closest('.gr-post'), act = a.dataset.act;
+    if (act === 'partager') {
+      var lien = location.href.split('#')[0] + '#' + post.id, lib = a.querySelector('span');
+      if (navigator.clipboard) navigator.clipboard.writeText(lien).catch(function () {});
+      if (!a.dataset.fait) { a.dataset.fait = 1; nb(post.querySelector('[data-n="p"]'), 1); }
+      lib.textContent = 'Lien copié'; setTimeout(function () { lib.textContent = 'Partager'; }, 2000);
+      return;
+    }
+    if (garde()) return;
+    if (act === 'utile' || act === 'inutile') {
+      var on2 = a.getAttribute('aria-pressed') !== 'true', autre = post.querySelector('[data-act="' + (act === 'utile' ? 'inutile' : 'utile') + '"]');
+      a.setAttribute('aria-pressed', on2); nb(post.querySelector('[data-n="' + act[0] + '"]'), on2 ? 1 : -1);
+      if (on2 && autre.getAttribute('aria-pressed') === 'true') { autre.setAttribute('aria-pressed', 'false'); nb(post.querySelector('[data-n="' + autre.dataset.act[0] + '"]'), -1); }
+    }
+    if (act === 'commenter') {
+      var f = post.querySelector('.gr-com');
+      if (!f) {
+        f = document.createElement('form'); f.className = 'gr-com';
+        f.innerHTML = '<div class="gr-com-fil"></div><label class="sr" for="c-' + post.id + '">Votre commentaire</label><div class="gr-com-ligne"><input class="saisie" id="c-' + post.id + '" required autocomplete="off" placeholder="Votre commentaire"><button class="btn btn-action btn-petit" type="submit">Envoyer</button></div>';
+        f.addEventListener('submit', function (ev) {
+          ev.preventDefault(); var i = f.querySelector('input'), p = document.createElement('p'), c = moi();
+          p.innerHTML = '<strong></strong> <span></span> <time class="mono">à l\'instant</time>';
+          p.querySelector('strong').textContent = c ? c.nom : 'Vous'; p.querySelector('span').textContent = i.value;
+          f.firstChild.appendChild(p); i.value = ''; nb(post.querySelector('[data-n="c"]'), 1);
+        });
+        a.closest('.gr-actions').after(f);
+      } else f.hidden = !f.hidden;
+      a.setAttribute('aria-expanded', !f.hidden);
+      if (!f.hidden) f.querySelector('input').focus();
+    }
+  });
+  document.querySelectorAll('.gr-sondage button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (garde()) return;
+      b.parentNode.classList.add('gr-vote');
+      b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); x.querySelector('.gr-pc').textContent = x.dataset.p + ' %'; x.querySelector('i').style.width = x.dataset.p + '%'; });
+    });
+  });
+
+  /* Publier : publication ou story */
+  var compo = document.getElementById('gr-composer'), texte = document.getElementById('gr-texte'), etatCompo = document.getElementById('gr-compo-etat');
+  compo.addEventListener('change', function () { document.getElementById('gr-vers-forum').hidden = compo.querySelector('input:checked').value !== 'Question'; });
+  compo.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = texte.value.trim(); if (!v) { texte.focus(); etatCompo.textContent = 'Écrivez quelques mots avant de publier.'; return; }
+    var c = moi() || { ini: 'V', nom: 'Vous', role: '' }, tags = (v.match(/#[\wÀ-ÿ]+/g) || []).map(function (x) { return x.slice(1); });
+    var art = document.createElement('article');
+    art.className = 'gr-post'; art.id = 'pub-' + Date.now();
+    art.dataset.type = 'actu'; art.dataset.auteur = 'moi'; art.dataset.secteur = ''; art.dataset.tags = tags.join(' ');
+    art.innerHTML = '<div class="gr-tranche"><span class="gr-genre"></span><time class="mono">à l\'instant</time></div><div class="gr-post-corps"><header class="gr-post-tete"><span class="gr-logo gr-logo-a" aria-hidden="true"></span><div><span class="gr-nom"></span><span class="gr-meta"></span></div></header><p class="gr-texte"></p><p class="gr-tags"></p>' +
+      '<p class="gr-stats"><span><span class="mono" data-n="u">0</span> utile · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">0</span> commentaire · <span class="mono" data-n="p">0</span> partage</span></p><div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button></div></div>';
+    art.querySelector('.gr-genre').textContent = compo.querySelector('input:checked').value;
+    art.querySelector('.gr-logo').textContent = c.ini; art.querySelector('.gr-nom').textContent = c.nom;
+    art.querySelector('.gr-meta').textContent = (c.role ? c.role + ' · ' : '') + 'visible par vos relations';
+    art.querySelector('.gr-texte').textContent = v;
+    var zt = art.querySelector('.gr-tags');
+    if (tags.length) tags.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.tag = norm(x); b.textContent = '#' + x; zt.appendChild(b); }); else zt.remove();
+    fil.prepend(art); texte.value = ''; etatCompo.textContent = 'Publié en tête du fil (démonstration, rien n\'est envoyé).';
+    filtrer();
+  });
+  document.getElementById('gr-en-story').addEventListener('click', function () {
+    var v = texte.value.trim(); if (!v) { texte.focus(); etatCompo.textContent = 'Écrivez quelques mots pour votre story.'; return; }
+    var s = document.getElementById('gr-story-moi'), r = s.querySelector('.gr-rond'), c = moi();
+    r.innerHTML = '<span class="gr-ini gr-ini-a"></span>'; r.firstChild.textContent = c ? c.ini : 'V'; r.classList.add('gr-neuf'); s.title = v;
+    texte.value = ''; etatCompo.textContent = 'Story publiée pour 24 h, en tête de la rangée des vitrines (démonstration).';
+  });
+  document.getElementById('gr-story-moi').addEventListener('click', function () { texte.focus(); });
+
+  /* Invitations : rail et onglet synchronisés */
+  var traitees = {};
+  document.querySelectorAll('[data-rep]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cle = b.closest('[data-inv]').dataset.inv;
+      if (traitees[cle]) return; traitees[cle] = 1;
+      document.querySelectorAll('[data-inv="' + cle + '"]').forEach(function (li) {
+        li.classList.add('gr-sort');
+        var d = li.querySelector('.gr-duo'); if (d) d.outerHTML = '<p class="gr-meta gr-fait" role="status">Invitation ' + b.dataset.rep + '</p>';
+      });
+      document.querySelectorAll('[data-nb-inv]').forEach(function (n) { nb(n, -1); });
+      if (b.dataset.rep === 'acceptée') nb(document.getElementById('gr-nb-rel'), 1);
+    });
+  });
+
+  /* Se connecter (synchronisé par entreprise), annuler, filtres Cherche / Propose */
+  var bascules = document.querySelectorAll('.gr-bascule');
+  bascules.forEach(function (b) {
+    b.dataset.off = b.textContent;
+    b.addEventListener('click', function () {
+      if (garde()) return;
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      document.querySelectorAll('.gr-bascule[data-cle="' + b.dataset.cle + '"]').forEach(function (x) { x.setAttribute('aria-pressed', on); x.textContent = on ? x.dataset.on : x.dataset.off; });
+    });
+  });
+  document.querySelectorAll('[data-annule]').forEach(function (b) {
+    b.addEventListener('click', function () { b.outerHTML = '<span class="gr-meta">Annulée</span>'; });
+  });
+  document.querySelectorAll('.gr-filtre').forEach(function (g) {
+    var puces = g.querySelectorAll('.puce');
+    puces.forEach(function (b) {
+      b.addEventListener('click', function () {
+        puces.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        document.querySelectorAll(g.dataset.cible).forEach(function (s) { s.hidden = b.dataset.i !== 'tout' && s.dataset.i !== b.dataset.i; });
+      });
+    });
+  });
+
+  /* Recherche dans mes relations */
+  var rq = document.getElementById('gr-q');
+  rq.addEventListener('input', function () {
+    var v = norm(rq.value), n = 0;
+    document.querySelectorAll('#gr-rel li').forEach(function (li) { var ok = norm(li.textContent).indexOf(v) > -1; li.hidden = !ok; if (ok) n++; });
+    document.getElementById('gr-rel-vide').hidden = n > 0;
+  });
+})();
+</script>
+</body>
+</html>

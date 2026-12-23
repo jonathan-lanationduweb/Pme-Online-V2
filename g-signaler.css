@@ -1,0 +1,56 @@
+/* signaler.html · E25e · Formulaire minimal centré (préfixe gs-) */
+.gs { padding: 56px 16px 0; }
+.gs-colonne { width: min(600px, 100%); margin-inline: auto; display: grid; gap: 32px; }
+.gs-tete { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.gs-icone { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--glace); color: var(--nuit); }
+.gs-icone svg { width: 24px; height: 24px; }
+.gs-icone-ok { background: var(--bleu); }
+.gs-titre { font-size: clamp(34px, 5vw, 46px); }
+
+.gs-form { display: grid; gap: 16px; }
+.gs-form[hidden] { display: none; }
+.gs-q { display: grid; gap: 12px; margin: 0; padding: 24px; border: 1px solid var(--filet); border-radius: var(--r-panneau); background: var(--neige); }
+.gs-q:focus-within { border-color: var(--nuit); box-shadow: var(--ombre); }
+.gs-q legend { display: flex; align-items: center; gap: 12px; float: left; width: 100%; margin-bottom: 4px; font-size: 18px; font-weight: 600; }
+.gs-q legend + * { clear: both; }
+.gs-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--nuit); color: var(--neige); font-size: 13px; }
+
+.gs-objet { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-controle); background: var(--glace-voile); }
+.gs-objet svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--nuit); }
+.gs-objet > span { display: grid; gap: 2px; min-width: 0; }
+.gs-objet strong { font-weight: 600; font-size: 15px; line-height: 1.4; }
+.gs-objet .mono { font-size: 12px; color: var(--t2); overflow-wrap: anywhere; }
+.gs-aide { font-size: 13px; color: var(--t2); }
+.gs-lien-btn { border: 0; background: none; padding: 0; font-weight: 600; color: var(--amarante); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gs-autre[hidden] { display: none; }
+
+.gs-motifs { display: flex; flex-wrap: wrap; gap: 8px; }
+.gs-motifs label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--filet-fort); border-radius: var(--r-controle); font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color .2s var(--courbe), background-color .2s var(--courbe); }
+.gs-motifs label:hover { border-color: var(--nuit); }
+.gs-motifs input { position: absolute; opacity: 0; pointer-events: none; }
+.gs-motifs label:has(input:checked) { background: var(--nuit); border-color: var(--nuit); color: var(--neige); }
+.gs-motifs label:has(input:focus-visible) { outline: 2px solid var(--bleu); outline-offset: 2px; }
+
+.gs-erreur { font-weight: 600; color: var(--amarante); }
+.gs-erreur:empty { display: none; }
+.gs-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.gs-recu { display: grid; justify-items: center; gap: 12px; padding: 40px 24px; text-align: center; border-radius: var(--r-panneau); background: var(--glace-voile); }
+.gs-recu[hidden] { display: none; }
+.gs-recu .titre { font-size: 32px; }
+
+.gs-suite { padding: 28px; border-radius: var(--r-panneau); background: var(--nuit); color: var(--c2); }
+.gs-suite h2 { font-size: 18px; font-weight: 600; color: var(--c1); margin-bottom: 16px; }
+.gs-suite ol { display: grid; gap: 16px; }
+.gs-suite li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 15px; }
+.gs-suite li .mono { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--filet-clair); color: var(--glace); font-size: 12px; }
+.gs-suite li > span:last-child { display: grid; }
+.gs-suite strong { color: var(--c1); font-weight: 600; }
+.gs-contact { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--filet-clair); font-size: 14px; overflow-wrap: anywhere; }
+.gs-suite .fictif { color: var(--c3); }
+
+@media (max-width: 720px) {
+  .gs { padding: 32px 0 0; }
+  .gs-colonne { width: min(600px, 100% - 32px); }
+  .gs-q, .gs-suite { padding: 20px; }
+}

@@ -1,0 +1,80 @@
+/* Nouveau sujet (E11) · gabarit : éditeur scindé avec aperçu · préfixe gns- */
+
+.gns-barre { position: sticky; top: 68px; z-index: 20; background: var(--neige); border-bottom: 1px solid var(--filet-fort); }
+.gns-barre-int { display: flex; align-items: center; gap: 24px; min-height: 60px; padding-inline: 32px; }
+.gns-retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; text-decoration: none; }
+.gns-retour:hover { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 3px; }
+.gns-h1 { font-size: 17px; font-weight: 600; padding-left: 24px; border-left: 1px solid var(--filet-fort); }
+.gns-brouillon { margin-left: auto; font-size: 12px; color: var(--t2); }
+
+.gns-scinde { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100vh - 128px); }
+
+/* ---------- Éditeur ---------- */
+.gns-editeur { display: grid; gap: 28px; align-content: start; width: min(640px, 100%); margin-left: auto; padding: 40px 48px 64px 32px; }
+.gns-statut { display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; border-radius: var(--r-controle); background: var(--glace-voile); font-size: 14px; }
+.gns-statut .sceau { width: 18px; height: 18px; margin-top: 2px; }
+.gns-bloc { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.gns-etiquette { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; padding: 0; }
+.gns-etiquette .mono { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--nuit); color: var(--neige); font-size: 12px; }
+.gns-facultatif { font-size: 13px; font-weight: 400; color: var(--t2); }
+.gns-aide { font-size: 14px; color: var(--t2); }
+.gns-salles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.gns-salles label { position: relative; cursor: pointer; }
+.gns-salles input { position: absolute; opacity: 0; }
+.gns-salles span { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--filet-fort); border-radius: var(--r-controle); font-size: 14px; font-weight: 500; line-height: 1.25; }
+.gns-salles label:hover span { border-color: var(--nuit); }
+.gns-salles input:checked + span { background: var(--nuit); color: var(--neige); border-color: var(--nuit); }
+.gns-salles input:focus-visible + span { outline: 2px solid var(--bleu); outline-offset: 2px; }
+.gns-titre { font-size: 18px; min-height: 52px; }
+.saisie[aria-invalid="true"] { border-color: var(--amarante); box-shadow: inset 0 0 0 1px var(--amarante); }
+.gns-erreur { font-size: 14px; font-weight: 600; color: var(--amarante); }
+.gns-similaires { padding: 14px 16px; border-left: 3px solid var(--bleu); background: var(--surface); border-radius: 0 12px 12px 0; animation: monte .25s var(--courbe) both; }
+.gns-similaires-titre { font-size: 13px; font-weight: 600; color: var(--amarante); margin-bottom: 4px; }
+.gns-similaires li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 15px; }
+.gns-similaires .mono { color: var(--t2); flex: none; font-size: 12px; }
+.gns-compte { justify-self: end; font-size: 12px; color: var(--t2); }
+.gns-depot { display: flex; align-items: center; gap: 12px; padding: 18px; border: 1px dashed var(--filet-fort); border-radius: var(--r-carte); font-size: 14px; color: var(--t2); cursor: pointer; }
+.gns-depot svg { color: var(--bleu); flex: none; }
+.gns-depot:hover { border-color: var(--nuit); }
+.gns-pieces li { font-size: 14px; padding: 6px 0; border-bottom: 1px solid var(--filet); }
+.gns-regles { padding: 14px 16px; border-radius: var(--r-controle); border: 1px solid var(--filet); font-size: 15px; }
+.gns-regles summary { cursor: pointer; font-weight: 600; }
+.gns-regles ol { display: grid; gap: 4px; margin: 10px 0; padding-left: 20px; list-style: decimal; }
+.gns-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--filet); }
+.gns-annuler { margin-left: auto; font-size: 15px; font-weight: 500; color: var(--amarante); }
+
+/* ---------- Aperçu ---------- */
+.gns-apercu-zone { background: var(--nuit); padding: 40px 32px 64px 48px; }
+.gns-apercu-collant { position: sticky; top: 168px; width: min(600px, 100%); display: grid; gap: 16px; }
+.gns-apercu-titre-zone { font-size: 13px; font-weight: 600; color: var(--glace); }
+.gns-apercu { display: grid; gap: 16px; padding: 32px; border-radius: var(--r-panneau); background: var(--neige); box-shadow: 0 24px 48px rgb(28 48 65 / .4); }
+.gns-ap-salle { font-size: 14px; font-weight: 600; color: var(--amarante); }
+.gns-ap-h { font-size: 34px; overflow-wrap: anywhere; }
+.gns-ap-auteur { display: flex; gap: 12px; align-items: center; font-size: 14px; line-height: 1.4; padding-bottom: 16px; border-bottom: 1px solid var(--filet); }
+.gns-ap-auteur > span:last-child { display: grid; }
+.gns-carre { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--amarante); color: var(--neige); font-size: 13px; font-weight: 700; }
+.gns-ap-texte { display: grid; gap: 10px; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; max-height: 360px; overflow-y: auto; }
+.gns-ap-vide { color: var(--t3); font-style: italic; }
+.gns-ap-pieces li { font-size: 13px; padding: 6px 10px; border-radius: 8px; background: var(--glace-voile); }
+.gns-ap-pieces li + li { margin-top: 6px; }
+.gns-ap-pied { display: flex; gap: 20px; padding-top: 12px; border-top: 1px solid var(--filet); font-size: 13px; color: var(--t2); }
+.gns-apercu-note { font-size: 14px; color: var(--c2); }
+
+@media (max-width: 1080px) {
+  .gns-scinde { grid-template-columns: minmax(0, 1fr); }
+  .gns-editeur { margin-inline: auto; padding: 32px; }
+  .gns-apercu-zone { padding: 40px 32px; }
+  .gns-apercu-collant { position: static; margin-inline: auto; }
+}
+@media (max-width: 720px) {
+  .gns-barre-int { padding-inline: 16px; gap: 12px; }
+  .gns-h1 { padding-left: 12px; }
+  .gns-brouillon { display: none; }
+  .gns-editeur { padding: 24px 16px 40px; }
+  .gns-salles { grid-template-columns: 1fr 1fr; }
+  .gns-apercu-zone { padding: 32px 16px; }
+  .gns-apercu { padding: 20px; }
+  .gns-ap-h { font-size: 28px; }
+  .gns-annuler { margin-left: 0; }
+}
+.gns-fleche-retour { transform: scaleX(-1); }

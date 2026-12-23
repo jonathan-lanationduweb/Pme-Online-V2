@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-notifications.css">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+<div class="gno-page">
+  <header class="gno-tete entree">
+    <div>
+      <h1 class="titre">Notifications</h1>
+      <p class="muet"><span class="mono" id="gno-nonlues">5</span> non lues</p>
+    </div>
+    <div class="gno-outils">
+      <button class="btn btn-contour btn-petit" type="button" id="gno-tout-lu"><svg><use href="#i-coche"/></svg>Tout marquer comme lu</button>
+      <a class="btn btn-contour btn-petit" href="parametres.html#notifications">Régler mes notifications</a>
+    </div>
+  </header>
+
+  <div class="gno-filtres entree-2" role="group" aria-label="Filtrer par type">
+    <button class="puce" type="button" aria-pressed="true" data-filtre="tout">Tout</button>
+    <button class="puce" type="button" aria-pressed="false" data-filtre="reseau">Réseau</button>
+    <button class="puce" type="button" aria-pressed="false" data-filtre="messages">Messages</button>
+    <button class="puce" type="button" aria-pressed="false" data-filtre="forum">Forum</button>
+    <button class="puce" type="button" aria-pressed="false" data-filtre="devis">Devis</button>
+    <button class="puce" type="button" aria-pressed="false" data-filtre="ao">Appels d'offres</button>
+    <button class="puce" type="button" aria-pressed="false" data-filtre="verification">Vérification</button>
+    <button class="puce" type="button" aria-pressed="false" data-filtre="moderation">Modération</button>
+  </div>
+
+  <div class="gno-journal entree-3">
+    <section class="gno-groupe" aria-labelledby="gno-g1">
+      <h2 id="gno-g1">Aujourd'hui <span class="mono">23/12</span></h2>
+      <ol>
+        <li class="gno-item" data-type="reseau" data-nonlu>
+          <time class="mono">09:42</time>
+          <span class="gno-ico"><svg><use href="#i-partage"/></svg></span>
+          <div class="gno-texte"><p><strong>Sophie Lemaire</strong> (Boulangerie Lemaire, Villeurbanne) souhaite rejoindre votre réseau.</p>
+            <div class="gno-actions"><a class="btn btn-action btn-petit" href="reseau.html">Accepter</a><button class="btn btn-contour btn-petit" type="button" data-ignorer>Ignorer</button></div></div>
+        </li>
+        <li class="gno-item" data-type="devis" data-nonlu>
+          <time class="mono">08:15</time>
+          <span class="gno-ico"><svg><use href="#i-document"/></svg></span>
+          <div class="gno-texte"><p>Nouvelle réponse à votre demande de devis <strong>« Agencement d'un comptoir »</strong> par Métallerie Fabre.</p>
+            <div class="gno-actions"><a class="lien" href="mes-devis.html">Voir la réponse</a></div></div>
+        </li>
+        <li class="gno-item" data-type="messages" data-nonlu>
+          <time class="mono">07:58</time>
+          <span class="gno-ico"><svg><use href="#i-bulle"/></svg></span>
+          <div class="gno-texte"><p><strong>Karim Benali</strong> vous a écrit : « Je peux passer voir le chantier jeudi matin. »</p>
+            <div class="gno-actions"><a class="lien" href="messages.html">Répondre</a></div></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="gno-groupe" aria-labelledby="gno-g2">
+      <h2 id="gno-g2">Cette semaine</h2>
+      <ol>
+        <li class="gno-item" data-type="verification" data-nonlu>
+          <time class="mono">22/12</time>
+          <span class="gno-ico gno-ico-bleu"><svg class="sceau"><use href="#i-sceau"/></svg></span>
+          <div class="gno-texte"><p>Votre demande de vérification est <strong>en revue</strong>. Délai indicatif : 2 à 3 jours.</p>
+            <div class="gno-actions"><a class="lien" href="verification.html">Suivre le dossier</a></div></div>
+        </li>
+        <li class="gno-item" data-type="ao" data-nonlu>
+          <time class="mono">21/12</time>
+          <span class="gno-ico"><svg><use href="#i-mallette"/></svg></span>
+          <div class="gno-texte"><p>Un appel d'offres correspond à votre alerte : <strong>Rénovation de l'accueil de la mairie de Bron</strong>. Clôture le 15/01/2027.</p>
+            <div class="gno-actions"><a class="lien" href="appel-d-offres.html">Voir l'appel d'offres</a></div></div>
+        </li>
+        <li class="gno-item" data-type="forum">
+          <time class="mono">20/12</time>
+          <span class="gno-ico"><svg><use href="#i-bulle"/></svg></span>
+          <div class="gno-texte"><p>Votre réponse sur <strong>« Assurer un apprenti sur un chantier »</strong> a été choisie comme meilleure réponse.</p>
+            <div class="gno-actions"><a class="lien" href="sujet.html">Voir le sujet</a></div></div>
+        </li>
+        <li class="gno-item" data-type="moderation">
+          <time class="mono">18/12</time>
+          <span class="gno-ico gno-ico-alerte"><svg><use href="#i-drapeau"/></svg></span>
+          <div class="gno-texte"><p>Une de vos réponses au forum a été masquée. Vous pouvez lire la décision motivée et la contester.</p>
+            <div class="gno-actions"><a class="lien" href="parametres.html#recours">Voir la décision</a></div></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="gno-groupe" aria-labelledby="gno-g3">
+      <h2 id="gno-g3">Plus ancien</h2>
+      <ol>
+        <li class="gno-item" data-type="reseau">
+          <time class="mono">12/12</time>
+          <span class="gno-ico"><svg><use href="#i-partage"/></svg></span>
+          <div class="gno-texte"><p><strong>Électricité Roux</strong> a accepté votre invitation.</p>
+            <div class="gno-actions"><a class="lien" href="entreprise.html">Voir la fiche</a></div></div>
+        </li>
+        <li class="gno-item" data-type="devis">
+          <time class="mono">09/12</time>
+          <span class="gno-ico"><svg><use href="#i-document"/></svg></span>
+          <div class="gno-texte"><p>Votre demande de devis <strong>« Pose de parquet, 80 m² »</strong> est close.</p>
+            <div class="gno-actions"><a class="lien" href="mes-devis.html">Voir la demande</a></div></div>
+        </li>
+      </ol>
+    </section>
+
+    <p class="gno-vide" id="gno-vide" hidden>Vous êtes à jour. Aucune notification de ce type.</p>
+    <p class="fictif">Personnes, entreprises et demandes fictives.</p>
+  </div>
+</div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+<script>
+const gnoItems = [...document.querySelectorAll(".gno-item")];
+function gnoCompter() { document.getElementById("gno-nonlues").textContent = document.querySelectorAll(".gno-item[data-nonlu]").length; }
+document.querySelectorAll(".gno-filtres .puce").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".gno-filtres .puce").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.filtre;
+  gnoItems.forEach(i => i.hidden = f !== "tout" && i.dataset.type !== f);
+  document.querySelectorAll(".gno-groupe").forEach(g => g.hidden = !g.querySelector(".gno-item:not([hidden])"));
+  document.getElementById("gno-vide").hidden = gnoItems.some(i => !i.hidden);
+}));
+document.getElementById("gno-tout-lu").addEventListener("click", () => { gnoItems.forEach(i => i.removeAttribute("data-nonlu")); gnoCompter(); });
+gnoItems.forEach(i => i.addEventListener("click", e => {
+  if (e.target.closest("[data-ignorer]")) { i.remove(); gnoItems.splice(gnoItems.indexOf(i), 1); }
+  else i.removeAttribute("data-nonlu");
+  gnoCompter();
+}));
+</script>
+</body>
+</html>

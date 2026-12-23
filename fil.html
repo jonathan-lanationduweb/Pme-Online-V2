@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fil d'activité · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-fil.css">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f-photo" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.75" y="3.75" width="12.5" height="9.5" rx="2"/><circle cx="8" cy="8.5" r="2.4"/><path d="M5.5 3.75 6.5 2h3l1 1.75"/></g></symbol>
+  <symbol id="f-partenaire" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="5" cy="5.5" r="2.2"/><circle cx="11" cy="5.5" r="2.2"/><path d="M1.5 13c.4-2.2 1.8-3.4 3.5-3.4S8.1 10.8 8.5 13M7.5 13c.4-2.2 1.8-3.4 3.5-3.4s3.1 1.2 3.5 3.4"/></g></symbol>
+  <symbol id="f-agenda" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.75v2.5M10.5 1.75v2.5"/></g></symbol>
+  <symbol id="f-question" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.3a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5"/><path d="M8 11.6v.1"/></g></symbol>
+  <symbol id="f-salut" viewBox="0 0 16 16"><path d="M5.5 10V3.5a1 1 0 0 1 2 0V7m0 0V2.5a1 1 0 0 1 2 0V7m0 0V3.5a1 1 0 0 1 2 0v6a4.5 4.5 0 0 1-4.5 4.5h-.3a4 4 0 0 1-3.2-1.6L2 9.6a1 1 0 0 1 1.5-1.3L5.5 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu" class="gfi-app">
+  <div class="conteneur gfi-grille">
+
+    <!-- Colonne gauche : mon entreprise, raccourcis, cercles -->
+    <aside class="gfi-gauche entree" aria-label="Mon espace">
+      <section class="gfi-moi sur-sombre">
+        <div class="gfi-moi-tete">
+          <span class="gfi-logo" aria-hidden="true">AM</span>
+          <div>
+            <p class="gfi-moi-nom">Atelier Morel SARL</p>
+            <p class="verifiee"><svg class="sceau"><use href="#i-sceau"/></svg>Vérifiée</p>
+          </div>
+        </div>
+        <p class="gfi-moi-qui">Claire Morel, gérante · Agencement · Lyon 7e</p>
+        <dl class="gfi-moi-chiffres">
+          <div><dt>Relations</dt><dd class="mono">128</dd></div>
+          <div><dt>Devis en cours</dt><dd class="mono">3</dd></div>
+          <div><dt>Vues de la fiche</dt><dd class="mono">74</dd></div>
+        </dl>
+        <a class="btn btn-fantome btn-petit" href="profil.html">Modifier ma fiche</a>
+      </section>
+
+      <nav class="gfi-raccourcis" aria-label="Raccourcis">
+        <h2 class="gfi-petit-titre">Raccourcis</h2>
+        <a href="devis.html"><svg><use href="#i-document"/></svg>Demander un devis</a>
+        <a href="mes-devis.html"><svg><use href="#i-mallette"/></svg>Mes devis <span class="mono">3</span></a>
+        <a href="appels-d-offres.html"><svg><use href="#i-drapeau"/></svg>Appels d'offres</a>
+        <a href="publier.html"><svg><use href="#i-plus"/></svg>Publier un appel d'offres</a>
+        <a href="reseau.html"><svg><use href="#f-partenaire"/></svg>Mon réseau</a>
+        <a href="guide.html"><svg><use href="#i-annuaire"/></svg>Guide PME</a>
+        <a href="academie.html"><svg><use href="#i-horloge"/></svg>Académie</a>
+      </nav>
+
+      <section class="gfi-cercles" aria-labelledby="gfi-t-cercles">
+        <h2 class="gfi-petit-titre" id="gfi-t-cercles">Mes cercles</h2>
+        <ul>
+          <li><a href="cercle.html"><span class="gfi-carre gfi-carre-amarante" aria-hidden="true">BR</span><span>Artisans du bois du Rhône</span><span class="gfi-nouveau mono" aria-label="3 nouveautés">3</span></a></li>
+          <li><a href="cercles.html"><span class="gfi-carre" aria-hidden="true">G7</span><span>Dirigeants de Gerland</span></a></li>
+          <li><a href="cercles.html"><span class="gfi-carre gfi-carre-glace" aria-hidden="true">EX</span><span>Exporter depuis Lyon</span></a></li>
+        </ul>
+        <a class="lien" href="cercles.html">Tous les cercles</a>
+      </section>
+    </aside>
+
+    <!-- Fil central -->
+    <div class="gfi-centre">
+      <div class="gfi-accueil entree" id="gfi-accueil">
+        <p><strong>Bonjour Claire.</strong> Ici s'affichent les travaux, besoins et rendez-vous des entreprises que vous suivez et de vos cercles, du plus récent au plus ancien.</p>
+        <button class="gfi-fermer" type="button" aria-label="Masquer ce message"><svg width="16" height="16"><use href="#i-croix"/></svg></button>
+      </div>
+
+      <form class="gfi-publier entree-2" id="publier" onsubmit="return false" aria-labelledby="gfi-publier-titre">
+        <div class="gfi-publier-tete">
+          <span class="avatar">CM</span>
+          <label class="gfi-publier-titre" id="gfi-publier-titre" for="gfi-texte">Qu'avez-vous à montrer ou à demander aux PME autour de vous ?</label>
+        </div>
+        <fieldset class="gfi-intentions">
+          <legend class="sr">Type de publication</legend>
+          <label><input type="radio" name="intention" value="travail" checked><svg width="18" height="18" aria-hidden="true"><use href="#f-photo"/></svg>Montrer un travail</label>
+          <label><input type="radio" name="intention" value="besoin"><svg width="18" height="18" aria-hidden="true"><use href="#f-partenaire"/></svg>Chercher un partenaire</label>
+          <label><input type="radio" name="intention" value="rdv"><svg width="18" height="18" aria-hidden="true"><use href="#f-agenda"/></svg>Proposer un rendez-vous</label>
+          <label><input type="radio" name="intention" value="question"><svg width="18" height="18" aria-hidden="true"><use href="#f-question"/></svg>Poser une question</label>
+        </fieldset>
+        <textarea class="saisie" id="gfi-texte" rows="3" placeholder="Un chantier terminé, une réalisation, une nouvelle machine, avec une ou plusieurs photos"></textarea>
+        <p class="gfi-vers-forum" hidden>Les questions vont sur le forum : les réponses y restent consultables par toutes les PME. <a class="lien" href="nouveau-sujet.html">Écrire sur le forum</a></p>
+        <div class="gfi-publier-bas">
+          <label class="gfi-portee"><span>Visible par</span>
+            <select class="saisie"><option>Mes relations</option><option selected>Entreprises à 30 km</option><option>Mes cercles</option><option>Toutes les PME</option></select>
+          </label>
+          <button class="btn btn-action" type="button" id="gfi-envoyer">Publier</button>
+        </div>
+      </form>
+
+      <div class="gfi-tri" role="group" aria-label="Filtrer le fil">
+        <button class="puce" type="button" aria-pressed="true" data-type="tout">Tout</button>
+        <button class="puce" type="button" aria-pressed="false" data-type="travail">Travaux</button>
+        <button class="puce" type="button" aria-pressed="false" data-type="besoin">Besoins</button>
+        <button class="puce" type="button" aria-pressed="false" data-type="rdv">Rendez-vous</button>
+        <button class="puce" type="button" aria-pressed="false" data-type="question">Questions</button>
+      </div>
+
+      <div class="gfi-flux">
+        <article class="gfi-pub gfi-travail" data-type="travail">
+          <header class="gfi-pub-tete">
+            <span class="gfi-carre" aria-hidden="true">BV</span>
+            <div><a class="gfi-auteur" href="entreprise.html">Bois &amp; Volumes</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg><p class="gfi-meta">Agencement · Villeurbanne · <span class="mono">4,2 km</span> · il y a 2 h</p></div>
+            <p class="gfi-type"><svg width="16" height="16" aria-hidden="true"><use href="#f-photo"/></svg>Travail</p>
+          </header>
+          <img class="gfi-photo" src="images/bureaux.webp" width="1536" height="1024" alt="Plateau de bureaux livré, cloisons en chêne et verre, rangements intégrés" loading="lazy">
+          <h2 class="gfi-pub-titre">Le plateau de Gerland est livré</h2>
+          <p>42 mètres de cloisons en chêne et verre, rangements sur mesure le long du mur nord. Fabriqué en six semaines, posé avec l'équipe de l'Atelier Morel.</p>
+          <footer class="gfi-actions">
+            <button class="gfi-action" type="button" aria-pressed="false" data-compte="18"><svg aria-hidden="true"><use href="#f-salut"/></svg>Saluer le travail <span class="mono">18</span></button>
+            <button class="gfi-action" type="button"><svg aria-hidden="true"><use href="#i-bulle"/></svg>Commenter <span class="mono">4</span></button>
+            <button class="gfi-action gfi-partager" type="button"><svg aria-hidden="true"><use href="#i-partage"/></svg>Partager</button>
+            <a class="gfi-action gfi-signaler" href="signaler.html"><svg aria-hidden="true"><use href="#i-drapeau"/></svg>Signaler</a>
+          </footer>
+        </article>
+
+        <article class="gfi-pub gfi-besoin" data-type="besoin">
+          <header class="gfi-pub-tete">
+            <span class="gfi-carre gfi-carre-amarante" aria-hidden="true">MD</span>
+            <div><a class="gfi-auteur" href="entreprise.html">Métallerie Duclos</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg><p class="gfi-meta">Serrurerie, métallerie · Vénissieux · hier</p></div>
+            <p class="gfi-type"><svg width="16" height="16" aria-hidden="true"><use href="#f-partenaire"/></svg>Besoin</p>
+          </header>
+          <h2 class="gfi-pub-titre">Soudeur TIG en sous-traitance, 3 jours</h2>
+          <dl class="gfi-fiche">
+            <div><dt>Lieu</dt><dd>Vénissieux, <span class="mono">6,8 km</span></dd></div>
+            <div><dt>Quand</dt><dd class="mono">12 au 14/01</dd></div>
+            <div><dt>Réponse avant</dt><dd class="mono">J-4</dd></div>
+          </dl>
+          <footer class="gfi-actions">
+            <button class="btn btn-action btn-petit gfi-bascule" type="button" aria-pressed="false" data-on="Aide proposée">Je peux aider</button>
+            <a class="gfi-action" href="messages.html"><svg aria-hidden="true"><use href="#i-bulle"/></svg>Écrire</a>
+            <span class="gfi-meta"><span class="mono">2</span> entreprises ont proposé leur aide</span>
+          </footer>
+        </article>
+
+        <article class="gfi-pub gfi-ao" data-type="besoin">
+          <header class="gfi-pub-tete">
+            <span class="gfi-carre" aria-hidden="true">CV</span>
+            <div><a class="gfi-auteur" href="entreprise.html">Cabinet Vidal Conseil</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg><p class="gfi-meta">Conseil en gestion · Lyon 3e · il y a 3 h</p></div>
+            <p class="gfi-type"><svg width="16" height="16" aria-hidden="true"><use href="#i-drapeau"/></svg>Appel d'offres</p>
+          </header>
+          <div class="gfi-ao-bloc">
+            <div>
+              <h2 class="gfi-pub-titre">Entretien de 400 m² de bureaux, à partir de février</h2>
+              <p class="gfi-meta">Budget indicatif <span class="mono">8 000 à 12 000 €</span> par an · clôture le <span class="mono">20/01/2027</span> · fictif</p>
+            </div>
+            <a class="btn btn-action btn-petit" href="appel-d-offres.html">Voir et répondre</a>
+          </div>
+        </article>
+
+        <article class="gfi-pub gfi-rdv" data-type="rdv">
+          <div class="gfi-date" aria-hidden="true"><span>mar.</span><strong>13</strong><span>janv.</span></div>
+          <div class="gfi-rdv-texte">
+            <p class="gfi-type"><svg width="16" height="16" aria-hidden="true"><use href="#f-agenda"/></svg>Rendez-vous · cercle Dirigeants de Gerland</p>
+            <h2 class="gfi-pub-titre">Petit-déjeuner : recruter un apprenti en 2027</h2>
+            <p class="gfi-meta"><span class="mono">8 h 30 à 10 h</span> · Café du Port Édouard-Herriot, Lyon 7e</p>
+            <footer class="gfi-actions">
+              <button class="btn btn-contour btn-petit gfi-bascule" type="button" aria-pressed="false" data-on="Inscrite">J'y vais</button>
+              <span class="gfi-meta"><span class="mono">14</span> participants dont <a class="lien" href="entreprise.html">Fermetures Bonnard</a></span>
+            </footer>
+          </div>
+        </article>
+
+        <article class="gfi-pub gfi-question" data-type="question">
+          <header class="gfi-pub-tete">
+            <span class="avatar">HB</span>
+            <div><a class="gfi-auteur" href="entreprise.html">Hélène Bonnard</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg><p class="gfi-meta">Fermetures Bonnard · a répondu sur le forum · ce matin</p></div>
+            <p class="gfi-type"><svg width="16" height="16" aria-hidden="true"><use href="#f-question"/></svg>Question</p>
+          </header>
+          <h2 class="gfi-pub-titre"><a href="sujet.html">Facturation électronique : quelle plateforme choisir ?</a></h2>
+          <blockquote class="gfi-extrait">« On a pris une plateforme agréée reliée à notre logiciel de devis. Comptez deux mois pour tout migrer. »</blockquote>
+          <footer class="gfi-actions">
+            <a class="lien" href="sujet.html">Lire les 14 réponses</a>
+            <button class="gfi-action gfi-partager" type="button"><svg aria-hidden="true"><use href="#i-partage"/></svg>Partager</button>
+          </footer>
+        </article>
+
+        <article class="gfi-pub gfi-jalon sur-sombre" data-type="travail">
+          <svg class="gfi-jalon-sceau" aria-hidden="true"><use href="#i-sceau"/></svg>
+          <p><strong>Transports Rhodaniens</strong> a obtenu le badge bleu. Son SIREN et le mandat de son gérant ont été contrôlés.</p>
+          <button class="gfi-action gfi-action-clair" type="button" aria-pressed="false" data-compte="31"><svg aria-hidden="true"><use href="#f-salut"/></svg>Saluer <span class="mono">31</span></button>
+        </article>
+
+        <article class="gfi-pub gfi-travail gfi-travail-cote" data-type="travail">
+          <img class="gfi-photo" src="images/boulangerie.webp" width="1024" height="1280" alt="Pains de campagne et baguettes sur des étagères en bois" loading="lazy">
+          <div>
+            <header class="gfi-pub-tete">
+              <span class="gfi-carre gfi-carre-amarante" aria-hidden="true">BF</span>
+              <div><a class="gfi-auteur" href="entreprise.html">Boulangerie Fournier</a> <svg class="sceau" aria-label="Entreprise vérifiée"><use href="#i-sceau"/></svg><p class="gfi-meta">Lyon 7e · <span class="mono">0,6 km</span> · hier</p></div>
+            </header>
+            <p class="gfi-type"><svg width="16" height="16" aria-hidden="true"><use href="#f-photo"/></svg>Nouveau service</p>
+            <p>Nous livrons des plateaux petit-déjeuner pour vos réunions, dès 10 personnes, avant 8 h dans tout le 7e.</p>
+            <footer class="gfi-actions">
+              <button class="gfi-action" type="button" aria-pressed="false" data-compte="27"><svg aria-hidden="true"><use href="#f-salut"/></svg>Saluer <span class="mono">27</span></button>
+              <a class="btn btn-contour btn-petit" href="devis.html">Demander un devis</a>
+            </footer>
+          </div>
+        </article>
+
+        <p class="gfi-fin">Vous avez tout vu depuis votre dernière visite. <a class="lien" href="reseau.html">Développer mon réseau</a></p>
+      </div>
+      <p class="fictif">Entreprises, personnes, lieux et chiffres fictifs.</p>
+    </div>
+
+    <!-- Rail droit -->
+    <aside class="gfi-droite entree-3" aria-label="Pour vous">
+      <section class="gfi-bloc gfi-badge">
+        <p class="verifiee"><svg class="sceau"><use href="#i-sceau"/></svg>Badge bleu actif</p>
+        <p class="gfi-meta">À renouveler le <span class="mono">03/11/2027</span></p>
+        <a class="lien" href="verification.html">Voir mon dossier</a>
+      </section>
+
+      <section class="gfi-bloc" aria-labelledby="gfi-t-inv">
+        <h2 class="gfi-bloc-titre" id="gfi-t-inv">Invitations <span class="mono" id="gfi-nb-inv">2</span></h2>
+        <ul class="gfi-personnes">
+          <li class="gfi-invit">
+            <span class="avatar">TV</span>
+            <span><strong>Thomas Vasseur</strong><span class="gfi-meta">Ébénisterie Vasseur · <span class="mono">5</span> relations en commun</span></span>
+            <span class="gfi-duo"><button class="btn btn-action btn-petit" type="button" data-rep="acceptee">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="ignoree">Ignorer</button></span>
+          </li>
+          <li class="gfi-invit">
+            <span class="avatar">LP</span>
+            <span><strong>Léa Perrin</strong><span class="gfi-meta">Nettoyage Rhône Services · Lyon 3e</span></span>
+            <span class="gfi-duo"><button class="btn btn-action btn-petit" type="button" data-rep="acceptee">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="ignoree">Ignorer</button></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="gfi-bloc" aria-labelledby="gfi-t-sug">
+        <h2 class="gfi-bloc-titre" id="gfi-t-sug">À connaître</h2>
+        <ul class="gfi-personnes">
+          <li><span class="gfi-carre" aria-hidden="true">IG</span><span><strong>Imprimerie Gerland</strong><span class="gfi-meta">Impression · <span class="mono">0,8 km</span></span></span><button class="btn btn-contour btn-petit gfi-bascule" type="button" aria-pressed="false" data-on="Invitée">Se connecter</button></li>
+          <li><span class="gfi-carre gfi-carre-amarante" aria-hidden="true">CB</span><span><strong>Charpentes Bréchard</strong><span class="gfi-meta">Charpente · cercle commun</span></span><button class="btn btn-contour btn-petit gfi-bascule" type="button" aria-pressed="false" data-on="Invitée">Se connecter</button></li>
+        </ul>
+        <a class="lien" href="reseau.html">Plus de suggestions</a>
+      </section>
+
+      <section class="gfi-bloc gfi-ao-liste" aria-labelledby="gfi-t-ao">
+        <h2 class="gfi-bloc-titre" id="gfi-t-ao">Appels d'offres pour vous</h2>
+        <ol>
+          <li><a href="appel-d-offres.html"><strong>Agencement d'une boutique</strong><span class="gfi-meta">Lyon 2e · <span class="mono">J-9</span></span></a></li>
+          <li><a href="appel-d-offres.html"><strong>Mobilier de salle de réunion</strong><span class="gfi-meta">Grenoble · <span class="mono">J-15</span></span></a></li>
+          <li><a href="appel-d-offres.html"><strong>Cloisons amovibles, 3 étages</strong><span class="gfi-meta">Villeurbanne · <span class="mono">J-21</span></span></a></li>
+        </ol>
+        <a class="lien" href="appels-d-offres.html">Tous les appels d'offres</a>
+      </section>
+
+      <a class="gfi-guide" href="article.html">
+        <span class="gfi-meta">Guide PME</span>
+        <strong>Répondre à son premier appel d'offres</strong>
+        <span class="gfi-meta"><span class="mono">8 min</span> de lecture</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html" aria-current="page"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+
+<script>
+(function () {
+  var form = document.getElementById('publier');
+  var texte = document.getElementById('gfi-texte');
+  var forum = form.querySelector('.gfi-vers-forum');
+  var envoyer = document.getElementById('gfi-envoyer');
+  var aides = {
+    travail: 'Un chantier terminé, une réalisation, une nouvelle machine, avec une ou plusieurs photos',
+    besoin: 'Le métier recherché, le lieu, les dates et ce que vous proposez',
+    rdv: 'Le lieu, la date et le sujet du rendez-vous',
+    question: 'Votre question sera publiée sur le forum'
+  };
+  form.addEventListener('change', function (e) {
+    if (e.target.name !== 'intention') return;
+    texte.placeholder = aides[e.target.value];
+    forum.hidden = e.target.value !== 'question';
+  });
+  document.querySelector('.gfi-fermer').addEventListener('click', function () { document.getElementById('gfi-accueil').hidden = true; });
+  var puces = document.querySelectorAll('.gfi-tri .puce');
+  puces.forEach(function (b) {
+    b.addEventListener('click', function () {
+      puces.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      document.querySelectorAll('.gfi-pub').forEach(function (p) { p.hidden = b.dataset.type !== 'tout' && p.dataset.type !== b.dataset.type; });
+    });
+  });
+  document.querySelectorAll('[data-compte]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      b.querySelector('.mono').textContent = +b.dataset.compte + (on ? 1 : 0);
+    });
+  });
+  document.querySelectorAll('.gfi-bascule').forEach(function (b) {
+    var avant = b.textContent;
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? b.dataset.on : avant;
+    });
+  });
+  var nb = document.getElementById('gfi-nb-inv');
+  document.querySelectorAll('[data-rep]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = b.closest('li');
+      li.querySelector('.gfi-duo').outerHTML = '<span class="gfi-meta">Invitation ' + b.dataset.rep + '</span>';
+      nb.textContent = Math.max(0, +nb.textContent - 1);
+    });
+  });
+  document.querySelectorAll('.gfi-partager').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.lastChild;
+      t.textContent = 'Lien copié';
+      setTimeout(function () { t.textContent = 'Partager'; }, 2500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

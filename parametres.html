@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paramètres · PME-Online</title>
+<link rel="stylesheet" href="socle.css?v=51">
+<link rel="stylesheet" href="g-parametres.css">
+</head>
+<body class="membre">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
+  <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-mallette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="i-grille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.7 5.6-3.9M9.2 13.3l5.6 3.9"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></g></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.8h5.5L12.5 5v9.2H4z"/><path d="M9.5 1.8V5h3M6 8.5h4.5M6 11h4.5"/></g></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=51"></script>
+
+<main id="contenu">
+<div class="conteneur gpa-page">
+  <header class="gpa-tete entree">
+    <h1 class="titre">Paramètres</h1>
+    <p class="muet">Compte de Claire Morel · Atelier Morel SARL <span class="fictif">(fictif)</span></p>
+  </header>
+
+  <div class="gpa-reglages">
+    <div class="gpa-onglets entree-2" role="tablist" aria-orientation="vertical" aria-label="Rubriques des paramètres">
+      <button role="tab" id="gpa-t-compte" aria-controls="gpa-compte" aria-selected="true"><svg><use href="#i-document"/></svg>Compte</button>
+      <button role="tab" id="gpa-t-securite" aria-controls="gpa-securite" aria-selected="false" tabindex="-1"><svg><use href="#i-cadenas"/></svg>Sécurité et double authentification</button>
+      <button role="tab" id="gpa-t-confidentialite" aria-controls="gpa-confidentialite" aria-selected="false" tabindex="-1"><svg><use href="#i-loupe"/></svg>Confidentialité</button>
+      <button role="tab" id="gpa-t-notifications" aria-controls="gpa-notifications" aria-selected="false" tabindex="-1"><svg><use href="#i-cloche"/></svg>Notifications</button>
+      <button role="tab" id="gpa-t-recours" aria-controls="gpa-recours" aria-selected="false" tabindex="-1"><svg><use href="#i-drapeau"/></svg>Décision et recours <span class="gpa-pastille mono">1</span></button>
+      <button role="tab" id="gpa-t-supprimer" aria-controls="gpa-supprimer" aria-selected="false" tabindex="-1" class="gpa-danger"><svg><use href="#i-croix"/></svg>Supprimer le compte</button>
+    </div>
+
+    <div class="gpa-panneaux entree-3">
+      <!-- Compte -->
+      <section role="tabpanel" id="gpa-compte" aria-labelledby="gpa-t-compte" class="gpa-panneau">
+        <h2>Compte</h2>
+        <div class="gpa-ligne"><div class="champ"><label for="gpa-nom">Nom et prénom</label><input class="saisie" id="gpa-nom" value="Claire Morel"></div><div class="champ"><label for="gpa-fonction">Fonction</label><input class="saisie" id="gpa-fonction" value="Gérante"></div></div>
+        <div class="gpa-reglage">
+          <div><strong>Adresse e-mail</strong><p class="mono">c.morel@atelier-morel.exemple.fr</p></div>
+          <button class="btn btn-contour btn-petit" type="button">Changer l'e-mail</button>
+        </div>
+        <p class="gpa-aide">Un lien de confirmation est envoyé à la nouvelle adresse. L'ancienne est prévenue.</p>
+        <div class="gpa-reglage">
+          <div><strong>Abonnement</strong><p>Gratuit. Toutes les fonctions sont incluses aujourd'hui.</p></div>
+          <a class="btn btn-contour btn-petit" href="offres.html">Voir les offres</a>
+        </div>
+        <div class="gpa-reglage">
+          <div><strong>Alertes appels d'offres</strong><p>Menuiserie, agencement · Rhône et départements voisins</p></div>
+          <a class="btn btn-contour btn-petit" href="appels-d-offres.html">Modifier</a>
+        </div>
+        <div class="gpa-pied"><button class="btn btn-action gpa-enreg" type="button">Enregistrer</button></div>
+      </section>
+
+      <!-- Sécurité -->
+      <section role="tabpanel" id="gpa-securite" aria-labelledby="gpa-t-securite" class="gpa-panneau" hidden>
+        <h2>Sécurité et double authentification</h2>
+        <div class="gpa-reglage">
+          <div><strong>Mot de passe</strong><p>Modifié le <span class="mono">02/11/2026</span></p></div>
+          <button class="btn btn-contour btn-petit" type="button">Changer</button>
+        </div>
+
+        <div class="gpa-2fa">
+          <div class="gpa-2fa-tete"><h3>Double authentification</h3><span class="etat">Activée</span></div>
+          <p>Un code vous est demandé à chaque connexion sur un nouvel appareil. Obligatoire pour les comptes de modération et d'administration.</p>
+          <fieldset class="gpa-methodes"><legend class="sr">Méthode</legend>
+            <label class="gpa-choix"><input type="radio" name="gpa-m" checked><span><strong>Application d'authentification</strong><small>Recommandée</small></span></label>
+            <label class="gpa-choix"><input type="radio" name="gpa-m"><span><strong>Clé de sécurité</strong><small>Clé physique USB ou NFC</small></span></label>
+            <label class="gpa-choix"><input type="radio" name="gpa-m"><span><strong>SMS</strong><small>En dernier recours</small></span></label>
+          </fieldset>
+          <div class="gpa-qr">
+            <svg viewBox="0 0 21 21" aria-label="QR code fictif" role="img"><path fill="currentColor" fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM8 0h2v2H8zm3 1h2v3h-2zM8 3h2v3H8zm0 5h3v2H8zm4 0h2v3h-2zM0 8h2v2H0zm3 0h3v2H3zm12 0h3v2h-3zm4 0h2v4h-2zM8 11h3v2H8zm7 1h3v2h-3zM8 14h2v3H8zm3 1h3v2h-3zm4 1h2v2h-2zm3 2h3v3h-3zM8 18h4v3H8zm5 1h3v2h-3z"/></svg>
+            <div class="champ"><label for="gpa-code">Code de contrôle</label><input class="saisie mono" id="gpa-code" inputmode="numeric" autocomplete="one-time-code" placeholder="000 000"><span class="aide">QR code fictif pour la maquette.</span></div>
+          </div>
+          <div class="gpa-secours">
+            <h4>Codes de secours</h4>
+            <p class="gpa-aide">Chaque code sert une fois. Gardez-les hors de votre ordinateur. Codes fictifs.</p>
+            <ol class="mono"><li>4821-7730</li><li>0937-2614</li><li>5508-1192</li><li>7364-0085</li><li>2219-6471</li><li>8890-3356</li></ol>
+            <div class="gpa-boutons"><button class="btn btn-contour btn-petit" type="button">Télécharger les codes</button><button class="btn btn-contour btn-petit" type="button">Générer de nouveaux codes</button><a class="lien" href="recuperation.html#gre-assistee">J'ai perdu mon second facteur</a></div>
+          </div>
+        </div>
+
+        <h3 class="gpa-h3">Appareils connectés</h3>
+        <ul class="gpa-appareils">
+          <li><span><strong>Ordinateur · Lyon</strong><small class="mono">Cet appareil · actif maintenant</small></span></li>
+          <li><span><strong>Téléphone · Lyon</strong><small class="mono">22/12/2026 à 18:40</small></span><button class="btn btn-contour btn-petit" type="button">Déconnecter</button></li>
+        </ul>
+      </section>
+
+      <!-- Confidentialité -->
+      <section role="tabpanel" id="gpa-confidentialite" aria-labelledby="gpa-t-confidentialite" class="gpa-panneau" hidden>
+        <h2>Confidentialité</h2>
+        <div class="gpa-reglage"><div><strong>Qui peut m'écrire</strong><p>Les membres de PME-Online</p></div>
+          <select class="saisie gpa-select" aria-label="Qui peut m'écrire"><option>Tous les membres</option><option>Mes relations seulement</option><option>Membres vérifiés seulement</option></select></div>
+        <div class="gpa-reglage"><div><strong>Mon nom pour les visiteurs</strong><p>Abrégé par défaut : « Claire M. »</p></div>
+          <select class="saisie gpa-select" aria-label="Mon nom pour les visiteurs"><option>Abrégé</option><option>Complet</option></select></div>
+        <label class="gpa-interrupteur"><span><strong>Profil visible dans l'annuaire</strong><small>Votre nom apparaît dans l'équipe de la fiche entreprise.</small></span><input type="checkbox" role="switch" checked></label>
+        <div class="gpa-reglage"><div><strong>Comptes bloqués</strong><p><span class="mono">0</span> compte</p></div></div>
+        <div class="gpa-reglage"><div><strong>Cookies</strong><p>Seuls les cookies nécessaires sont actifs.</p></div><a class="btn btn-contour btn-petit" href="confidentialite.html">Gérer les cookies</a></div>
+        <div class="gpa-reglage"><div><strong>Mes données</strong><p>Une archive de vos données, prête sous 30 jours au plus.</p></div><button class="btn btn-contour btn-petit" type="button" onclick="this.textContent='Demande enregistrée';this.disabled=true">Télécharger mes données</button></div>
+      </section>
+
+      <!-- Notifications -->
+      <section role="tabpanel" id="gpa-notifications" aria-labelledby="gpa-t-notifications" class="gpa-panneau" hidden>
+        <h2>Notifications</h2>
+        <table class="gpa-table">
+          <thead><tr><th scope="col">Type</th><th scope="col">Sur le site</th><th scope="col">Par e-mail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Invitations du réseau</th><td><input type="checkbox" checked aria-label="Invitations, sur le site"></td><td><input type="checkbox" aria-label="Invitations, par e-mail"></td></tr>
+            <tr><th scope="row">Messages privés</th><td><input type="checkbox" checked aria-label="Messages, sur le site"></td><td><input type="checkbox" checked aria-label="Messages, par e-mail"></td></tr>
+            <tr><th scope="row">Réponses au forum</th><td><input type="checkbox" checked aria-label="Forum, sur le site"></td><td><input type="checkbox" aria-label="Forum, par e-mail"></td></tr>
+            <tr><th scope="row">Devis</th><td><input type="checkbox" checked aria-label="Devis, sur le site"></td><td><input type="checkbox" checked aria-label="Devis, par e-mail"></td></tr>
+            <tr><th scope="row">Appels d'offres</th><td><input type="checkbox" checked aria-label="Appels d'offres, sur le site"></td><td><input type="checkbox" checked aria-label="Appels d'offres, par e-mail"></td></tr>
+            <tr><th scope="row">Vérification et modération</th><td><input type="checkbox" checked disabled aria-label="Vérification, sur le site, toujours actif"></td><td><input type="checkbox" checked disabled aria-label="Vérification, par e-mail, toujours actif"></td></tr>
+          </tbody>
+        </table>
+        <p class="gpa-aide">Les décisions de vérification et de modération sont toujours envoyées.</p>
+        <div class="gpa-pied"><button class="btn btn-action gpa-enreg" type="button">Enregistrer</button></div>
+      </section>
+
+      <!-- Décision et recours -->
+      <section role="tabpanel" id="gpa-recours" aria-labelledby="gpa-t-recours" class="gpa-panneau" hidden>
+        <h2>Décision et recours</h2>
+        <article class="gpa-decision">
+          <p class="mono gpa-decision-ref">Décision M-2026-118 · 18/12/2026 · fictive</p>
+          <h3>Une réponse du forum a été masquée</h3>
+          <dl>
+            <div><dt>Mesure</dt><dd>Contenu masqué, sans suspension du compte</dd></div>
+            <div><dt>Motif</dt><dd>Démarchage commercial hors de la salle prévue</dd></div>
+            <div><dt>Délai pour contester</dt><dd><span class="mono">26</span> jours restants</dd></div>
+          </dl>
+          <blockquote>« Nous posons des comptoirs en chêne massif, contactez-nous pour un tarif… »</blockquote>
+        </article>
+        <ol class="gpa-suivi" aria-label="Suivi du recours">
+          <li data-fait>Reçu</li><li>En examen</li><li>Décision</li>
+        </ol>
+        <div class="champ"><label for="gpa-recours-txt">Votre contestation</label><textarea class="saisie" id="gpa-recours-txt" placeholder="Expliquez pourquoi la décision vous semble erronée."></textarea><span class="aide">Gratuit. Examiné par une autre personne que celle qui a décidé. Réponse sous 7 jours (proposition).</span></div>
+        <div class="gpa-boutons"><label class="btn btn-contour btn-petit"><input type="file" class="sr">Joindre une pièce</label><button class="btn btn-action" type="button" onclick="this.outerHTML='<p class=&quot;gpa-ok&quot; role=&quot;status&quot;>Recours reçu, nous vous répondrons sous 7 jours.</p>'">Contester cette décision</button></div>
+      </section>
+
+      <!-- Supprimer -->
+      <section role="tabpanel" id="gpa-supprimer" aria-labelledby="gpa-t-supprimer" class="gpa-panneau" hidden>
+        <h2>Supprimer le compte</h2>
+        <p>La suppression efface votre compte personnel. Vos réponses au forum restent visibles sous la mention « membre parti ».</p>
+        <div class="gpa-alerte">
+          <svg><use href="#i-drapeau"/></svg>
+          <p><strong>Vous êtes la seule administratrice d'Atelier Morel SARL.</strong> Si vous supprimez votre compte, l'entreprise n'aura plus d'administrateur et son badge sera retiré.</p>
+        </div>
+        <div class="gpa-boutons"><a class="btn btn-contour" href="profil.html#gpr-equipe">Nommer un administrateur d'abord</a><button class="btn btn-contour" type="button" id="gpa-sup1">Supprimer quand même</button></div>
+        <div class="gpa-confirmer" id="gpa-confirmer" hidden>
+          <div class="champ"><label for="gpa-sup-txt">Pour confirmer, écrivez « supprimer »</label><input class="saisie" id="gpa-sup-txt" autocomplete="off"></div>
+          <a class="btn btn-action" href="index.html">Supprimer définitivement</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<p class="gpa-toast" id="gpa-toast" role="status" hidden>Réglage enregistré</p>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+      <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
+    </div>
+    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+  </div>
+</footer>
+
+<nav class="barre-mobile" aria-label="Navigation mobile">
+  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
+  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
+  <a href="opportunites.html"><svg><use href="#i-mallette"/></svg>Opportunités</a>
+  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
+  <a href="parametres.html" aria-current="page"><svg><use href="#i-grille"/></svg>Menu</a>
+</nav>
+<script>
+const gpaTabs = [...document.querySelectorAll('.gpa-onglets [role="tab"]')];
+function gpaChoisir(t, focus) {
+  gpaTabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) t.focus();
+  history.replaceState(null, "", "#" + t.getAttribute("aria-controls").slice(4));
+}
+gpaTabs.forEach((t, i) => {
+  t.addEventListener("click", () => gpaChoisir(t));
+  t.addEventListener("keydown", e => {
+    const d = ["ArrowDown", "ArrowRight"].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft"].includes(e.key) ? -1 : 0;
+    if (d) { e.preventDefault(); gpaChoisir(gpaTabs[(i + d + gpaTabs.length) % gpaTabs.length], true); }
+  });
+});
+const gpaDepart = gpaTabs.find(t => "#gpa-" + location.hash.slice(1) === "#" + t.getAttribute("aria-controls"));
+if (gpaDepart) gpaChoisir(gpaDepart);
+document.querySelectorAll(".gpa-enreg").forEach(b => b.addEventListener("click", () => {
+  const t = document.getElementById("gpa-toast"); t.hidden = false; setTimeout(() => t.hidden = true, 3500);
+}));
+document.getElementById("gpa-sup1").addEventListener("click", () => document.getElementById("gpa-confirmer").hidden = false);
+</script>
+</body>
+</html>
