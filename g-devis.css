@@ -122,3 +122,7 @@
 @media (max-width: 420px) {
   .gd-choix-6, .gd-choix-4, .gd-choix-5 { grid-template-columns: 1fr; }
 }
+
+.gd-lndw { margin: 20px 0 4px; }
+.gd-lndw .lndw-marque { width: 44px; height: 44px; font-size: 13px; }
+.gd-lndw strong { font-size: 16px; }

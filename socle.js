@@ -22,7 +22,7 @@
         { id: "n5", txt: "Votre badge bleu est à renouveler dans 30 jours", quand: "hier", lien: "verification.html", ic: "i-sceau", nonlu: true },
         { id: "n6", txt: "Cercle <strong>Artisans Lyon 7e</strong> : l'achat groupé atteint 7 sur 10", quand: "lundi", lien: "cercle.html", ic: "i-grille" }
       ],
-      menu: [["profil.html", "Mon profil entreprise"], ["entreprise.html", "Voir ma fiche publique"], ["verification.html", "Vérification et badge"], ["mes-devis.html", "Mes devis"], ["parametres.html", "Paramètres"], ["offres.html", "Offres"]]
+      menu: [["profil.html", "Mon profil entreprise"], ["entreprise.html", "Voir ma fiche publique"], ["verification.html", "Vérification et badge"], ["mes-devis.html", "Mes devis"], ["parametres.html", "Paramètres"]]
     },
     client: {
       ini: "JR", nom: "Julien Roux", role: "Compte client", type: "Acheteur", accueil: "opportunites.html",
@@ -65,9 +65,8 @@
     annuaire: ["annuaire.html", "entreprise.html"],
     reseau: ["reseau.html", "cercles.html", "cercle.html"],
     forum: ["forum.html", "sujet.html", "nouveau-sujet.html"],
-    opportunites: ["opportunites.html", "devis.html", "mes-devis.html", "appels-d-offres.html", "appel-d-offres.html", "publier.html"],
-    ressources: ["ressources.html", "guide.html", "article.html", "academie.html"],
-    offres: ["offres.html"]
+    opportunites: ["opportunites.html", "devis.html", "mes-devis.html", "publier.html", "appels-d-offres.html", "appel-d-offres.html"],
+    ressources: ["ressources.html", "guide.html", "article.html", "academie.html", "blog.html"]
   };
   function rubrique(r) { return RUBRIQUES[r].indexOf(page) > -1; }
   function cur(r) { return rubrique(r) ? ' aria-current="page"' : ""; }
@@ -78,15 +77,14 @@
       liens.map(function (l) { return '<a href="' + l[0] + '"' + (l[0] === page ? ' aria-current="page"' : "") + ">" + l[1] + (l[2] ? "<small>" + l[2] + "</small>" : "") + "</a>"; }).join("") + "</div></details>";
   }
   var OPPS = [["opportunites.html", "Vue d'ensemble", "Devis et appels d'offres en un coup d'œil"], ["devis.html", "Demander un devis"], ["mes-devis.html", "Mes devis"], ["appels-d-offres.html", "Appels d'offres"], ["publier.html", "Publier un appel d'offres"]];
-  var RESS = [["ressources.html", "Vue d'ensemble", "Tout le guide et l'académie par besoin"], ["guide.html", "Guide PME", "Articles et tutoriels pour créer et gérer"], ["academie.html", "Académie", "Formations courtes"]];
+  var RESS = [["ressources.html", "Vue d'ensemble", "Tout le guide et l'académie par besoin"], ["guide.html", "Guide PME", "Articles et tutoriels pour créer et gérer"], ["academie.html", "Académie", "Formations courtes"], ["blog.html", "Blog", "Actualités et conseils pour les PME"]];
 
   function nav() {
     var h = '<a href="annuaire.html"' + cur("annuaire") + ">Annuaire</a>";
     h += '<a href="reseau.html"' + cur("reseau") + ">Réseau</a>";
     h += '<a href="forum.html"' + cur("forum") + ">Forum</a>";
-    if (compte) h += deroulant("opportunites", "Opportunités", OPPS);
+    h += deroulant("opportunites", "Opportunités", compte ? OPPS : OPPS.filter(function (l) { return l[0] === "opportunites.html" || l[0] === "appels-d-offres.html"; }));
     h += deroulant("ressources", "Ressources", RESS);
-    if (!compte) h += '<a href="offres.html"' + cur("offres") + ">Offres</a>";
     return '<nav class="nav" aria-label="Navigation principale">' + h + "</nav>";
   }
 
@@ -146,9 +144,10 @@
     var liens = [["annuaire.html", "Annuaire"]];
     liens.push(["reseau.html", "Réseau"]);
     liens.push(["forum.html", "Forum"]);
-    if (compte) liens.push(["opportunites.html", "Opportunités"], ["messages.html", "Messages"]);
-    liens.push(["ressources.html", "Ressources"], ["guide.html", "Guide PME"], ["academie.html", "Académie"]);
-    if (compte) liens = liens.concat(compte.menu); else liens.push(["offres.html", "Offres"], ["faq.html", "Questions fréquentes"], ["connexion.html", "Connexion"], ["inscription.html", "Créer un compte"]);
+    liens.push(["opportunites.html", "Opportunités"], ["appels-d-offres.html", "Appels d'offres"]);
+    if (compte) liens.push(["messages.html", "Messages"]);
+    liens.push(["ressources.html", "Ressources"], ["guide.html", "Guide PME"], ["academie.html", "Académie"], ["blog.html", "Blog"]);
+    if (compte) liens = liens.concat(compte.menu); else liens.push(["faq.html", "Questions fréquentes"], ["connexion.html", "Connexion"], ["inscription.html", "Créer un compte"]);
     var h = liens.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("");
     if (compte) h = '<p class="menu-qui">' + compte.nom + " · " + compte.type + "</p>" + h + '<button type="button" class="compte-bascule" data-basculer="' + (type === "entreprise" ? "client" : "entreprise") + '">Passer au compte démo ' + (type === "entreprise" ? "client" : "entreprise") + '</button><a href="index.html" data-deconnexion>Déconnexion</a>';
     return '<details class="menu-mobile"><summary class="icone-btn" aria-label="Menu">' + ico("i-menu") + "</summary><div>" + h + "</div></details>";

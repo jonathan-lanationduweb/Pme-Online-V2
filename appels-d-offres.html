@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appels d'offres · PME-Online</title>
 <meta name="description" content="Les appels d'offres publiés par des PME vérifiées : objet, acheteur, lieu, budget et date de clôture.">
-<link rel="stylesheet" href="socle.css?v=51">
-<link rel="stylesheet" href="g-appels-d-offres.css">
+<link rel="stylesheet" href="socle.css?v=52">
+<link rel="stylesheet" href="g-appels-d-offres.css?v=4">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -33,8 +33,8 @@
   <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="socle.js?v=51"></script>
+<header class="entete" id="entete" ><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=54"></script>
 
 <main id="contenu" class="gaol">
   <header class="gaol-tete">
@@ -47,24 +47,32 @@
       <dl class="gaol-chiffres">
         <div><dt>Ouverts</dt><dd class="mono">10</dd></div>
         <div><dt>Clôture sous 7 jours</dt><dd class="mono">3</dd></div>
-        <div><dt>Vos réponses en cours</dt><dd class="mono">2</dd></div>
+        <div class="membre-seul"><dt>Vos réponses en cours</dt><dd class="mono">2</dd></div>
+        <div class="visiteur-seul"><dt>Pour répondre</dt><dd class="mono">0 €</dd></div>
       </dl>
     </div>
+    <nav class="conteneur gaol-onglets" aria-label="Types d'offres">
+      <a href="#appels" data-onglet="appels" aria-current="page">Appels d'offres <span class="mono">10</span></a>
+      <a href="#missions" data-onglet="missions">Missions et emplois <span class="mono">8</span></a>
+      <a href="#promos" data-onglet="promos">Offres des entreprises <span class="mono">6</span></a>
+    </nav>
   </header>
 
-  <div class="conteneur gaol-corps">
+  <div class="conteneur gaol-corps gaol-vue" id="v-appels">
     <div class="gaol-barre entree-2">
-      <div class="gaol-vues" role="group" aria-label="Vue">
+      <div class="gaol-vues membre-seul" role="group" aria-label="Vue">
         <button class="puce" type="button" data-vue="tous" aria-pressed="true">Tous</button>
         <button class="puce" type="button" data-vue="miens" aria-pressed="false">Mes appels d'offres</button>
         <button class="puce" type="button" data-vue="reponses" aria-pressed="false">Mes réponses</button>
       </div>
       <div class="gaol-actions">
-        <button class="btn btn-contour btn-petit" type="button" id="gaol-alerte"><svg><use href="#i-cloche"/></svg>Créer une alerte</button>
+        <button class="btn btn-contour btn-petit membre-seul" type="button" id="gaol-alerte"><svg><use href="#i-cloche"/></svg>Créer une alerte</button>
         <a class="btn btn-action btn-petit" href="publier.html"><svg><use href="#i-plus"/></svg>Publier un appel d'offres</a>
       </div>
     </div>
     <p class="gaol-alerte-ok" id="gaol-alerte-ok" role="status" hidden>Alerte enregistrée : vous serez prévenu des nouveaux appels d'offres qui correspondent à ces filtres. Réglage modifiable dans <a class="lien" href="parametres.html">Paramètres</a>.</p>
+
+    <p class="gaol-note-visiteur visiteur-seul">Le dossier complet, le nom de l'acheteur et la réponse sont réservés aux entreprises inscrites. <a class="lien" href="inscription.html">Créer un compte gratuit</a></p>
 
     <div class="gaol-filtres entree-2" role="group" aria-label="Filtrer par secteur">
       <span class="gaol-filtres-lib">Secteur</span>
@@ -90,71 +98,71 @@
         </thead>
         <tbody>
           <tr data-s="bat" data-v="tous reponses" data-k="Agencement de bureaux sur 180 m²|Cabinet Vasseur Conseil|Lyon 3e|25000|5.25">
-            <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Agencement de bureaux sur 180 m²</a><span class="gaol-sous">2 lots · 7 réponses · vous avez répondu</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Cabinet Vasseur Conseil <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Agencement de bureaux sur 180 m²</a><span class="gaol-sous">2 lots · 7 réponses<span class="membre-seul"> · vous avez répondu</span></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Cabinet Vasseur Conseil</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Lyon 3e (69)</td>
             <td data-l="Budget HT" class="gaol-num mono">25 – 40 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb gaol-reb-proche mono">J-5 · 06 h</span><span class="gaol-date mono">27/12</span></td>
           </tr>
           <tr data-s="serv" data-v="tous" data-k="Nettoyage de 3 agences, contrat d'un an|Coopérative Alpine|Grenoble|18000|6.5">
             <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Nettoyage de 3 agences, contrat d'un an</a><span class="gaol-sous">1 lot · 4 réponses</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Coopérative Alpine <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Coopérative Alpine</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Grenoble (38)</td>
             <td data-l="Budget HT" class="gaol-num mono">18 – 24 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb gaol-reb-proche mono">J-6 · 12 h</span><span class="gaol-date mono">28/12</span></td>
           </tr>
           <tr data-s="info" data-v="tous" data-k="Refonte du site et de la boutique en ligne|Fromagerie Bastide|Rodez|12000|7.1">
             <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Refonte du site et de la boutique en ligne</a><span class="gaol-sous">1 lot · 11 réponses</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Fromagerie Bastide <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Fromagerie Bastide</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Rodez (12)</td>
             <td data-l="Budget HT" class="gaol-num mono">12 – 18 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb gaol-reb-proche mono">J-7 · 02 h</span><span class="gaol-date mono">29/12</span></td>
           </tr>
           <tr data-s="trans" data-v="tous" data-k="Livraisons quotidiennes Lyon – Villefranche|Boulangeries Ravel|Villefranche-sur-Saône|40000|12">
             <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Livraisons quotidiennes Lyon – Villefranche</a><span class="gaol-sous">2 lots · 3 réponses</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Boulangeries Ravel <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Boulangeries Ravel</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Villefranche (69)</td>
             <td data-l="Budget HT" class="gaol-num mono">40 – 55 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb mono">J-12</span><span class="gaol-date mono">04/01</span></td>
           </tr>
           <tr data-s="bat" data-v="tous miens" data-k="Mise aux normes électriques de l'atelier|Atelier Morel SARL|Lyon 7e|9000|14">
-            <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Mise aux normes électriques de l'atelier</a><span class="gaol-sous">1 lot · 2 réponses · publié par vous</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Atelier Morel SARL <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Mise aux normes électriques de l'atelier</a><span class="gaol-sous">1 lot · 2 réponses<span class="membre-seul"> · publié par vous</span></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Atelier Morel SARL</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Lyon 7e (69)</td>
             <td data-l="Budget HT" class="gaol-num mono">9 – 14 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb mono">J-14</span><span class="gaol-date mono">06/01</span></td>
           </tr>
           <tr data-s="info" data-v="tous reponses" data-k="Infogérance de 25 postes et d'un serveur|Transports Delmas|Clermont-Ferrand|30000|16">
-            <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Infogérance de 25 postes et d'un serveur</a><span class="gaol-sous">1 lot · 6 réponses · vous avez répondu</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Transports Delmas <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Infogérance de 25 postes et d'un serveur</a><span class="gaol-sous">1 lot · 6 réponses<span class="membre-seul"> · vous avez répondu</span></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Transports Delmas</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Clermont-Ferrand (63)</td>
             <td data-l="Budget HT" class="gaol-num mono">30 – 36 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb mono">J-16</span><span class="gaol-date mono">08/01</span></td>
           </tr>
           <tr data-s="serv" data-v="tous" data-k="Expertise comptable pour une SAS de 8 salariés|Studio Lune|Nantes|4000|19">
             <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Expertise comptable pour une SAS de 8 salariés</a><span class="gaol-sous">1 lot · 9 réponses</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Studio Lune <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Studio Lune</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Nantes (44)</td>
             <td data-l="Budget HT" class="gaol-num mono">4 – 6 k€ / an</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb mono">J-19</span><span class="gaol-date mono">11/01</span></td>
           </tr>
           <tr data-s="bat" data-v="tous" data-k="Réfection de la toiture d'un entrepôt de 900 m²|Logistique du Forez|Saint-Étienne|85000|23">
             <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Réfection de la toiture d'un entrepôt de 900 m²</a><span class="gaol-sous">3 lots · 5 réponses</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Logistique du Forez <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Logistique du Forez</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Saint-Étienne (42)</td>
             <td data-l="Budget HT" class="gaol-num mono">85 – 110 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb mono">J-23</span><span class="gaol-date mono">15/01</span></td>
           </tr>
           <tr data-s="trans" data-v="tous" data-k="Stockage saisonnier de 120 palettes|Jouets Corbin|Valence|7000|27">
             <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Stockage saisonnier de 120 palettes</a><span class="gaol-sous">1 lot · 1 réponse</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Jouets Corbin <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Jouets Corbin</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Valence (26)</td>
             <td data-l="Budget HT" class="gaol-num mono">7 – 9 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb mono">J-27</span><span class="gaol-date mono">19/01</span></td>
           </tr>
           <tr data-s="serv" data-v="tous" data-k="Traduction de catalogues techniques en 3 langues|Pompes Varenne|Annecy|6000|31">
             <td data-l="Objet"><a class="gaol-objet" href="appel-d-offres.html">Traduction de catalogues techniques en 3 langues</a><span class="gaol-sous">3 lots · 2 réponses</span></td>
-            <td data-l="Acheteur"><span class="gaol-ach">Pompes Varenne <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
+            <td data-l="Acheteur"><span class="gaol-ach"><span class="membre-seul">Pompes Varenne</span><span class="visiteur-seul">Acheteur vérifié</span> <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></td>
             <td data-l="Lieu">Annecy (74)</td>
             <td data-l="Budget HT" class="gaol-num mono">6 – 8 k€</td>
             <td data-l="Clôture" class="gaol-num"><span class="gaol-reb mono">J-31</span><span class="gaol-date mono">23/01</span></td>
@@ -168,6 +176,49 @@
     </div>
     <p class="gaol-pied-table"><span class="mono" id="gaol-compte">10 appels d'offres</span><span class="fictif">Appels d'offres, acheteurs et montants fictifs. Comptes à rebours calculés au 23/12/2026.</span></p>
     <p class="gaol-rappel"><svg aria-hidden="true"><use href="#i-cadenas"/></svg>PME-Online n'intervient ni dans le contrat ni dans le paiement. Un appel d'offres ne peut jamais vous demander de payer pour répondre : <a class="lien" href="signaler.html">signalez-le</a>.</p>
+  </div>
+  <section class="conteneur gaol-corps gaol-vue" id="v-missions" aria-label="Missions et emplois" hidden>
+      <div class="gof-outils">
+        <div class="gof-puces" role="group" aria-label="Filtrer">
+          <button type="button" class="puce" data-type="" aria-pressed="true">Toutes</button>
+          <button type="button" class="puce" data-type="mission" aria-pressed="false">Missions</button>
+          <button type="button" class="puce" data-type="st" aria-pressed="false">Sous-traitance</button>
+          <button type="button" class="puce" data-type="emploi" aria-pressed="false">Emplois</button>
+        </div>
+        <p class="gof-meta" id="gof-compte"></p>
+      </div>
+      <ul class="gof-travail" id="gof-travail">
+        <li data-type="mission"><div><p class="gof-type">Mission</p><h2><a href="entreprise.html">Pose de cloisons vitrées, 2 jours</a></h2><p class="gof-meta"><strong>Atelier Morel SARL</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Lyon 7e · début le 06/01</p></div><dl><div><dt>Durée</dt><dd>2 jours</dd></div><div><dt>Rémunération</dt><dd>Sur devis</dd></div></dl><a class="btn btn-contour btn-petit" href="connexion.html?retour=appels-d-offres.html%23missions">Proposer mes services</a></li>
+        <li data-type="emploi"><div><p class="gof-type gof-type-emploi">Emploi</p><h2><a href="entreprise.html">Menuisier poseur, CDI</a></h2><p class="gof-meta"><strong>Bois et Volumes</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Villeurbanne · publiée hier</p></div><dl><div><dt>Contrat</dt><dd>CDI, 35 h</dd></div><div><dt>Salaire</dt><dd>2 300 € brut</dd></div></dl><a class="btn btn-contour btn-petit" href="connexion.html?retour=appels-d-offres.html%23missions">Postuler</a></li>
+        <li data-type="st"><div><p class="gof-type gof-type-st">Sous-traitance</p><h2><a href="appel-d-offres.html">Lot peinture, 24 logements</a></h2><p class="gof-meta"><strong>BTP Saône Construction</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Mâcon · clôture le 10/01</p></div><dl><div><dt>Durée</dt><dd>6 semaines</dd></div><div><dt>Budget</dt><dd>30 à 40 k€</dd></div></dl><a class="btn btn-contour btn-petit" href="connexion.html?retour=appels-d-offres.html%23missions">Proposer mes services</a></li>
+        <li data-type="mission"><div><p class="gof-type">Mission</p><h2><a href="entreprise.html">Livraisons du samedi, janvier</a></h2><p class="gof-meta"><strong>Maison Ferrand</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Lyon 2e · 4 samedis</p></div><dl><div><dt>Durée</dt><dd>4 jours</dd></div><div><dt>Rémunération</dt><dd>180 € la journée</dd></div></dl><a class="btn btn-contour btn-petit" href="connexion.html?retour=appels-d-offres.html%23missions">Proposer mes services</a></li>
+        <li data-type="emploi"><div><p class="gof-type gof-type-emploi">Emploi</p><h2><a href="entreprise.html">Préparateur ou préparatrice en pharmacie, CDD</a></h2><p class="gof-meta"><strong>Pharmacie des Brotteaux</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Lyon 6e · publiée il y a 3 j</p></div><dl><div><dt>Contrat</dt><dd>CDD 6 mois</dd></div><div><dt>Salaire</dt><dd>Selon convention</dd></div></dl><a class="btn btn-contour btn-petit" href="connexion.html?retour=appels-d-offres.html%23missions">Postuler</a></li>
+        <li data-type="st"><div><p class="gof-type gof-type-st">Sous-traitance</p><h2><a href="appel-d-offres.html">Câblage réseau d'un entrepôt</a></h2><p class="gof-meta"><strong>Transports Vasseur</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Saint-Priest · clôture le 15/01</p></div><dl><div><dt>Durée</dt><dd>2 semaines</dd></div><div><dt>Budget</dt><dd>8 à 12 k€</dd></div></dl><a class="btn btn-contour btn-petit" href="connexion.html?retour=appels-d-offres.html%23missions">Proposer mes services</a></li>
+        <li data-type="emploi"><div><p class="gof-type gof-type-emploi">Emploi</p><h2><a href="entreprise.html">Apprenti mécanicien, alternance</a></h2><p class="gof-meta"><strong>Garage du Lac</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Annecy · publiée il y a 5 j</p></div><dl><div><dt>Contrat</dt><dd>Apprentissage 2 ans</dd></div><div><dt>Salaire</dt><dd>Selon grille</dd></div></dl><a class="btn btn-contour btn-petit" href="connexion.html?retour=appels-d-offres.html%23missions">Postuler</a></li>
+        <li data-type="mission"><div><p class="gof-type">Mission</p><h2><a href="entreprise.html">Photos des produits pour la boutique</a></h2><p class="gof-meta"><strong>Studio Lumen</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Lyon 1er · à faire en janvier</p></div><dl><div><dt>Durée</dt><dd>1 jour</dd></div><div><dt>Rémunération</dt><dd>Sur devis</dd></div></dl><a class="btn btn-contour btn-petit" href="connexion.html?retour=appels-d-offres.html%23missions">Proposer mes services</a></li>
+      </ul>
+      <p class="fictif">Offres et entreprises fictives. Seules les entreprises vérifiées peuvent publier une offre.</p>
+  </section>
+
+  <section class="conteneur gaol-corps gaol-vue" id="v-promos" aria-label="Offres des entreprises" hidden>
+      <p class="gof-intro">Des remises et offres réservées aux membres, proposées par les entreprises vérifiées du réseau.</p>
+      <ul class="gof-promos">
+        <li><p class="gof-remise mono">−15 %</p><h2>Entretien de la flotte de véhicules</h2><p class="gof-meta"><strong>Garage du Lac</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Annecy</p><p>Sur la révision et les pneumatiques, à partir de 3 véhicules.</p><p class="gof-fin">Jusqu'au 31/01</p><a class="lien" href="entreprise.html">Voir l'entreprise</a></li>
+        <li><p class="gof-remise mono">Offert</p><h2>Diagnostic de l'agencement de vos locaux</h2><p class="gof-meta"><strong>Atelier Morel SARL</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Lyon 7e</p><p>Visite et conseils sur place, sans engagement, dans un rayon de 30 km.</p><p class="gof-fin">Jusqu'au 28/02</p><a class="lien" href="entreprise.html">Voir l'entreprise</a></li>
+        <li><p class="gof-remise mono">−10 %</p><h2>Nettoyage de bureaux, contrat annuel</h2><p class="gof-meta"><strong>Net'Pro Services</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Lyon 3e</p><p>Sur la première année, pour tout contrat signé en janvier.</p><p class="gof-fin">Jusqu'au 31/01</p><a class="lien" href="entreprise.html">Voir l'entreprise</a></li>
+        <li><p class="gof-remise mono">−20 %</p><h2>Plateaux-repas pour vos réunions</h2><p class="gof-meta"><strong>Boulangerie Ferrand</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Lyon 2e</p><p>Dès 10 plateaux, livrés dans Lyon et Villeurbanne.</p><p class="gof-fin">Jusqu'au 15/02</p><a class="lien" href="entreprise.html">Voir l'entreprise</a></li>
+        <li><p class="gof-remise mono">1 h</p><h2>Premier rendez-vous de conseil offert</h2><p class="gof-meta"><strong>Cabinet Vidal Conseil</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Villeurbanne</p><p>Trésorerie, prévisionnel ou financement, en visio ou au cabinet.</p><p class="gof-fin">Sans date de fin</p><a class="lien" href="entreprise.html">Voir l'entreprise</a></li>
+        <li><p class="gof-remise mono">−10 %</p><h2>Transport de marchandises régional</h2><p class="gof-meta"><strong>Transports Vasseur</strong> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg> · Saint-Priest</p><p>Sur les trois premières livraisons en Auvergne-Rhône-Alpes.</p><p class="gof-fin">Jusqu'au 31/03</p><a class="lien" href="entreprise.html">Voir l'entreprise</a></li>
+      </ul>
+      <p class="fictif">Offres et entreprises fictives. Les conditions sont fixées par chaque entreprise.</p>
+  </section>
+
+<div class="conteneur gaol-lndw">
+    <div class="lndw lndw-clair">
+      <span class="lndw-marque" aria-hidden="true">LNDW</span>
+      <div><p class="lndw-sur">Web et numérique</p><strong>Un appel d'offres pour un site ou du référencement ?</strong><p>Il est proposé en premier à La Nation du Web, partenaire de PME-Online. Les autres entreprises vérifiées peuvent aussi répondre.</p></div>
+      <div class="lndw-actions"><a class="btn btn-contour" href="https://lanationduweb.fr" rel="noopener">En savoir plus</a></div>
+    </div>
   </div>
 </main>
 <script>
@@ -207,9 +258,9 @@
       <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
     </div>
     <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
-    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="blog.html">Blog</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
     <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
-    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs · Site conçu par <a href="https://lanationduweb.fr" rel="noopener">La Nation du Web</a></span></p>
   </div>
 </footer>
 <nav class="barre-mobile" aria-label="Navigation mobile">
@@ -219,5 +270,25 @@
   <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
   <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
 </nav>
+<script>
+(function () {
+  var vues = ['appels', 'missions', 'promos'];
+  function aller() {
+    var v = location.hash.slice(1); if (vues.indexOf(v) < 0) v = 'appels';
+    vues.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
+    document.querySelectorAll('[data-onglet]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.onglet === v ? 'page' : 'false'); });
+  }
+  window.addEventListener('hashchange', aller); aller();
+  var liste = document.getElementById('gof-travail');
+  function filtrer(t) {
+    var n = 0;
+    liste.querySelectorAll('li').forEach(function (li) { var ok = !t || li.dataset.type === t; li.hidden = !ok; if (ok) n++; });
+    document.getElementById('gof-compte').textContent = n + ' offre' + (n > 1 ? 's' : '');
+    document.querySelectorAll('.gof-puces .puce').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.type === t); });
+  }
+  document.querySelectorAll('.gof-puces .puce').forEach(function (b) { b.addEventListener('click', function () { filtrer(b.dataset.type); }); });
+  filtrer('');
+})();
+</script>
 </body>
 </html>

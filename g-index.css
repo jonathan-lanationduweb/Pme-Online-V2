@@ -230,3 +230,5 @@ main:has(.gi-final) + .pied { margin-top: 0; }
   .gi-fiche-donnees dt { font-size: 12px; }
   .gi-fiche-donnees dd { font-size: 17px; }
 }
+
+.gi-lndw { padding-top: 24px; padding-bottom: 72px; }

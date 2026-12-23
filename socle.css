@@ -231,3 +231,22 @@ textarea.saisie { min-height: 120px; resize: vertical; }
 .entete .bulle-panneau .btn-contour:hover { border-color: var(--nuit); background: var(--surface); }
 .entete .outils .bulle-panneau .btn { display: inline-flex; }
 .menu-mobile .compte-bascule { text-align: left; padding: 14px 0; background: none; border: 0; border-bottom: 1px solid var(--filet-clair); color: var(--glace); font-size: 17px; cursor: pointer; }
+
+/* Visibilité selon le compte */
+html[data-compte="visiteur"] .membre-seul, html:not([data-compte="visiteur"]) .visiteur-seul { display: none !important; }
+
+/* Encart La Nation du Web (partenaire) */
+.lndw { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; padding: 22px 24px; border-radius: var(--r-carte); background: var(--nuit); color: var(--c1); }
+.lndw-marque { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--glace); color: var(--nuit); font-family: var(--mono); font-weight: 600; font-size: 15px; }
+.lndw-sur { font-size: 13px; font-weight: 600; color: var(--glace); }
+.lndw strong { display: block; margin-top: 2px; font-size: 19px; font-weight: 600; color: var(--neige); }
+.lndw p { margin-top: 4px; font-size: 14px; color: var(--c2); max-width: 62ch; }
+.lndw-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.lndw .btn-fantome { color: var(--neige); }
+.lndw-clair { background: var(--glace-voile); color: var(--nuit); box-shadow: inset 0 0 0 1px var(--filet); }
+.lndw-clair .lndw-marque { background: var(--nuit); color: var(--glace); }
+.lndw-clair .lndw-sur { color: var(--amarante); }
+.lndw-clair strong { color: var(--nuit); }
+.lndw-clair p { color: var(--t2); }
+.pied .bas a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .lndw { grid-template-columns: auto minmax(0, 1fr); } .lndw-actions { grid-column: 1 / -1; } .lndw-actions .btn { flex: 1; justify-content: center; } }

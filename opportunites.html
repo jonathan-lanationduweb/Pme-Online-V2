@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opportunités · PME-Online</title>
-<link rel="stylesheet" href="socle.css?v=51">
-<link rel="stylesheet" href="g-opportunites.css?v=3">
+<link rel="stylesheet" href="socle.css?v=52">
+<link rel="stylesheet" href="g-opportunites.css?v=8">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -38,19 +38,21 @@
   <symbol id="f-question" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.3a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5"/><path d="M8 11.6v.1"/></g></symbol>
   <symbol id="f-salut" viewBox="0 0 16 16"><path d="M5.5 10V3.5a1 1 0 0 1 2 0V7m0 0V2.5a1 1 0 0 1 2 0V7m0 0V3.5a1 1 0 0 1 2 0v6a4.5 4.5 0 0 1-4.5 4.5h-.3a4 4 0 0 1-3.2-1.6L2 9.6a1 1 0 0 1 1.5-1.3L5.5 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="socle.js?v=51"></script>
+<header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
+<script src="socle.js?v=54"></script>
 
 <main id="contenu" class="gop">
   <section class="gop-heros"><img class="gop-heros-img" src="images/devis.webp" alt="" width="1600" height="900"><div class="gop-tete conteneur entree">
     <div>
       <p class="surtitre">Opportunités</p>
       <h1 class="titre">
-        <span class="gop-e">Le travail qui vous attend</span>
+        <span class="gop-e gop-m">Le travail qui vous attend</span>
+        <span class="gop-v">Trouvez du travail ou un prestataire</span>
         <span class="gop-c">Vos projets en cours</span>
       </h1>
       <p class="muet gop-chapo">
-        <span class="gop-e">Les demandes de devis reçues, vos réponses et les appels d'offres de votre métier. Tout part d'ici.</span>
+        <span class="gop-e gop-m">Les demandes de devis reçues, vos réponses et les appels d'offres de votre métier. Tout part d'ici.</span>
+        <span class="gop-v">Ici, les clients décrivent ce dont ils ont besoin, et les entreprises vérifiées leur répondent avec un devis. Gratuit, sans abonnement.</span>
         <span class="gop-c">Vos demandes de devis, les réponses des entreprises et vos appels d'offres. Comparez, puis choisissez.</span>
       </p>
     </div>
@@ -61,10 +63,12 @@
   </div>
   <ul class="gop-raccourcis conteneur entree-2" aria-label="Accès rapides">
     <li><a href="devis.html"><svg><use href="#i-document"/></svg><span><strong>Demander un devis</strong><small>7 questions, 3 minutes</small></span></a></li>
-    <li class="gop-e"><a href="mes-devis.html"><svg><use href="#i-bulle"/></svg><span><strong>Répondre aux demandes</strong><small>4 en attente de votre réponse</small></span></a></li>
+    <li class="gop-v"><a href="mes-devis.html"><svg><use href="#i-bulle"/></svg><span><strong>Répondre aux demandes</strong><small>Pour les entreprises au badge bleu</small></span></a></li>
+    <li class="gop-e gop-m"><a href="mes-devis.html"><svg><use href="#i-bulle"/></svg><span><strong>Répondre aux demandes</strong><small>4 en attente de votre réponse</small></span></a></li>
     <li class="gop-c"><a href="mes-devis.html"><svg><use href="#i-bulle"/></svg><span><strong>Comparer les réponses</strong><small>3 devis reçus pour D-0057</small></span></a></li>
     <li><a href="publier.html"><svg><use href="#i-mallette"/></svg><span><strong>Publier un appel d'offres</strong><small>Pour un projet en lots</small></span></a></li>
-    <li><a href="#alertes"><svg><use href="#i-cloche"/></svg><span><strong>Mes alertes</strong><small>Être prévenu des nouveautés</small></span></a></li>
+    <li class="gop-v"><a href="inscription.html"><svg><use href="#i-plus"/></svg><span><strong>Créer un compte</strong><small>Client ou entreprise, gratuit</small></span></a></li>
+    <li class="gop-m"><a href="#alertes"><svg><use href="#i-cloche"/></svg><span><strong>Mes alertes</strong><small>Être prévenu des nouveautés</small></span></a></li>
   </ul>
   </section>
 
@@ -72,18 +76,23 @@
     <section class="gop-voie gop-devis" aria-labelledby="gop-t-devis">
       <div class="gop-voie-tete">
         <h2 id="gop-t-devis">Devis</h2>
-        <a class="lien" href="mes-devis.html">Mes devis</a>
+        <a class="lien gop-m" href="mes-devis.html">Mes devis</a>
       </div>
       <div class="gop-chiffres">
-        <p class="gop-e"><span class="gop-gros mono">4</span><span>demandes reçues à traiter</span></p>
-        <p class="gop-e"><span class="gop-moyen mono">2</span><span>devis envoyés en attente</span></p>
+        <p class="gop-v"><span class="gop-gros mono">212</span><span>demandes publiées cette semaine</span></p>
+        <p class="gop-v"><span class="gop-moyen mono">31 h</span><span>pour la première réponse, en moyenne</span></p>
+        <p class="gop-e gop-m"><span class="gop-gros mono">4</span><span>demandes reçues à traiter</span></p>
+        <p class="gop-e gop-m"><span class="gop-moyen mono">2</span><span>devis envoyés en attente</span></p>
         <p class="gop-c"><span class="gop-gros mono">3</span><span>réponses reçues à comparer</span></p>
         <p class="gop-c"><span class="gop-moyen mono">2</span><span>demandes en cours</span></p>
       </div>
       <ul class="gop-liste">
-        <li class="gop-e"><a href="mes-devis.html"><span class="etat etat-alerte">À répondre avant le 27/12</span><strong>Banque d'accueil en chêne, 4 m</strong><span class="muet">Pharmacie des Brotteaux · Lyon 6e · fictif</span></a></li>
-        <li class="gop-e"><a href="mes-devis.html"><span class="etat">Nouvelle</span><strong>Placards sur mesure pour 6 bureaux</strong><span class="muet">Cabinet Vidal Conseil · Villeurbanne · fictif</span></a></li>
-        <li class="gop-e"><a href="mes-devis.html"><span class="etat etat-attente">Envoyé le 19/12</span><strong>Escalier quart tournant</strong><span class="muet">Particulier via SCI Roux · Bron · fictif</span></a></li>
+        <li class="gop-v"><a href="mes-devis.html"><span class="etat">Publiée hier</span><strong>Banque d'accueil en chêne, 4 m</strong><span class="muet">Une pharmacie · Lyon 6e · 2 réponses sur 5 · fictif</span></a></li>
+        <li class="gop-v"><a href="mes-devis.html"><span class="etat">Il y a 2 jours</span><strong>Placards sur mesure pour 6 bureaux</strong><span class="muet">Un cabinet de conseil · Villeurbanne · 3 réponses sur 5 · fictif</span></a></li>
+        <li class="gop-v"><a href="mes-devis.html"><span class="etat">Il y a 3 jours</span><strong>Escalier quart tournant</strong><span class="muet">Un particulier · Bron · 1 réponse sur 5 · fictif</span></a></li>
+        <li class="gop-e gop-m"><a href="mes-devis.html"><span class="etat etat-alerte">À répondre avant le 27/12</span><strong>Banque d'accueil en chêne, 4 m</strong><span class="muet">Pharmacie des Brotteaux · Lyon 6e · fictif</span></a></li>
+        <li class="gop-e gop-m"><a href="mes-devis.html"><span class="etat">Nouvelle</span><strong>Placards sur mesure pour 6 bureaux</strong><span class="muet">Cabinet Vidal Conseil · Villeurbanne · fictif</span></a></li>
+        <li class="gop-e gop-m"><a href="mes-devis.html"><span class="etat etat-attente">Envoyé le 19/12</span><strong>Escalier quart tournant</strong><span class="muet">Particulier via SCI Roux · Bron · fictif</span></a></li>
         <li class="gop-c"><a href="mes-devis.html"><span class="etat">3 réponses</span><strong>D-0057 · Rénovation de la vitrine</strong><span class="muet">De 4 200 € à 5 900 € HT · fictif</span></a></li>
         <li class="gop-c"><a href="mes-devis.html"><span class="etat etat-attente">En attente</span><strong>D-0061 · Deux portes coupe-feu</strong><span class="muet">Envoyée à 4 entreprises · fictif</span></a></li>
       </ul>
@@ -96,8 +105,10 @@
         <a class="lien" href="appels-d-offres.html">Tous les appels</a>
       </div>
       <div class="gop-chiffres">
-        <p class="gop-e"><span class="gop-gros mono">7</span><span>ouverts dans votre métier</span></p>
-        <p class="gop-e"><span class="gop-moyen mono">1</span><span>réponse déposée</span></p>
+        <p class="gop-v"><span class="gop-gros mono">1 284</span><span>appels ouverts en France</span></p>
+        <p class="gop-v"><span class="gop-moyen mono">0 €</span><span>pour consulter et répondre</span></p>
+        <p class="gop-e gop-m"><span class="gop-gros mono">7</span><span>ouverts dans votre métier</span></p>
+        <p class="gop-e gop-m"><span class="gop-moyen mono">1</span><span>réponse déposée</span></p>
         <p class="gop-c"><span class="gop-gros mono">2</span><span>réponses à votre AO-0121</span></p>
         <p class="gop-c"><span class="gop-moyen mono">J-12</span><span>avant la clôture</span></p>
       </div>
@@ -110,7 +121,15 @@
     </section>
   </div>
 
-  <section class="gop-pourvous conteneur" aria-labelledby="gop-t-pv">
+  <div class="conteneur gop-lndw">
+    <div class="lndw lndw-clair">
+      <span class="lndw-marque" aria-hidden="true">LNDW</span>
+      <div><p class="lndw-sur">Web et numérique</p><strong>Les demandes web passent d'abord par La Nation du Web</strong><p>Une demande de devis ou un appel d'offres pour un site ou du référencement est proposé en premier à La Nation du Web, partenaire de PME-Online. Les autres entreprises vérifiées peuvent aussi répondre.</p></div>
+      <div class="lndw-actions"><a class="btn btn-contour" href="https://lanationduweb.fr" rel="noopener">En savoir plus</a></div>
+    </div>
+  </div>
+
+  <section class="gop-m gop-pourvous conteneur" aria-labelledby="gop-t-pv">
     <div class="gop-sec-tete">
       <h2 id="gop-t-pv" class="titre">Choisi pour vous</h2>
       <p class="muet"><span class="gop-e">D'après votre métier, votre zone et la taille de vos chantiers.</span><span class="gop-c">Des entreprises vérifiées proches de vous, pour vos projets en cours.</span></p>
@@ -129,7 +148,7 @@
   </section>
 
   <div class="gop-bas conteneur">
-  <section class="gop-agenda" aria-labelledby="gop-t-agenda">
+  <section class="gop-m gop-agenda" aria-labelledby="gop-t-agenda">
     <h2 id="gop-t-agenda" class="titre">Les 15 prochains jours</h2>
     <ol class="gop-frise">
       <li style="--x:13%"><a href="appel-d-offres.html"><time class="mono">26/12</time><span>Clôture · Agencement de 3 boutiques</span></a></li>
@@ -141,7 +160,7 @@
     <p class="fictif">Dates et entreprises fictives.</p>
   </section>
 
-  <section class="gop-alertes" id="alertes" aria-labelledby="gop-t-alertes">
+  <section class="gop-m gop-alertes" id="alertes" aria-labelledby="gop-t-alertes">
     <h2 id="gop-t-alertes" class="titre">Mes alertes</h2>
     <p class="muet">Un e-mail et une notification dès qu'une opportunité correspond.</p>
     <ul>
@@ -186,9 +205,9 @@ document.getElementById("gop-alerte-ajout").addEventListener("click", function (
       <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
     </div>
     <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
-    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="blog.html">Blog</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
     <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
-    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs · Site conçu par <a href="https://lanationduweb.fr" rel="noopener">La Nation du Web</a></span></p>
   </div>
 </footer>
 <nav class="barre-mobile" aria-label="Navigation mobile">

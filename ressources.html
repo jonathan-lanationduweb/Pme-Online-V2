@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ressources · PME-Online</title>
-<link rel="stylesheet" href="socle.css?v=51">
-<link rel="stylesheet" href="g-ressources.css">
+<link rel="stylesheet" href="socle.css?v=52">
+<link rel="stylesheet" href="g-ressources.css?v=6">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -33,64 +33,128 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="socle.js?v=51"></script>
+<script src="socle.js?v=54"></script>
 
 <main id="contenu" class="grs">
   <section class="grs-tete">
-    <div class="conteneur grs-tete-in entree">
-      <p class="surtitre">Ressources</p>
-      <h1 class="titre">Ce qu'il faut savoir pour créer, gérer et faire grandir une PME</h1>
-      <form class="grs-recherche" role="search" action="guide.html">
-        <label class="sr" for="grs-q">Chercher une fiche ou une formation</label>
-        <svg><use href="#i-loupe"/></svg>
-        <input class="saisie" id="grs-q" name="q" placeholder="Statut, TVA, premier salarié, relance…">
-        <button class="btn btn-action" type="submit">Chercher</button>
-      </form>
-      <p class="grs-compte mono">48 fiches · 12 formations · 9 réponses nées du forum <span class="fictif">(chiffres fictifs)</span></p>
-    </div>
-  </section>
-
-  <section class="conteneur grs-besoins entree-2" aria-labelledby="grs-t-besoins">
-    <div class="grs-besoins-tete">
-      <h2 id="grs-t-besoins" class="titre">Par besoin</h2>
-      <p class="muet">Une ligne par situation. Lire une fiche, suivre une formation ou demander à d'autres dirigeants.</p>
-    </div>
-    <div class="grs-table" role="table" aria-label="Ressources par besoin">
-      <div class="grs-ligne grs-entetes" role="row">
-        <span role="columnheader">Votre situation</span>
-        <span role="columnheader"><svg><use href="#i-document"/></svg>Lire, au guide</span>
-        <span role="columnheader"><svg><use href="#i-horloge"/></svg>Apprendre, à l'académie</span>
-        <span role="columnheader"><svg><use href="#i-bulle"/></svg>Demander, au forum</span>
+    <div class="conteneur grs-tete-grille">
+      <div>
+        <nav class="grs-ariane" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Ressources</li></ol></nav>
+        <h1 class="titre grs-h1">Centre de ressources des dirigeants</h1>
+        <p class="grs-sous">Fiches pratiques, formations courtes, modèles à télécharger et réponses du forum. Gratuit, écrit et relu par des chefs d'entreprise.</p>
+        <form class="grs-cherche" id="grs-cherche" role="search">
+          <svg aria-hidden="true"><use href="#i-loupe"/></svg>
+          <label class="sr" for="grs-q">Rechercher une ressource</label>
+          <input id="grs-q" type="search" autocomplete="off" placeholder="Ex. : relancer un impayé, premier salarié, bail commercial">
+          <button class="btn btn-action" type="submit">Rechercher</button>
+        </form>
+        <p class="grs-populaires">Recherches fréquentes :
+          <button type="button" data-q="facture électronique">facture électronique</button>
+          <button type="button" data-q="impayé">impayé</button>
+          <button type="button" data-q="embaucher">embaucher</button>
+          <button type="button" data-q="marché public">marché public</button>
+        </p>
       </div>
-      <div class="grs-ligne" role="row"><strong role="rowheader">Je crée mon entreprise</strong><a role="cell" href="article.html">Choisir son statut : EI, SASU ou EURL</a><a role="cell" href="academie.html">Démarrer en 5 séances · 2 h 30</a><a role="cell" href="forum.html">Salle « Création »</a></div>
-      <div class="grs-ligne" role="row"><strong role="rowheader">Je trouve mes premiers clients</strong><a role="cell" href="article.html">Prospecter sans démarcher à froid</a><a role="cell" href="academie.html">Répondre à un appel d'offres · 1 h</a><a role="cell" href="forum.html">Salle « Clients et ventes »</a></div>
-      <div class="grs-ligne" role="row"><strong role="rowheader">Je gère la trésorerie</strong><a role="cell" href="article.html">Relancer un impayé, étape par étape</a><a role="cell" href="academie.html">Lire son bilan · 45 min</a><a role="cell" href="sujet.html">« Un client ne paie pas depuis 90 jours »</a></div>
-      <div class="grs-ligne" role="row"><strong role="rowheader">Je recrute</strong><a role="cell" href="article.html">Embaucher son premier salarié</a><a role="cell" href="academie.html">Mener un entretien · 40 min</a><a role="cell" href="forum.html">Salle « Équipe »</a></div>
-      <div class="grs-ligne" role="row"><strong role="rowheader">Je me protège juridiquement</strong><a role="cell" href="article.html">Conditions générales de vente : l'essentiel</a><a role="cell" href="academie.html">Contrats de sous-traitance · 1 h</a><a role="cell" href="forum.html">Salle « Juridique »</a></div>
-      <div class="grs-ligne" role="row"><strong role="rowheader">Je passe au numérique</strong><a role="cell" href="article.html">Facturation électronique : le calendrier</a><a role="cell" href="academie.html">Un site simple en un week-end · 2 h</a><a role="cell" href="forum.html">Salle « Numérique »</a></div>
+      <dl class="grs-chiffres">
+        <div><dt>Fiches du Guide</dt><dd class="mono">186</dd></div>
+        <div><dt>Formations</dt><dd class="mono">24</dd></div>
+        <div><dt>Modèles</dt><dd class="mono">57</dd></div>
+        <div><dt>Réponses résolues</dt><dd class="mono">2 480</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="conteneur grs-portes" aria-label="Le guide et l'académie">
+  <section class="conteneur grs-portes" aria-label="Les trois espaces">
     <a class="grs-porte" href="guide.html">
-      <img src="images/numerique.webp" alt="" loading="lazy" width="800" height="520">
-      <span class="grs-porte-txt"><span class="surtitre">Guide PME</span><strong class="titre">Des fiches courtes, écrites avec des experts</strong><span>Articles, tutoriels pas à pas et modèles, classés en cinq rubriques.</span><span class="grs-aller">Ouvrir le guide <svg><use href="#i-fleche"/></svg></span></span>
+      <img src="images/juridique.webp" alt="" width="640" height="360">
+      <span class="grs-porte-txt"><span class="grs-porte-sur">Lire</span><strong class="titre">Guide PME</strong><span>Fiches pratiques, tutoriels pas à pas et modèles, relus par des experts.</span><span class="grs-porte-lien">Ouvrir le guide <svg><use href="#i-fleche"/></svg></span></span>
     </a>
     <a class="grs-porte" href="academie.html">
-      <img src="images/petitdej.webp" alt="" loading="lazy" width="800" height="520">
-      <span class="grs-porte-txt"><span class="surtitre">Académie</span><strong class="titre">Des formations de 30 minutes à 2 heures</strong><span>Des parcours suivis, avec votre progression gardée dans votre compte.</span><span class="grs-aller">Voir les formations <svg><use href="#i-fleche"/></svg></span></span>
+      <img src="images/bureaux.webp" alt="" width="640" height="360">
+      <span class="grs-porte-txt"><span class="grs-porte-sur">Apprendre</span><strong class="titre">Académie</strong><span>Des formations de 30 minutes à 2 heures, avec votre progression gardée.</span><span class="grs-porte-lien">Voir les formations <svg><use href="#i-fleche"/></svg></span></span>
+    </a>
+    <a class="grs-porte" href="forum.html">
+      <img src="images/forum.webp" alt="" width="640" height="360">
+      <span class="grs-porte-txt"><span class="grs-porte-sur">Demander</span><strong class="titre">Forum</strong><span>Posez votre question à d'autres dirigeants vérifiés. 71 % des sujets sont résolus.</span><span class="grs-porte-lien">Aller au forum <svg><use href="#i-fleche"/></svg></span></span>
     </a>
   </section>
 
-  <section class="conteneur grs-forum" aria-labelledby="grs-t-forum">
-    <h2 id="grs-t-forum" class="titre">Nés du forum</h2>
-    <p class="muet">Quand une question revient souvent, la meilleure réponse devient une fiche du guide, relue par un expert.</p>
-    <ol class="grs-nes">
-      <li><a href="article.html"><span class="mono">01</span><strong>Relancer un client qui ne paie pas</strong><span class="muet">D'après 34 réponses de dirigeants</span></a></li>
-      <li><a href="article.html"><span class="mono">02</span><strong>Mutualiser une livraison entre voisins</strong><span class="muet">D'après le cercle Artisans Lyon 7e</span></a></li>
-      <li><a href="article.html"><span class="mono">03</span><strong>Comparer trois devis sans se tromper</strong><span class="muet">D'après 21 réponses</span></a></li>
-    </ol>
+  <div class="conteneur grs-lndw">
+    <div class="lndw lndw-clair">
+      <span class="lndw-marque" aria-hidden="true">LNDW</span>
+      <div><p class="lndw-sur">Numérique</p><strong>Faire un site ou être mieux trouvé sur Google ?</strong><p>La Nation du Web, partenaire de PME-Online, accompagne les PME sur leur site et leur référencement.</p></div>
+      <div class="lndw-actions"><a class="btn btn-contour" href="https://lanationduweb.fr" rel="noopener">Voir ses services</a></div>
+    </div>
+  </div>
+
+  <section class="conteneur grs-section" aria-labelledby="grs-t-themes">
+    <h2 class="grs-h2" id="grs-t-themes">Parcourir par thème</h2>
+    <ul class="grs-themes" id="grs-themes"></ul>
   </section>
+
+  <section class="grs-parcours-bloc" aria-labelledby="grs-t-parcours">
+    <div class="conteneur">
+      <div class="grs-sec-tete"><h2 class="grs-h2" id="grs-t-parcours">Parcours pas à pas</h2><p class="grs-meta">Une situation, les ressources dans l'ordre, rien de plus.</p></div>
+      <div class="grs-parcours">
+        <article><p class="grs-p-num mono">5 étapes · 2 h</p><h3>Je crée mon entreprise</h3><ol><li><a href="article.html">Choisir son statut</a></li><li><a href="article.html">Rédiger des statuts simples</a></li><li><a href="academie.html">Formation : le prévisionnel en 40 min</a></li><li><a href="article.html">Ouvrir un compte professionnel</a></li><li><a href="sujet.html">Les erreurs des premiers mois, vues sur le forum</a></li></ol><a class="btn btn-contour btn-petit" href="article.html">Commencer le parcours</a></article>
+        <article><p class="grs-p-num mono">4 étapes · 1 h 30</p><h3>J'embauche mon premier salarié</h3><ol><li><a href="article.html">CDI, CDD ou apprentissage</a></li><li><a href="article.html">Les aides à l'embauche</a></li><li><a href="article.html">Modèle de contrat de travail</a></li><li><a href="academie.html">Formation : réussir l'intégration</a></li></ol><a class="btn btn-contour btn-petit" href="article.html">Commencer le parcours</a></article>
+        <article><p class="grs-p-num mono">4 étapes · 2 h 30</p><h3>Je réponds à mon premier marché public</h3><ol><li><a href="article.html">Lire un dossier de consultation</a></li><li><a href="article.html">Le mémoire technique qui convainc</a></li><li><a href="academie.html">Formation : fixer son prix</a></li><li><a href="appels-d-offres.html">Trouver un premier marché</a></li></ol><a class="btn btn-contour btn-petit" href="article.html">Commencer le parcours</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="conteneur grs-section grs-biblio" id="bibliotheque" aria-labelledby="grs-t-biblio">
+    <aside class="grs-filtres" aria-label="Filtres">
+      <h2 class="grs-filtres-titre">Affiner</h2>
+      <fieldset><legend>Format</legend>
+        <label><input type="checkbox" name="fmt" value="fiche"> Fiche du Guide <span class="mono" data-c="fiche"></span></label>
+        <label><input type="checkbox" name="fmt" value="formation"> Formation <span class="mono" data-c="formation"></span></label>
+        <label><input type="checkbox" name="fmt" value="modele"> Modèle à télécharger <span class="mono" data-c="modele"></span></label>
+        <label><input type="checkbox" name="fmt" value="forum"> Réponse du forum <span class="mono" data-c="forum"></span></label>
+        <label><input type="checkbox" name="fmt" value="outil"> Outil en ligne <span class="mono" data-c="outil"></span></label>
+      </fieldset>
+      <fieldset><legend>Durée</legend>
+        <label><input type="radio" name="duree" value="0" checked> Toutes</label>
+        <label><input type="radio" name="duree" value="10"> Moins de 10 min</label>
+        <label><input type="radio" name="duree" value="45"> Moins de 45 min</label>
+      </fieldset>
+      <fieldset><legend>Niveau</legend>
+        <label><input type="checkbox" name="niv" value="Débutant"> Débutant</label>
+        <label><input type="checkbox" name="niv" value="Confirmé"> Confirmé</label>
+      </fieldset>
+    </aside>
+    <div class="grs-resultats">
+      <div class="grs-sec-tete">
+        <h2 class="grs-h2" id="grs-t-biblio">Bibliothèque <span class="grs-theme-actif" id="grs-theme-actif" hidden></span></h2>
+        <label class="grs-tri"><span>Trier</span><select class="saisie" id="grs-tri"><option value="pop">Les plus utiles</option><option value="recent">Les plus récentes</option><option value="court">Les plus courtes</option></select></label>
+      </div>
+      <p class="grs-compte" id="grs-compte" role="status"></p>
+      <ul class="grs-grille" id="grs-grille"></ul>
+      <p class="grs-vide" id="grs-vide" hidden>Rien pour cette recherche. <a class="lien" href="nouveau-sujet.html">Posez la question sur le forum</a> : un dirigeant y a sûrement répondu.</p>
+      <button class="btn btn-contour grs-plus" type="button" id="grs-plus">Afficher plus de ressources</button>
+    </div>
+  </section>
+
+  <section class="grs-outil-bloc" aria-labelledby="grs-t-outil">
+    <div class="conteneur grs-outil">
+      <div>
+        <p class="surtitre grs-surtitre">Outil gratuit</p>
+        <h2 class="titre grs-outil-titre" id="grs-t-outil">Calculer votre taux horaire</h2>
+        <p>Ce que vous devez facturer par heure pour couvrir vos charges et vous verser le salaire visé. Rien n'est enregistré.</p>
+        <a class="lien" href="article.html">Comment fixer ses prix, la fiche complète</a>
+      </div>
+      <form class="grs-calc" id="grs-calc">
+        <label>Salaire net mensuel visé<span><input class="saisie" type="number" id="c-sal" value="2800" min="0" step="100"> €</span></label>
+        <label>Charges fixes mensuelles (loyer, assurances, véhicule…)<span><input class="saisie" type="number" id="c-fix" value="1400" min="0" step="100"> €</span></label>
+        <label>Heures facturables par semaine<span><input class="saisie" type="number" id="c-h" value="28" min="1" max="70"> h</span></label>
+        <label>Semaines travaillées par an<span><input class="saisie" type="number" id="c-s" value="45" min="1" max="52"> sem.</span></label>
+        <output class="grs-calc-res" id="c-res" for="c-sal c-fix c-h c-s"></output>
+        <p class="grs-meta">Estimation simplifiée : cotisations sociales prises à 45 % du net. Votre expert-comptable affinera.</p>
+      </form>
+    </div>
+  </section>
+
+  <div class="conteneur"><p class="fictif grs-fictif">Ressources, durées et chiffres fictifs, pour la démonstration.</p></div>
 </main>
 
 <footer class="pied">
@@ -100,10 +164,105 @@
       <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
     </div>
     <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
-    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="offres.html">Offres</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="blog.html">Blog</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
     <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
-    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs</span></p>
+    <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs · Site conçu par <a href="https://lanationduweb.fr" rel="noopener">La Nation du Web</a></span></p>
   </div>
 </footer>
+<script>
+(function () {
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  var THEMES = [
+    { k: 'gestion', n: 'Gestion et trésorerie', img: 'devis.webp' }, { k: 'juridique', n: 'Juridique', img: 'juridique.webp' },
+    { k: 'rh', n: 'Ressources humaines', img: 'forum.webp' }, { k: 'commercial', n: 'Commercial et marchés', img: 'petitdej.webp' },
+    { k: 'numerique', n: 'Numérique', img: 'numerique.webp' }, { k: 'creation', n: 'Création et reprise', img: 'etabli.webp' }
+  ];
+  var FMT = { fiche: ['Fiche du Guide', 'i-document', 'article.html'], formation: ['Formation', 'i-horloge', 'academie.html'], modele: ['Modèle', 'i-telecharger', 'article.html'], forum: ['Réponse du forum', 'i-bulle', 'sujet.html'], outil: ['Outil', 'i-grille', '#grs-t-outil'] };
+  var R = [
+    { f: 'fiche', th: 'gestion', t: 'Relancer un client sans le perdre', d: 'Le calendrier de relance en quatre temps, les phrases qui marchent, quand passer au recommandé.', k: 'impayé relance retard paiement', k: 'marché public appel d\'offres DCE', k: 'marché public', min: 6, niv: 'Débutant', u: 412, r: 3 },
+    { f: 'formation', th: 'gestion', t: 'Le prévisionnel en 40 minutes', d: 'Construire un prévisionnel simple sur un tableur, avec un exemple d\'artisan.', min: 40, niv: 'Débutant', u: 388, r: 9 },
+    { f: 'modele', th: 'gestion', t: 'Lettre de mise en demeure', d: 'Modèle à compléter, avec les mentions obligatoires.', k: 'impayé recouvrement retard paiement', min: 5, niv: 'Débutant', u: 351, r: 12 },
+    { f: 'fiche', th: 'gestion', t: 'Facture électronique : ce qui change et quand', d: 'Le calendrier, les plateformes agréées, ce qu\'il faut demander à votre logiciel.', k: 'facture électronique e-facture', min: 8, niv: 'Débutant', u: 602, r: 1 },
+    { f: 'forum', th: 'gestion', t: 'Affacturage ou découvert pour passer l\'été ?', d: 'Meilleure réponse de Camille V., Cabinet Vidal Conseil.', k: 'trésorerie banque impayé', min: 4, niv: 'Confirmé', u: 96, r: 5 },
+    { f: 'fiche', th: 'juridique', t: 'Plafonnement du loyer commercial', d: 'Quand il s\'applique, comment le calculer, que répondre au propriétaire.', min: 9, niv: 'Confirmé', u: 274, r: 6 },
+    { f: 'modele', th: 'juridique', t: 'Conditions générales de vente pour artisan', d: 'Trame commentée à adapter à votre activité.', min: 15, niv: 'Débutant', u: 330, r: 14 },
+    { f: 'forum', th: 'juridique', t: 'Clause de non-concurrence d\'un commercial qui part', d: 'Discussion résolue, 5 réponses de dirigeants et d\'une juriste.', min: 5, niv: 'Confirmé', u: 71, r: 4 },
+    { f: 'fiche', th: 'rh', t: 'CDI, CDD ou apprentissage pour un premier salarié', d: 'Coûts, aides et engagements comparés sur un exemple.', k: 'embaucher embauche recrutement', min: 7, niv: 'Débutant', u: 455, r: 7 },
+    { f: 'formation', th: 'rh', t: 'Réussir l\'intégration d\'un salarié', d: 'Les 30 premiers jours, la check-list et l\'entretien de fin de période d\'essai.', k: 'embaucher embauche onboarding', min: 35, niv: 'Débutant', u: 210, r: 11 },
+    { f: 'modele', th: 'rh', t: 'Contrat de travail à durée indéterminée', d: 'Modèle commenté, clauses facultatives expliquées.', k: 'embaucher embauche CDI', min: 10, niv: 'Débutant', u: 298, r: 15 },
+    { f: 'forum', th: 'rh', t: 'Un apprenti peut-il conduire le camion de l\'entreprise ?', d: 'Réponse d\'Hélène B., Fermetures Bonnard, confirmée par un assureur.', k: 'embaucher apprentissage', min: 3, niv: 'Débutant', u: 64, r: 2 },
+    { f: 'fiche', th: 'commercial', t: 'Lire un dossier de consultation de marché public', d: 'Règlement, cahier des charges, critères de notation : ce qu\'il faut regarder en premier.', min: 9, niv: 'Débutant', u: 241, r: 8 },
+    { f: 'formation', th: 'commercial', t: 'Fixer son prix sans se brader', d: 'Méthode du coût complet, marge et positionnement.', min: 30, niv: 'Confirmé', u: 320, r: 10 },
+    { f: 'modele', th: 'commercial', t: 'Mémoire technique pour appel d\'offres', d: 'Plan type de 8 pages, avec des exemples de formulations.', k: 'marché public appel d\'offres', min: 20, niv: 'Confirmé', u: 187, r: 13 },
+    { f: 'outil', th: 'commercial', t: 'Calculer votre taux horaire', d: 'Simulateur en ligne, résultat immédiat.', min: 3, niv: 'Débutant', u: 520, r: 2 },
+    { f: 'fiche', th: 'numerique', t: 'Sauvegarder les données d\'une TPE', d: 'La règle 3-2-1 appliquée à un petit bureau, sans service informatique.', min: 6, niv: 'Débutant', u: 199, r: 9 },
+    { f: 'forum', th: 'numerique', t: 'Un faux mail de la banque demande de changer un IBAN', d: 'Les réflexes à avoir, partagés par trois dirigeants victimes.', min: 4, niv: 'Débutant', u: 143, r: 1 },
+    { f: 'formation', th: 'numerique', t: 'Un site internet utile pour un artisan', d: 'Ce qu\'il doit contenir, combien il coûte, comment le faire vivre.', min: 25, niv: 'Débutant', u: 176, r: 12 },
+    { f: 'fiche', th: 'creation', t: 'Choisir son statut juridique', d: 'Micro, EURL, SASU, SARL : le tableau comparatif et trois cas concrets.', min: 10, niv: 'Débutant', u: 534, r: 16 },
+    { f: 'modele', th: 'creation', t: 'Statuts de SAS simplifiés', d: 'Trame à faire relire, notes en marge.', min: 20, niv: 'Confirmé', u: 205, r: 18 },
+    { f: 'forum', th: 'creation', t: 'SAS ou SARL pour reprendre l\'atelier familial ?', d: '19 réponses, dont celle d\'un expert-comptable.', min: 6, niv: 'Confirmé', u: 118, r: 3 }
+  ];
+  var etat = { th: '', q: '', fmt: [], duree: 0, niv: [], tri: 'pop', n: 9 };
+  document.getElementById('grs-themes').innerHTML = THEMES.map(function (t) {
+    var n = R.filter(function (r) { return r.th === t.k; }).length;
+    return '<li><button type="button" data-th="' + t.k + '" aria-pressed="false"><img src="images/' + t.img + '" alt="" width="320" height="200"><span><strong>' + t.n + '</strong><small class="mono">' + n * 9 + ' ressources</small></span></button></li>';
+  }).join('');
+  function lire() {
+    etat.fmt = [].map.call(document.querySelectorAll('[name="fmt"]:checked'), function (x) { return x.value; });
+    etat.niv = [].map.call(document.querySelectorAll('[name="niv"]:checked'), function (x) { return x.value; });
+    etat.duree = +document.querySelector('[name="duree"]:checked').value;
+  }
+  function ok(r, sauf) {
+    if (etat.th && r.th !== etat.th) return false;
+    if (sauf !== 'fmt' && etat.fmt.length && etat.fmt.indexOf(r.f) < 0) return false;
+    if (etat.duree && r.min >= etat.duree) return false;
+    if (etat.niv.length && etat.niv.indexOf(r.niv) < 0) return false;
+    if (etat.q) { var mots = norm(etat.q).split(/\s+/).filter(function (m) { return m.length > 2; }); var txt = norm(r.t + ' ' + r.d + ' ' + (r.k || '')); if (!mots.every(function (m) { return txt.indexOf(m.replace(/s$/, '')) > -1; })) return false; }
+    return true;
+  }
+  function carte(r) {
+    var f = FMT[r.f], th = THEMES.filter(function (t) { return t.k === r.th; })[0];
+    return '<li class="grs-r grs-r-' + r.f + '"><a href="' + f[2] + '">' +
+      '<span class="grs-r-haut"><span class="grs-fmt"><svg><use href="#' + f[1] + '"/></svg>' + f[0] + '</span><span class="grs-r-th">' + th.n + '</span></span>' +
+      '<strong>' + r.t + '</strong><span class="grs-r-d">' + r.d + '</span>' +
+      '<span class="grs-r-bas"><span class="mono">' + (r.f === 'modele' ? 'DOCX · ' : '') + r.min + ' min</span><span>' + r.niv + '</span><span class="mono">' + r.u + ' utiles</span></span></a></li>';
+  }
+  function dessiner() {
+    lire();
+    var l = R.filter(function (r) { return ok(r); });
+    var cle = { pop: function (r) { return -r.u; }, recent: function (r) { return r.r; }, court: function (r) { return r.min; } }[etat.tri];
+    l.sort(function (a, b) { return cle(a) - cle(b); });
+    document.getElementById('grs-grille').innerHTML = l.slice(0, etat.n).map(carte).join('');
+    document.getElementById('grs-vide').hidden = l.length > 0;
+    document.getElementById('grs-plus').hidden = l.length <= etat.n;
+    document.getElementById('grs-compte').innerHTML = '<strong class="mono">' + l.length + '</strong> ressource' + (l.length > 1 ? 's' : '') + (etat.q ? ' pour « ' + etat.q.replace(/</g, '') + ' »' : '');
+    Object.keys(FMT).forEach(function (k) { document.querySelector('[data-c="' + k + '"]').textContent = R.filter(function (r) { return r.f === k && ok(r, 'fmt'); }).length; });
+    var ta = document.getElementById('grs-theme-actif'), t = THEMES.filter(function (x) { return x.k === etat.th; })[0];
+    ta.hidden = !t; ta.innerHTML = t ? '· ' + t.n + ' <button type="button" data-th-raz aria-label="Retirer le thème">×</button>' : '';
+    document.querySelectorAll('[data-th]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.th === etat.th); });
+  }
+  function versBiblio() { document.getElementById('bibliotheque').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  document.querySelector('.grs-filtres').addEventListener('change', function () { etat.n = 9; dessiner(); });
+  document.getElementById('grs-tri').addEventListener('change', function () { etat.tri = this.value; dessiner(); });
+  document.getElementById('grs-plus').addEventListener('click', function () { etat.n += 9; dessiner(); });
+  var q = document.getElementById('grs-q');
+  q.addEventListener('input', function () { etat.q = q.value.trim(); etat.n = 9; dessiner(); });
+  document.getElementById('grs-cherche').addEventListener('submit', function (e) { e.preventDefault(); etat.q = q.value.trim(); dessiner(); versBiblio(); });
+  document.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-q]'); if (p) { q.value = p.dataset.q; etat.q = p.dataset.q; dessiner(); versBiblio(); return; }
+    var t = e.target.closest('[data-th]'); if (t) { etat.th = etat.th === t.dataset.th ? '' : t.dataset.th; etat.n = 9; dessiner(); versBiblio(); return; }
+    if (e.target.closest('[data-th-raz]')) { etat.th = ''; dessiner(); }
+  });
+  /* Calculateur */
+  var calc = document.getElementById('grs-calc');
+  function calculer() {
+    var v = function (id) { return Math.max(0, +document.getElementById(id).value || 0); };
+    var heures = Math.max(1, v('c-h') * v('c-s')), annuel = (v('c-sal') * 1.45 + v('c-fix')) * 12, taux = annuel / heures;
+    document.getElementById('c-res').innerHTML = '<span>Taux horaire minimum</span><strong class="mono">' + Math.ceil(taux) + ' € HT</strong><span>soit <span class="mono">' + Math.ceil(taux * 7) + ' €</span> la journée de 7 h · <span class="mono">' + Math.round(heures) + '</span> heures facturables par an</span>';
+  }
+  calc.addEventListener('input', calculer); calc.addEventListener('submit', function (e) { e.preventDefault(); });
+  calculer(); dessiner();
+})();
+</script>
 </body>
 </html>
