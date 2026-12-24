@@ -137,7 +137,7 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
 .gr-meilleure { display: grid; gap: 6px; padding: 12px 16px; border-radius: 12px; background: var(--surface); border-left: 3px solid var(--bleu); }
 .gr-meilleure-tete { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
 .gr-meilleure-tete svg { color: var(--bleu); }
-.gr-meilleure > p:nth-child(2) { font-family: var(--titre); font-size: 17px; line-height: 1.45; }
+.gr-meilleure > p:nth-child(2) { font-family: var(--titre); letter-spacing: -.02em; font-size: 17px; line-height: 1.45; }
 .gr-meilleure .lien { justify-self: start; font-size: 14px; }
 
 /* Sondage */
@@ -170,7 +170,7 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
 /* ---------- Blocs des onglets ---------- */
 .gr-bloc { padding: 24px; display: grid; gap: 16px; align-content: start; }
 .gr-bloc-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.gr-bloc-titre { font-family: var(--titre); font-weight: 400; font-size: 26px; line-height: 1.15; }
+.gr-bloc-titre { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 26px; line-height: 1.15; }
 
 .gr-cherche { position: relative; width: min(280px, 100%); }
 .gr-cherche svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--t2); }
@@ -194,7 +194,7 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
 .gr-sort { opacity: .6; transition: opacity .25s var(--courbe); }
 .gr-qui { display: flex; gap: 12px; align-items: center; line-height: 1.35; }
 .gr-qui > span:last-child { display: grid; }
-.gr-mot { font-family: var(--titre); font-size: 17px; line-height: 1.45; padding-left: 14px; border-left: 2px solid var(--bleu); }
+.gr-mot { font-family: var(--titre); letter-spacing: -.02em; font-size: 17px; line-height: 1.45; padding-left: 14px; border-left: 2px solid var(--bleu); }
 
 .gr-petite-liste { display: grid; }
 .gr-petite-liste li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--filet); line-height: 1.35; }
@@ -228,7 +228,7 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
 .gr-rail { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; display: grid; gap: 16px; min-width: 0; padding-right: 2px; }
 .gr-r { padding: 18px; display: grid; gap: 12px; align-content: start; }
 .gr-r-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.gr-r-titre { font-family: var(--titre); font-weight: 400; font-size: 22px; line-height: 1.2; }
+.gr-r-titre { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 22px; line-height: 1.2; }
 .gr-r-liste { display: grid; }
 .gr-r-liste li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--filet); line-height: 1.35; }
 .gr-r-liste li:first-child { border-top: 0; padding-top: 0; }
@@ -323,7 +323,7 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
 .gr-lec-tete .gr-meta { display: block; color: var(--glace); font-size: 13px; }
 .gr-lec-x { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(254 249 253 / .12); color: var(--neige); cursor: pointer; }
 .gr-lec-x svg { width: 16px; height: 16px; }
-.gr-lec-texte { grid-row: 4; align-self: end; margin: 0; padding: 0 20px 12px; font-family: var(--titre); font-size: 26px; line-height: 1.2; }
+.gr-lec-texte { grid-row: 4; align-self: end; margin: 0; padding: 0 20px 12px; font-family: var(--titre); letter-spacing: -.02em; font-size: 26px; line-height: 1.2; }
 .gr-lec-zone { position: absolute; top: 80px; bottom: 80px; z-index: 2; width: 35%; border: 0; background: none; cursor: pointer; }
 .gr-lec-prec { left: 0; } .gr-lec-suiv { right: 0; }
 .gr-lec-rep { position: relative; z-index: 3; grid-row: 5; display: flex; gap: 8px; align-items: center; padding: 8px 12px 16px; }
@@ -359,3 +359,23 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
 .gr-arrive { animation: monte .6s var(--courbe); }
 .gr-court { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .gr-voir { justify-self: start; margin-top: -8px; font-size: 14px; }
+
+/* ---------- Mobile : images qui défilent, onglets sur une ligne, actions compactes ---------- */
+@media (max-width: 720px) {
+  .gr-bande { display: flex; gap: 8px; margin-inline: -16px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gr-bande::-webkit-scrollbar { display: none; }
+  .gr-bande li, .gr-bande li:nth-child(n+3) { display: block; flex: 0 0 min(78%, 264px); height: 128px; scroll-snap-align: start; }
+  .gr-bande li > span { font-size: 12px; }
+  .gr-bande li > span span { display: inline; }
+  html .gr-onglets:is(div) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; flex-wrap: nowrap; gap: 0; overflow: visible; }
+  .gr-onglets button { justify-content: center; gap: 4px; padding: 12px 2px 10px; font-size: 13px; white-space: nowrap; }
+  .gr-onglets .gr-nb { min-width: 18px; height: 18px; font-size: 11px; }
+  .gr-actions { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0; margin-inline: -6px; }
+  .gr-actions > *, .gr-actions > *:nth-child(n) { flex: 1 1 auto; display: grid; justify-items: center; gap: 2px; min-width: 0; min-height: 52px; padding: 6px 3px; font-size: 11px; line-height: 1.2; text-align: center; }
+  .gr-actions svg { width: 20px; height: 20px; }
+  .gr-actions span { white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .gr-onglets button { font-size: 12px; }
+  .gr-actions > *, .gr-actions > *:nth-child(n) { padding-inline: 1px; letter-spacing: -.01em; }
+}

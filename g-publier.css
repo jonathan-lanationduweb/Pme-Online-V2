@@ -29,7 +29,7 @@
 .gp-form { display: grid; gap: 24px; max-width: 760px; }
 .gp-sec { display: grid; gap: 16px; padding: 32px; border: 1px solid var(--filet); border-radius: var(--r-panneau); scroll-margin-top: 92px; }
 .gp-sec[hidden] { display: none; }
-.gp-sec h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--titre); font-weight: 400; font-size: 28px; line-height: 1.2; }
+.gp-sec h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 28px; line-height: 1.2; }
 .gp-sec h2 .mono { font-size: 14px; color: var(--amarante); }
 .gp-aide { font-size: 15px; color: var(--t2); }
 .gp-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

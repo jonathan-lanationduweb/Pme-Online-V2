@@ -27,7 +27,7 @@
 /* Grille irrégulière */
 .gg-grille-zone { margin-top: 72px; }
 .gg-section-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--nuit); }
-.gg-h2 { font-family: var(--titre); font-weight: 400; font-size: 30px; line-height: 1.2; }
+.gg-h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 30px; line-height: 1.2; }
 .gg-grille { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(180px, auto); grid-auto-flow: dense; gap: 20px; }
 .gg-f { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--r-carte); border: 1px solid var(--filet); text-decoration: none; transition: border-color .2s var(--courbe), transform .2s var(--courbe); }
 .gg-f[hidden] { display: none; }
@@ -46,7 +46,7 @@
 .gg-f-glace .gg-f-meta { color: var(--nuit); }
 .gg-filtree { grid-auto-rows: auto; }
 .gg-filtree .gg-f-haute { grid-row: auto; }
-.gg-vide { padding: 40px 0; text-align: center; font-family: var(--titre); font-size: 24px; }
+.gg-vide { padding: 40px 0; text-align: center; font-family: var(--titre); letter-spacing: -.02em; font-size: 24px; }
 .gg-vide[hidden] { display: none; }
 
 /* Parcours */
@@ -65,12 +65,12 @@
 .gg-forum .gg-section-tete { width: 100%; margin-bottom: 0; }
 .gg-forum-liste { display: grid; width: 100%; }
 .gg-forum-liste a { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--filet); text-decoration: none; }
-.gg-forum-q { font-family: var(--titre); font-size: 22px; line-height: 1.3; }
+.gg-forum-q { font-family: var(--titre); letter-spacing: -.02em; font-size: 22px; line-height: 1.3; }
 .gg-forum-liste a:hover .gg-forum-q { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 4px; }
 .gg-forum-m { font-size: 14px; color: var(--t2); }
 .gg-experts { display: grid; gap: 16px; align-content: start; padding: 28px; border-radius: var(--r-panneau); background: var(--glace-voile); }
 .gg-exp { display: grid; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--filet-fort); }
-.gg-exp blockquote { font-family: var(--titre); font-size: 20px; line-height: 1.4; }
+.gg-exp blockquote { font-family: var(--titre); letter-spacing: -.02em; font-size: 20px; line-height: 1.4; }
 .gg-exp figcaption { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 .gg-exp figcaption > span:last-child { display: grid; }
 .gg-exp small { font-size: 13px; font-weight: 400; color: var(--t2); }

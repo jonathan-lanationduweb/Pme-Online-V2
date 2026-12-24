@@ -24,7 +24,7 @@
 .gce-achat { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; margin-top: -1px; padding: 40px; border-radius: 0 0 var(--r-panneau) var(--r-panneau); background: var(--glace-voile); }
 .gce-achat-texte { display: grid; gap: 10px; }
 .gce-etiquette { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--amarante); }
-.gce-achat-titre { font-family: var(--titre); font-weight: 400; font-size: 34px; line-height: 1.15; }
+.gce-achat-titre { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 34px; line-height: 1.15; }
 .gce-jauge { display: grid; gap: 12px; padding: 24px; border-radius: var(--r-carte); background: var(--neige); }
 .gce-jauge-nombre { display: flex; align-items: baseline; gap: 8px; font-size: 16px; color: var(--t2); }
 .gce-jauge-nombre > .mono { font-size: 56px; line-height: 1; color: var(--nuit); }
@@ -58,7 +58,7 @@
 .gce-post .btn { justify-self: start; }
 .gce-epingle { grid-row: span 2; background: var(--nuit); border-color: var(--nuit); color: var(--c1); }
 .gce-epingle .gce-etiquette { color: var(--glace); }
-.gce-epingle h3 { font-family: var(--titre); font-weight: 400; font-size: 30px; line-height: 1.15; }
+.gce-epingle h3 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 30px; line-height: 1.15; }
 .gce-epingle > p:not(.gce-etiquette):not(.gce-auteur) { color: var(--c2); }
 .gce-epingle .gce-meta { color: var(--c3); }
 .gce-post-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
@@ -85,7 +85,7 @@
 .gce-rdv > div:nth-child(2) { display: grid; gap: 4px; }
 .gce-rdv h3 { font-size: 19px; font-weight: 600; }
 .gce-date { display: grid; justify-items: center; padding: 12px 0; border-radius: 12px; background: var(--amarante); color: var(--c2); font-size: 13px; }
-.gce-date strong { font-family: var(--titre); font-weight: 400; font-size: 38px; line-height: 1; color: var(--neige); }
+.gce-date strong { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 38px; line-height: 1; color: var(--neige); }
 
 /* Ressources */
 .gce-ressources { display: grid; max-width: 880px; }
@@ -100,7 +100,7 @@
 .gce-info-nuit { background: var(--nuit); border-color: var(--nuit); color: var(--c1); }
 .gce-info-nuit .gce-info-titre { color: var(--glace); }
 .gce-info-nuit .gce-meta { color: var(--c3); }
-.gce-citation { font-family: var(--titre); font-size: 19px; line-height: 1.45; color: var(--c1); }
+.gce-citation { font-family: var(--titre); letter-spacing: -.02em; font-size: 19px; line-height: 1.45; color: var(--c1); }
 .gce-regles { display: grid; gap: 6px; counter-reset: r; }
 .gce-regles li { counter-increment: r; display: flex; gap: 10px; }
 .gce-regles li::before { content: counter(r); font-family: var(--mono); font-size: 13px; display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--glace); }

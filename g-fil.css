@@ -43,7 +43,7 @@
 
 .gfi-publier { background: var(--neige); border: 1px solid var(--filet-fort); border-radius: var(--r-panneau); padding: 20px; display: grid; gap: 14px; box-shadow: var(--ombre); }
 .gfi-publier-tete { display: flex; gap: 12px; align-items: center; }
-.gfi-publier-titre { font-family: var(--titre); font-size: 22px; line-height: 1.2; }
+.gfi-publier-titre { font-family: var(--titre); letter-spacing: -.02em; font-size: 22px; line-height: 1.2; }
 .gfi-intentions { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .gfi-intentions label { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--filet); border-radius: var(--r-controle); font-size: 14px; font-weight: 500; line-height: 1.25; cursor: pointer; }
 .gfi-intentions input { position: absolute; opacity: 0; }
@@ -100,11 +100,11 @@
 /* Rendez-vous : bloc date à gauche */
 .gfi-rdv { grid-template-columns: 76px 1fr; gap: 16px; }
 .gfi-date { display: grid; justify-items: center; align-content: center; gap: 2px; padding: 10px 0; border-radius: 12px; background: var(--nuit); color: var(--glace); font-size: 12px; align-self: start; }
-.gfi-date strong { font-family: var(--titre); font-weight: 400; font-size: 32px; line-height: 1; color: var(--neige); }
+.gfi-date strong { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 32px; line-height: 1; color: var(--neige); }
 .gfi-rdv-texte { display: grid; gap: 8px; min-width: 0; }
 
 /* Question du forum */
-.gfi-extrait { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--bleu); font-family: var(--titre); font-size: 18px; line-height: 1.45; }
+.gfi-extrait { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--bleu); font-family: var(--titre); letter-spacing: -.02em; font-size: 18px; line-height: 1.45; }
 
 /* Jalon du badge */
 .gfi-jalon { grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; background: var(--nuit); color: var(--c1); border-color: var(--nuit); }
@@ -139,7 +139,7 @@
 .gfi-ao-liste a:hover strong { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 3px; }
 .gfi-guide { display: grid; gap: 4px; padding: 20px; border-radius: var(--r-carte); background: var(--amarante); color: var(--neige); text-decoration: none; }
 .gfi-guide .gfi-meta { color: var(--c2); }
-.gfi-guide strong { font-family: var(--titre); font-weight: 400; font-size: 22px; line-height: 1.2; }
+.gfi-guide strong { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 22px; line-height: 1.2; }
 .gfi-guide:hover { background: var(--nuit); }
 
 .gfi-centre > .fictif { text-align: center; }

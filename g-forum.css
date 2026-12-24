@@ -43,7 +43,7 @@ html[data-compte="visiteur"] .gfm-membre { display: none; }
 .gfm-groupe { border: 1px solid var(--filet); border-radius: var(--r-carte); overflow: hidden; background: var(--neige); }
 .gfm-groupe + .gfm-groupe { margin-top: 24px; }
 .gfm-groupe .gfm-ligne-tete { background: var(--nuit); color: var(--c2); }
-.gfm-groupe .gfm-ligne-tete h2 { font-family: var(--titre); font-size: 22px; font-weight: 400; color: var(--neige); }
+.gfm-groupe .gfm-ligne-tete h2 { font-family: var(--titre); letter-spacing: -.02em; font-size: 22px; font-weight: 600; color: var(--neige); }
 .gfm-cat-ligne { min-height: 88px; }
 .gfm-ligne-tete.gfm-cat-ligne { min-height: 0; }
 .gfm-cat-ligne:not(.gfm-ligne-tete):hover { background: var(--surface); }

@@ -21,8 +21,8 @@
 .gre-pas[data-etat="fait"] .gre-form { display: none; }
 .gre-form { display: grid; gap: 14px; justify-items: start; }
 .gre-form .champ { width: 100%; }
-.gre-message { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 14px 16px; border-radius: var(--r-controle); background: var(--glace-voile); }
-.gre-message svg { width: 20px; height: 20px; margin-top: 2px; }
+.gre-message { position: relative; display: block; padding: 14px 16px 14px 48px; border-radius: var(--r-controle); background: var(--glace-voile); }
+.gre-message svg { position: absolute; left: 16px; top: 16px; width: 20px; height: 20px; }
 .gre-petit { font-size: 14px; }
 
 /* Encart récupération assistée */
@@ -41,8 +41,8 @@
 .gre-assistee .btn-contour { color: var(--c1); border-color: var(--filet-clair); }
 .gre-assistee .btn-contour:hover { border-color: var(--glace); background: transparent; }
 .gre-fichier { cursor: pointer; }
-.gre-delai { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 14px; color: var(--c2); }
-.gre-delai svg { width: 18px; height: 18px; color: var(--glace); margin-top: 2px; }
+.gre-delai { position: relative; display: block; padding-left: 28px; font-size: 14px; color: var(--c2); }
+.gre-delai svg { position: absolute; left: 0; top: 2px; width: 18px; height: 18px; color: var(--glace); }
 .gre-recu { padding: 12px 14px; border-radius: var(--r-controle); background: var(--glace); color: var(--nuit); font-weight: 600; }
 
 @media (max-width: 720px) {

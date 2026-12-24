@@ -29,7 +29,7 @@
 .gf-questions { display: grid; gap: 48px; }
 .gf-theme { scroll-margin-top: 92px; }
 .gf-theme[hidden] { display: none; }
-.gf-theme h2 { display: flex; align-items: baseline; gap: 14px; font-family: var(--titre); font-weight: 400; font-size: 32px; padding-bottom: 12px; border-bottom: 2px solid var(--nuit); }
+.gf-theme h2 { display: flex; align-items: baseline; gap: 14px; font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 32px; padding-bottom: 12px; border-bottom: 2px solid var(--nuit); }
 .gf-theme h2 .mono { font-size: 14px; color: var(--amarante); }
 .gf-theme details { border-bottom: 1px solid var(--filet); }
 .gf-theme details[hidden] { display: none; }
@@ -44,7 +44,7 @@
 
 .gf-vide { padding: 40px; border: 1px dashed var(--filet-fort); border-radius: var(--r-carte); display: grid; gap: 8px; justify-items: start; }
 .gf-vide[hidden] { display: none; }
-.gf-vide h2 { font-family: var(--titre); font-weight: 400; font-size: 28px; }
+.gf-vide h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 28px; }
 .gf-vide p { color: var(--t2); margin-bottom: 8px; }
 
 @media (max-width: 1080px) {

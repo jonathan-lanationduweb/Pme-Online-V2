@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Créer un compte · PME-Online</title>
-<link rel="stylesheet" href="socle.css?v=56">
-<link rel="stylesheet" href="g-inscription.css">
+<link rel="stylesheet" href="socle.css?v=62">
+<link rel="stylesheet" href="g-inscription.css?v=1">
 <style>
 .requis { color: var(--amarante); font-weight: 700; margin-left: 2px; }
 .facultatif { font-size: 12px; font-weight: 500; color: var(--t2); margin-left: 4px; }
@@ -50,12 +50,18 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="socle.js?v=54"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="socle.js?v=62"></script>
 
 <main id="contenu">
 <div class="gi-scinde">
   <section class="gi-form entree" aria-labelledby="gi-titre">
     <div class="gi-form-int">
+      <div class="bascule-auth" data-actif="inscription">
+      <span class="bascule-pouce" aria-hidden="true"></span>
+      <a href="connexion.html" aria-current="false"><strong>Connexion</strong><small>Login</small></a>
+      <a href="inscription.html" aria-current="page"><strong>Inscription</strong><small>Register</small></a>
+    </div>
       <p class="surtitre">Inscription gratuite</p>
       <h1 class="titre" id="gi-titre">Créer votre compte</h1>
       <p class="muet gi-intro">Trois étapes, environ cinq minutes. Aucune carte bancaire n'est demandée.</p>

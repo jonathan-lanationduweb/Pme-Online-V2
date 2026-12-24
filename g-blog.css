@@ -16,7 +16,7 @@
 .gbl-meta { font-size: 12px; color: var(--t2); }
 .gbl-liste-sec { padding-top: 56px; }
 .gbl-outils { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-.gbl-h2 { font-family: var(--titre); font-weight: 400; font-size: 30px; }
+.gbl-h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 30px; }
 .gbl-puces { display: flex; gap: 6px; flex-wrap: wrap; }
 .gbl-puces .puce { border: 0; cursor: pointer; font: inherit; font-size: 14px; }
 .gbl-puces .puce[aria-pressed="true"] { background: var(--nuit); color: var(--neige); }

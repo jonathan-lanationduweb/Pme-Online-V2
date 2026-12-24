@@ -68,7 +68,7 @@
 .gpa-decision dl { display: grid; gap: 6px; }
 .gpa-decision dl div { display: grid; grid-template-columns: 160px 1fr; gap: 12px; font-size: 15px; }
 .gpa-decision dt { color: var(--t2); }
-.gpa-decision blockquote { font-family: var(--titre); font-size: 18px; color: var(--t2); padding-left: 14px; border-left: 2px solid var(--filet-fort); }
+.gpa-decision blockquote { font-family: var(--titre); letter-spacing: -.02em; font-size: 18px; color: var(--t2); padding-left: 14px; border-left: 2px solid var(--filet-fort); }
 .gpa-suivi { display: flex; gap: 8px; counter-reset: s; }
 .gpa-suivi li { flex: 1; padding: 8px 12px; border-radius: 8px; border-top: 3px solid var(--filet-fort); background: var(--surface); font-size: 14px; color: var(--t2); }
 .gpa-suivi li[data-fait] { border-top-color: var(--bleu); color: var(--nuit); font-weight: 600; }

@@ -10,7 +10,7 @@ html[data-compte="visiteur"] .gop-m, html:not([data-compte="visiteur"]) .gop-v {
 .gop-devis { background: var(--glace-voile); }
 .gop-ao { background: var(--nuit); color: var(--c1); }
 .gop-voie-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.gop-voie-tete h2 { font-family: var(--titre); font-weight: 400; font-size: 36px; }
+.gop-voie-tete h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 36px; }
 .gop-ao .lien { color: var(--c1); text-decoration-color: var(--glace); }
 .gop-chiffres { display: flex; gap: 40px; align-items: flex-end; padding-bottom: 24px; border-bottom: 1px solid var(--filet-fort); }
 .gop-ao .gop-chiffres { border-color: var(--filet-clair); }

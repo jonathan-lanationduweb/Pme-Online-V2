@@ -126,3 +126,57 @@
 .gd-lndw { margin: 20px 0 4px; }
 .gd-lndw .lndw-marque { width: 44px; height: 44px; font-size: 13px; }
 .gd-lndw strong { font-size: 16px; }
+
+/* Pièces jointes : aperçu des images */
+.gd-fichiers .gd-apercu { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+.gd-depot-actif { border-color: var(--bleu); background: var(--glace-voile); }
+.gd-champs textarea.saisie { min-height: 132px; }
+.saisie::placeholder { color: var(--t3); }
+@media (max-width: 720px) {
+  .gd { background: none; }
+  .gd-carte-chiffre { font-size: 17px; padding-right: 24px; }
+  .gd-carte { padding: 12px 14px; gap: 2px; }
+  .gd-carte-titre { font-size: 15px; }
+  .gd-carte-aide { font-size: 13px; }
+  .gd-choix-4 .gd-carte-court, .gd-choix-5 .gd-carte-court { min-height: 0; }
+  .gd-depot { padding: 24px 16px; }
+}
+@media (max-width: 420px) {
+  .gd-choix-4:has(.gd-carte-court), .gd-choix-5 { grid-template-columns: 1fr 1fr; }
+  .gd-choix-5 .gd-carte:last-child { grid-column: 1 / -1; }
+}
+
+/* Mobile : chaque étape tient dans l'écran, sans défiler */
+@media (max-width: 720px) {
+  .gd-scene { padding-top: 16px; padding-bottom: 8px; }
+  .gd-ecran { gap: 10px; }
+  .gd-question { font-size: 24px; line-height: 1.15; max-width: none; }
+  .gd-aide { font-size: 14px; line-height: 1.45; margin-bottom: 4px; }
+  .gd-choix { gap: 8px; }
+  .gd-carte { padding: 10px 12px; }
+  .gd-carte-titre { font-size: 14px; padding-right: 22px; }
+  .gd-carte-aide { font-size: 12px; }
+  .gd-carte-chiffre { font-size: 16px; }
+  .gd-legende { font-size: 14px; margin-bottom: 2px; }
+  .gd-case { margin-top: 4px; font-size: 13px; line-height: 1.4; }
+  .gd-pied { padding-block: 8px; }
+}
+@media (max-width: 420px) {
+  .gd-choix-4, .gd-choix-4:has(.gd-carte-court), .gd-choix-5 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .gd-depot { padding: 14px 12px; gap: 4px; }
+  .gd-depot svg { width: 24px; height: 24px; }
+  .gd-fichiers { gap: 6px; }
+  .gd-fichiers li { padding: 6px 8px 6px 12px; gap: 10px; font-size: 14px; }
+  .gd-note { font-size: 13px; }
+}
+@media (max-width: 360px), (max-height: 680px) and (max-width: 720px) {
+  .gd-scene { padding-top: 10px; }
+  .gd-ecran { gap: 8px; }
+  .gd-question { font-size: 21px; }
+  .gd-aide { font-size: 13px; margin-bottom: 0; }
+  .gd-carte { padding: 8px 10px; }
+  .gd-case { font-size: 12px; }
+  .gd-progression-int { padding: 8px 0; gap: 6px; }
+}

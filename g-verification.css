@@ -58,7 +58,7 @@
 .gve-rail { position: sticky; top: 92px; display: grid; gap: 16px; }
 .gve-garantie { background: var(--nuit); color: var(--c1); border-radius: var(--r-panneau); padding: 28px; display: grid; gap: 14px; }
 .gve-grand-sceau { width: 44px; height: 44px; color: var(--bleu); --coche: var(--neige); }
-.gve-garantie h2 { font-family: var(--titre); font-weight: 400; font-size: 28px; line-height: 1.15; }
+.gve-garantie h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 28px; line-height: 1.15; }
 .gve-garantie ol { display: grid; gap: 10px; }
 .gve-garantie li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; color: var(--c2); }
 .gve-garantie li .mono { color: var(--glace); padding-top: 2px; }

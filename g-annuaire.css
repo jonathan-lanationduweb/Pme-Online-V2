@@ -84,7 +84,7 @@
 
 .ga-vide { padding: 48px 32px; border: 1px dashed var(--filet-fort); border-radius: var(--r-carte); display: grid; gap: 8px; justify-items: start; }
 .ga-vide[hidden] { display: none; }
-.ga-vide h3 { font-family: var(--titre); font-weight: 400; font-size: 28px; }
+.ga-vide h3 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 28px; }
 .ga-vide p { color: var(--t2); margin-bottom: 8px; }
 
 .ga-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 28px 0 40px; font-family: var(--mono); font-size: 14px; }
@@ -94,7 +94,7 @@
 .ga-pages .btn { margin-left: auto; font-family: var(--interface); }
 
 .ga-inscription { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 28px; border-radius: var(--r-panneau); background: var(--glace); }
-.ga-inscription h2 { font-family: var(--titre); font-weight: 400; font-size: 28px; line-height: 1.15; }
+.ga-inscription h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 28px; line-height: 1.15; }
 .ga-inscription p { color: var(--t2); margin-top: 4px; max-width: 48ch; }
 
 @media (max-width: 1080px) {

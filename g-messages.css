@@ -77,7 +77,7 @@ a.gm-conv:hover { background: rgb(254 249 253 / .7); }
 .gm-carte { border-left: 1px solid var(--filet); padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
 .gm-carte-haut { display: grid; justify-items: start; gap: 6px; padding: 20px; margin: -20px -20px 0; background: var(--nuit); color: var(--c1); }
 .gm-logo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--amarante); color: var(--neige); font-weight: 700; font-size: 18px; margin-bottom: 4px; }
-.gm-carte-nom { font-family: var(--titre); font-size: 24px; line-height: 1.15; }
+.gm-carte-nom { font-family: var(--titre); letter-spacing: -.02em; font-size: 24px; line-height: 1.15; }
 .gm-carte-haut .mono { font-size: 12px; }
 .gm-infos { display: grid; gap: 10px; }
 .gm-infos div { display: grid; gap: 0; }

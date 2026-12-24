@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réseau · PME-Online</title>
-<link rel="stylesheet" href="socle.css?v=56">
-<link rel="stylesheet" href="g-reseau.css?v=3">
+<link rel="stylesheet" href="socle.css?v=62">
+<link rel="stylesheet" href="g-reseau.css?v=7">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -41,7 +41,7 @@
   <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 </svg>
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="socle.js?v=54"></script>
+<script src="socle.js?v=62"></script>
 
 <main id="contenu" class="gr-page" data-vue="actualites">
   <!-- Bandeau sombre compact -->
@@ -494,13 +494,6 @@
     <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs · Site conçu par <a href="https://lanationduweb.fr" rel="noopener">La Nation du Web</a></span></p>
   </div>
 </footer>
-<nav class="barre-mobile" aria-label="Navigation mobile">
-  <a href="fil.html"><svg><use href="#i-maison"/></svg>Fil</a>
-  <a href="annuaire.html"><svg><use href="#i-annuaire"/></svg>Annuaire</a>
-  <a href="opportunites.html"><svg><use href="#i-mallette"/></svg>Opportunités</a>
-  <a href="messages.html"><svg><use href="#i-bulle"/></svg>Messages</a>
-  <a href="parametres.html"><svg><use href="#i-grille"/></svg>Menu</a>
-</nav>
 
 <div class="gr-lecteur" id="gr-lecteur" hidden role="dialog" aria-modal="true" aria-label="Story">
   <div class="gr-lec-cadre">
@@ -806,6 +799,25 @@
     var r = img.getBoundingClientRect(), pr = img.parentNode.getBoundingClientRect();
     bulle.style.left = (e.clientX - pr.left) + 'px'; bulle.style.top = (e.clientY - pr.top) + 'px';
     img.parentNode.appendChild(bulle); setTimeout(function () { bulle.remove(); }, 900);
+  });
+
+  /* Enregistrer : dans la rangée Utile · Inutile · Commenter · Partager · Message */
+  function ajouterGarder(racine) {
+    (racine || document).querySelectorAll('.gr-actions').forEach(function (r) {
+      if (r.querySelector('[data-act="garder"]')) return;
+      var g = document.createElement('button'); g.type = 'button'; g.dataset.act = 'garder'; g.setAttribute('aria-pressed', 'false');
+      g.innerHTML = '<svg aria-hidden="true"><use href="#i-signet"/></svg><span>Enregistrer</span>';
+      r.appendChild(g);
+      var post = r.closest('.gr-post');
+      if (post) post.querySelectorAll('.gr-plus [data-act="enregistrer"]').forEach(function (x) { x.remove(); });
+    });
+  }
+  ajouterGarder();
+  new MutationObserver(function () { ajouterGarder(); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('.gr-actions [data-act="garder"]'); if (!g || visiteur()) return;
+    var on = g.getAttribute('aria-pressed') !== 'true'; g.setAttribute('aria-pressed', on);
+    g.querySelector('span').textContent = on ? 'Enregistré' : 'Enregistrer';
   });
 
   /* Menu ⋯ : enregistrer, masquer (avec annulation) */

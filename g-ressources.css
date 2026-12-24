@@ -29,7 +29,7 @@
 .grs-porte-lien { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 600; color: var(--nuit); }
 .grs-porte-lien svg { width: 16px; height: 16px; transition: translate .25s var(--courbe); }
 .grs-porte:hover .grs-porte-lien svg { translate: 4px 0; }
-.grs-h2 { font-family: var(--titre); font-weight: 400; font-size: 30px; line-height: 1.15; }
+.grs-h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 30px; line-height: 1.15; }
 .grs-sec-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .grs-meta { font-size: 14px; color: var(--t2); }
 
@@ -48,7 +48,7 @@
 .grs-parcours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .grs-parcours article { display: grid; align-content: start; gap: 12px; padding: 22px; border-radius: var(--r-carte); background: rgb(254 249 253 / .06); box-shadow: inset 0 0 0 1px var(--filet-clair); }
 .grs-p-num { color: var(--glace); font-size: 12px; }
-.grs-parcours h3 { font-family: var(--titre); font-weight: 400; font-size: 24px; color: var(--neige); }
+.grs-parcours h3 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 24px; color: var(--neige); }
 .grs-parcours ol { counter-reset: e; display: grid; gap: 8px; margin-bottom: 6px; }
 .grs-parcours li { counter-increment: e; display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 14px; line-height: 1.4; }
 .grs-parcours li::before { content: counter(e); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bleu); color: var(--nuit); font-size: 12px; font-weight: 700; }

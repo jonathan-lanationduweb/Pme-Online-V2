@@ -12,7 +12,7 @@
 .gi-surtitre { font-size: 14px; font-weight: 600; color: var(--glace); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
 .gi-surtitre::before { content: ""; width: 32px; height: 2px; background: var(--bleu); }
 .gi-titre { font-size: clamp(48px, 7.6vw, 116px); line-height: .98; letter-spacing: -.025em; max-width: 13ch; }
-.gi-titre em { font-style: italic; color: var(--glace); }
+.gi-titre em { font-style: normal; color: var(--glace); }
 .gi-chapeau { margin-top: 28px; font-size: 19px; line-height: 1.55; color: var(--c2); max-width: 58ch; }
 .gi-cherche { margin-top: 36px; display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 8px; padding: 8px; max-width: 760px; background: rgb(254 249 253 / .08); border: 1px solid var(--filet-clair); border-radius: var(--r-carte); }
 .gi-cherche-champ { display: grid; padding: 6px 14px; border-radius: var(--r-controle); }
@@ -48,7 +48,7 @@
 .gi-registre { border-top: 2px solid var(--nuit); counter-reset: none; }
 .gi-registre li { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--filet); align-items: start; }
 .gi-num { font-size: 15px; color: var(--amarante); padding-top: 8px; }
-.gi-mal h3 { font-family: var(--titre); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; }
+.gi-mal h3 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; }
 .gi-mal p { margin-top: 8px; color: var(--t2); max-width: 44ch; }
 .gi-remede { display: grid; gap: 6px; justify-items: start; padding: 16px 20px; border-radius: var(--r-carte); background: var(--glace-voile); }
 .gi-remede-tag { font-size: 13px; font-weight: 600; color: var(--amarante); }
@@ -61,7 +61,7 @@
 .gi-bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
 .gi-tuile { position: relative; display: grid; align-content: start; gap: 12px; padding: 28px; border-radius: var(--r-panneau); background: rgb(254 249 253 / .05); border: 1px solid var(--filet-clair); color: var(--c1); text-decoration: none; overflow: hidden; transition: border-color .25s var(--courbe), background-color .25s var(--courbe); }
 .gi-tuile:hover { border-color: var(--glace); background: rgb(254 249 253 / .08); }
-.gi-tuile h3 { font-family: var(--titre); font-weight: 400; font-size: 26px; line-height: 1.18; }
+.gi-tuile h3 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 26px; line-height: 1.18; }
 .gi-tuile-tag { font-size: 13px; font-weight: 600; color: var(--glace); display: flex; align-items: center; gap: 8px; }
 .gi-tuile-tag::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--bleu); }
 .gi-tuile-note { font-size: 14px; color: var(--c3); }
@@ -105,7 +105,7 @@
 .gi-frise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; position: relative; isolation: isolate; }
 .gi-frise::before { content: ""; position: absolute; left: 32px; right: 32px; top: 31px; height: 2px; background: repeating-linear-gradient(90deg, var(--bleu) 0 8px, transparent 8px 16px); z-index: -1; }
 .gi-frise li { display: grid; align-content: start; gap: 12px; }
-.gi-pastille-num { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--bleu); color: var(--nuit); font-family: var(--titre); font-size: 36px; line-height: 1; box-shadow: 0 0 0 8px var(--neige); }
+.gi-pastille-num { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--bleu); color: var(--nuit); font-family: var(--titre); letter-spacing: -.02em; font-size: 36px; line-height: 1; box-shadow: 0 0 0 8px var(--neige); }
 .gi-frise h3 { font-size: 21px; font-weight: 600; margin-top: 12px; }
 .gi-frise p { color: var(--t2); max-width: 38ch; }
 .gi-duree { color: var(--amarante) !important; }

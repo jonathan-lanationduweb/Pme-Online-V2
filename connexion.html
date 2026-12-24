@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connexion · PME-Online</title>
-<link rel="stylesheet" href="socle.css?v=56">
-<link rel="stylesheet" href="g-connexion.css">
+<link rel="stylesheet" href="socle.css?v=62">
+<link rel="stylesheet" href="g-connexion.css?v=1">
 <style>
 .gco-demo { margin-top: 20px; padding: 16px; border-radius: var(--r-carte); background: var(--glace-voile); }
 .gco-demo-titre { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
@@ -46,13 +46,19 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="socle.js?v=54"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="socle.js?v=62"></script>
 
 <main id="contenu">
 <div class="gco-scene">
   <img class="gco-fond" src="images/bureaux.webp" alt="" width="1600" height="900">
   <div class="gco-carte entree">
     <a class="gco-marque" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
+    <div class="bascule-auth" data-actif="connexion">
+      <span class="bascule-pouce" aria-hidden="true"></span>
+      <a href="connexion.html" aria-current="page"><strong>Connexion</strong><small>Login</small></a>
+      <a href="inscription.html" aria-current="false"><strong>Inscription</strong><small>Register</small></a>
+    </div>
     <h1 class="titre">Bon retour</h1>
     <p class="muet">Vos devis, vos appels d'offres et vos messages, là où vous les avez laissés.</p>
 

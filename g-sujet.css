@@ -60,7 +60,7 @@
 
 /* Meilleure réponse */
 .gs-meilleure { display: grid; gap: 16px; padding: 28px; border-radius: var(--r-panneau); background: var(--glace-voile); border: 2px solid var(--bleu); }
-.gs-meilleure-titre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--titre); font-size: 24px; line-height: 1.2; }
+.gs-meilleure-titre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--titre); letter-spacing: -.02em; font-size: 24px; line-height: 1.2; }
 .gs-meilleure-titre .sceau { width: 22px; height: 22px; }
 .gs-meilleure-titre span { font-family: var(--interface); font-size: 13px; color: var(--t2); }
 .gs-meilleure .gs-preuves ul { background: var(--neige); }

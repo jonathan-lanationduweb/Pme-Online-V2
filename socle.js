@@ -153,14 +153,49 @@
     return '<details class="menu-mobile"><summary class="icone-btn" aria-label="Menu">' + ico("i-menu") + "</summary><div>" + h + "</div></details>";
   }
 
+  /* Barre du bas sur mobile (membres) : la même sur toutes les pages */
+  function barreMobile() {
+    document.querySelectorAll(".barre-mobile").forEach(function (n) { n.remove(); });
+    var accueil = compte ? (compte.accueil || "fil.html") : "index.html";
+    var reseauIco = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.4.1 4.3 1.7 4.9 4.8"/></svg>';
+    var liens = [
+      [accueil, ico("i-maison"), "Accueil", page === accueil],
+      ["reseau.html", reseauIco, "Réseau", rubrique("reseau")],
+      ["annuaire.html", ico("i-annuaire"), "Annuaire", rubrique("annuaire")],
+      compte && accueil === "opportunites.html" ? ["messages.html", ico("i-bulle"), "Messages", page === "messages.html"] : ["opportunites.html", ico("i-mallette"), "Opportunités", rubrique("opportunites")]
+    ];
+    var b = document.createElement("nav");
+    b.className = "barre-mobile";
+    b.setAttribute("aria-label", "Navigation mobile");
+    b.innerHTML = liens.map(function (l) { return '<a href="' + l[0] + '"' + (l[3] ? ' aria-current="page"' : "") + ">" + l[1] + l[2] + "</a>"; }).join("") +
+      '<button type="button" class="barre-menu">' + ico("i-grille") + "Menu</button>";
+    document.body.appendChild(b);
+    b.querySelector(".barre-menu").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var m = document.querySelector(".entete .menu-mobile");
+      if (!m) return;
+      m.open = !m.open;
+      b.querySelector(".barre-menu").setAttribute("aria-expanded", m.open);
+    });
+    var m0 = document.querySelector(".entete .menu-mobile");
+    if (m0) m0.addEventListener("toggle", function () { var bm = b.querySelector(".barre-menu"); if (bm) bm.setAttribute("aria-expanded", m0.open); });
+  }
+
   function dessiner() {
     if (!entete) return;
     var outils = bulleRecherche();
     if (compte) outils += bulleMessages() + bulleNotifs() + menuCompte();
-    else outils += '<a class="btn btn-contour btn-petit" href="connexion.html">Connexion</a><a class="btn btn-action btn-petit" href="inscription.html">Créer un compte</a>';
+    else outils += '<a class="btn btn-contour btn-petit" href="connexion.html">Connexion</a><a class="btn btn-action btn-petit" href="inscription.html"><span class="txt-long">Créer un compte</span><span class="txt-court">S\'inscrire</span></a>';
     outils += menuMobile();
     entete.innerHTML = '<div class="conteneur"><a class="logo" href="' + (compte ? compte.accueil : "index.html") + '">' + '<svg class="sceau" aria-hidden="true"><use href="#i-sceau"/></svg>PME-Online</a>' + nav() + '<div class="outils">' + outils + "</div></div>";
     document.body.classList.toggle("membre", !!compte || document.body.classList.contains("membre"));
+    barreMobile();
+    if (page === "index.html" || page === "") {
+      entete.classList.add("entete-accueil");
+      var suivre = function () { entete.classList.toggle("entete-defile", window.scrollY > 8); };
+      if (!window.__pmeDefile) { window.__pmeDefile = true; window.addEventListener("scroll", suivre, { passive: true }); }
+      suivre();
+    }
     document.documentElement.setAttribute("data-compte", type || "visiteur");
   }
 
@@ -230,7 +265,7 @@
     if (d.classList.contains("bulle-recherche")) setTimeout(function () { var q = document.getElementById("bulle-q"); if (q) q.focus(); }, 30);
   }, true);
   document.addEventListener("click", function (e) {
-    if (!e.target.closest(".entete details")) document.querySelectorAll(".entete details[open]").forEach(function (x) { x.open = false; });
+    if (!(e.target.closest && e.target.closest(".entete details"))) document.querySelectorAll(".entete details[open]").forEach(function (x) { x.open = false; });
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
@@ -257,4 +292,74 @@
     if (b) { ecrire(CLE, b.getAttribute("data-basculer")); ecrire("pme-profil", null); location.href = COMPTES[b.getAttribute("data-basculer")].accueil; return; }
     if (e.target.closest("[data-deconnexion]")) window.PME.deconnecter();
   });
+})();
+
+/* Interrupteur Connexion / Inscription : gauche = se connecter, droite = s'inscrire.
+   Un toucher n'importe où sur l'interrupteur bascule : le pouce glisse, le formulaire part sur le côté, puis la page change ;
+   à l'arrivée, le nouveau formulaire entre par le côté opposé. GSAP si chargé, sinon transitions CSS. */
+(function () {
+  function init() {
+    var b = document.querySelector(".bascule-auth");
+    if (!b || b.dataset.pret) return;
+    b.dataset.pret = "1";
+    var pouce = b.querySelector(".bascule-pouce");
+    var liens = b.querySelectorAll("a");
+    var droite = b.getAttribute("data-actif") === "inscription";
+    var calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var mobile = window.matchMedia("(max-width: 720px)").matches;
+    var racine = b.parentNode;
+    var contenu = [].filter.call(racine.children, function (x) { return x !== b && !x.classList.contains("gco-marque"); });
+    var parti = false;
+    if (window.gsap) window.gsap.set(pouce, { x: 0, xPercent: droite ? 100 : 0 });
+    var venu = null;
+    try { venu = sessionStorage.getItem("pme-bascule"); sessionStorage.removeItem("pme-bascule"); } catch (e) {}
+    /* Arrivée : le pouce finit sa course, le formulaire entre du côté d'où l'on vient */
+    if (venu && mobile && !calme) {
+      var g0 = window.gsap, dx = droite ? 48 : -48;
+      if (g0) {
+        g0.fromTo(pouce, { x: 0, xPercent: droite ? 45 : 55 }, { xPercent: droite ? 100 : 0, duration: 0.5, ease: "back.out(1.6)" });
+        g0.from(contenu, { x: dx, autoAlpha: 0, duration: 0.5, ease: "power3.out", stagger: 0.04, clearProps: "transform,opacity,visibility" });
+      } else {
+        contenu.forEach(function (x) { x.animate([{ transform: "translateX(" + dx + "px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 450, easing: "cubic-bezier(.16,1,.3,1)" }); });
+      }
+    }
+    function aller(versDroite) {
+      if (parti || versDroite === droite) return;
+      parti = true;
+      var lien = liens[versDroite ? 1 : 0];
+      liens.forEach(function (a) { a.setAttribute("aria-current", a === lien ? "page" : "false"); });
+      b.setAttribute("data-actif", versDroite ? "inscription" : "connexion");
+      try { sessionStorage.setItem("pme-bascule", "1"); } catch (e) {}
+      var fait = false;
+      var fin = function () { if (fait) return; fait = true; location.href = lien.getAttribute("href") + location.search; };
+      setTimeout(fin, 750); /* sécurité : la page change même si l'animation est ralentie */
+      if (calme) { fin(); return; }
+      var g = window.gsap, sens = versDroite ? -48 : 48;
+      if (g) {
+        g.timeline({ onComplete: fin })
+          .to(pouce, { xPercent: versDroite ? 100 : 0, duration: 0.42, ease: "power3.inOut" }, 0)
+          .to(pouce, { scaleY: 0.86, duration: 0.14, yoyo: true, repeat: 1, ease: "power1.inOut" }, 0.06)
+          .to(contenu, { x: sens, autoAlpha: 0, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 0.12);
+      } else {
+        b.classList.add("bascule-anime");
+        contenu.forEach(function (x) { x.style.transition = "transform .3s ease-in, opacity .3s ease-in"; x.style.transform = "translateX(" + sens + "px)"; x.style.opacity = "0"; });
+        setTimeout(fin, 380);
+      }
+    }
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      var a = e.target.closest && e.target.closest("a");
+      /* Toucher un côté va vers ce côté ; toucher le côté actif bascule quand même vers l'autre */
+      if (a && a.getAttribute("aria-current") !== "page") aller(a === liens[1]);
+      else aller(!droite);
+    });
+    /* Glisser le doigt : vers la droite = inscription, vers la gauche = connexion */
+    var x0 = null;
+    b.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    b.addEventListener("pointerup", function (e) {
+      if (x0 === null) return; var d = e.clientX - x0; x0 = null;
+      if (Math.abs(d) >= 30) aller(d > 0);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

@@ -28,7 +28,7 @@
 /* Colonne de texte */
 .gar-texte { font-size: 18px; line-height: 1.75; }
 .gar-texte > * + * { margin-top: 20px; }
-.gar-texte h2 { font-family: var(--titre); font-weight: 400; font-size: 32px; line-height: 1.2; margin-top: 56px; scroll-margin-top: 100px; }
+.gar-texte h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 32px; line-height: 1.2; margin-top: 56px; scroll-margin-top: 100px; }
 .gar-texte h2:first-child { margin-top: 0; }
 .gar-texte ul { display: grid; gap: 8px; }
 .gar-texte ul li { padding-left: 24px; position: relative; }
@@ -59,7 +59,7 @@
 
 /* Liés */
 .gar-lies { margin-top: 88px; padding: 56px 0; background: var(--surface); }
-.gar-lies-titre { font-family: var(--titre); font-weight: 400; font-size: 32px; margin-bottom: 24px; }
+.gar-lies-titre { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 32px; margin-bottom: 24px; }
 .gar-lies-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .gar-lies-grille a { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: var(--r-carte); background: var(--neige); border: 1px solid var(--filet); text-decoration: none; transition: border-color .2s var(--courbe); }
 .gar-lies-grille a:hover { border-color: var(--nuit); }
