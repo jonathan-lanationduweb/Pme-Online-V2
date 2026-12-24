@@ -331,22 +331,6 @@ img, video, iframe { max-width: 100%; }
 .entete.entete-accueil.entete-defile .nav > a[aria-current="page"], .entete.entete-accueil.entete-defile .nav details[data-courant] > summary { box-shadow: inset 0 -2px 0 var(--glace); }
 .entete.entete-accueil.entete-defile .logo .sceau { --coche: var(--nuit); }
 
-/* ---------- Interrupteur Connexion / Inscription (mobile) ---------- */
-.bascule-auth { display: none; }
-@media (max-width: 720px) {
-  .bascule-auth { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 20px; padding: 4px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--filet); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-  .bascule-pouce { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--nuit); box-shadow: 0 2px 8px rgb(28 48 65 / .25); }
-  .bascule-auth[data-actif="inscription"] .bascule-pouce { transform: translateX(100%); }
-  .bascule-auth { cursor: pointer; }
-  .bascule-auth.bascule-anime .bascule-pouce { transition: transform .4s var(--courbe); }
-  .bascule-auth a { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0; padding: 8px 6px; border-radius: 999px; text-decoration: none; color: var(--nuit); transition: color .3s var(--courbe); }
-  .bascule-auth strong { font-size: 15px; font-weight: 600; line-height: 1.2; }
-  .bascule-auth small { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--t2); transition: color .3s var(--courbe); }
-  .bascule-auth a[aria-current="page"] { color: var(--neige); }
-  .bascule-auth a[aria-current="page"] small { color: var(--glace); }
-  .bascule-auth a:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
-}
-
 /* ---------- Pied de page mobile : compact ---------- */
 @media (max-width: 720px) {
   .pied { margin-top: 40px; padding: 24px 0 20px; }
@@ -392,4 +376,23 @@ button.puce { border: 0; font-family: inherit; cursor: pointer; }
   body :is(.ge-onglets, .gf-index, .gfm-barre, .gs-partage, .gce-onglets-barre, .gpr-ancres) { position: static; }
   body .gs-repondre { bottom: calc(72px + env(safe-area-inset-bottom)); }
   body .ge-message { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+
+/* Interrupteur Register | Login de l'en-tête mobile (visiteurs) : gauche = inscription, droite = connexion */
+.interrupteur { display: none; }
+@media (max-width: 720px) {
+  .entete .outils > .btn-action { display: none; }
+  .interrupteur { position: relative; display: grid; grid-template-columns: auto auto; flex: none; padding: 3px; border-radius: 999px; background: rgb(254 249 253 / .1); box-shadow: inset 0 0 0 1px rgb(254 249 253 / .24); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+  .int-pouce { position: absolute; top: 3px; bottom: 3px; left: 3px; width: 50%; border-radius: 999px; background: var(--glace); box-shadow: 0 2px 10px rgb(0 0 0 / .28), inset 0 -2px 0 rgb(28 48 65 / .14); will-change: transform; }
+  .interrupteur.int-anime .int-pouce { transition: transform .4s var(--courbe); }
+  .interrupteur a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 9px; border-radius: 999px; color: rgb(254 249 253 / .8); font-size: 13px; font-weight: 600; letter-spacing: .01em; text-decoration: none; white-space: nowrap; transition: color .25s var(--courbe); }
+  .interrupteur svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .interrupteur[data-vue="gauche"] .int-g, .interrupteur[data-vue="droite"] .int-d, .interrupteur[data-vue="tous"] a { color: var(--nuit); }
+  .interrupteur[data-cote="gauche"] .int-d svg, .interrupteur[data-cote="droite"] .int-g svg { display: none; }
+  .interrupteur a:focus-visible { outline: 2px solid var(--glace); outline-offset: 2px; }
+  .int-etincelle { position: absolute; z-index: 2; width: 5px; height: 5px; border-radius: 50%; background: var(--glace); pointer-events: none; }
+  .int-etincelle:nth-child(odd) { background: var(--neige); }
+}
+@media (max-width: 350px) {
+  html[data-compte="visiteur"] .entete .logo-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
