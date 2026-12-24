@@ -378,7 +378,7 @@ button.puce { border: 0; font-family: inherit; cursor: pointer; }
   body .ge-message { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
-/* Interrupteur Register | Login de l'en-tête mobile (visiteurs) : gauche = inscription, droite = connexion */
+/* Interrupteur Login | Register de l'en-tête mobile (visiteurs) : gauche = connexion, droite = inscription */
 .interrupteur { display: none; }
 @media (max-width: 720px) {
   .entete .outils > .btn-action { display: none; }

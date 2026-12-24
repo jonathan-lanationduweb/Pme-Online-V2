@@ -181,15 +181,16 @@
     if (m0) m0.addEventListener("toggle", function () { var bm = b.querySelector(".barre-menu"); if (bm) bm.setAttribute("aria-expanded", m0.open); });
   }
 
-  /* Interrupteur Register | Login de l'en-tête mobile (visiteurs) : gauche = inscription, droite = connexion */
+  /* Interrupteur Login | Register de l'en-tête mobile (visiteurs) : Login toujours en premier.
+     Gauche = connexion, droite = inscription. Le pouce est sur Login partout, sauf sur la page d'inscription. */
   function interrupteur() {
-    var droite = page === "connexion.html" || page === "recuperation.html";
-    var svgR = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="5" r="2.8"/><path d="M1.5 14c0-2.8 2.2-4.6 5-4.6 1.2 0 2.3.3 3.1.9"/><path d="M12.5 9.5v5M10 12h5"/></svg>';
+    var droite = page === "inscription.html";
     var svgL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-3"/><path d="M2 8h8M7 5l3 3-3 3"/></svg>';
-    return '<div class="interrupteur" data-cote="' + (droite ? "droite" : "gauche") + '" data-vue="' + (droite ? "droite" : "gauche") + '" role="group" aria-label="Créer un compte ou se connecter">' +
+    var svgR = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="5" r="2.8"/><path d="M1.5 14c0-2.8 2.2-4.6 5-4.6 1.2 0 2.3.3 3.1.9"/><path d="M12.5 9.5v5M10 12h5"/></svg>';
+    return '<div class="interrupteur" data-cote="' + (droite ? "droite" : "gauche") + '" data-vue="' + (droite ? "droite" : "gauche") + '" role="group" aria-label="Se connecter ou créer un compte">' +
       '<span class="int-pouce" aria-hidden="true"></span>' +
-      '<a class="int-g" href="inscription.html"' + (page === "inscription.html" ? ' aria-current="page"' : "") + '>' + svgR + '<span>Register</span></a>' +
-      '<a class="int-d" href="connexion.html"' + (page === "connexion.html" ? ' aria-current="page"' : "") + '>' + svgL + '<span>Login</span></a></div>';
+      '<a class="int-g" href="connexion.html"' + (page === "connexion.html" ? ' aria-current="page"' : "") + '>' + svgL + '<span>Login</span></a>' +
+      '<a class="int-d" href="inscription.html"' + (page === "inscription.html" ? ' aria-current="page"' : "") + '>' + svgR + '<span>Register</span></a></div>';
   }
 
   function dessiner() {
@@ -305,8 +306,8 @@
   });
 })();
 
-/* Interrupteur Register | Login de l'en-tête mobile.
-   Gauche = Register (inscription), droite = Login (connexion).
+/* Interrupteur Login | Register de l'en-tête mobile.
+   Gauche = Login (connexion), droite = Register (inscription).
    Toucher un côté, ou faire glisser le pouce au doigt : le pouce s'étire comme une goutte vers l'autre côté, rebondit,
    l'icône du côté choisi apparaît en tournant, quelques étincelles partent, le contenu glisse, puis la page change.
    À l'arrivée, le pouce finit sa course et le contenu entre du bon côté.
