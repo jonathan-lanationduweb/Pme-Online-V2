@@ -396,3 +396,19 @@ button.puce { border: 0; font-family: inherit; cursor: pointer; }
 @media (max-width: 350px) {
   html[data-compte="visiteur"] .entete .logo-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* Espaces partenaires (publicité, modèle économique du brief) et notes de maquette */
+.espace-pub { display: grid; gap: 4px; justify-items: center; align-content: center; min-height: 120px; padding: 20px; border: 1px dashed var(--filet-fort); border-radius: var(--r-carte); background: var(--surface-2); color: var(--t2); text-align: center; }
+.espace-pub p { margin: 0; font-size: 14px; }
+.espace-pub-sur { font-size: 12px; letter-spacing: .04em; color: var(--nuit); }
+.espace-pub .espace-pub-note { font-size: 12px; }
+.gi-pub { padding-top: 8px; padding-bottom: 8px; }
+.gi-pub .espace-pub { min-height: 200px; }
+.ga-liste .espace-pub { margin-top: 16px; min-height: 96px; }
+.gfi-droite .espace-pub { min-height: 220px; }
+.note-maquette { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 16px 0; padding: 10px 14px; border-left: 3px solid var(--bleu); border-radius: 8px; background: var(--glace-voile); color: var(--nuit); font-size: 14px; line-height: 1.5; }
+.note-maquette .mono { font-size: 12px; letter-spacing: .04em; color: var(--nuit); }
+@media (max-width: 720px) {
+  .gi-pub .espace-pub, .gfi-droite .espace-pub { min-height: 120px; }
+  .note-maquette { font-size: 13px; padding: 8px 12px; margin: 8px 0 12px; }
+}
