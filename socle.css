@@ -385,3 +385,11 @@ button.puce { border: 0; font-family: inherit; cursor: pointer; }
   .menu-mobile .compte-bascule { padding: 10px 0 0; font-size: 14px; border-bottom: 0; }
   .menu-mobile[open] > div { animation: monte .3s var(--courbe) both; }
 }
+
+/* Débogage mobile du 24/12 : champs sans zoom iOS, barres collantes trop hautes, éléments cachés sous la barre du bas */
+@media (max-width: 720px) {
+  body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select, textarea) { font-size: 16px !important; }
+  body :is(.ge-onglets, .gf-index, .gfm-barre, .gs-partage, .gce-onglets-barre, .gpr-ancres) { position: static; }
+  body .gs-repondre { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  body .ge-message { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
