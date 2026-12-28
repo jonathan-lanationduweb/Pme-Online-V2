@@ -45,7 +45,9 @@
 .gmd-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 12px; font-weight: 700; flex: none; }
 .gmd-logo-a { background: var(--amarante); }
 .gmd-chiffre { font-size: 17px; font-weight: 400; }
-.gmd-act { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.gmd-table .gmd-act { text-align: right; white-space: nowrap; }
+.gmd-act > * { vertical-align: middle; }
+.gmd-act > * + * { margin-left: 8px; }
 .gmd-decliner { border: 0; background: none; padding: 6px 4px; font-size: 14px; font-weight: 500; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .gmd-decliner:hover { color: var(--amarante); }
 .gmd-retenue { background: var(--glace-voile); }
@@ -79,21 +81,24 @@ html[data-compte="client"] .gmd-detail:not([data-pret]) { visibility: hidden; }
 
 @media (max-width: 1080px) {
   .gmd-tableau { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Réponses en fiches */
+  .gmd-table thead { display: none; }
+  .gmd-table, .gmd-table tbody, .gmd-table tr, .gmd-table th, .gmd-table td { display: block; }
+  .gmd-table tr { padding: 16px 0; border-bottom: 1px solid var(--filet); display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 16px; }
+  .gmd-table th, .gmd-table td { padding: 0; border: 0; }
+  .gmd-table th, .gmd-table td[data-l="Message"], .gmd-act { grid-column: 1 / -1; }
+  .gmd-table td[data-l]::before { content: attr(data-l); display: block; font-family: var(--interface); font-size: 12px; font-weight: 600; color: var(--t2); }
+  .gmd-table .gmd-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; text-align: left; }
+  .gmd-act > * + * { margin-left: 0; }
+  .gmd-table tr.gmd-retenue { margin-inline: -12px; padding-inline: 12px; border-radius: 12px; box-shadow: inset 3px 0 0 var(--bleu); }
+  .gmd-retenue th { box-shadow: none; }
 }
 @media (max-width: 860px) {
   .gmd-tableau { grid-template-columns: 1fr; }
   .gmd-col { min-height: 0; }
   .gmd-col-vide { display: none; }
   .gmd-detail { padding: 20px; }
-  .gmd-table thead { display: none; }
-  .gmd-table, .gmd-table tbody, .gmd-table tr, .gmd-table th, .gmd-table td { display: block; }
-  .gmd-table tr { padding: 16px 0; border-bottom: 1px solid var(--filet); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
-  .gmd-table th, .gmd-table td { padding: 0; border: 0; }
-  .gmd-table th, .gmd-table td[data-l="Message"], .gmd-act { grid-column: 1 / -1; }
-  .gmd-table td[data-l]::before { content: attr(data-l); display: block; font-family: var(--interface); font-size: 12px; font-weight: 600; color: var(--t2); }
-  .gmd-act { justify-content: flex-start; }
-  .gmd-table tr.gmd-retenue { margin-inline: -12px; padding-inline: 12px; border-radius: 12px; box-shadow: inset 3px 0 0 var(--bleu); }
-  .gmd-retenue th { box-shadow: none; }
+  .gmd-table tr { grid-template-columns: 1fr 1fr; }
   .gmd-form { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
