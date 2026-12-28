@@ -347,6 +347,7 @@ window.PMESocial = (function () {
   });
   function installer(c) {
     conf = c;
+    api.remettre = c.publie; /* p.quand : publication déjà en ligne, on ne touche ni à l'onglet ni aux filtres */
     api.publier = function (p) { var art = c.publie(p); setTimeout(function () { art.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); };
     var b = document.createElement('button'); b.type = 'button'; b.className = 's-flottant'; b.dataset.creer = 'publication'; b.innerHTML = ic('plus') + '<span>Publier</span>'; document.body.appendChild(b);
     /* Inutile quand la barre de création est déjà à l'écran */

@@ -132,14 +132,15 @@
     var v = p.texte;
     var c = moi() || { ini: 'V', nom: 'Vous', role: '' }, tags = (v.match(/#[\wÀ-ÿ]+/g) || []).map(function (x) { return x.slice(1); });
     var art = document.createElement('article');
-    art.className = 'gr-post'; art.id = 'pub-' + Date.now();
+    art.className = 'gr-post'; art.id = 'pub-' + (p.rdv || Date.now());
     art.dataset.type = p.opts ? 'sondage' : 'actu'; art.dataset.auteur = 'moi'; art.dataset.secteur = ''; art.dataset.tags = tags.join(' ');
     art.innerHTML = '<div class="gr-tranche"><span class="gr-genre"></span><time class="mono">à l\'instant</time></div><div class="gr-post-corps"><header class="gr-post-tete"><span class="gr-logo gr-logo-a" aria-hidden="true"></span><div><span class="gr-nom"></span><span class="gr-meta"></span></div><details class="gr-plus"><summary aria-label="Plus d\'options"><svg><use href="#i-points"/></svg></summary><div class="gr-plus-menu"><button type="button" data-act="enregistrer"><svg><use href="#i-signet"/></svg><span>Enregistrer</span></button><button type="button" data-act="masquer"><svg><use href="#i-croix"/></svg><span>Masquer cette publication</span></button><a href="signaler.html"><svg><use href="#i-drapeau"/></svg><span>Signaler</span></a></div></details></header>' + (v ? '<p class="gr-texte">' + PMESocial.texte(v, true) + '</p>' : '') + PMESocial.images(p, 'gr-visuel') + PMESocial.bloc(p) +
       '<p class="gr-stats"><span><span class="mono" data-n="u">0</span> utile · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">0</span> commentaire · <span class="mono" data-n="p">0</span> partage</span></p><div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button></div></div>';
     art.querySelector('.gr-genre').textContent = p.lib;
     art.querySelector('.gr-logo').textContent = c.ini; art.querySelector('.gr-nom').textContent = c.nom;
     art.querySelector('.gr-meta').textContent = (c.role ? c.role + ' · ' : '') + 'visible par : ' + p.portee.toLowerCase().replace('pme', 'PME');
-    fil.prepend(art); vue('actualites'); document.getElementById('gr-raz').click();
+    if (p.quand) art.querySelector('time').textContent = p.quand;
+    fil.prepend(art); if (!p.quand) { vue('actualites'); document.getElementById('gr-raz').click(); }
     return art;
   }
   PMESocial.installer({ types: [['Actualité', 'Actualité'], ['Offre', 'Offre'], ['Question', 'Question']], publie: publier, story: function (p) { story(p.texte || 'Photo'); } });

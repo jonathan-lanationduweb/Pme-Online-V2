@@ -280,3 +280,17 @@ button.s-diese:hover { text-decoration: underline; text-underline-offset: 3px; }
   .gfi-pub:not(.gfi-travail) .gfi-actions:has(.gfi-garder) { gap: 4px 0; }
   .gfi-pub:not(.gfi-travail) .gfi-actions .gfi-action { min-height: 44px; padding-inline: 6px; font-size: 13px; }
 }
+/* Publication « besoin » en mobile : le nombre d'aides, puis les boutons deux par deux */
+@media (max-width: 720px) {
+  .gfi-besoin .gfi-actions:has(.gfi-garder) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
+  .gfi-besoin .gfi-actions .gfi-meta { grid-column: 1 / -1; order: -1; }
+  .gfi-besoin .gfi-actions .gfi-action { justify-content: center; }
+}
+/* Téléphones : les actions tiennent sur une ligne */
+@media (max-width: 400px) {
+  .gfi-pub:not(.gfi-travail, .gfi-besoin) .gfi-actions:has(.gfi-garder) { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  .gfi-pub:not(.gfi-travail, .gfi-besoin) .gfi-actions .gfi-action { gap: 4px; padding-inline: 2px; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .gfi-pub:not(.gfi-travail, .gfi-besoin) .gfi-actions .gfi-action { gap: 3px; padding-inline: 1px; font-size: 12px; letter-spacing: -.01em; }
+}

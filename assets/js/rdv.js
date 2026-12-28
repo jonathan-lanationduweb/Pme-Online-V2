@@ -104,16 +104,29 @@ window.PMERdv = (function () {
       if (b.a && b.a <= b.de) return faux('a', 'L\'heure de fin doit être après le début.');
       if (!b.visio && !b.lieu) return faux('lieu', 'Indiquez l\'adresse, ou choisissez « En visio ».');
       if (b.places && !(/^\d+$/.test(b.places) && +b.places > 0)) return faux('places', 'Écrivez un nombre de places, ou laissez vide.');
-      var k = PME.comptes[qui()], r = { id: 'm' + Date.now(), moi: true, titre: b.titre, qui: k.nom, date: b.date, de: b.de, a: b.a, visio: b.visio, lieu: b.visio ? '' : b.lieu, n: 0, places: +b.places || 0, texte: b.texte };
+      var k = PME.comptes[qui()], r = { id: 'm' + Date.now(), moi: true, titre: b.titre, qui: k.nom, date: b.date, de: b.de, a: b.a, visio: b.visio, lieu: b.visio ? '' : b.lieu, n: 0, places: +b.places || 0, texte: b.texte, portee: b.portee };
       if (!S.publier) r.cercle = 1;
       var st = etat(); st.moi.push(r); sauver(st);
-      var p = { type: 'rdv', texte: b.texte, imgs: [], img: '', filtre: '', portee: b.portee, lieu: '', opts: null, cite: null, rdv: r.id, lib: 'Rendez-vous' };
+      var p = publication(r);
       b = null; fPro.close();
       if (S.publier) { S.publier(p); peindre(); }
       S.toast('Votre rendez-vous est en ligne', 'Voir', liste);
     });
     fPro.ouvrir(); f.elements.titre.focus();
   }
+
+  /* La publication d'un rendez-vous, et son retour dans le fil quand on recharge la page */
+  function publication(r) { return { type: 'rdv', texte: r.texte || '', imgs: [], img: '', filtre: '', portee: r.portee || 'Toutes les PME', lieu: '', opts: null, cite: null, rdv: r.id, lib: 'Rendez-vous' }; }
+  function depuis(r) {
+    var m = Math.floor((Date.now() - r.id.slice(1)) / 60000), h = Math.floor(m / 60);
+    return m < 1 ? 'à l\'instant' : m < 60 ? 'il y a ' + m + ' min' : h < 24 ? 'il y a ' + h + ' h' : 'il y a ' + Math.floor(h / 24) + ' j';
+  }
+  function remettre() {
+    if (!S.remettre) return;
+    etat().moi.forEach(function (r) { if (r.annule || r.cercle || passe(r)) return; var p = publication(r); p.quand = depuis(r); S.remettre(p); });
+    peindre();
+  }
+  document.addEventListener('DOMContentLoaded', remettre);
 
   function ancre() { if (location.hash === '#rendez-vous') { if (S.connecter()) return; history.replaceState(null, '', location.pathname); liste(); } }
   window.addEventListener('hashchange', ancre); setTimeout(ancre, 0);
