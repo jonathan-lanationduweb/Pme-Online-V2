@@ -232,3 +232,16 @@ main:has(.gi-final) + .pied { margin-top: 0; }
 }
 
 .gi-lndw { padding-top: 24px; padding-bottom: 72px; }
+
+/* Les trois repères sous la recherche : toujours sur une seule ligne, alignés en haut */
+.gi-faits li { align-content: start; }
+@media (max-width: 1080px) {
+  .gi-faits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gi-faits li:nth-child(3) { padding-left: 24px; border-left: 1px solid var(--filet-clair); }
+}
+@media (max-width: 720px) {
+  .gi-faits li { padding: 16px 8px 16px 0; gap: 4px; font-size: 13px; line-height: 1.35; }
+  .gi-faits li + li, .gi-faits li:nth-child(3) { padding-left: 10px; }
+  .gi-faits li:last-child { padding-right: 0; }
+  .gi-fait-chiffre { font-size: 17px; white-space: nowrap; }
+}
