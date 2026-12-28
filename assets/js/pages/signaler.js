@@ -1,6 +1,10 @@
 (() => {
   const form = document.getElementById('gs-form'), err = document.getElementById('gs-erreur');
   document.getElementById('gs-changer').onclick = () => { document.getElementById('gs-autre').hidden = false; document.getElementById('gs-url').focus(); };
+  form.addEventListener('change', () => {
+    const m = form.querySelector('input[name="motif"]:checked'), oblig = !!m && m.value === 'illegal', s = document.getElementById('gs-statut');
+    s.textContent = oblig ? 'Obligatoire' : 'Facultatif'; s.classList.toggle('statut-obl', oblig);
+  });
   form.onsubmit = e => {
     e.preventDefault();
     const motif = form.querySelector('input[name="motif"]:checked'), mail = document.getElementById('gs-email');

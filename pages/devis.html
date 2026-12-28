@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demander un devis · PME-Online</title>
 <meta name="description" content="Décrivez votre besoin une fois, recevez jusqu'à cinq devis comparables d'entreprises vérifiées.">
-<link rel="stylesheet" href="../assets/css/socle.css?v=70">
-<link rel="stylesheet" href="../assets/css/pages/devis.css?v=70">
+<link rel="stylesheet" href="../assets/css/socle.css?v=71">
+<link rel="stylesheet" href="../assets/css/pages/devis.css?v=71">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,13 +35,13 @@
 </svg>
 
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=70"></script>
-<script src="../assets/js/interrupteur.js?v=70"></script>
+<script src="../assets/js/socle.js?v=71"></script>
+<script src="../assets/js/interrupteur.js?v=71"></script>
 
 <main id="contenu" class="gd">
   <div class="gd-progression">
     <div class="conteneur gd-progression-int">
-      <p class="gd-etape-nom"><span class="mono" id="gd-compteur">Étape 1 sur 7</span> <span id="gd-nom">Votre besoin</span></p>
+      <p class="gd-etape-nom"><span class="mono" id="gd-compteur">Étape 1 sur 7</span> <span id="gd-nom">Votre besoin</span> <span class="statut statut-obl" id="gd-statut">Obligatoire</span></p>
       <div class="gd-piste" role="progressbar" aria-label="Progression de la demande" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span id="gd-barre"></span></div>
       <a class="btn btn-contour btn-petit gd-brouillon" href="mes-devis.html">Enregistrer le brouillon</a>
     </div>
@@ -50,7 +50,7 @@
   <form class="conteneur gd-scene" id="gd-form" action="mes-devis.html" novalidate>
 
     <!-- 1. Besoin -->
-    <section class="gd-ecran entree" data-nom="Votre besoin" aria-labelledby="q1">
+    <section class="gd-ecran entree" data-nom="Votre besoin" data-oblig="1" aria-labelledby="q1">
       <p class="note-maquette"><span class="mono">Note de maquette</span>Parcours à valider : devis sur PME-Online ou renvoi vers info-devis.fr. Décision prévue au point du 31/12.</p>
       <p class="surtitre">Demande de devis · gratuite, sans engagement</p>
       <h1 class="titre gd-question" id="q1">Quel métier recherchez-vous ?</h1>
@@ -70,17 +70,17 @@
       <div class="lndw-actions"><a class="btn btn-contour btn-petit" href="https://lanationduweb.fr" rel="noopener">En savoir plus</a></div>
     </div>
       <div class="gd-champs">
-        <div class="champ"><label for="gd-titre">Titre de la demande</label><input class="saisie" id="gd-titre" placeholder="Ex. : Agencement d'un plateau de bureaux de 180 m²" autocomplete="off"></div>
-        <div class="champ"><label for="gd-desc">Description</label><textarea class="saisie" id="gd-desc" rows="5" placeholder="Ex. : Création de 4 bureaux fermés et d'une salle de réunion en cloisons vitrées, avec rangements sur mesure le long du mur nord. Locaux vides, accès par monte-charge."></textarea><span class="aide">Surface, quantités, contraintes d'accès, matériaux souhaités.</span></div>
+        <div class="champ"><label for="gd-titre">Titre de la demande <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" id="gd-titre" placeholder="Ex. : Agencement d'un plateau de bureaux de 180 m²" autocomplete="off"></div>
+        <div class="champ"><label for="gd-desc">Description <span class="statut">Facultatif</span></label><textarea class="saisie" id="gd-desc" rows="5" placeholder="Ex. : Création de 4 bureaux fermés et d'une salle de réunion en cloisons vitrées, avec rangements sur mesure le long du mur nord. Locaux vides, accès par monte-charge."></textarea><span class="aide">Surface, quantités, contraintes d'accès, matériaux souhaités.</span></div>
       </div>
     </section>
 
     <!-- 2. Lieu -->
-    <section class="gd-ecran" data-nom="Le lieu" aria-labelledby="q2" hidden>
+    <section class="gd-ecran" data-nom="Le lieu" data-oblig="1" aria-labelledby="q2" hidden>
       <h2 class="titre gd-question" id="q2">Où a lieu l'intervention ?</h2>
       <p class="gd-aide">Les entreprises voient votre ville, pas votre adresse exacte.</p>
       <div class="gd-champs gd-champs-ligne">
-        <div class="champ"><label for="gd-cp">Code postal ou ville</label><input class="saisie" id="gd-cp" value="Lyon 3e (69003)"></div>
+        <div class="champ"><label for="gd-cp">Code postal ou ville</label><input class="saisie" id="gd-cp" placeholder="Ex. : Lyon 3e (69003)"></div>
       </div>
       <fieldset class="gd-choix gd-choix-4">
         <legend class="gd-legende">Jusqu'à quelle distance chercher ?</legend>
@@ -92,7 +92,7 @@
     </section>
 
     <!-- 3. Délai -->
-    <section class="gd-ecran" data-nom="Le délai" aria-labelledby="q3" hidden>
+    <section class="gd-ecran" data-nom="Le délai" data-oblig="1" aria-labelledby="q3" hidden>
       <h2 class="titre gd-question" id="q3">Quand voulez-vous commencer ?</h2>
       <p class="gd-aide">Une date approximative suffit pour que les entreprises vérifient leur planning.</p>
       <fieldset class="gd-choix gd-choix-4">
@@ -106,23 +106,23 @@
     </section>
 
     <!-- 4. Budget -->
-    <section class="gd-ecran" data-nom="Le budget" aria-labelledby="q4" hidden>
+    <section class="gd-ecran" data-nom="Le budget" data-oblig="0" aria-labelledby="q4" hidden>
       <h2 class="titre gd-question" id="q4">Quel budget envisagez-vous ?</h2>
-      <p class="gd-aide">Facultatif. Une fourchette hors taxes aide à proposer une solution adaptée, sans vous engager.</p>
+      <p class="gd-aide">Une fourchette hors taxes aide à proposer une solution adaptée, sans vous engager.</p>
       <fieldset class="gd-choix gd-choix-5">
         <legend class="sr">Budget hors taxes</legend>
         <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="Moins de 5 000 €"><span class="gd-carte-chiffre">&lt; 5 000 €</span></label>
         <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="5 000 à 15 000 €"><span class="gd-carte-chiffre">5 à 15 k€</span></label>
-        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="15 000 à 40 000 €" checked><span class="gd-carte-chiffre">15 à 40 k€</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="15 000 à 40 000 €"><span class="gd-carte-chiffre">15 à 40 k€</span></label>
         <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="Plus de 40 000 €"><span class="gd-carte-chiffre">&gt; 40 k€</span></label>
-        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="Non précisé"><span class="gd-carte-titre">Je ne sais pas</span></label>
+        <label class="gd-carte gd-carte-court"><input type="radio" name="budget" value="Non précisé" checked><span class="gd-carte-titre">Je ne sais pas</span></label>
       </fieldset>
     </section>
 
     <!-- 5. Pièces -->
-    <section class="gd-ecran" data-nom="Les pièces" aria-labelledby="q5" hidden>
+    <section class="gd-ecran" data-nom="Les pièces" data-oblig="0" aria-labelledby="q5" hidden>
       <h2 class="titre gd-question" id="q5">Avez-vous des plans ou des photos ?</h2>
-      <p class="gd-aide">Facultatif, mais les devis sont souvent plus justes avec un plan.</p>
+      <p class="gd-aide">Les devis sont souvent plus justes avec un plan.</p>
       <label class="gd-depot" for="gd-fichiers">
         <svg aria-hidden="true"><use href="#i-document"/></svg>
         <span><strong>Glissez vos fichiers ici</strong> ou parcourez votre ordinateur</span>
@@ -137,9 +137,9 @@
     </section>
 
     <!-- 6. Entreprises -->
-    <section class="gd-ecran" data-nom="Les entreprises" aria-labelledby="q6" hidden>
+    <section class="gd-ecran" data-nom="Les entreprises" data-oblig="1" aria-labelledby="q6" hidden>
       <h2 class="titre gd-question" id="q6">À qui envoyer la demande ?</h2>
-      <p class="gd-aide">Menuiserie et agencement à moins de 30 km de Lyon 3e. Jusqu'à cinq entreprises.</p>
+      <p class="gd-aide" id="gd-aide-ent">Menuiserie et agencement à moins de 30 km de Lyon 3e. Jusqu'à cinq entreprises.</p>
       <fieldset class="gd-mode">
         <legend class="sr">Mode de sélection</legend>
         <label class="gd-carte gd-carte-court"><input type="radio" name="mode" value="Proposées par PME-Online"><span class="gd-carte-titre">Laisser PME-Online proposer</span><span class="gd-carte-aide">Les cinq entreprises vérifiées les plus proches</span></label>
@@ -158,7 +158,7 @@
     </section>
 
     <!-- 7. Récapitulatif -->
-    <section class="gd-ecran" data-nom="Récapitulatif" aria-labelledby="q7" hidden>
+    <section class="gd-ecran" data-nom="Récapitulatif" data-oblig="1" aria-labelledby="q7" hidden>
       <h2 class="titre gd-question" id="q7">Tout est juste ?</h2>
       <p class="gd-aide">Relisez avant l'envoi. Chaque ligne peut être modifiée.</p>
       <dl class="gd-recap" id="gd-recap"></dl>
@@ -179,6 +179,7 @@
       <p class="fictif">Maquette : aucune donnée n'a été transmise.</p>
     </section>
 
+    <p class="gd-erreur" id="gd-erreur" role="alert"></p>
     <div class="gd-pied" id="gd-pied">
       <button type="button" class="btn btn-contour" id="gd-prec" disabled>Précédent</button>
       <button type="button" class="btn btn-action" id="gd-suiv">Suivant <svg><use href="#i-fleche"/></svg></button>
@@ -191,7 +192,7 @@
     <p><svg aria-hidden="true"><use href="#i-bulle"/></svg><span><strong>Échanges dans la messagerie.</strong> Jusqu'à votre choix, personne ne vous appelle.</span></p>
   </aside>
 </main>
-<script src="../assets/js/pages/devis.js?v=70"></script>
+<script src="../assets/js/pages/devis.js?v=71"></script>
 
 <footer class="pied">
   <div class="conteneur">

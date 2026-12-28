@@ -310,3 +310,46 @@
     if (e.target.closest("[data-deconnexion]")) window.PME.deconnecter();
   });
 })();
+
+/* Cadres entièrement cliquables : toucher n'importe où ouvre le lien principal du cadre.
+   Les boutons, liens et champs placés dedans gardent leur propre action. */
+(function () {
+  var CADRES = [
+    /* Réseau */
+    ['.gr-post-tete', 'a.gr-nom'],
+    ['.gr-post', '.gr-ao-titre a', '.gr-question a', 'a.gr-article', 'a.gr-nom'],
+    ['.gr-sug', 'h3 a'],
+    ['.gr-rel-grille li', 'a:not(.gr-icone)'],
+    ['.gr-r-liste li', '.gr-r-qui a'],
+    ['.gr-inv', '.gr-qui a'],
+    ['.gr-petite-liste li', 'strong a'],
+    /* Accueil du compte */
+    ['.gfi-pub-tete', 'a.gfi-auteur'],
+    ['.gfi-pub', '.gfi-pub-titre a', '.gfi-ao-bloc a.btn', 'a.gfi-auteur'],
+    /* Appels d'offres, forum, notifications */
+    ['.gaol-table tbody tr', 'a.gaol-objet'],
+    ['.gfm-sujet', 'a[href*="sujet.html"]'],
+    ['.gfm-cat-ligne .gfm-der', 'a'],
+    ['.gfm-cat-ligne', '.gfm-cat-nom a'],
+    ['.gno-item', '.gno-actions a.lien']
+  ];
+  var A_PART = 'a, button, input, select, textarea, label, summary, details, form, .gr-actions, .gr-sondage, .gr-duo, .gr-tags, .gfi-actions, .gno-actions, .gfm-sous-liens';
+  var attente = null;
+  function lien(cible) {
+    for (var i = 0; i < CADRES.length; i++) {
+      var c = cible.closest(CADRES[i][0]); if (!c) continue;
+      for (var k = 1; k < CADRES[i].length; k++) { var a = c.querySelector(CADRES[i][k]); if (a) return a; }
+    }
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    if (attente) { clearTimeout(attente); attente = null; if (e.detail > 1) return; }
+    if (e.defaultPrevented || e.button || !e.target.closest || e.target.closest(A_PART)) return;
+    if (String(window.getSelection())) return;
+    var a = lien(e.target); if (!a) return;
+    if (e.ctrlKey || e.metaKey) { window.open(a.href, '_blank'); return; }
+    /* Photo du réseau : un double appui veut dire « Utile », on attend donc un instant */
+    if (e.target.closest('.gr-visuel')) { attente = setTimeout(function () { attente = null; a.click(); }, 300); return; }
+    a.click();
+  });
+})();

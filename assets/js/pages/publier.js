@@ -14,7 +14,7 @@
       let ok = [...sec.querySelectorAll('[required]')].every(c => c.type === 'radio' ? sec.querySelector('input:checked') : c.value.trim() && c.checkValidity());
       if (s === 'crit') { const t = [...sec.querySelectorAll('input[type=number]')].reduce((a, c) => a + (+c.value || 0), 0); document.getElementById('gp-total').textContent = `Total : ${t} %`; ok = ok && t === 100; }
       const lien = document.querySelector(`.gp-som a[data-sec="${s}"]`);
-      lien.dataset.etat = ok ? 'ok' : vues.has(s) ? 'non' : ''; lien.querySelector('small').textContent = ok ? 'Complet' : 'À compléter';
+      lien.dataset.etat = ok ? 'ok' : vues.has(s) ? 'non' : ''; lien.querySelector('small').textContent = ok ? 'Complet' : 'Obligatoire · à compléter';
       if (ok) faits++;
     });
     document.getElementById('gp-avance').style.width = faits / 5 * 100 + '%';
@@ -30,7 +30,7 @@
   form.addEventListener('change', maj);
   document.querySelector('.gp-ajout').onclick = e => {
     const n = document.querySelectorAll('.gp-lot').length + 1, d = document.createElement('div');
-    d.className = 'gp-lot'; d.innerHTML = `<span class="mono">Lot ${n}</span><input class="saisie" placeholder="Intitulé du lot" aria-label="Intitulé du lot ${n}">`;
+    d.className = 'gp-lot'; d.innerHTML = `<span class="mono">Lot ${n}</span><input class="saisie" placeholder="Intitulé du lot (facultatif)" aria-label="Intitulé du lot ${n}">`;
     e.currentTarget.before(d); d.querySelector('input').focus();
   };
   form.onsubmit = e => {
@@ -39,7 +39,7 @@
     const manque = secs.filter(s => document.querySelector(`.gp-som a[data-sec="${s}"]`).dataset.etat !== 'ok');
     const engage = document.getElementById('gp-engage').checked;
     const msg = document.getElementById('gp-manque');
-    if (manque.length || !engage) { msg.textContent = manque.length ? `Sections à compléter : ${manque.map(s => document.querySelector(`.gp-som a[data-sec="${s}"]`).firstChild.nextSibling.textContent).join(', ')}.` : 'Cochez l\'engagement pour publier.'; return; }
+    if (manque.length || !engage) { msg.innerHTML = manque.length ? 'Il manque : ' + manque.map(s => `<button type="button" class="gp-manque-btn" data-vers="${secs.indexOf(s)}">${document.querySelector(`.gp-som a[data-sec="${s}"]`).childNodes[1].textContent}</button>`).join(' ') : 'Cochez l\'engagement pour publier.'; return; }
     document.querySelectorAll('.gp-sec:not(#gp-fini)').forEach(s => s.hidden = true);
     document.getElementById('gp-fini').hidden = false;
     document.querySelector('.gp-som a[data-sec="apercu"]').dataset.etat = 'ok';
@@ -49,14 +49,14 @@
 
   /* Une étape à la fois. Le sommaire permet d'aller directement à n'importe laquelle. */
   const etapes = [...secs, 'apercu'], liens = etapes.map(s => document.querySelector(`.gp-som a[data-sec="${s}"]`));
-  const nom = i => $(etapes[i]).querySelector('h2').lastChild.textContent;
+  const nom = i => liens[i].childNodes[1].textContent;
   let actuelle = -1;
   const aller = (i, clic) => {
     if (actuelle > -1 && actuelle !== i) vues.add(etapes[actuelle]);
     actuelle = i;
     etapes.forEach((s, k) => { $(s).hidden = k !== i; });
     liens.forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-    $('gp-pas').innerHTML = `<span class="mono">Étape ${i + 1} sur ${etapes.length}</span>`;
+    $('gp-pas').innerHTML = `<span class="mono">Étape ${i + 1} sur ${etapes.length}</span> · ${nom(i)}`;
     maj();
     if (!clic) return;
     history.replaceState(null, '', '#' + etapes[i]);

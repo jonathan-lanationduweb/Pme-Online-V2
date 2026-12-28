@@ -22,6 +22,7 @@ document.getElementById("gpr-ajout").addEventListener("click", () => {
   ul.append(li); li.querySelector("input").focus();
 });
 document.getElementById("gpr-enreg").addEventListener("click", () => {
+  if (!gprForm.reportValidity()) return;
   const t = document.getElementById("gpr-toast"); t.hidden = false; setTimeout(() => t.hidden = true, 3500);
 });
 gprMaj();

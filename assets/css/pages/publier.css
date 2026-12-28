@@ -123,3 +123,5 @@
   .gp-actions .btn { flex: 1 1 100%; }
   .gp-som a, .gp-sec { scroll-margin-top: 84px; }
 }
+
+.gp-manque-btn { min-height: 44px; margin: 4px 4px 0 0; padding: 6px 14px; border: 1px solid var(--amarante); border-radius: 10px; background: none; color: var(--amarante); font: inherit; font-weight: 600; cursor: pointer; }

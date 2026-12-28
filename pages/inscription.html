@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Créer un compte · PME-Online</title>
-<link rel="stylesheet" href="../assets/css/socle.css?v=70">
-<link rel="stylesheet" href="../assets/css/pages/inscription.css?v=70">
+<link rel="stylesheet" href="../assets/css/socle.css?v=71">
+<link rel="stylesheet" href="../assets/css/pages/inscription.css?v=71">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -36,8 +36,8 @@
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="../assets/js/socle.js?v=70"></script>
-<script src="../assets/js/interrupteur.js?v=70"></script>
+<script src="../assets/js/socle.js?v=71"></script>
+<script src="../assets/js/interrupteur.js?v=71"></script>
 
 <main id="contenu">
 <div class="gi-scinde">
@@ -57,32 +57,32 @@
       <!-- Étape 1 : compte (E02a) -->
       <form class="gi-etape" data-etape="1" onsubmit="event.preventDefault();giEtape1()">
         <h2 class="gi-h2">Vous</h2>
-        <p class="gi-legende">Les champs marqués d'un astérisque<span class="requis" aria-hidden="true">*</span> sont obligatoires.</p>
+        <p class="gi-legende">Remplissez tout, sauf ce qui est marqué « facultatif ».</p>
         <fieldset class="gi-type">
-          <legend>Vous vous inscrivez comme<span class="requis" aria-hidden="true">*</span></legend>
+          <legend>Vous vous inscrivez comme <span class="statut statut-obl">Obligatoire</span></legend>
           <label class="gi-type-choix"><input type="radio" name="gi-type" value="entreprise" required checked><span><strong>Entreprise</strong><small>Fiche dans l'annuaire, badge bleu, réponses aux devis et aux appels d'offres</small></span></label>
           <label class="gi-type-choix"><input type="radio" name="gi-type" value="client" required><span><strong>Client</strong><small>Demander des devis, publier un appel d'offres, écrire aux entreprises</small></span></label>
         </fieldset>
         <div class="gi-duo">
-          <div class="champ"><label for="gi-prenom">Prénom<span class="requis" aria-hidden="true">*</span></label><input class="saisie" id="gi-prenom" autocomplete="given-name" required></div>
-          <div class="champ"><label for="gi-nom">Nom<span class="requis" aria-hidden="true">*</span></label><input class="saisie" id="gi-nom" autocomplete="family-name" required></div>
+          <div class="champ"><label for="gi-prenom">Prénom <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" id="gi-prenom" autocomplete="given-name" required></div>
+          <div class="champ"><label for="gi-nom">Nom <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" id="gi-nom" autocomplete="family-name" required></div>
         </div>
-        <div class="champ"><label for="gi-mail">Adresse e-mail<span class="requis" aria-hidden="true">*</span></label><input class="saisie" id="gi-mail" type="email" autocomplete="email" placeholder="prenom@votre-entreprise.fr" required><span class="aide">Une adresse sur le domaine de l'entreprise accélère le badge bleu.</span></div>
+        <div class="champ"><label for="gi-mail">Adresse e-mail <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" id="gi-mail" type="email" autocomplete="email" placeholder="prenom@votre-entreprise.fr" required><span class="aide">Une adresse sur le domaine de l'entreprise accélère le badge bleu.</span></div>
         <div class="champ">
-          <label for="gi-mdp">Mot de passe<span class="requis" aria-hidden="true">*</span></label>
+          <label for="gi-mdp">Mot de passe <span class="statut statut-obl">Obligatoire</span></label>
           <div class="gi-mdp"><input class="saisie" id="gi-mdp" type="password" autocomplete="new-password" minlength="12" required aria-describedby="gi-mdp-aide"><button type="button" class="gi-afficher" aria-controls="gi-mdp" aria-pressed="false">Afficher</button></div>
           <div class="gi-solidite" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <span class="aide" id="gi-mdp-aide"><span id="gi-solidite-txt">Au moins 12 caractères.</span></span>
         </div>
         <div class="champ">
-          <label for="gi-mdp2">Confirmer le mot de passe<span class="requis" aria-hidden="true">*</span></label>
+          <label for="gi-mdp2">Confirmer le mot de passe <span class="statut statut-obl">Obligatoire</span></label>
           <div class="gi-mdp"><input class="saisie" id="gi-mdp2" type="password" autocomplete="new-password" required aria-describedby="gi-mdp2-aide"><button type="button" class="gi-afficher" aria-controls="gi-mdp2" aria-pressed="false">Afficher</button></div>
           <span class="aide" id="gi-mdp2-aide" aria-live="polite">Saisissez le même mot de passe une deuxième fois.</span>
         </div>
-        <div class="champ gi-pour-entreprise"><label for="gi-fonction">Votre fonction dans l'entreprise <span class="facultatif">facultatif</span></label>
+        <div class="champ gi-pour-entreprise"><label for="gi-fonction">Votre fonction dans l'entreprise <span class="statut">Facultatif</span></label>
           <select class="saisie" id="gi-fonction"><option>Dirigeant ou dirigeante</option><option>Associé ou associée</option><option>Salarié ou salariée</option><option>Autre</option></select></div>
-        <label class="case gi-accord"><input type="checkbox" id="gi-cgu" required> <span>J'accepte les <a class="lien" href="conditions.html" target="_blank">conditions d'utilisation</a> et la <a class="lien" href="confidentialite.html" target="_blank">politique de confidentialité</a><span class="requis" aria-hidden="true">*</span></span></label>
-        <label class="case"><input type="checkbox"> <span>Recevoir la lettre mensuelle du Guide PME <span class="facultatif">facultatif</span></span></label>
+        <label class="case gi-accord"><input type="checkbox" id="gi-cgu" required> <span>J'accepte les <a class="lien" href="conditions.html" target="_blank">conditions d'utilisation</a> et la <a class="lien" href="confidentialite.html" target="_blank">politique de confidentialité</a> <span class="statut statut-obl">Obligatoire</span></span></label>
+        <label class="case"><input type="checkbox"> <span>Recevoir la lettre mensuelle du Guide PME <span class="statut">Facultatif</span></span></label>
         <div class="gi-actions">
           <a class="lien" href="connexion.html">J'ai déjà un compte</a>
           <button class="btn btn-action" type="submit">Continuer <svg><use href="#i-fleche"/></svg></button>
@@ -94,7 +94,7 @@
         <h2 class="gi-h2">Votre entreprise</h2>
         <p class="muet">Nous retrouvons votre entreprise dans le registre public grâce à l'API Recherche d'entreprises. C'est le contrôle d'existence.</p>
         <div class="champ">
-          <label for="gi-siren">Nom, SIREN ou SIRET<span class="requis" aria-hidden="true">*</span></label>
+          <label for="gi-siren">Nom, SIREN ou SIRET <span class="statut statut-obl">Obligatoire</span></label>
           <div class="gi-recherche"><input class="saisie" required id="gi-siren" inputmode="search" value="Atelier Morel"><button class="btn btn-contour" type="submit"><svg><use href="#i-loupe"/></svg>Rechercher</button></div>
           <span class="aide">Le SIREN compte 9 chiffres. Il figure sur vos factures et votre extrait d'immatriculation.</span>
         </div>
@@ -193,6 +193,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/pages/inscription.js?v=70"></script>
+<script src="../assets/js/pages/inscription.js?v=71"></script>
 </body>
 </html>

@@ -417,3 +417,63 @@ button.puce { border: 0; font-family: inherit; cursor: pointer; }
 input[type="date"].saisie { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; min-width: 0; max-width: 100%; height: 48px; text-align: left; }
 input[type="date"].saisie::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; margin: 0; }
 .champ { grid-template-columns: minmax(0, 1fr); }
+
+/* Étiquettes Obligatoire / Facultatif des étapes et des champs */
+.statut { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--t2); font-family: var(--texte, inherit); font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 0; white-space: nowrap; vertical-align: middle; }
+.statut-obl { background: rgb(137 4 61 / .08); color: var(--amarante); }
+.statut[hidden] { display: none; }
+
+/* Cadres entièrement cliquables (voir la fin de socle.js) */
+.gr-post, .gr-sug, .gr-rel-grille li, .gr-r-liste li, .gr-inv, .gr-petite-liste li, .gfi-pub, .gaol-table tbody tr, .gfm-sujet, .gfm-cat-ligne:not(.gfm-ligne-tete), .gno-item { cursor: pointer; }
+@media (hover: hover) {
+  .gr-post:hover, .gr-sug:hover, .gfi-pub:hover { border-color: var(--filet-fort); }
+  .gr-rel-grille li:hover { background: var(--glace-voile); }
+}
+.gr-petite-liste strong a, .gr-qui strong a, .gr-r-qui strong a { text-decoration: none; }
+.gr-petite-liste strong a:hover, .gr-qui strong a:hover, .gr-r-qui strong a:hover { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 3px; }
+
+/* Toucher facile sur mobile : 44 px de haut au minimum pour tout ce qui s'appuie */
+@media (max-width: 720px) {
+  a, button, label, summary, input, select { touch-action: manipulation; }
+  body :is(.btn, .btn-petit, button.puce, a.puce, .icone-btn, .gr-suivre, .gr-lien, .gfi-action, .gmd-decliner, .gs-partage-btn, .gar-act, .gg-rub, .gi-afficher, .gco-afficher, .gs-lien-btn, .gaod-lien-btn, .gns-annuler) { min-height: 44px !important; }
+  body :is(button.puce, a.puce) { padding-inline: 12px; }
+  body :is(.gr-lien, .gs-lien-btn, .gaod-lien-btn, .gns-annuler, .gmd-decliner) { display: inline-flex; align-items: center; }
+  .entete summary { min-height: 44px; }
+  body.membre .entete .avatar, body .entete .avatar { min-height: 0; align-self: center; }
+  .entete .compte-menu > *, .menu-mobile a { min-height: 44px !important; display: flex; align-items: center; }
+  .entete .logo { min-height: 44px; }
+  .gr-post .gr-plus summary { width: 44px; height: 44px; }
+  /* Sommaires, onglets et ancres */
+  body :is(.gaod-som, .gar-som, .gj-som, .gj-docs, .gf-index, .gpr-ancres, .ga-pages) a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  body :is(.gaod-som, .gar-som, .gj-som, .gf-index) a { display: flex; }
+  body :is(.ge-sceau-btn, .ge-signaler, .gve-onglets button, .grs-populaires button, .gs-action, .saisie) { min-height: 44px; }
+  body :is(.gns-regles, .gs-preuves) > summary { padding-block: 11px; }
+  body :is(.gs-preuves summary) { padding-block: 11px; }
+  .gs-motifs label { min-height: 44px; }
+  .grs-filtres label, .gaol-bientot { display: flex; align-items: center; min-height: 44px; }
+  .gi-cherche-champ input { min-height: 44px; }
+  .gce-auteur a, .gfm-en-ligne a, .gfm-meta a { padding-block: 13px; }
+  .interrupteur a { height: 38px; }
+  .pied .logo, .pied li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+  .pied ul { gap: 0 18px; }
+  .pied h2 { margin-bottom: 0; }
+  .case { align-items: center; min-height: 44px; padding-block: 6px; }
+  .case input { width: 22px; height: 22px; margin-top: 0; flex: none; }
+  .gr-genres span { display: inline-flex; align-items: center; min-height: 44px; }
+  .gr-plus summary { width: 44px; height: 44px; }
+  .gr-plus-menu > * { min-height: 48px; }
+  .gr-icone { width: 44px; height: 44px; }
+  .gr-tags { gap: 0 14px; }
+  .gr-tags button { min-height: 44px; }
+  .gfi-fermer { width: 44px !important; height: 44px !important; }
+  .gd-ent input { width: 22px; height: 22px; }
+  /* Petits liens : la zone à toucher dépasse le texte, sans changer la mise en page */
+  body :is(a.lien, .gfi-auteur, .gr-nom, .gaol-objet, .gmd-ent, .gaod-fil, .gre-retour, .gns-retour, .gfm-der a, .gfm-cat-nom a, nav[aria-label="Fil d'Ariane"] a):not(.case a) { position: relative; }
+  body :is(a.lien, .gfi-auteur, .gr-nom, .gaol-objet, .gmd-ent, .gaod-fil, .gre-retour, .gns-retour, .gfm-der a, .gfm-cat-nom a, nav[aria-label="Fil d'Ariane"] a):not(.case a)::before { content: ""; position: absolute; inset: -12px -8px; }
+}
+
+@media (max-width: 720px) {
+  .entete summary.avatar { position: relative; }
+  .entete summary.avatar::before { content: ""; position: absolute; inset: -6px; }
+  .grs-parcours li a { display: flex; align-items: center; min-height: 44px; }
+}

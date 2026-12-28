@@ -180,3 +180,7 @@
   .gd-case { font-size: 12px; }
   .gd-progression-int { padding: 8px 0; gap: 6px; }
 }
+
+.gd-erreur { margin-top: 24px; color: var(--amarante); font-weight: 600; }
+.gd-erreur:empty { display: none; }
+@media (max-width: 720px) { .gd-erreur { position: sticky; bottom: 140px; z-index: 2; margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--amarante); color: var(--neige); } }

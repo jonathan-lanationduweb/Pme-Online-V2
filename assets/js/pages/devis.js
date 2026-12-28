@@ -2,6 +2,7 @@
   const ecrans = [...document.querySelectorAll('.gd-ecran')], n = ecrans.length - 1;
   const prec = document.getElementById('gd-prec'), suiv = document.getElementById('gd-suiv');
   const val = nom => (document.querySelector(`input[name="${nom}"]:checked`) || {}).value || '';
+  const $ = id => document.getElementById(id), erreur = $('gd-erreur');
   let i = 0;
   const recap = () => {
     const ents = [...document.querySelectorAll('input[name="ent"]:checked')].map(e => e.value);
@@ -9,11 +10,18 @@
     document.getElementById('gd-recap').innerHTML = lignes.map(([k, v, e]) => `<div><dt>${k}</dt><dd>${v}</dd><dd><button type="button" class="gd-modif" data-aller="${e}">Modifier</button></dd></div>`).join('');
   };
   const montrer = k => {
+    erreur.textContent = '';
     i = k; ecrans.forEach((e, j) => e.hidden = j !== i);
     if (i === n - 1) recap();
     const etape = Math.min(i + 1, n);
     document.getElementById('gd-compteur').textContent = i === n ? 'Terminé' : `Étape ${etape} sur ${n}`;
     document.getElementById('gd-nom').textContent = ecrans[i].dataset.nom;
+    const oblig = ecrans[i].dataset.oblig;
+    $('gd-statut').hidden = !oblig;
+    $('gd-statut').textContent = oblig === '1' ? 'Obligatoire' : 'Facultatif';
+    $('gd-statut').classList.toggle('statut-obl', oblig === '1');
+    const rayon = val('rayon');
+    $('gd-aide-ent').textContent = `${val('metier')}, ${rayon === 'Toute la France' ? 'dans toute la France' : `à moins de ${rayon} de ${$('gd-cp').value.trim()}`}. Jusqu'à cinq entreprises.`;
     document.getElementById('gd-barre').style.width = (i === n ? 100 : (etape / n) * 100) + '%';
     document.querySelector('.gd-piste').setAttribute('aria-valuenow', etape);
     prec.disabled = i === 0;
@@ -25,7 +33,21 @@
   };
   ecrans.forEach(e => e.querySelector('h1, h2').tabIndex = -1);
   prec.onclick = () => montrer(Math.max(0, i - 1));
-  suiv.onclick = () => montrer(Math.min(n, i + 1));
+  /* Une étape obligatoire se vérifie avant de passer à la suivante */
+  const manque = () => {
+    if (i === 0 && !$('gd-titre').value.trim()) return ['Écrivez un titre pour votre demande.', $('gd-titre')];
+    if (i === 1 && !$('gd-cp').value.trim()) return ['Indiquez un code postal ou une ville.', $('gd-cp')];
+    if (i === 5 && val('mode') === 'Choisies par moi' && !document.querySelector('input[name="ent"]:checked')) return ['Choisissez au moins une entreprise.', document.querySelector('input[name="ent"]')];
+    if (i === 6 && !$('gd-accord').checked) return ['Cochez la case pour envoyer votre demande.', $('gd-accord')];
+    return null;
+  };
+  suiv.onclick = () => {
+    const m = manque();
+    if (m) { erreur.textContent = m[0]; m[1].focus({ preventScroll: true }); m[1].scrollIntoView({ block: 'center' }); return; }
+    montrer(Math.min(n, i + 1));
+  };
+  document.getElementById('gd-form').addEventListener('input', () => { erreur.textContent = ''; });
+  document.getElementById('gd-form').addEventListener('submit', e => { if (i < n) { e.preventDefault(); suiv.click(); } });
   document.getElementById('gd-recap').onclick = e => { const b = e.target.closest('[data-aller]'); if (b) montrer(+b.dataset.aller); };
   const compte = () => {
     const c = document.querySelectorAll('input[name="ent"]:checked').length;

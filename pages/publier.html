@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publier un appel d'offres · PME-Online</title>
 <meta name="description" content="Publiez un appel d'offres au nom de votre entreprise vérifiée : description, lots, conditions, visibilité.">
-<link rel="stylesheet" href="../assets/css/socle.css?v=70">
-<link rel="stylesheet" href="../assets/css/pages/publier.css?v=70">
+<link rel="stylesheet" href="../assets/css/socle.css?v=71">
+<link rel="stylesheet" href="../assets/css/pages/publier.css?v=71">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,8 +35,8 @@
 </svg>
 
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=70"></script>
-<script src="../assets/js/interrupteur.js?v=70"></script>
+<script src="../assets/js/socle.js?v=71"></script>
+<script src="../assets/js/interrupteur.js?v=71"></script>
 
 <main id="contenu" class="gp">
   <div class="conteneur gp-tete entree">
@@ -53,11 +53,11 @@
       <p class="gp-som-titre">Sommaire</p>
       <p class="gp-pas" id="gp-pas" aria-live="polite"></p>
       <ol>
-        <li><a href="#desc" data-sec="desc"><span class="gp-etat" aria-hidden="true"></span>Description<small>À compléter</small></a></li>
-        <li><a href="#lots" data-sec="lots"><span class="gp-etat" aria-hidden="true"></span>Lots<small>À compléter</small></a></li>
-        <li><a href="#cond" data-sec="cond"><span class="gp-etat" aria-hidden="true"></span>Conditions<small>À compléter</small></a></li>
-        <li><a href="#crit" data-sec="crit"><span class="gp-etat" aria-hidden="true"></span>Critères et pièces<small>À compléter</small></a></li>
-        <li><a href="#visi" data-sec="visi"><span class="gp-etat" aria-hidden="true"></span>Visibilité<small>À compléter</small></a></li>
+        <li><a href="#desc" data-sec="desc"><span class="gp-etat" aria-hidden="true"></span>Description<small>Obligatoire · à compléter</small></a></li>
+        <li><a href="#lots" data-sec="lots"><span class="gp-etat" aria-hidden="true"></span>Lots<small>Obligatoire · à compléter</small></a></li>
+        <li><a href="#cond" data-sec="cond"><span class="gp-etat" aria-hidden="true"></span>Conditions<small>Obligatoire · à compléter</small></a></li>
+        <li><a href="#crit" data-sec="crit"><span class="gp-etat" aria-hidden="true"></span>Critères et pièces<small>Obligatoire · à compléter</small></a></li>
+        <li><a href="#visi" data-sec="visi"><span class="gp-etat" aria-hidden="true"></span>Visibilité<small>Obligatoire · à compléter</small></a></li>
         <li><a href="#apercu" data-sec="apercu"><span class="gp-etat" aria-hidden="true"></span>Aperçu et publication<small>Dernière étape</small></a></li>
       </ol>
       <div class="gp-avance"><span class="gp-avance-barre"><span id="gp-avance"></span></span><span class="mono" id="gp-avance-txt">0 sur 5</span></div>
@@ -65,14 +65,15 @@
 
     <form class="gp-form" id="gp-form" action="appel-d-offres.html" novalidate>
       <section id="desc" class="gp-sec entree-2" data-sec="desc">
-        <h2><span class="mono">01</span>Description</h2>
+        <h2><span class="mono">01</span>Description <span class="statut statut-obl">Obligatoire</span></h2>
+        <p class="gp-aide">Remplissez tout, sauf ce qui est marqué « facultatif ».</p>
         <div class="champ"><label for="p-titre">Titre de l'appel d'offres</label><input class="saisie" id="p-titre" required placeholder="Ex. : Mise aux normes électriques"><span class="aide">Un titre concret : la prestation et son ampleur.</span></div>
         <div class="champ"><label for="p-secteur">Secteur</label><select class="saisie" id="p-secteur" required><option value="">Choisir</option><option>Bâtiment et agencement</option><option>Informatique</option><option>Services aux entreprises</option><option>Transport</option></select></div>
         <div class="champ"><label for="p-desc">Description du besoin</label><textarea class="saisie" id="p-desc" rows="5" required placeholder="Ex. : Atelier de menuiserie de 600 m² : remplacement du tableau général, reprise des circuits machines et passage de l'éclairage en LED. Activité maintenue pendant les travaux."></textarea></div>
       </section>
 
       <section id="lots" class="gp-sec" data-sec="lots">
-        <h2><span class="mono">02</span>Lots</h2>
+        <h2><span class="mono">02</span>Lots <span class="statut statut-obl">Obligatoire</span></h2>
         <p class="gp-aide">Découpez le besoin si plusieurs métiers sont concernés. Une entreprise pourra répondre à un seul lot.</p>
         <div class="gp-lot"><span class="mono">Lot 1</span><input class="saisie" required placeholder="Ex. : Tableau général et circuits machines" aria-label="Intitulé du lot 1"></div>
         <div class="gp-lot"><span class="mono">Lot 2</span><input class="saisie" placeholder="Intitulé du lot (facultatif)" aria-label="Intitulé du lot 2"></div>
@@ -80,7 +81,7 @@
       </section>
 
       <section id="cond" class="gp-sec" data-sec="cond">
-        <h2><span class="mono">03</span>Conditions</h2>
+        <h2><span class="mono">03</span>Conditions <span class="statut statut-obl">Obligatoire</span></h2>
         <div class="gp-grille">
           <div class="champ gp-demi"><label for="p-bmin">Budget HT minimum</label><input class="saisie" id="p-bmin" required inputmode="numeric" placeholder="Ex. : 9 000 €"></div>
           <div class="champ gp-demi"><label for="p-bmax">Budget HT maximum</label><input class="saisie" id="p-bmax" required inputmode="numeric" placeholder="Ex. : 14 000 €"></div>
@@ -90,7 +91,7 @@
       </section>
 
       <section id="crit" class="gp-sec" data-sec="crit">
-        <h2><span class="mono">04</span>Critères et pièces</h2>
+        <h2><span class="mono">04</span>Critères et pièces <span class="statut statut-obl">Obligatoire</span></h2>
         <p class="gp-aide">Indiquez le poids de chaque critère. Le total doit faire 100 %.</p>
         <div class="gp-criteres">
           <label><span>Prix</span><input class="saisie mono" type="number" min="0" max="100" placeholder="Ex. : 50" required></label>
@@ -99,11 +100,11 @@
           <label><span>Méthode</span><input class="saisie mono" type="number" min="0" max="100" placeholder="Ex. : 10" required></label>
         </div>
         <p class="gp-total mono" id="gp-total">Total : 0 %</p>
-        <label class="gp-depot"><svg aria-hidden="true"><use href="#i-document"/></svg><span><strong>Ajouter des pièces</strong> · cahier des charges, plans, bordereau</span><input type="file" multiple class="sr"></label>
+        <label class="gp-depot"><svg aria-hidden="true"><use href="#i-document"/></svg><span><strong>Ajouter des pièces</strong> <span class="statut">Facultatif</span> · cahier des charges, plans, bordereau</span><input type="file" multiple class="sr"></label>
       </section>
 
       <section id="visi" class="gp-sec" data-sec="visi">
-        <h2><span class="mono">05</span>Visibilité</h2>
+        <h2><span class="mono">05</span>Visibilité <span class="statut statut-obl">Obligatoire</span></h2>
         <fieldset class="gp-visi">
           <legend class="sr">Qui peut voir et répondre</legend>
           <label><input type="radio" name="visi" required><span><strong>Tous les membres</strong>Les entreprises non vérifiées voient l'appel d'offres mais ne peuvent pas répondre.</span></label>
@@ -113,7 +114,7 @@
       </section>
 
       <section id="apercu" class="gp-sec gp-apercu" data-sec="apercu">
-        <h2><span class="mono">06</span>Aperçu et publication</h2>
+        <h2><span class="mono">06</span>Aperçu et publication <span class="statut statut-obl">Obligatoire</span></h2>
         <article class="gp-carte" aria-label="Aperçu de l'appel d'offres">
           <p class="mono gp-carte-ref">AO-0018 · aperçu</p>
           <h3 class="titre" id="gp-ap-titre">Titre à compléter</h3>
@@ -144,7 +145,7 @@
     </form>
   </div>
 </main>
-<script src="../assets/js/pages/publier.js?v=70"></script>
+<script src="../assets/js/pages/publier.js?v=71"></script>
 
 <footer class="pied">
   <div class="conteneur">

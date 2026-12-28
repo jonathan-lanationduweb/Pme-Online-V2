@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon profil entreprise · PME-Online</title>
-<link rel="stylesheet" href="../assets/css/socle.css?v=70">
-<link rel="stylesheet" href="../assets/css/pages/profil.css?v=70">
+<link rel="stylesheet" href="../assets/css/socle.css?v=71">
+<link rel="stylesheet" href="../assets/css/pages/profil.css?v=71">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,8 +35,8 @@
 </svg>
 
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=70"></script>
-<script src="../assets/js/interrupteur.js?v=70"></script>
+<script src="../assets/js/socle.js?v=71"></script>
+<script src="../assets/js/interrupteur.js?v=71"></script>
 
 <main id="contenu">
 <div class="gpr-barre">
@@ -72,15 +72,15 @@
         <p class="gpr-petit">Une erreur ? <a class="lien" href="faq.html">La correction se fait auprès du registre</a>.</p>
       </div>
       <div class="gpr-duo">
-        <div class="champ"><label for="gpr-nom">Nom affiché</label><input class="saisie" id="gpr-nom" value="Atelier Morel" data-cible="nom"></div>
-        <div class="champ"><label for="gpr-metier">Métier principal</label><input class="saisie" id="gpr-metier" value="Menuiserie et agencement" data-cible="metier"></div>
+        <div class="champ"><label for="gpr-nom">Nom affiché <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" required id="gpr-nom" value="Atelier Morel" data-cible="nom"></div>
+        <div class="champ"><label for="gpr-metier">Métier principal <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" required id="gpr-metier" value="Menuiserie et agencement" data-cible="metier"></div>
       </div>
-      <div class="champ"><label for="gpr-zone">Zone d'intervention</label><input class="saisie" id="gpr-zone" value="Lyon et 40 km autour" data-cible="zone"></div>
+      <div class="champ"><label for="gpr-zone">Zone d'intervention <span class="statut">Facultatif</span></label><input class="saisie" id="gpr-zone" value="Lyon et 40 km autour" data-cible="zone"></div>
     </fieldset>
 
     <fieldset class="gpr-section" id="gpr-presentation">
       <legend>Présentation</legend>
-      <div class="champ"><label for="gpr-desc">Description</label><textarea class="saisie" id="gpr-desc" maxlength="400" data-cible="desc">Atelier de menuiserie fondé en 2009. Nous fabriquons des agencements sur mesure pour commerces, bureaux et restaurants, du dessin à la pose.</textarea><span class="aide"><span id="gpr-desc-n">0</span> caractères sur 400.</span></div>
+      <div class="champ"><label for="gpr-desc">Description <span class="statut">Facultatif</span></label><textarea class="saisie" id="gpr-desc" maxlength="400" data-cible="desc">Atelier de menuiserie fondé en 2009. Nous fabriquons des agencements sur mesure pour commerces, bureaux et restaurants, du dessin à la pose.</textarea><span class="aide"><span id="gpr-desc-n">0</span> caractères sur 400.</span></div>
     </fieldset>
 
     <fieldset class="gpr-section" id="gpr-services">
@@ -96,10 +96,10 @@
     <fieldset class="gpr-section" id="gpr-liens">
       <legend>Liens et réseaux sociaux</legend>
       <p class="aide">Affichés sur la fiche après la vérification du mandat. Liens réseaux : hypothèse V1.</p>
-      <div class="champ"><label for="gpr-site">Site web</label><input class="saisie" id="gpr-site" value="atelier-morel.exemple.fr" data-cible="site"></div>
+      <div class="champ"><label for="gpr-site">Site web <span class="statut">Facultatif</span></label><input class="saisie" id="gpr-site" value="atelier-morel.exemple.fr" data-cible="site"></div>
       <div class="gpr-duo">
-        <div class="champ"><label for="gpr-li">LinkedIn</label><input class="saisie" id="gpr-li" value="linkedin.com/company/atelier-morel-exemple" data-cible="li"></div>
-        <div class="champ"><label for="gpr-autre">Autre réseau</label><input class="saisie" id="gpr-autre" placeholder="Adresse de la page" data-cible="autre"></div>
+        <div class="champ"><label for="gpr-li">LinkedIn <span class="statut">Facultatif</span></label><input class="saisie" id="gpr-li" value="linkedin.com/company/atelier-morel-exemple" data-cible="li"></div>
+        <div class="champ"><label for="gpr-autre">Autre réseau <span class="statut">Facultatif</span></label><input class="saisie" id="gpr-autre" placeholder="Adresse de la page" data-cible="autre"></div>
       </div>
     </fieldset>
 
@@ -156,6 +156,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/pages/profil.js?v=70"></script>
+<script src="../assets/js/pages/profil.js?v=71"></script>
 </body>
 </html>
