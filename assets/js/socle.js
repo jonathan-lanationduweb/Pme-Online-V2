@@ -75,12 +75,12 @@ window.PMEOutils = (function () {
     client: {
       ini: "JR", nom: "Julien Roux", role: "Compte client", type: "Acheteur", accueil: "opportunites.html",
       messages: [
-        { id: "m1", qui: "Claire Morel", ent: "Atelier Morel SARL", txt: "Je peux passer mesurer jeudi matin, ça vous va ?", quand: "11:05", lien: "messages.html#c=bonnard", nonlu: true },
-        { id: "m2", qui: "Fermetures Bonnard", ent: "Boîte de l'entreprise", txt: "Notre devis pour les deux portes est en pièce jointe.", quand: "hier", lien: "messages.html#c=vidal" }
+        { id: "m1", qui: "Claire Morel", ent: "Atelier Morel SARL", txt: "Je peux passer mesurer jeudi matin, ça vous va ?", quand: "11:05", lien: "messages.html#c=morel", nonlu: true },
+        { id: "m2", qui: "Fermetures Bonnard", ent: "Boîte de l'entreprise", txt: "Bien reçu, notre devis pour les deux portes arrive début janvier.", quand: "hier", lien: "messages.html#c=bonnard" }
       ],
       notifs: [
         { id: "n1", txt: "<strong>3 entreprises</strong> ont répondu à votre demande de devis D-0057", quand: "il y a 15 min", lien: "mes-devis.html", ic: "i-document", nonlu: true },
-        { id: "n2", txt: "<strong>Atelier Morel SARL</strong> vous a écrit", quand: "il y a 1 h", lien: "messages.html#c=bonnard", ic: "i-bulle", nonlu: true },
+        { id: "n2", txt: "<strong>Atelier Morel SARL</strong> vous a écrit", quand: "il y a 1 h", lien: "messages.html#c=morel", ic: "i-bulle", nonlu: true },
         { id: "n3", txt: "Votre appel d'offres <strong>AO-0121</strong> a reçu 2 réponses", quand: "hier", lien: "appel-d-offres.html", ic: "i-mallette", nonlu: true },
         { id: "n4", txt: "Nouvelle fiche du guide : <strong>comparer trois devis</strong>", quand: "lundi", lien: "article.html", ic: "i-annuaire" }
       ],

@@ -1,5 +1,6 @@
 (function () {
-  /* Les conversations (exemples fictifs). Celle d'Hélène Bonnard est dans la page ; ce qu'on écrit reste dans chaque fil jusqu'au rechargement.
+  /* Les conversations (exemples fictifs). Compte entreprise : la liste et le fil d'Hélène Bonnard sont dans la page. Compte client : tout vient de CLIENT.
+     Ce qu'on écrit reste dans chaque fil jusqu'au rechargement.
      fil : ['jour', texte] · ['eux' ou 'moi', texte, heure, pièce jointe] */
   var ech = PMEOutils.ech;
   var CONVS = {
@@ -15,6 +16,18 @@
     transports: { ini: 'TR', c: 'amarante', nom: 'Transports Rhodaniens', ent: 'Boîte de l\'entreprise', role: '', v: '', sujet: '', url: '',
       infos: ['Logistique', 'Rhône', '35', '916 789 013'],
       fil: [['jour', '15 décembre'], ['eux', 'Bonjour, il nous reste une place en entrepôt pour vos panneaux jusqu\'à fin janvier.', '09:20'], ['moi', 'Merci pour la place en entrepôt.', '09:48 · lu']] }
+  };
+  /* Boîte du compte client. quand, nonlu et extrait servent à la liste ; la première conversation déjà lue s'affiche à l'ouverture. */
+  var CLIENT = {
+    morel: { ini: 'AM', c: '', nom: 'Claire Morel', ent: 'Atelier Morel SARL', role: 'gérante', v: '12/11/2026', sujet: 'Devis D-0057 · Rénovation de la vitrine', url: 'mes-devis.html', quand: '11:05', nonlu: 1, extrait: 'Je peux passer mesurer jeudi matin, ça vous va ?',
+      infos: ['Menuiserie et agencement', 'Lyon 7e', '14', '123 456 789'],
+      fil: [['jour', 'Mardi 22 décembre'], ['moi', 'Bonjour, votre devis pour la vitrine m\'intéresse. Faut-il une visite avant de valider ?', '17:30 · lu'], ['eux', 'Bonjour, oui, une demi-heure suffit. J\'en profite pour vérifier l\'état du cadre.', '18:10'], ['moi', 'Très bien. Je suis sur place tous les matins.', '18:22 · lu'], ['jour', 'Aujourd\'hui'], ['eux', 'Je peux passer mesurer jeudi matin, ça vous va ?', '11:05']] },
+    bonnard: { ini: 'FB', c: '', nom: 'Fermetures Bonnard', ent: 'Boîte de l\'entreprise', role: '', v: '14/10/2026', sujet: 'Devis D-0061 · Deux portes coupe-feu', url: 'mes-devis.html', quand: 'hier', extrait: 'Bien reçu, notre devis pour les deux portes arrive début janvier.',
+      infos: ['Menuiseries extérieures', 'Bron', '22', '912 345 678'],
+      fil: [['jour', 'Hier'], ['moi', 'Bonjour, je viens de vous envoyer une demande pour deux portes coupe-feu. Il vous manque une information ?', '09:40 · lu'], ['eux', 'Bonjour, non, tout y est, merci pour les photos.', '14:12'], ['eux', 'Bien reçu, notre devis pour les deux portes arrive début janvier.', '14:15']] },
+    duclos: { ini: 'MD', c: 'amarante', nom: 'Métallerie Duclos', ent: 'Boîte de l\'entreprise', role: '', v: '02/10/2026', sujet: 'Devis D-0057 · Rénovation de la vitrine', url: 'mes-devis.html', quand: '21/12', extrait: 'Vous : Merci, je compare et je reviens vers vous.',
+      infos: ['Serrurerie et métallerie', 'Vénissieux', '9', '915 678 902'],
+      fil: [['jour', '21 décembre'], ['eux', 'Bonjour, voici notre devis pour la vitrine, avec le rideau métallique en option.', '10:20', 'devis-D-0057.pdf'], ['moi', 'Merci, je compare et je reviens vers vous.', '11:02 · lu']] }
   };
   function el(s) { return document.querySelector(s); }
   var fil = document.getElementById('gm-fil'), texte = document.getElementById('gm-texte'), sceau = '<svg class="sceau"><use href="#i-sceau"/></svg>';
@@ -40,17 +53,35 @@
   function afficher(id) {
     if (id === courante) return;
     garder(); courante = id;
-    var e = etats[id] || premier(CONVS[id]);
+    poser(etats[id] || premier(CONVS[id]));
+  }
+  function poser(e) {
     Object.keys(zones).forEach(function (k) { zones[k].innerHTML = e.html[k]; });
     zones.carre.className = e.classe; zones.sujet.hidden = !e.html.sujet; zones.sujet.setAttribute('href', e.lien || 'messages.html');
     texte.value = e.brouillon; ecrire(e.bloque);
     fil.scrollTop = fil.scrollHeight;
+  }
+  function ligne(id) {
+    var c = CLIENT[id];
+    return '<li data-etat="' + (c.nonlu ? 'nonlu' : 'lu') + '" data-c="' + id + '"><a class="gm-conv' + (c.nonlu ? ' gm-nonlu' : '') + '" href="#gm-conv"' + (id === courante ? ' aria-current="true"' : '') + '><span class="gm-carre' + (c.c ? ' gm-carre-' + c.c : '') + '" aria-hidden="true">' + ech(c.ini) + '</span>' +
+      '<span class="gm-conv-corps"><span class="gm-conv-ligne"><strong>' + ech(c.nom) + '</strong><time class="mono">' + ech(c.quand) + '</time></span><span class="gm-conv-ent">' + ech(c.ent) + (c.v ? ' <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg>' : '') + '</span><span class="gm-extrait">' + ech(c.extrait) + '</span></span>' +
+      (c.nonlu ? '<span class="gm-pastille mono" aria-label="' + c.nonlu + ' non lu' + (c.nonlu > 1 ? 's' : '') + '">' + c.nonlu + '</span>' : '') + '</a></li>';
+  }
+  function boiteClient() {
+    var ids = Object.keys(CLIENT);
+    CONVS = CLIENT; courante = ids.filter(function (id) { return !CLIENT[id].nonlu; })[0];
+    el('#gm-convs').innerHTML = ids.map(ligne).join('');
+    el('[data-f="nonlu"] .mono').textContent = ids.reduce(function (n, id) { return n + (CLIENT[id].nonlu || 0); }, 0);
+    el('[data-f="demande"] .mono').textContent = 0;
+    poser(premier(CLIENT[courante]));
+    el('#gm-cadre').dataset.pret = '';
   }
   function ecrire(bloque) {
     bloquer.disabled = bloque; bloquer.lastChild.textContent = bloque ? 'Contact bloqué' : 'Bloquer ce contact';
     texte.disabled = document.getElementById('gm-envoyer').disabled = bloque;
     texte.placeholder = bloque ? 'Contact bloqué' : 'Écrire à ' + zones.nom.textContent;
   }
+  if (PMEOutils.compte() === 'client') boiteClient();
   var cadre = document.getElementById('gm-cadre');
   var convs = document.querySelectorAll('#gm-convs li');
   var vide = document.getElementById('gm-vide');

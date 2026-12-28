@@ -34,6 +34,8 @@ a.gm-conv:hover { background: rgb(254 249 253 / .7); }
 .gm-vide { font-size: 14px; }
 .gm-note { font-size: 12px; color: var(--t2); padding: 12px 0 16px; border-top: 1px solid var(--filet); margin-top: auto; }
 
+/* Compte client : on attend sa boîte avant d'afficher, pour ne jamais montrer celle du compte entreprise */
+html[data-compte="client"] .gm-cadre:not([data-pret]) { visibility: hidden; }
 .gm-carre { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 13px; font-weight: 700; flex: none; }
 .gm-carre-amarante { background: var(--amarante); }
 .gm-carre-glace { background: var(--glace); color: var(--nuit); }
