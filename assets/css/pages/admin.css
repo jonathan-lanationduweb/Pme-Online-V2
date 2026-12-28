@@ -33,6 +33,13 @@
 .gad-ligne .etat { grid-column: 1; }
 .gad-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .gad-ligne .gad-btns { grid-column: 1 / -1; }
+.gad-rdv { margin-top: 24px; }
+.gad-rdv h2:focus { outline: none; }
+#gad-rdv-dit { font-weight: 600; }
+#gad-rdv-dit:empty { display: none; }
+.gad-rdv-texte { margin-top: 6px; font-size: 15px; overflow-wrap: anywhere; }
+.gad-rdv .gad-btns { align-items: center; }
+.gad-rdv select.saisie { width: auto; max-width: 100%; }
 .gad-file-pied { font-size: 13px; color: var(--t2); padding-top: 12px; border-top: 1px solid var(--filet); }
 
 .gad-dossier { border-radius: var(--r-carte); background: var(--surface); padding: 16px; }

@@ -178,7 +178,8 @@ textarea.saisie { min-height: 120px; resize: vertical; }
 .entete summary { list-style: none; cursor: pointer; }
 .entete summary::-webkit-details-marker { display: none; }
 .bulle { position: relative; }
-.bulle[open] > summary.icone-btn, .compte[open] > summary { background: rgb(254 249 253 / .12); }
+.bulle[open] > summary.icone-btn { background: rgb(254 249 253 / .12); }
+.compte[open] > summary { box-shadow: 0 0 0 3px rgb(254 249 253 / .3); }
 .bulle-panneau { position: absolute; top: calc(100% + 12px); right: -8px; z-index: 70; width: 380px; max-height: min(560px, calc(100vh - 96px)); overflow: auto; overscroll-behavior: contain; padding: 16px; background: var(--neige); color: var(--nuit); border-radius: var(--r-carte); box-shadow: var(--ombre), 0 0 0 1px var(--filet); animation: monte .25s var(--courbe) both; }
 .bulle-panneau::before { content: ""; position: absolute; top: -6px; right: 22px; width: 12px; height: 12px; background: var(--neige); rotate: 45deg; box-shadow: -1px -1px 0 var(--filet); }
 .bulle-recherche .bulle-panneau { width: 460px; }
@@ -544,8 +545,12 @@ input[type="date"].saisie::-webkit-date-and-time-value { text-align: left; min-h
   body .gce-ecrire .btn { width: 100%; justify-content: center; }
 
   /* Onglets et raccourcis : colonnes égales */
-  body :is(.gr-fil-onglets, .gce-onglets, .gaod-onglets, .gaod-som, .gs-partage) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+  body :is(.gce-onglets, .gaod-onglets, .gaod-som, .gs-partage) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
   body :is(.gr-fil-onglets, .gce-onglets, .gaod-onglets) button { justify-content: center; min-height: 48px; text-align: center; white-space: normal; font-size: 15px; }
+  /* Fil du Réseau : tous les onglets sur une seule ligne */
+  body div.gr-fil-onglets { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  body .gr-fil-onglets button { flex: 1 1 auto; padding-inline: 2px; white-space: nowrap; font-size: clamp(12px, 3.7vw, 15px); }
+  html:not([data-compte="visiteur"]) body .gr-fil-onglets button { font-size: clamp(11.5px, 3.3vw, 15px); letter-spacing: -.01em; }
   body .gs-partage { position: static; gap: 8px; }
   body .gs-partage-btn { justify-content: center; }
   body .gpa-onglets { display: grid; }

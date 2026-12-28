@@ -248,6 +248,12 @@ button.s-diese:hover { text-decoration: underline; text-underline-offset: 3px; }
 .s-rdv-pied .btn { min-height: 48px; min-width: 140px; justify-content: center; }
 .s-rdv-etat { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
 .s-rdv-oui { padding: 0 14px 0 10px; border-radius: 10px; background: var(--glace); }
+.s-rdv-pied .s-note { flex-basis: 100%; }
+.s-rdv-pied .s-note a { text-decoration: underline; text-underline-offset: 3px; }
+.s-rdv-attente { padding: 0 14px; border-radius: 10px; background: var(--glace-voile); }
+.s-rdv-refus { color: var(--amarante); }
+.s-rdv-regle { padding: 12px 14px; border-radius: 10px; background: var(--glace-voile); color: var(--nuit); }
+.s-pro .case { font-weight: 400; }
 .s-rdv-lien { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 15px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .s-rdv-lien:hover { color: var(--nuit); }
 .s-rdv-fini .s-rdv-date { background: var(--surface-2); color: var(--t2); }
