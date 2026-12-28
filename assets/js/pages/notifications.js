@@ -1,3 +1,4 @@
+PMEOutils.pourCompte(); // ne garde que les notifications du compte connecté
 const gnoItems = [...document.querySelectorAll(".gno-item")];
 function gnoCompter() { document.getElementById("gno-nonlues").textContent = document.querySelectorAll(".gno-item[data-nonlu]").length; }
 document.querySelectorAll(".gno-filtres .puce").forEach(b => b.addEventListener("click", () => {
@@ -13,3 +14,4 @@ gnoItems.forEach(i => i.addEventListener("click", e => {
   else i.removeAttribute("data-nonlu");
   gnoCompter();
 }));
+gnoCompter();

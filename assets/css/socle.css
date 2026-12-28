@@ -233,6 +233,7 @@ textarea.saisie { min-height: 120px; resize: vertical; }
 .menu-mobile .compte-bascule { text-align: left; padding: 14px 0; background: none; border: 0; border-bottom: 1px solid var(--filet-clair); color: var(--glace); font-size: 17px; cursor: pointer; }
 
 /* Visibilité selon le compte */
+html[data-compte="client"] [data-pour="entreprise"], html:not([data-compte="client"]) [data-pour="client"] { display: none !important; }
 html[data-compte="visiteur"] .membre-seul, html:not([data-compte="visiteur"]) .visiteur-seul { display: none !important; }
 
 /* Encart La Nation du Web (partenaire) */

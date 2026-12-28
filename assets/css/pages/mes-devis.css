@@ -50,6 +50,11 @@
 .gmd-decliner:hover { color: var(--amarante); }
 .gmd-retenue { background: var(--glace-voile); }
 .gmd-retenue th { box-shadow: inset 3px 0 0 var(--bleu); }
+.gmd-declinee > :not(.gmd-act) { opacity: .55; }
+.gmd-act .btn[disabled] { opacity: .5; cursor: default; }
+.gmd-decliner[hidden] { display: none; }
+/* Compte client : le détail attend sa demande, pour ne jamais montrer celle du compte entreprise */
+html[data-compte="client"] .gmd-detail:not([data-pret]) { visibility: hidden; }
 .gmd-comparer .fictif { margin-top: 12px; }
 .gmd-comparer[hidden], .gmd-attente[hidden] { display: none; }
 .gmd-attente { padding: 40px 0 16px; text-align: center; }
@@ -78,6 +83,7 @@
 @media (max-width: 860px) {
   .gmd-tableau { grid-template-columns: 1fr; }
   .gmd-col { min-height: 0; }
+  .gmd-col-vide { display: none; }
   .gmd-detail { padding: 20px; }
   .gmd-table thead { display: none; }
   .gmd-table, .gmd-table tbody, .gmd-table tr, .gmd-table th, .gmd-table td { display: block; }

@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notifications · PME-Online</title>
-<link rel="stylesheet" href="../assets/css/socle.css?v=83">
-<link rel="stylesheet" href="../assets/css/pages/notifications.css?v=83">
+<link rel="stylesheet" href="../assets/css/socle.css?v=84">
+<link rel="stylesheet" href="../assets/css/pages/notifications.css?v=84">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,8 +35,8 @@
 </svg>
 
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=83"></script>
-<script src="../assets/js/interrupteur.js?v=83"></script>
+<script src="../assets/js/socle.js?v=84"></script>
+<script src="../assets/js/interrupteur.js?v=84"></script>
 
 <main id="contenu">
 <div class="gno-page">
@@ -53,17 +53,18 @@
 
   <div class="gno-filtres entree-2" role="group" aria-label="Filtrer par type">
     <button class="puce" type="button" aria-pressed="true" data-filtre="tout">Tout</button>
-    <button class="puce" type="button" aria-pressed="false" data-filtre="reseau">Réseau</button>
+    <button class="puce" type="button" aria-pressed="false" data-pour="entreprise" data-filtre="reseau">Réseau</button>
     <button class="puce" type="button" aria-pressed="false" data-filtre="messages">Messages</button>
-    <button class="puce" type="button" aria-pressed="false" data-filtre="forum">Forum</button>
+    <button class="puce" type="button" aria-pressed="false" data-pour="entreprise" data-filtre="forum">Forum</button>
     <button class="puce" type="button" aria-pressed="false" data-filtre="devis">Devis</button>
     <button class="puce" type="button" aria-pressed="false" data-filtre="ao">Appels d'offres</button>
-    <button class="puce" type="button" aria-pressed="false" data-filtre="verification">Vérification</button>
-    <button class="puce" type="button" aria-pressed="false" data-filtre="moderation">Modération</button>
+    <button class="puce" type="button" aria-pressed="false" data-pour="entreprise" data-filtre="verification">Vérification</button>
+    <button class="puce" type="button" aria-pressed="false" data-pour="entreprise" data-filtre="moderation">Modération</button>
+    <button class="puce" type="button" aria-pressed="false" data-pour="client" data-filtre="guide">Guide</button>
   </div>
 
   <div class="gno-journal entree-3">
-    <section class="gno-groupe" aria-labelledby="gno-g1">
+    <section class="gno-groupe" data-pour="entreprise" aria-labelledby="gno-g1">
       <h2 id="gno-g1">Aujourd'hui <span class="mono">23/12</span></h2>
       <ol>
         <li class="gno-item" data-type="reseau" data-nonlu>
@@ -87,7 +88,7 @@
       </ol>
     </section>
 
-    <section class="gno-groupe" aria-labelledby="gno-g2">
+    <section class="gno-groupe" data-pour="entreprise" aria-labelledby="gno-g2">
       <h2 id="gno-g2">Cette semaine</h2>
       <ol>
         <li class="gno-item" data-type="verification" data-nonlu>
@@ -117,7 +118,7 @@
       </ol>
     </section>
 
-    <section class="gno-groupe" aria-labelledby="gno-g3">
+    <section class="gno-groupe" data-pour="entreprise" aria-labelledby="gno-g3">
       <h2 id="gno-g3">Plus ancien</h2>
       <ol>
         <li class="gno-item" data-type="reseau">
@@ -130,6 +131,67 @@
           <time class="mono">09/12</time>
           <span class="gno-ico"><svg><use href="#i-document"/></svg></span>
           <div class="gno-texte"><p>Votre demande de devis <strong>« Pose de parquet, 80 m² »</strong> est close.</p>
+            <div class="gno-actions"><a class="lien" href="mes-devis.html">Voir la demande</a></div></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Compte client (Julien Roux) : mêmes faits que la cloche de l'en-tête, sa messagerie et ses devis -->
+    <section class="gno-groupe" data-pour="client" aria-labelledby="gno-c1">
+      <h2 id="gno-c1">Aujourd'hui <span class="mono">23/12</span></h2>
+      <ol>
+        <li class="gno-item" data-type="devis" data-nonlu>
+          <time class="mono">11:50</time>
+          <span class="gno-ico"><svg><use href="#i-document"/></svg></span>
+          <div class="gno-texte"><p><strong>3 entreprises</strong> ont répondu à votre demande de devis D-0057, <strong>« Rénovation de la vitrine »</strong>.</p>
+            <div class="gno-actions"><a class="lien" href="mes-devis.html">Comparer les réponses</a></div></div>
+        </li>
+        <li class="gno-item" data-type="messages" data-nonlu>
+          <time class="mono">11:05</time>
+          <span class="gno-ico"><svg><use href="#i-bulle"/></svg></span>
+          <div class="gno-texte"><p><strong>Claire Morel</strong> (Atelier Morel SARL) vous a écrit : « Je peux passer mesurer jeudi matin, ça vous va ? »</p>
+            <div class="gno-actions"><a class="lien" href="messages.html#c=morel">Répondre</a></div></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="gno-groupe" data-pour="client" aria-labelledby="gno-c2">
+      <h2 id="gno-c2">Cette semaine</h2>
+      <ol>
+        <li class="gno-item" data-type="ao" data-nonlu>
+          <time class="mono">22/12</time>
+          <span class="gno-ico"><svg><use href="#i-mallette"/></svg></span>
+          <div class="gno-texte"><p>Votre appel d'offres <strong>AO-0121</strong> a reçu 2 réponses. Clôture le 04/01/2027.</p>
+            <div class="gno-actions"><a class="lien" href="opportunites.html">Voir mes opportunités</a></div></div>
+        </li>
+        <li class="gno-item" data-type="messages">
+          <time class="mono">22/12</time>
+          <span class="gno-ico"><svg><use href="#i-bulle"/></svg></span>
+          <div class="gno-texte"><p><strong>Fermetures Bonnard</strong> vous a écrit : « Bien reçu, notre devis pour les deux portes arrive début janvier. »</p>
+            <div class="gno-actions"><a class="lien" href="messages.html#c=bonnard">Voir la conversation</a></div></div>
+        </li>
+        <li class="gno-item" data-type="guide">
+          <time class="mono">21/12</time>
+          <span class="gno-ico"><svg><use href="#i-annuaire"/></svg></span>
+          <div class="gno-texte"><p>Nouvelle fiche du guide : <strong>comparer trois devis</strong>.</p>
+            <div class="gno-actions"><a class="lien" href="guide.html">Ouvrir le guide</a></div></div>
+        </li>
+        <li class="gno-item" data-type="devis">
+          <time class="mono">21/12</time>
+          <span class="gno-ico"><svg><use href="#i-document"/></svg></span>
+          <div class="gno-texte"><p><strong>Métallerie Duclos</strong> a répondu à votre demande de devis D-0057.</p>
+            <div class="gno-actions"><a class="lien" href="mes-devis.html">Voir la réponse</a></div></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="gno-groupe" data-pour="client" aria-labelledby="gno-c3">
+      <h2 id="gno-c3">Plus ancien</h2>
+      <ol>
+        <li class="gno-item" data-type="devis">
+          <time class="mono">16/12</time>
+          <span class="gno-ico"><svg><use href="#i-document"/></svg></span>
+          <div class="gno-texte"><p>Votre demande de devis <strong>« Rénovation de la vitrine »</strong> a été envoyée à 3 entreprises.</p>
             <div class="gno-actions"><a class="lien" href="mes-devis.html">Voir la demande</a></div></div>
         </li>
       </ol>
@@ -154,6 +216,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/pages/notifications.js?v=83"></script>
+<script src="../assets/js/pages/notifications.js?v=84"></script>
 </body>
 </html>

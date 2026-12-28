@@ -43,7 +43,12 @@ window.PMEOutils = (function () {
       });
     });
   }
-  return { ech: ech, norm: norm, contient: contient, parametre: parametre, objet: objet, compte: compte, lireCompte: lireCompte, ecrireCompte: ecrireCompte, onglets: onglets };
+  /* Blocs propres à un compte : data-pour="client" ou "entreprise" (le visiteur voit l'exemple entreprise). Retire ceux de l'autre compte. */
+  function pourCompte() {
+    var autre = compte() === "client" ? "entreprise" : "client";
+    document.querySelectorAll('[data-pour="' + autre + '"]').forEach(function (x) { x.remove(); });
+  }
+  return { pourCompte: pourCompte, ech: ech, norm: norm, contient: contient, parametre: parametre, objet: objet, compte: compte, lireCompte: lireCompte, ecrireCompte: ecrireCompte, onglets: onglets };
 })();
 
 /* PME-Online · en-tête commun de la maquette v5 (23/12/2026)
@@ -81,8 +86,8 @@ window.PMEOutils = (function () {
       notifs: [
         { id: "n1", txt: "<strong>3 entreprises</strong> ont répondu à votre demande de devis D-0057", quand: "il y a 15 min", lien: "mes-devis.html", ic: "i-document", nonlu: true },
         { id: "n2", txt: "<strong>Atelier Morel SARL</strong> vous a écrit", quand: "il y a 1 h", lien: "messages.html#c=morel", ic: "i-bulle", nonlu: true },
-        { id: "n3", txt: "Votre appel d'offres <strong>AO-0121</strong> a reçu 2 réponses", quand: "hier", lien: "appel-d-offres.html", ic: "i-mallette", nonlu: true },
-        { id: "n4", txt: "Nouvelle fiche du guide : <strong>comparer trois devis</strong>", quand: "lundi", lien: "article.html", ic: "i-annuaire" }
+        { id: "n3", txt: "Votre appel d'offres <strong>AO-0121</strong> a reçu 2 réponses", quand: "hier", lien: "opportunites.html", ic: "i-mallette", nonlu: true },
+        { id: "n4", txt: "Nouvelle fiche du guide : <strong>comparer trois devis</strong>", quand: "lundi", lien: "guide.html", ic: "i-annuaire" }
       ],
       menu: [["messages.html", "Mes messages"], ["mes-devis.html", "Mes demandes de devis"], ["reseau.html#rendez-vous", "Mes rendez-vous"], ["reseau.html#enregistres", "Mes enregistrements"], ["appels-d-offres.html", "Mes appels d'offres"], ["parametres.html", "Paramètres"], ["inscription.html", "Ajouter mon entreprise"]]
     }

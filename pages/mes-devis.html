@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes devis · PME-Online</title>
 <meta name="description" content="Suivez vos demandes de devis, comparez les réponses et répondez aux demandes reçues.">
-<link rel="stylesheet" href="../assets/css/socle.css?v=83">
-<link rel="stylesheet" href="../assets/css/pages/mes-devis.css?v=83">
+<link rel="stylesheet" href="../assets/css/socle.css?v=84">
+<link rel="stylesheet" href="../assets/css/pages/mes-devis.css?v=84">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,8 +35,8 @@
 </svg>
 
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=83"></script>
-<script src="../assets/js/interrupteur.js?v=83"></script>
+<script src="../assets/js/socle.js?v=84"></script>
+<script src="../assets/js/interrupteur.js?v=84"></script>
 
 <main id="contenu" class="gmd">
   <div class="conteneur gmd-tete entree">
@@ -44,7 +44,7 @@
       <p class="surtitre">Opportunités</p>
       <h1 class="titre gmd-titre">Mes devis</h1>
     </div>
-    <div class="gmd-onglets" role="tablist" aria-label="Type de demandes">
+    <div class="gmd-onglets" data-pour="entreprise" role="tablist" aria-label="Type de demandes">
       <button class="gmd-onglet" role="tab" id="t-env" aria-controls="p-env" aria-selected="true">Mes demandes <span class="mono">6</span></button>
       <button class="gmd-onglet" role="tab" id="t-rec" aria-controls="p-rec" aria-selected="false" tabindex="-1">Demandes reçues <span class="mono">2</span></button>
     </div>
@@ -53,7 +53,7 @@
 
   <!-- Mes demandes : tableau en colonnes -->
   <section id="p-env" role="tabpanel" aria-labelledby="t-env">
-    <div class="conteneur gmd-tableau entree-2">
+    <div class="conteneur gmd-tableau entree-2" data-pour="entreprise">
       <div class="gmd-col">
         <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-env"></span>Envoyées <span class="mono">2</span></h2>
         <button class="gmd-carte gmd-carte-brouillon" data-num="D-0046" data-titre="Peinture de la cage d'escalier, 4 niveaux" data-statut="Brouillon · non envoyé" data-rep="0" data-lieu="Lyon 7e" data-date="(brouillon)">
@@ -90,6 +90,34 @@
       </div>
     </div>
 
+    <!-- Compte client (Julien Roux) -->
+    <div class="conteneur gmd-tableau entree-2" data-pour="client">
+      <div class="gmd-col">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-env"></span>Envoyées <span class="mono">1</span></h2>
+        <button class="gmd-carte" data-num="D-0061" data-titre="Deux portes coupe-feu" data-statut="Envoyée · en attente de réponses" data-rep="0" data-lieu="Lyon 3e" data-date="22/12/2026">
+          <span class="mono">D-0061 · 22/12</span><span class="gmd-carte-titre">Deux portes coupe-feu</span><span class="gmd-carte-meta">4 entreprises sollicitées · 0 réponse</span>
+        </button>
+      </div>
+      <div class="gmd-col gmd-col-vide">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-rep"></span>Réponses reçues <span class="mono">0</span></h2>
+        <p class="gmd-vide">Aucune demande.</p>
+      </div>
+      <div class="gmd-col">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-cmp"></span>Comparer <span class="mono">1</span></h2>
+        <button class="gmd-carte" aria-current="true" data-num="D-0057" data-titre="Rénovation de la vitrine" data-statut="Toutes les réponses reçues · à comparer" data-rep="3" data-lieu="Lyon 3e" data-date="16/12/2026">
+          <span class="mono">D-0057 · 16/12</span><span class="gmd-carte-titre">Rénovation de la vitrine</span><span class="gmd-carte-meta">3 réponses sur 3 · prêt à comparer</span>
+        </button>
+      </div>
+      <div class="gmd-col gmd-col-vide">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-ret"></span>Choisi <span class="mono">0</span></h2>
+        <p class="gmd-vide">Aucune demande.</p>
+      </div>
+      <div class="gmd-col gmd-col-vide">
+        <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-clos"></span>Clos <span class="mono">0</span></h2>
+        <p class="gmd-vide">Les demandes closes restent consultables 12 mois.</p>
+      </div>
+    </div>
+
     <!-- E13a : détail d'une demande -->
     <section class="conteneur gmd-detail entree-3" id="detail" aria-labelledby="gmd-d-titre" aria-live="polite">
       <header class="gmd-detail-tete">
@@ -100,7 +128,7 @@
         </div>
         <div class="gmd-detail-actions">
           <a class="btn btn-contour btn-petit" href="devis.html">Modifier</a>
-          <button class="btn btn-contour btn-petit" type="button">Clore la demande</button>
+          <button class="btn btn-contour btn-petit" type="button" id="gmd-clore">Clore la demande</button>
         </div>
       </header>
 
@@ -110,7 +138,7 @@
           <thead>
             <tr><th scope="col">Entreprise</th><th scope="col">Montant HT</th><th scope="col">Délai</th><th scope="col">Acompte</th><th scope="col">Validité</th><th scope="col">Message</th><th scope="col"><span class="sr">Actions</span></th></tr>
           </thead>
-          <tbody>
+          <tbody data-pour="entreprise">
             <tr>
               <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">AM</span><span>Atelier Morel SARL <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
               <td data-l="Montant HT" class="mono gmd-chiffre">31 400 €</td><td data-l="Délai" class="mono">3 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">60 jours</td>
@@ -130,6 +158,26 @@
               <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
             </tr>
           </tbody>
+          <tbody data-pour="client">
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">AM</span><span>Atelier Morel SARL <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">5 900 €</td><td data-l="Délai" class="mono">3 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">60 jours</td>
+              <td data-l="Message">Vitrine en chêne et double vitrage. Visite à prévoir. <a class="lien" href="#detail">devis-morel.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html#c=morel">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo gmd-logo-a">MD</span><span>Métallerie Duclos <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">4 200 €</td><td data-l="Délai" class="mono">4 semaines</td><td data-l="Acompte" class="mono">40 %</td><td data-l="Validité" class="mono">30 jours</td>
+              <td data-l="Message">Cadre en acier. Rideau métallique en option. <a class="lien" href="#detail">devis-duclos.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html#c=duclos">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">FB</span><span>Fermetures Bonnard <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">5 100 €</td><td data-l="Délai" class="mono">2 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">45 jours</td>
+              <td data-l="Message">Cadre en aluminium. Pose en une journée. <a class="lien" href="#detail">devis-bonnard.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html#c=bonnard">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+          </tbody>
         </table>
         <p class="fictif">Entreprises et montants fictifs. Retenir une entreprise lui transmet vos coordonnées et prévient les autres.</p>
       </div>
@@ -141,7 +189,7 @@
   </section>
 
   <!-- Demandes reçues (MV et AE) -->
-  <section id="p-rec" role="tabpanel" aria-labelledby="t-rec" class="conteneur gmd-recues" hidden>
+  <section id="p-rec" data-pour="entreprise" role="tabpanel" aria-labelledby="t-rec" class="conteneur gmd-recues" hidden>
     <p class="gmd-r2"><svg class="sceau"><use href="#i-sceau"/></svg>Vous voyez cet onglet parce que votre entreprise est vérifiée. Les coordonnées du demandeur vous sont transmises s'il retient votre devis.</p>
     <article class="gmd-recue">
       <div class="gmd-recue-tete"><span class="mono">D-0047 · reçue le 22/12/2026</span><span class="etat etat-alerte">À répondre avant le 05/01</span></div>
@@ -168,7 +216,7 @@
     <p class="fictif">Demandes fictives.</p>
   </section>
 </main>
-<script src="../assets/js/pages/mes-devis.js?v=83"></script>
+<script src="../assets/js/pages/mes-devis.js?v=84"></script>
 
 <footer class="pied">
   <div class="conteneur">
