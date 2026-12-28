@@ -9,6 +9,8 @@
 .gi-heros-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .gi-heros::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(28 48 65 / .94) 0%, rgb(28 48 65 / .82) 48%, rgb(28 48 65 / .45) 100%), linear-gradient(0deg, rgb(28 48 65 / .9) 0%, rgb(28 48 65 / 0) 40%); }
 .gi-heros-grille { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: end; padding: 96px 0 56px; }
+#gi-titre { font: inherit; letter-spacing: normal; }
+#gi-titre .gi-titre { display: block; }
 .gi-surtitre { font-size: 14px; font-weight: 600; color: var(--glace); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
 .gi-surtitre::before { content: ""; width: 32px; height: 2px; background: var(--bleu); }
 .gi-titre { font-size: clamp(48px, 7.6vw, 116px); line-height: .98; letter-spacing: -.025em; max-width: 13ch; }
@@ -245,3 +247,8 @@ main:has(.gi-final) + .pied { margin-top: 0; }
   .gi-faits li:last-child { padding-right: 0; }
   .gi-fait-chiffre { font-size: 17px; white-space: nowrap; }
 }
+
+/* Entrées de l'annuaire par métier et par ville */
+.gi-parcourir { display: grid; gap: 20px; margin-top: 28px; }
+.gi-parcourir h3 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.gi-parcourir ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }

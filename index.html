@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PME-Online · l'annuaire gratuit et vérifié des PME françaises</title>
-<meta name="description" content="Trouvez une PME française et vérifiez qu'elle existe : annuaire gratuit relié au registre public, badge bleu, devis, appels d'offres et forum des dirigeants.">
+<title>Annuaire gratuit des PME françaises · PME-Online</title>
+<meta name="description" content="Cherchez une PME par métier ou par ville et vérifiez qu'elle existe. Fiches reliées au registre public, badge bleu, devis et appels d'offres.">
 <!-- Aperçu de partage. Adresse provisoire : à remplacer par le vrai domaine. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PME-Online">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="PME-Online · l'annuaire gratuit et vérifié des PME françaises">
-<meta property="og:description" content="Trouvez une PME française et vérifiez qu'elle existe : annuaire gratuit relié au registre public, badge bleu, devis, appels d'offres et forum des dirigeants.">
+<meta property="og:title" content="Annuaire gratuit des PME françaises · PME-Online">
+<meta property="og:description" content="Cherchez une PME par métier ou par ville et vérifiez qu'elle existe. Fiches reliées au registre public, badge bleu, devis et appels d'offres.">
 <meta property="og:url" content="https://jonathan-lanationduweb.github.io/Pme-Online-V2/">
 <meta property="og:image" content="https://jonathan-lanationduweb.github.io/Pme-Online-V2/assets/images/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PME-Online, l'annuaire gratuit et vérifié des PME françaises">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/socle.css?v=87">
-<link rel="stylesheet" href="assets/css/pages/index.css?v=87">
+<link rel="stylesheet" href="assets/css/socle.css?v=88">
+<link rel="stylesheet" href="assets/css/pages/index.css?v=88">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -47,8 +47,8 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="assets/js/socle.js?v=87"></script>
-<script src="assets/js/interrupteur.js?v=87"></script>
+<script src="assets/js/socle.js?v=88"></script>
+<script src="assets/js/interrupteur.js?v=88"></script>
 
 <main id="contenu">
 
@@ -57,8 +57,10 @@
     <img class="gi-heros-img" src="assets/images/heros.webp" alt="" width="1600" height="900" fetchpriority="high">
     <div class="conteneur gi-heros-grille">
       <div class="gi-heros-texte">
-        <p class="gi-surtitre entree">Annuaire gratuit des entreprises françaises</p>
-        <h1 class="titre gi-titre entree" id="gi-titre">Trouver une PME. <em>Savoir qu'elle existe.</em> Lui écrire.</h1>
+        <h1 id="gi-titre">
+          <span class="gi-surtitre entree">Annuaire gratuit des entreprises françaises</span><span class="sr"> : </span>
+          <span class="titre gi-titre entree">Trouver une PME. <em>Savoir qu'elle existe.</em> Lui écrire.</span>
+        </h1>
         <p class="gi-chapeau entree-2">PME-Online réunit les petites et moyennes entreprises dans un annuaire relié au registre public, avec un badge bleu qui prouve qui est qui. On s'y trouve, on s'y parle, on s'y envoie des devis et des appels d'offres.</p>
         <form class="gi-cherche entree-2" role="search" action="pages/annuaire.html">
           <div class="gi-cherche-champ"><label for="gi-q">Métier ou nom</label><input id="gi-q" name="q" placeholder="Menuiserie, expert-comptable…"></div>
@@ -88,7 +90,7 @@
       <div class="gi-entete-section">
         <p class="surtitre">Pourquoi ce site</p>
         <h2 class="titre gi-h2" id="gi-constat-titre">Une PME passe trop de temps à chercher, vérifier et relancer.</h2>
-        <p class="muet">Cinq difficultés reviennent chez les dirigeants que nous avons écoutés. Chacune a sa réponse sur PME-Online.</p>
+        <p class="muet">Cinq difficultés que beaucoup de dirigeants connaissent. Chacune a sa réponse sur PME-Online.</p>
       </div>
       <ol class="gi-registre">
         <li>
@@ -183,7 +185,7 @@
           <span class="gi-tuile-lien">Le guide <svg><use href="#i-fleche"/></svg></span>
         </a>
         <a class="gi-tuile gi-t-academie" href="pages/academie.html">
-          <p class="gi-tuile-tag">Académie · bientôt</p>
+          <p class="gi-tuile-tag">Académie</p>
           <h3>Des formations courtes pour prospecter, chiffrer et répondre.</h3>
           <p class="gi-tuile-note"><span class="mono">4 modules</span> · Répondre à un appel d'offres</p>
           <span class="gi-tuile-lien">L'académie <svg><use href="#i-fleche"/></svg></span>
@@ -266,6 +268,10 @@
           <li><a class="gi-carte" href="pages/entreprise.html"><img src="assets/images/boulangerie.webp" alt="" loading="lazy" width="600" height="400"><div><span class="gi-logo">FL</span><p class="gi-carte-nom">Fournil Lebrun</p><p class="muet">Boulangerie, plateaux pour entreprises</p><p class="gi-carte-lieu"><svg><use href="#i-lieu"/></svg>Lille</p></div></a></li>
         </ul>
         <p class="fictif">Entreprises fictives</p>
+        <div class="gi-parcourir">
+          <div><h3 id="gi-par-metier">Par métier</h3><ul aria-labelledby="gi-par-metier"><li><a class="puce" href="pages/annuaire.html?metier=batiment">Bâtiment et agencement</a></li><li><a class="puce" href="pages/annuaire.html?metier=industrie">Industrie et fabrication</a></li><li><a class="puce" href="pages/annuaire.html?metier=alimentation">Alimentation</a></li><li><a class="puce" href="pages/annuaire.html?metier=services">Services aux entreprises</a></li><li><a class="puce" href="pages/annuaire.html?metier=numerique">Numérique</a></li><li><a class="puce" href="pages/annuaire.html?metier=transport">Transport et logistique</a></li></ul></div>
+          <div><h3 id="gi-par-ville">Par ville</h3><ul aria-labelledby="gi-par-ville"><li><a class="puce" href="pages/annuaire.html?ou=Lyon">Lyon</a></li><li><a class="puce" href="pages/annuaire.html?ou=Marseille">Marseille</a></li><li><a class="puce" href="pages/annuaire.html?ou=Toulouse">Toulouse</a></li><li><a class="puce" href="pages/annuaire.html?ou=Bordeaux">Bordeaux</a></li><li><a class="puce" href="pages/annuaire.html?ou=Lille">Lille</a></li><li><a class="puce" href="pages/annuaire.html?ou=Nantes">Nantes</a></li><li><a class="puce" href="pages/annuaire.html?ou=Strasbourg">Strasbourg</a></li><li><a class="puce" href="pages/annuaire.html?ou=Rennes">Rennes</a></li><li><a class="puce" href="pages/annuaire.html?ou=Grenoble">Grenoble</a></li><li><a class="puce" href="pages/annuaire.html?ou=Amiens">Amiens</a></li></ul></div>
+        </div>
       </div>
       <aside class="gi-forum" aria-labelledby="gi-forum-titre">
         <h2 id="gi-forum-titre">Au forum cette semaine</h2>

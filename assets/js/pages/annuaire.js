@@ -3,8 +3,15 @@ const f = document.getElementById('ga-filtres');
 const liste = document.getElementById('ga-resultats');
 const cartes = [...liste.children];
 const pin = id => document.querySelector(`[data-pin="${id}"]`);
-const q0 = PMEOutils.parametre('q');
+/* Depuis l'accueil : ?q= métier ou nom, ?ou= ville, département ou code postal, ?metier= catégorie.
+   Un département devient son numéro entre parenthèses, tel qu'il est écrit sur les fiches. */
+const DEPARTEMENTS = { rhone: '69', isere: '38', 'loire atlantique': '44', nord: '59', somme: '80', 'ille et vilaine': '35', 'haute garonne': '31', gironde: '33', 'bas rhin': '67', 'bouches du rhone': '13' };
+const ou = PMEOutils.parametre('ou');
+const numero = /^\d{2}(\d{3})?$/.test(ou) ? ou.slice(0, 2) : DEPARTEMENTS[PMEOutils.norm(ou).replace(/[\s\-’']+/g, ' ')];
+const q0 = [PMEOutils.parametre('q'), numero ? `(${numero})` : ou].filter(Boolean).join(' ');
 if (q0) f.q.value = q0;
+const metier0 = PMEOutils.parametre('metier');
+if ([...f.metier.options].some(o => o.value === metier0)) f.metier.value = metier0;
 
 function maj() {
   const q = f.q.value.trim();
