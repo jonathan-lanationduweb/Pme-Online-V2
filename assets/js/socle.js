@@ -22,7 +22,7 @@
         { id: "n5", txt: "Votre badge bleu est à renouveler dans 30 jours", quand: "hier", lien: "verification.html", ic: "i-sceau", nonlu: true },
         { id: "n6", txt: "Cercle <strong>Artisans Lyon 7e</strong> : l'achat groupé atteint 7 sur 10", quand: "lundi", lien: "cercle.html", ic: "i-grille" }
       ],
-      menu: [["profil.html", "Mon profil entreprise"], ["entreprise.html", "Voir ma fiche publique"], ["verification.html", "Vérification et badge"], ["mes-devis.html", "Mes devis"], ["reseau.html#enregistres", "Mes enregistrements"], ["parametres.html", "Paramètres"]]
+      menu: [["profil.html", "Mon profil entreprise"], ["entreprise.html", "Voir ma fiche publique"], ["verification.html", "Vérification et badge"], ["mes-devis.html", "Mes devis"], ["reseau.html#rendez-vous", "Mes rendez-vous"], ["reseau.html#enregistres", "Mes enregistrements"], ["parametres.html", "Paramètres"]]
     },
     client: {
       ini: "JR", nom: "Julien Roux", role: "Compte client", type: "Acheteur", accueil: "opportunites.html",
@@ -36,7 +36,7 @@
         { id: "n3", txt: "Votre appel d'offres <strong>AO-0121</strong> a reçu 2 réponses", quand: "hier", lien: "appel-d-offres.html", ic: "i-mallette", nonlu: true },
         { id: "n4", txt: "Nouvelle fiche du guide : <strong>comparer trois devis</strong>", quand: "lundi", lien: "article.html", ic: "i-annuaire" }
       ],
-      menu: [["mes-devis.html", "Mes demandes de devis"], ["reseau.html#enregistres", "Mes enregistrements"], ["appels-d-offres.html", "Mes appels d'offres"], ["parametres.html", "Paramètres"], ["inscription.html", "Ajouter mon entreprise"]]
+      menu: [["mes-devis.html", "Mes demandes de devis"], ["reseau.html#rendez-vous", "Mes rendez-vous"], ["reseau.html#enregistres", "Mes enregistrements"], ["appels-d-offres.html", "Mes appels d'offres"], ["parametres.html", "Paramètres"], ["inscription.html", "Ajouter mon entreprise"]]
     }
   };
 

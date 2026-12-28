@@ -80,12 +80,8 @@
 .gce-role { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--amarante); color: var(--neige); }
 
 /* Rendez-vous */
-.gce-rdv-liste { display: grid; gap: 16px; max-width: 880px; }
-.gce-rdv { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); }
-.gce-rdv > div:nth-child(2) { display: grid; gap: 4px; }
-.gce-rdv h3 { font-size: 19px; font-weight: 600; }
-.gce-date { display: grid; justify-items: center; padding: 12px 0; border-radius: 12px; background: var(--amarante); color: var(--c2); font-size: 13px; }
-.gce-date strong { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 38px; line-height: 1; color: var(--neige); }
+.gce-rdv-liste { display: grid; gap: 16px; max-width: 880px; margin-top: 16px; }
+.gce-rdv-liste > div { padding: 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); }
 
 /* Ressources */
 .gce-ressources { display: grid; max-width: 880px; }
@@ -134,7 +130,4 @@
   .gce-post { padding: 18px; }
   .gce-ecrire { flex-wrap: wrap; }
   .gce-ecrire .saisie { flex: 1 1 200px; }
-  .gce-rdv { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; }
-  .gce-rdv .btn { grid-column: 2; justify-self: start; }
-  .gce-date strong { font-size: 30px; }
 }

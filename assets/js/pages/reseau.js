@@ -120,7 +120,7 @@
 
   /* Ce qu'on partage ou enregistre */
   function fiche(post) {
-    var t = post.querySelector('.gr-ao-titre, .gr-question, a.gr-article, .gr-texte'), im = post.querySelector('img.gr-visuel');
+    var t = post.querySelector('.s-rdv-titre, .gr-ao-titre, .gr-question, a.gr-article, .gr-texte'), im = post.querySelector('img.gr-visuel');
     return { id: 'reseau-' + post.id, titre: t ? t.textContent.trim().slice(0, 120) : 'Publication', sous: post.querySelector('.gr-nom').textContent, ini: post.querySelector('.gr-logo').textContent, img: im ? im.getAttribute('src') : '', url: 'reseau.html#' + post.id, tmp: post.dataset.auteur === 'moi' };
   }
   /* Publier : publication ou story */

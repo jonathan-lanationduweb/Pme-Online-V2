@@ -233,3 +233,50 @@ button.s-diese:hover { text-decoration: underline; text-underline-offset: 3px; }
   .s-tete-pub { grid-template-columns: 92px 1fr 92px; }
   .s-envoyer { padding: 0 12px; }
 }
+
+/* ---------- Rendez-vous ---------- */
+.s-rdv { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px 16px; }
+.s-rdv-date { display: grid; justify-items: center; align-content: center; gap: 2px; align-self: start; padding: 12px 0; border-radius: 12px; background: var(--nuit); color: var(--glace); font-size: 14px; }
+.s-rdv-date strong { font-family: var(--titre); font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -.02em; color: var(--neige); }
+.s-rdv-corps { display: grid; gap: 6px; min-width: 0; font-size: 15px; line-height: 1.45; }
+.s-rdv-titre { font-size: 19px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.s-rdv-quand { font-weight: 600; }
+.s-rdv-ligne { display: flex; align-items: flex-start; gap: 8px; color: var(--t2); }
+.s-rdv-ligne .s-ic { flex: none; width: 20px; height: 20px; }
+.s-rdv-ligne span { min-width: 0; overflow-wrap: anywhere; }
+.s-rdv-pied { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.s-rdv-pied .btn { min-height: 48px; min-width: 140px; justify-content: center; }
+.s-rdv-etat { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+.s-rdv-oui { padding: 0 14px 0 10px; border-radius: 10px; background: var(--glace); }
+.s-rdv-lien { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 15px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.s-rdv-lien:hover { color: var(--nuit); }
+.s-rdv-fini .s-rdv-date { background: var(--surface-2); color: var(--t2); }
+.s-rdv-fini .s-rdv-date strong { color: var(--t2); }
+.s-rdv-liste { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.s-rdv-liste li + li { padding-top: 20px; border-top: 1px solid var(--filet); }
+.s-champ { display: grid; gap: 6px; min-width: 0; }
+.s-champ[hidden], .s-pro .s-note[hidden] { display: none; }
+.s-champ label, .s-ou legend { font-size: 15px; font-weight: 600; }
+.s-pro textarea.saisie { min-height: 92px; padding-block: 12px; resize: vertical; }
+.s-pro [aria-invalid="true"] { border-color: var(--amarante); box-shadow: 0 0 0 1px var(--amarante); }
+.s-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.s-pro input[type="time"] { -webkit-appearance: none; appearance: none; min-width: 0; height: 48px; text-align: left; }
+.s-pro input[type="time"]::-webkit-date-and-time-value { text-align: left; }
+.s-ou { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 0; padding: 0; border: 0; }
+.s-ou legend { margin-bottom: 6px; padding: 0; }
+.s-ou input { position: absolute; opacity: 0; }
+.s-ou label { position: relative; cursor: pointer; }
+.s-ou span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border: 1px solid var(--filet-fort); border-radius: 12px; font-size: 16px; font-weight: 600; }
+.s-ou :checked + span { border-color: var(--nuit); background: var(--nuit); color: var(--neige); }
+.s-ou :focus-visible + span { outline: 2px solid var(--bleu); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .s-outils { display: grid; grid-template-columns: 1fr 1fr; }
+  .s-outils > :only-child { grid-column: 1 / -1; }
+  .s-rdv { grid-template-columns: 64px minmax(0, 1fr); gap: 14px 12px; }
+  .s-rdv-pied { grid-column: 1 / -1; }
+  .s-rdv-pied .btn { width: 100%; }
+}
+@media (max-width: 720px) {
+  .gfi-pub:not(.gfi-travail) .gfi-actions:has(.gfi-garder) { gap: 4px 0; }
+  .gfi-pub:not(.gfi-travail) .gfi-actions .gfi-action { min-height: 44px; padding-inline: 6px; font-size: 13px; }
+}

@@ -98,10 +98,6 @@
 .gfi-ao-bloc .btn { flex: none; }
 
 /* Rendez-vous : bloc date à gauche */
-.gfi-rdv { grid-template-columns: 76px 1fr; gap: 16px; }
-.gfi-date { display: grid; justify-items: center; align-content: center; gap: 2px; padding: 10px 0; border-radius: 12px; background: var(--nuit); color: var(--glace); font-size: 12px; align-self: start; }
-.gfi-date strong { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 32px; line-height: 1; color: var(--neige); }
-.gfi-rdv-texte { display: grid; gap: 8px; min-width: 0; }
 
 /* Question du forum */
 .gfi-extrait { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--bleu); font-family: var(--titre); letter-spacing: -.02em; font-size: 18px; line-height: 1.45; }
@@ -172,7 +168,6 @@
   .gfi-pub-tete .gfi-type { margin-left: 0; order: -1; flex-basis: 100%; }
   .gfi-fiche { grid-template-columns: 1fr; }
   .gfi-ao-bloc { flex-direction: column; align-items: flex-start; }
-  .gfi-rdv { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
   .gfi-jalon { grid-template-columns: auto 1fr; }
   .gfi-jalon .gfi-action { grid-column: 2; justify-self: start; }
   .gfi-travail-cote { grid-template-columns: minmax(0, 1fr); }
@@ -227,8 +222,6 @@
   .gfi-travail .gfi-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
   .gfi-travail .gfi-action { justify-content: flex-start; min-height: 40px; padding-inline: 4px; font-size: 13px; }
   .gfi-ao-bloc { align-items: stretch; }
-  .gfi-rdv { grid-template-columns: 52px minmax(0, 1fr); }
-  .gfi-date strong { font-size: 26px; }
   /* Pour vous : bouton à droite du nom, publicité en dernier */
   .gfi-droite { gap: 16px; }
   .gfi-droite .espace-pub { order: 9; }

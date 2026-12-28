@@ -9,7 +9,7 @@ window.PMESocial = (function () {
     story: '<circle cx="12" cy="12" r="8.5" stroke-dasharray="4 3"/><path d="M12 8.5v7M8.5 12h7"/>', avion: '<path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14l-6.5-4z"/>',
     signet: '<path d="M6.5 4h11v16.5L12 16.2l-5.5 4.3z"/>', lien: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     bulle: '<path d="M4 19.5 5.3 16A7.8 7.8 0 1 1 8.4 18.8z"/>', mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
-    mallette: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/>', sondage: '<path d="M5 19V11M12 19V5M19 19v-5" stroke-width="2.5"/>', lieu: '<path d="M12 20.5s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0c0 4.9 6.5 10.5 6.5 10.5z"/><circle cx="12" cy="10" r="2.3"/>', oeil: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', points: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'
+    mallette: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/>', sondage: '<path d="M5 19V11M12 19V5M19 19v-5" stroke-width="2.5"/>', lieu: '<path d="M12 20.5s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0c0 4.9 6.5 10.5 6.5 10.5z"/><circle cx="12" cy="10" r="2.3"/>', oeil: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', ecran: '<rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6M12 16.5V20"/>', gens: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 18.5c.5-3 2.7-4.7 5.5-4.7s5 1.7 5.5 4.7M15.5 6a3 3 0 0 1 0 5.4M17 14.3c1.9.6 3.1 2 3.5 4.2"/>', agenda: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', points: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'
   };
   function ic(n) { return '<svg class="s-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + '</svg>'; }
   function ech(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -153,8 +153,9 @@ window.PMESocial = (function () {
   vider();
   var FILTRES = [['Original', ''], ['Clair', 'brightness(1.12) contrast(.96)'], ['Chaud', 'sepia(.28) saturate(1.25)'], ['Froid', 'hue-rotate(-10deg) saturate(.85) brightness(1.05)'], ['Net', 'contrast(1.2) saturate(1.1)'], ['Noir et blanc', 'grayscale(1) contrast(1.08)']];
   var DIESES = ['devis', 'chantier', 'recrutement', 'soustraitance', 'fournisseur', 'artisanat', 'partenariat', 'formation', 'gestion', 'facturationelectronique', 'emploi', 'livraison', 'renovation', 'evenement'];
-  var MAX = 5;
+  var MAX = 5, PORTEES = ['Toutes les PME', 'Mes relations', 'Entreprises à 30 km', 'Mes cercles'];
   function creer(mode, genre, cite) {
+    if (genre === 'rdv' || mode === 'rdv') { PMERdv.proposer(); return; }
     if (garde() || !conf) return;
     fPub = fPub || fenetre('s-publier', 'Créer une publication');
     var b = brouillon; b.mode = mode === 'story' ? 'story' : 'publication'; b.cite = cite || null;
@@ -171,11 +172,11 @@ window.PMESocial = (function () {
     fPub.innerHTML = '<header class="s-tete s-tete-pub"><button type="button" class="s-rond" data-fermer aria-label="Fermer">' + ic('croix') + '</button><h2></h2><button type="submit" form="s-form" class="btn btn-action s-envoyer">Publier</button></header>' +
       '<form class="s-forme" id="s-form"><div class="s-corps">' + (b.cite ? citation(b.cite) : '') +
       '<div class="s-auteur"><span class="s-avatar s-avatar-mini s-a2" aria-hidden="true">' + ech(k.ini || 'V') + '</span><p><strong>' + ech(k.nom || 'Vous') + '</strong>' +
-      (st ? '<span class="s-note">Visible pendant 24 h</span>' : '<label class="s-portee"><span class="sr">Visible par</span>' + ic('oeil') + '<select id="s-portee">' + ['Toutes les PME', 'Mes relations', 'Entreprises à 30 km', 'Mes cercles'].map(function (p) { return '<option' + (p === b.portee ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label>') + '</p></div>' +
+      (st ? '<span class="s-note">Visible pendant 24 h</span>' : '<label class="s-portee"><span class="sr">Visible par</span>' + ic('oeil') + '<select id="s-portee">' + PORTEES.map(function (p) { return '<option' + (p === b.portee ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label>') + '</p></div>' +
       '<label class="sr" for="s-texte">Votre texte</label><textarea id="s-texte" class="s-texte" rows="' + (st ? 2 : 4) + '" maxlength="1000"></textarea><p class="s-erreur" role="alert"></p>' +
       '<div class="s-photos"></div><div class="s-zone-sondage"></div><div class="s-zone-lieu"></div>' +
       '<div class="s-outils"><label>' + ic('photo') + '<span>Photo</span><input type="file" accept="image/*"' + (st ? '' : ' multiple') + '></label>' +
-      (st ? '' : (b.cite ? '' : '<button type="button" data-outil="sondage">' + ic('sondage') + '<span>Sondage</span></button>') + '<button type="button" data-outil="lieu">' + ic('lieu') + '<span>Lieu</span></button>') + '</div>' +
+      (st ? '' : (b.cite ? '' : '<button type="button" data-outil="sondage">' + ic('sondage') + '<span>Sondage</span></button>') + '<button type="button" data-outil="lieu">' + ic('lieu') + '<span>Lieu</span></button>' + (b.cite ? '' : '<button type="button" data-outil="rdv">' + ic('agenda') + '<span>Rendez-vous</span></button>')) + '</div>' +
       (st ? '' : '<div class="s-dieses" role="group" aria-label="Ajouter un hashtag"></div>') +
       (st || b.cite ? '' : '<fieldset class="s-types"><legend>C\'est…</legend>' + conf.types.map(function (x) { return '<label><input type="radio" name="s-type" value="' + x[0] + '"' + (x[0] === b.type ? ' checked' : '') + '><span>' + x[1] + '</span></label>'; }).join('') + '</fieldset>') +
       '</div></form>';
@@ -237,6 +238,7 @@ window.PMESocial = (function () {
     fPub.querySelectorAll('[data-outil]').forEach(function (x) {
       x.addEventListener('click', function () {
         noter(); erreur('');
+        if (x.dataset.outil === 'rdv') { fPub.close(); PMERdv.proposer(b.texte.trim()); return; }
         if (x.dataset.outil === 'lieu') { b.lieu = b.lieu == null ? '' : null; lieu(true); }
         else { b.opts = b.opts ? null : ['', '']; sondage(tx.value.trim() ? 0 : null); if (!tx.value.trim()) tx.focus(); }
       });
@@ -334,7 +336,7 @@ window.PMESocial = (function () {
   }
   function citation(c) { return '<div class="s-cite"><p>Sondage de <strong>' + ech(c.nom) + '</strong></p><p class="s-cite-q">' + ech(c.question) + '</p><p class="s-cite-r">' + ic('coche') + ech(c.reponse) + '</p></div>'; }
   function blocHtml(p) {
-    return (p.cite ? citation(p.cite) : '') + (p.opts ? '<div class="s-sondage" role="group" aria-label="Réponses du sondage">' + p.opts.map(function (o) { return '<button type="button" aria-pressed="false"><span class="s-opt"><span>' + ech(o) + '</span><span class="mono s-pc"></span></span><span class="s-jauge"><i></i></span></button>'; }).join('') + '</div><p class="s-note"><span class="mono" data-votes>0</span> vote · se termine dans ' + ech(p.duree) + '</p>' : '') +
+    return (p.rdv ? '<div data-rdv="' + p.rdv + '"></div>' : '') + (p.cite ? citation(p.cite) : '') + (p.opts ? '<div class="s-sondage" role="group" aria-label="Réponses du sondage">' + p.opts.map(function (o) { return '<button type="button" aria-pressed="false"><span class="s-opt"><span>' + ech(o) + '</span><span class="mono s-pc"></span></span><span class="s-jauge"><i></i></span></button>'; }).join('') + '</div><p class="s-note"><span class="mono" data-votes>0</span> vote · se termine dans ' + ech(p.duree) + '</p>' : '') +
       (p.lieu ? '<p class="s-note s-lieu-pub">' + ic('lieu') + ech(p.lieu) + '</p>' : '');
   }
   document.addEventListener('click', function (e) {
@@ -345,6 +347,7 @@ window.PMESocial = (function () {
   });
   function installer(c) {
     conf = c;
+    api.publier = function (p) { var art = c.publie(p); setTimeout(function () { art.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); };
     var b = document.createElement('button'); b.type = 'button'; b.className = 's-flottant'; b.dataset.creer = 'publication'; b.innerHTML = ic('plus') + '<span>Publier</span>'; document.body.appendChild(b);
     /* Inutile quand la barre de création est déjà à l'écran */
     var barre = document.querySelector('.s-barre');
@@ -367,5 +370,6 @@ window.PMESocial = (function () {
   function ancre() { if (location.hash === '#enregistres') { history.replaceState(null, '', location.pathname); voirGardes(); } }
   window.addEventListener('hashchange', ancre); setTimeout(ancre, 0);
 
-  return { installer: installer, repondre: function (c) { creer('publication', '', c); }, texte: texteHtml, images: imagesHtml, bloc: blocHtml, commentaires: commentaires, apercu: apercu, nbCom: nbCom, partager: partager, enregistrer: enregistrer, garde: function (id) { return !!trouver(id); }, peindre: peindre, ic: ic, toast: toast };
+  var api = { installer: installer, fenetre: fenetre, tete: tete, ech: ech, connecter: garde, portees: PORTEES, repondre: function (c) { creer('publication', '', c); }, texte: texteHtml, images: imagesHtml, bloc: blocHtml, commentaires: commentaires, apercu: apercu, nbCom: nbCom, partager: partager, enregistrer: enregistrer, garde: function (id) { return !!trouver(id); }, peindre: peindre, ic: ic, toast: toast };
+  return api;
 })();

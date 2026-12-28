@@ -42,7 +42,7 @@
   /* Publier, enregistrer, partager, commenter */
   var flux = document.querySelector('.gfi-flux'), S = window.PMESocial, compte = PME.comptes[PME.type()] || {};
   function fiche(p) {
-    var h = p.querySelector('.gfi-pub-titre') || p.querySelector('p:not(.gfi-meta):not(.gfi-type)'), im = p.querySelector('.gfi-photo'), a = p.querySelector('.gfi-auteur'), c = p.querySelector('.gfi-carre, .avatar');
+    var h = p.querySelector('.gfi-pub-titre, .s-rdv-titre') || p.querySelector('p:not(.gfi-meta):not(.gfi-type)'), im = p.querySelector('.gfi-photo'), a = p.querySelector('.gfi-auteur'), c = p.querySelector('.gfi-carre, .avatar');
     return { id: 'fil-' + p.id, titre: h ? h.textContent.trim().slice(0, 120) : 'Publication', sous: a ? a.textContent : 'PME-Online', ini: c ? c.textContent.trim() : 'PO', img: im ? im.getAttribute('src') : '', url: 'fil.html#' + p.id, tmp: !!p.dataset.moi };
   }
   function equiper(p) {
@@ -64,7 +64,7 @@
     else if (p.coms && /^\s*Commenter/.test(b.textContent)) S.commentaires(p.coms, true);
   });
   S.installer({
-    types: [['travail', 'Un travail'], ['besoin', 'Un besoin'], ['rdv', 'Un rendez-vous'], ['question', 'Une question']],
+    types: [['travail', 'Un travail'], ['besoin', 'Un besoin'], ['question', 'Une question']],
     publie: function (p) {
       var a = document.createElement('article'); a.className = 'gfi-pub'; a.id = 'fil-m' + Date.now(); a.dataset.type = p.type; a.dataset.moi = 1;
       a.innerHTML = '<header class="gfi-pub-tete"><span class="gfi-carre" aria-hidden="true"></span><div><a class="gfi-auteur" href="entreprise.html"></a><p class="gfi-meta"></p></div><p class="gfi-type"></p></header>' + S.images(p, 'gfi-photo') + (p.texte ? '<p class="gfi-dit">' + S.texte(p.texte) + '</p>' : '') + S.bloc(p) + '<footer class="gfi-actions"><button class="gfi-action" type="button">' + S.ic('bulle') + 'Commenter <span class="mono">0</span></button></footer>';

@@ -14,10 +14,11 @@
   document.querySelectorAll('.gce-filtres .puce').forEach(function (b, i, tous) {
     b.addEventListener('click', function () { tous.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); });
   });
-  document.querySelectorAll('.gce-bascule').forEach(function (b) {
-    var avant = b.textContent;
-    b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? b.dataset.on : avant; });
-  });
+  /* Rendez-vous du cercle, avec ceux que l'on propose */
+  var zone = document.getElementById('gce-rdv'), nbRdv = document.getElementById('gce-nb-rdv');
+  function rdv() { var l = PMERdv.duCercle(); zone.innerHTML = l.map(function (id) { return '<div data-rdv="' + id + '"></div>'; }).join(''); nbRdv.textContent = l.length; PMERdv.peindre(); }
+  rdv();
+  document.addEventListener('pme-rdv', function () { if (PMERdv.duCercle().length !== zone.children.length) rdv(); });
   var bouton = document.getElementById('gce-participer'), nb = document.getElementById('gce-engages'), piste = document.getElementById('gce-piste');
   bouton.addEventListener('click', function () {
     var on = bouton.getAttribute('aria-pressed') !== 'true';
