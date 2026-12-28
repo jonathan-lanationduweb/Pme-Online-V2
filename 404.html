@@ -5,8 +5,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page introuvable · PME-Online</title>
-<link rel="stylesheet" href="socle.css?v=67">
-<link rel="stylesheet" href="g-404.css?v=7">
+<script>
+/* Anciennes adresses à la racine : on envoie vers pages/. Adresse fausse sous pages/ : on revient à cette page, à la racine. */
+(function () {
+  var fin = location.pathname.split("/").pop(), suite = location.search + location.hash;
+  if (/\/pages\//.test(location.pathname)) location.replace("../404.html");
+  else if (/^(academie|admin|annuaire|appel-d-offres|appels-d-offres|article|blog|cercle|cercles|conditions|confidentialite|connexion|devis|entreprise|faq|fil|forum|guide|inscription|mentions-legales|mes-devis|messages|notifications|nouveau-sujet|opportunites|parametres|profil|publier|recuperation|reseau|ressources|signaler|sujet|verification)\.html$/.test(fin)) location.replace("pages/" + fin + suite);
+})();
+</script>
+<link rel="stylesheet" href="assets/css/socle.css?v=69">
+<link rel="stylesheet" href="assets/css/pages/404.css?v=69">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -34,7 +42,8 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="socle.js?v=67"></script>
+<script src="assets/js/socle.js?v=69"></script>
+<script src="assets/js/interrupteur.js?v=69"></script>
 
 <main id="contenu" class="g4-page">
   <section class="g4-cadre" aria-labelledby="g4-titre">
@@ -44,7 +53,7 @@
         <p class="g4-sur mono">Erreur 404 · page introuvable</p>
         <h1 class="titre g4-titre" id="g4-titre">Cette page n'existe pas, ou plus.</h1>
         <p class="g4-chapeau">Le lien est peut-être ancien, ou la fiche a été retirée par l'entreprise. L'annuaire, lui, est toujours là.</p>
-        <form class="g4-cherche" role="search" action="annuaire.html">
+        <form class="g4-cherche" role="search" action="pages/annuaire.html">
           <label class="sr" for="g4-q">Rechercher une entreprise</label>
           <svg><use href="#i-loupe"/></svg>
           <input id="g4-q" name="q" placeholder="Entreprise, SIREN, métier">
@@ -52,8 +61,8 @@
         </form>
       </div>
       <ul class="g4-raccourcis entree-3" aria-label="Raccourcis">
-        <li><a href="annuaire.html"><svg><use href="#i-annuaire"/></svg><span><strong>Annuaire</strong>Trouver une entreprise vérifiée</span><svg class="g4-fleche"><use href="#i-fleche"/></svg></a></li>
-        <li><a href="forum.html"><svg><use href="#i-bulle"/></svg><span><strong>Forum</strong>Lire les questions entre dirigeants</span><svg class="g4-fleche"><use href="#i-fleche"/></svg></a></li>
+        <li><a href="pages/annuaire.html"><svg><use href="#i-annuaire"/></svg><span><strong>Annuaire</strong>Trouver une entreprise vérifiée</span><svg class="g4-fleche"><use href="#i-fleche"/></svg></a></li>
+        <li><a href="pages/forum.html"><svg><use href="#i-bulle"/></svg><span><strong>Forum</strong>Lire les questions entre dirigeants</span><svg class="g4-fleche"><use href="#i-fleche"/></svg></a></li>
         <li><a href="index.html"><svg><use href="#i-maison"/></svg><span><strong>Accueil</strong>Revenir au début</span><svg class="g4-fleche"><use href="#i-fleche"/></svg></a></li>
       </ul>
     </div>
@@ -66,9 +75,9 @@
       <a class="logo" href="index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a>
       <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
     </div>
-    <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
-    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="blog.html">Blog</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
-    <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
+    <div><h2>Plateforme</h2><ul><li><a href="pages/annuaire.html">Annuaire</a></li><li><a href="pages/opportunites.html">Opportunités</a></li><li><a href="pages/reseau.html">Réseau</a></li><li><a href="pages/forum.html">Forum</a></li><li><a href="pages/appels-d-offres.html">Appels d'offres</a></li><li><a href="pages/devis.html">Demander un devis</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="pages/ressources.html">Toutes les ressources</a></li><li><a href="pages/guide.html">Guide PME</a></li><li><a href="pages/academie.html">Académie</a></li><li><a href="pages/blog.html">Blog</a></li><li><a href="pages/verification.html">Le badge bleu</a></li><li><a href="pages/faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Cadre</h2><ul><li><a href="pages/mentions-legales.html">Mentions légales</a></li><li><a href="pages/conditions.html">Conditions d'utilisation</a></li><li><a href="pages/confidentialite.html">Confidentialité et cookies</a></li><li><a href="pages/signaler.html">Signaler un contenu</a></li></ul></div>
     <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs · Site conçu par <a href="https://lanationduweb.fr" rel="noopener">La Nation du Web</a></span></p>
   </div>
 </footer>
