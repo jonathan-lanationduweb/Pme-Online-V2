@@ -15,7 +15,11 @@
       fil: [['jour', '18 décembre'], ['moi', 'Bonjour Julien, vous avez pu dessiner le garde-corps de l\'escalier ?', '10:05 · lu'], ['eux', 'Oui, voici le plan. Dites-moi si les hauteurs vous conviennent.', '15:40', 'plan-garde-corps.pdf']] },
     transports: { ini: 'TR', c: 'amarante', nom: 'Transports Rhodaniens', ent: 'Boîte de l\'entreprise', role: '', v: '', sujet: '', url: '',
       infos: ['Logistique', 'Rhône', '35', '916 789 013'],
-      fil: [['jour', '15 décembre'], ['eux', 'Bonjour, il nous reste une place en entrepôt pour vos panneaux jusqu\'à fin janvier.', '09:20'], ['moi', 'Merci pour la place en entrepôt.', '09:48 · lu']] }
+      fil: [['jour', '15 décembre'], ['eux', 'Bonjour, il nous reste une place en entrepôt pour vos panneaux jusqu\'à fin janvier.', '09:20'], ['moi', 'Merci pour la place en entrepôt.', '09:48 · lu']] },
+    /* demande: 1 = demande de contact, à lire puis à accepter ou refuser */
+    lefort: { ini: 'ML', c: 'glace', nom: 'Marc Lefort', ent: 'Sécurité Pro Rhône', role: 'non vérifiée', v: '', demande: 1, sujet: '', url: '',
+      infos: ['Alarmes et vidéosurveillance', 'Lyon, 8 km', '4', '917 890 124'],
+      fil: [['jour', 'Hier'], ['eux', 'Bonjour, nous installons des alarmes et des caméras pour les ateliers et les commerces de la région lyonnaise. Je peux passer chez vous pour un diagnostic gratuit de vos locaux. Quel jour vous arrange ?', '16:48']] }
   };
   /* Boîte du compte client. quand, nonlu et extrait servent à la liste ; la première conversation déjà lue s'affiche à l'ouverture. */
   var CLIENT = {
@@ -43,7 +47,7 @@
       carre: ech(c.ini), nom: ech(c.nom), qui: ech(c.ent) + (c.v ? ' ' + sceau : '') + (c.role ? ' <span class="gm-meta">' + ech(c.role) + '</span>' : ''),
       sujet: c.sujet ? '<svg width="16" height="16"><use href="#i-document"/></svg><span>' + ech(c.sujet) + '</span><svg width="16" height="16"><use href="#i-fleche"/></svg>' : '',
       fil: c.fil.map(bulleHtml).join(''),
-      carte: '<span class="gm-logo" aria-hidden="true">' + ech(c.ini) + '</span><p class="gm-carte-nom">' + ech(/^Boîte/.test(c.ent) ? c.nom : c.ent) + '</p>' + (c.v ? '<p class="verifiee">' + sceau + 'Vérifiée le <span class="mono">' + c.v + '</span></p>' : '<p>Entreprise inscrite</p>'),
+      carte: '<span class="gm-logo" aria-hidden="true">' + ech(c.ini) + '</span><p class="gm-carte-nom">' + ech(/^Boîte/.test(c.ent) ? c.nom : c.ent) + '</p>' + (c.v ? '<p class="verifiee">' + sceau + 'Vérifiée le <span class="mono">' + c.v + '</span></p>' : '<p>' + (c.demande ? 'Entreprise non vérifiée' : 'Entreprise inscrite') + '</p>'),
       infos: '<div><dt>Métier</dt><dd>' + ech(i[0]) + '</dd></div><div><dt>Lieu</dt><dd>' + ech(i[1]) + '</dd></div><div><dt>Effectif</dt><dd><span class="mono">' + i[2] + '</span> salariés</dd></div><div><dt>SIREN</dt><dd class="mono">' + i[3] + '</dd></div>' } };
   }
   function garder() {
@@ -58,9 +62,30 @@
   function poser(e) {
     Object.keys(zones).forEach(function (k) { zones[k].innerHTML = e.html[k]; });
     zones.carre.className = e.classe; zones.sujet.hidden = !e.html.sujet; zones.sujet.setAttribute('href', e.lien || 'messages.html');
-    texte.value = e.brouillon; ecrire(e.bloque);
+    texte.value = e.brouillon; ecrire(e.bloque); decision();
     fil.scrollTop = fil.scrollHeight;
   }
+  /* Sous une demande : accepter ou refuser à la place du champ de réponse */
+  var choix = {}, zoneChoix = document.getElementById('gm-decision');
+  function decision() {
+    var c = CONVS[courante], attente = !!c && !!c.demande && choix[courante] !== 'oui', refus = choix[courante] === 'non';
+    zoneChoix.hidden = !attente; document.getElementById('gm-repondre').hidden = attente;
+    if (!attente) return;
+    document.getElementById('gm-decision-txt').textContent = refus ? 'Demande refusée. ' + c.nom + ' ne peut pas vous écrire.' : c.nom + ' souhaite vous écrire. Il faut accepter pour répondre.';
+    document.getElementById('gm-decision-btns').innerHTML = refus ? '<button class="btn btn-contour" type="button" data-choix="">Annuler le refus</button>' :
+      '<button class="btn btn-action" type="button" data-choix="oui">Accepter</button><button class="btn btn-contour" type="button" data-choix="non">Refuser</button>';
+  }
+  zoneChoix.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-choix]'); if (!b) return;
+    var li = el('#gm-convs li[data-c="' + courante + '"]'), v = b.dataset.choix;
+    choix[courante] = v; decision();
+    li.dataset.etat = v === 'oui' ? 'lu' : v === 'non' ? 'refus' : 'demande';
+    li.querySelector('a').classList.toggle('gm-demande', v !== 'oui');
+    li.querySelector('.gm-demande-lire').textContent = v === 'oui' ? '' : v === 'non' ? 'Demande refusée' : 'Lire la demande';
+    el('[data-f="demande"] .mono').textContent = document.querySelectorAll('#gm-convs li[data-etat="demande"]').length;
+    appliquer(); viser();
+  });
+  function viser() { (zoneChoix.hidden ? texte : zoneChoix).focus({ preventScroll: true }); }
   function ligne(id) {
     var c = CLIENT[id];
     return '<li data-etat="' + (c.nonlu ? 'nonlu' : 'lu') + '" data-c="' + id + '"><a class="gm-conv' + (c.nonlu ? ' gm-nonlu' : '') + '" href="#gm-conv"' + (id === courante ? ' aria-current="true"' : '') + '><span class="gm-carre' + (c.c ? ' gm-carre-' + c.c : '') + '" aria-hidden="true">' + ech(c.ini) + '</span>' +
@@ -112,13 +137,10 @@
       if (p) { var nb = document.querySelector('[data-f="nonlu"] .mono'); nb.textContent = Math.max(0, +nb.textContent - p.textContent); p.remove(); li.dataset.etat = 'lu'; }
       afficher(li.dataset.c);
       cadre.classList.add('gm-voir');
-      document.getElementById('gm-texte').focus({ preventScroll: true });
+      viser();
     });
   });
   document.getElementById('gm-retour').addEventListener('click', function () { cadre.classList.remove('gm-voir'); });
-  document.querySelectorAll('[data-rep]').forEach(function (b) {
-    b.addEventListener('click', function () { b.parentNode.outerHTML = '<span class="gm-meta">' + b.dataset.rep + '</span>'; });
-  });
   document.getElementById('gm-repondre').addEventListener('submit', function () {
     var v = texte.value.trim(); if (!v) return;
     var d = document.createElement('div');
@@ -137,8 +159,7 @@
   function ouvrirDepuisAdresse() {
     var m = location.hash.match(/^#c=([\w-]+)/); if (!m) return;
     var li = document.querySelector('#gm-convs li[data-c="' + m[1] + '"]'); if (!li) return;
-    var a = li.querySelector('a.gm-conv');
-    if (a) a.click(); else { li.scrollIntoView({ block: 'center' }); li.classList.add('gm-cible'); }
+    li.querySelector('a.gm-conv').click();
   }
   ouvrirDepuisAdresse();
   window.addEventListener('hashchange', ouvrirDepuisAdresse);

@@ -30,7 +30,8 @@ a.gm-conv:hover { background: rgb(254 249 253 / .7); }
 .gm-nonlu .gm-extrait { color: var(--nuit); font-weight: 500; }
 .gm-pastille { align-self: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--amarante); color: var(--neige); font-size: 12px; line-height: 22px; text-align: center; }
 .gm-demande { background: var(--neige); border: 1px dashed var(--filet-fort); }
-.gm-demande-actions { display: flex; gap: 8px; margin-top: 8px; }
+.gm-demande-lire { font-size: 13px; font-weight: 600; color: var(--amarante); text-decoration: underline; text-underline-offset: 3px; }
+.gm-demande-lire:empty { display: none; }
 .gm-vide { font-size: 14px; }
 .gm-note { font-size: 12px; color: var(--t2); padding: 12px 0 16px; border-top: 1px solid var(--filet); margin-top: auto; }
 
@@ -70,6 +71,11 @@ html[data-compte="client"] .gm-cadre:not([data-pret]) { visibility: hidden; }
 .gm-piece .mono { font-size: 12px; color: var(--t2); }
 .gm-nouvelle { animation: monte .25s var(--courbe) both; }
 
+.gm-decision { display: grid; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--filet); background: var(--glace-voile); outline: none; }
+.gm-decision p { font-weight: 600; font-size: 15px; }
+.gm-decision-btns { display: flex; gap: 10px; }
+.gm-decision-btns .btn { flex: 1; justify-content: center; min-height: 48px; }
+.gm-decision[hidden], .gm-repondre[hidden] { display: none; }
 .gm-repondre { display: flex; align-items: flex-end; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--filet); background: var(--neige); }
 .gm-repondre .saisie { min-height: 44px; height: 44px; resize: none; }
 .gm-joindre { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--filet-fort); border-radius: var(--r-controle); background: transparent; color: var(--nuit); cursor: pointer; }
@@ -112,9 +118,9 @@ html[data-compte="client"] .gm-cadre:not([data-pret]) { visibility: hidden; }
   .gm-contexte { margin: 10px 12px 0; }
   .gm-fil { padding: 12px; }
   .gm-bulle { max-width: 88%; }
+  .gm-decision { padding: 14px 16px; }
   .gm-repondre { padding: 10px 12px; gap: 8px; }
   .gm-repondre .btn span { display: none; }
   .gm-repondre .btn { padding-inline: 14px; }
 }
 
-.gm-cible { box-shadow: inset 3px 0 0 var(--amarante); }
