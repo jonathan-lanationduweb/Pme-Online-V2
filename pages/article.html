@@ -6,8 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recruter son premier salarié · Guide PME · PME-Online</title>
 <meta name="description" content="Tutoriel du Guide PME : les étapes pour recruter son premier salarié, du contrat à la déclaration préalable à l'embauche.">
-<link rel="stylesheet" href="../assets/css/socle.css?v=71">
-<link rel="stylesheet" href="../assets/css/pages/article.css?v=71">
+<link rel="stylesheet" href="../assets/css/socle.css?v=73">
+<link rel="stylesheet" href="../assets/css/social.css?v=73">
+<link rel="stylesheet" href="../assets/css/pages/article.css?v=73">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,8 +36,8 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=71"></script>
-<script src="../assets/js/interrupteur.js?v=71"></script>
+<script src="../assets/js/socle.js?v=73"></script>
+<script src="../assets/js/interrupteur.js?v=73"></script>
 
 <div class="gar-lecture" aria-hidden="true"><span id="gar-lecture"></span></div>
 <main id="contenu" class="gar">
@@ -62,7 +63,7 @@
         <li><a href="#retenir">À retenir</a></li>
       </ol>
       <div class="gar-som-actions">
-        <a class="gar-act" href="connexion.html"><svg><use href="#i-plus"/></svg>Enregistrer</a>
+        <button class="gar-act" type="button" data-garder data-sous="Guide PME" aria-pressed="false"><svg class="s-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16.5L12 16.2l-5.5 4.3z"/></svg><span>Enregistrer</span></button>
         <a class="gar-act" href="signaler.html"><svg><use href="#i-drapeau"/></svg>Signaler</a>
       </div>
     </nav>
@@ -114,9 +115,7 @@
 
       <div class="gar-partage" aria-label="Partager l'article">
         <p class="gar-partage-titre">Partager cette fiche</p>
-        <button class="btn btn-contour btn-petit" type="button" id="gar-copier"><svg><use href="#i-partage"/></svg>Copier le lien</button>
-        <a class="btn btn-contour btn-petit" href="article.html#partage-linkedin" id="partage-linkedin">LinkedIn</a>
-        <a class="btn btn-contour btn-petit" href="article.html#partage-email">E-mail</a>
+        <button class="btn btn-action" type="button" data-partager><svg><use href="#i-partage"/></svg>Partager</button>
       </div>
 
       <div class="gar-utile" id="gar-utile">
@@ -140,7 +139,8 @@
     </div>
   </section>
 </main>
-<script src="../assets/js/pages/article.js?v=71"></script>
+<script src="../assets/js/social.js?v=73"></script>
+<script src="../assets/js/pages/article.js?v=73"></script>
 
 <footer class="pied">
   <div class="conteneur">

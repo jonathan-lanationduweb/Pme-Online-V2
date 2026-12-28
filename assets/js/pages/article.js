@@ -8,7 +8,5 @@
     liens.forEach((a, i) => i === c ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
   addEventListener('scroll', maj, { passive: true }); maj();
-  const copier = document.getElementById('gar-copier');
-  copier.onclick = () => { navigator.clipboard?.writeText(location.href); copier.lastChild.textContent = 'Lien copié'; };
   document.querySelectorAll('[data-avis]').forEach(b => b.onclick = () => { document.getElementById('gar-utile').innerHTML = '<p>Merci, votre avis est noté.</p>'; });
 })();

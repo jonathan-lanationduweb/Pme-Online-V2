@@ -14,7 +14,7 @@
       let ok = [...sec.querySelectorAll('[required]')].every(c => c.type === 'radio' ? sec.querySelector('input:checked') : c.value.trim() && c.checkValidity());
       if (s === 'crit') { const t = [...sec.querySelectorAll('input[type=number]')].reduce((a, c) => a + (+c.value || 0), 0); document.getElementById('gp-total').textContent = `Total : ${t} %`; ok = ok && t === 100; }
       const lien = document.querySelector(`.gp-som a[data-sec="${s}"]`);
-      lien.dataset.etat = ok ? 'ok' : vues.has(s) ? 'non' : ''; lien.querySelector('small').textContent = ok ? 'Complet' : 'Obligatoire · à compléter';
+      lien.dataset.etat = ok ? 'ok' : vues.has(s) ? 'non' : ''; lien.querySelector('small').textContent = ok ? 'Complet' : 'À compléter';
       if (ok) faits++;
     });
     document.getElementById('gp-avance').style.width = faits / 5 * 100 + '%';

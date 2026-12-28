@@ -5,8 +5,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réseau · PME-Online</title>
-<link rel="stylesheet" href="../assets/css/socle.css?v=71">
-<link rel="stylesheet" href="../assets/css/pages/reseau.css?v=71">
+<link rel="stylesheet" href="../assets/css/socle.css?v=73">
+<link rel="stylesheet" href="../assets/css/social.css?v=73">
+<link rel="stylesheet" href="../assets/css/pages/reseau.css?v=73">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -42,8 +43,8 @@
   <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 </svg>
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=71"></script>
-<script src="../assets/js/interrupteur.js?v=71"></script>
+<script src="../assets/js/socle.js?v=73"></script>
+<script src="../assets/js/interrupteur.js?v=73"></script>
 
 <main id="contenu" class="gr-page" data-vue="actualites">
   <!-- Bandeau sombre compact -->
@@ -111,24 +112,14 @@
           </ul>
         </div>
 
-        <form class="gr-composer gr-m" id="gr-composer" aria-labelledby="gr-t-compo">
-          <label class="gr-compo-titre" id="gr-t-compo" for="gr-texte">Partagez une actualité, une offre ou une question</label>
-          <textarea class="saisie" id="gr-texte" rows="2" maxlength="500" placeholder="Un chantier livré, une capacité disponible, un besoin. Ajoutez des #hashtags pour être trouvé."></textarea>
-          <div class="gr-compo-bas">
-            <div class="gr-genres" role="radiogroup" aria-label="Type de publication">
-              <label><input type="radio" name="gr-genre" value="Actualité" checked><span>Actualité</span></label>
-              <label><input type="radio" name="gr-genre" value="Offre"><span>Offre</span></label>
-              <label><input type="radio" name="gr-genre" value="Question"><span>Question</span></label>
-            </div>
-            <div class="gr-compo-boutons">
-              <a class="btn btn-contour btn-petit" href="devis.html">Demander un devis</a>
-              <button class="btn btn-glace btn-petit" type="button" id="gr-en-story">Story 24 h</button>
-              <button class="btn btn-action btn-petit" type="submit">Publication</button>
-            </div>
+        <section class="s-barre gr-m" id="publier" aria-label="Créer une publication">
+          <button class="s-quoi" type="button" data-creer="publication"><span class="avatar" aria-hidden="true">CM</span><span>Quoi de neuf dans votre entreprise ?</span></button>
+          <div class="s-barre-act s-barre-3">
+            <button class="btn btn-action" type="button" data-creer="publication"><svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg>Créer une publication</button>
+            <button class="btn btn-glace" type="button" data-creer="story">Story 24 h</button>
+            <a class="btn btn-contour" href="devis.html">Demander un devis</a>
           </div>
-          <p class="gr-note" id="gr-vers-forum" hidden>Une question technique reçoit plus de réponses sur le forum, où elle reste consultable. <a class="lien" href="nouveau-sujet.html">Poser la question sur le forum</a></p>
-          <p class="gr-note" id="gr-compo-etat" role="status"></p>
-        </form>
+        </section>
 
         <div class="gr-fil-outils">
           <div class="gr-fil-onglets" role="group" aria-label="Contenu du fil">
@@ -150,6 +141,7 @@
             <button class="puce" type="button" data-tag="maintenanceinformatique">#maintenanceinformatique</button>
             <button class="puce" type="button" data-tag="creation">#création</button>
           </div>
+          <button class="btn btn-contour s-mes gr-m" type="button" data-gardes><svg width="18" height="18" aria-hidden="true" style="--rempli:none"><use href="#i-signet"/></svg>Mes enregistrements</button>
           <p class="gr-actif" id="gr-actif" role="status" hidden></p>
         </div>
 
@@ -164,7 +156,7 @@
               <img class="gr-visuel" src="../assets/images/petitdej.webp" width="1536" height="1024" alt="Salle de la brasserie, tables dressées face au quai" loading="lazy">
               <p class="gr-tags"><button type="button" data-tag="restauration">#restauration</button><button type="button" data-tag="nantes">#nantes</button><button type="button" data-tag="fournisseur">#fournisseur</button></p>
               <p class="gr-stats"><span><span class="mono" data-n="u">48</span> utiles · <span class="mono" data-n="i">2</span> inutiles</span><span><span class="mono" data-n="c">12</span> commentaires · <span class="mono" data-n="p">5</span> partages</span></p>
-              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
             </div>
           </article>
 
@@ -181,7 +173,7 @@
               </div>
               <p class="gr-tags"><button type="button" data-tag="maintenanceinformatique">#maintenanceinformatique</button><button type="button" data-tag="hautsdefrance">#hautsdefrance</button></p>
               <p class="gr-stats"><span><span class="mono" data-n="u">31</span> utiles · <span class="mono" data-n="i">1</span> inutile</span><span><span class="mono" data-n="c">9</span> commentaires · <span class="mono" data-n="p">3</span> partages</span></p>
-              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
             </div>
           </article>
 
@@ -195,7 +187,7 @@
               <blockquote class="gr-meilleure"><p class="gr-meilleure-tete"><svg width="14" height="14" aria-hidden="true"><use href="#i-coche"/></svg>Meilleure réponse · Julien Morel, Atelier Morel</p><p>« Nous testons depuis septembre : le plus long a été de nettoyer les fiches clients. »</p><a class="lien" href="sujet.html">Lire les <span class="mono">23</span> réponses</a></blockquote>
               <p class="gr-tags"><button type="button" data-tag="facturationelectronique">#facturationélectronique</button><button type="button" data-tag="comptabilite">#comptabilité</button></p>
               <p class="gr-stats"><span><span class="mono" data-n="u">86</span> utiles · <span class="mono" data-n="i">3</span> inutiles</span><span><span class="mono" data-n="c">23</span> réponses · <span class="mono" data-n="p">9</span> partages</span></p>
-              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><a href="sujet.html"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Répondre</span></a><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><a href="sujet.html"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Répondre</span></a><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
             </div>
           </article>
 
@@ -214,7 +206,7 @@
               <p class="gr-meta"><span class="mono">212</span> votes · clôture dans <span class="mono">3</span> jours</p>
               <p class="gr-tags"><button type="button" data-tag="devis">#devis</button><button type="button" data-tag="gestion">#gestion</button></p>
               <p class="gr-stats"><span><span class="mono" data-n="u">17</span> utiles · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">17</span> commentaires · <span class="mono" data-n="p">2</span> partages</span></p>
-              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
             </div>
           </article>
 
@@ -226,7 +218,7 @@
               <p class="gr-texte">Nous recrutons un conducteur offset, CDI, avec formation en interne. Et nous passons au papier recyclé sur tous les catalogues de printemps.</p>
               <p class="gr-tags"><button type="button" data-tag="recrutement">#recrutement</button><button type="button" data-tag="impression">#impression</button><button type="button" data-tag="papierrecycle">#papierrecyclé</button></p>
               <p class="gr-stats"><span><span class="mono" data-n="u">64</span> utiles · <span class="mono" data-n="i">1</span> inutile</span><span><span class="mono" data-n="c">6</span> commentaires · <span class="mono" data-n="p">14</span> partages</span></p>
-              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
             </div>
           </article>
 
@@ -241,7 +233,7 @@
               </a>
               <p class="gr-tags"><button type="button" data-tag="creation">#création</button><button type="button" data-tag="guide">#guide</button></p>
               <p class="gr-stats"><span><span class="mono" data-n="u">120</span> utiles · <span class="mono" data-n="i">2</span> inutiles</span><span><span class="mono" data-n="c">8</span> commentaires · <span class="mono" data-n="p">31</span> partages</span></p>
-              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button></div>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button></div>
             </div>
           </article>
 
@@ -254,7 +246,7 @@
               <img class="gr-visuel" src="../assets/images/entrepot.webp" width="1536" height="864" alt="Grande halle avec charpente métallique et palettes" loading="lazy">
               <p class="gr-tags"><button type="button" data-tag="bureauetudes">#bureauétudes</button><button type="button" data-tag="chantier">#chantier</button><button type="button" data-tag="clermont">#clermont</button></p>
               <p class="gr-stats"><span><span class="mono" data-n="u">29</span> utiles · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">7</span> commentaires · <span class="mono" data-n="p">3</span> partages</span></p>
-              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
             </div>
           </article>
 
@@ -268,7 +260,7 @@
               <blockquote class="gr-meilleure"><p class="gr-meilleure-tete"><svg width="14" height="14" aria-hidden="true"><use href="#i-coche"/></svg>Meilleure réponse · Nicolas Garonne, Numérique Garonne</p><p>« Je propose une date de décision dès l'envoi du devis. »</p><a class="lien" href="sujet.html">Lire les <span class="mono">18</span> réponses</a></blockquote>
               <p class="gr-tags"><button type="button" data-tag="vente">#vente</button><button type="button" data-tag="devis">#devis</button></p>
               <p class="gr-stats"><span><span class="mono" data-n="u">37</span> utiles · <span class="mono" data-n="i">1</span> inutile</span><span><span class="mono" data-n="c">18</span> réponses · <span class="mono" data-n="p">5</span> partages</span></p>
-              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><a href="sujet.html"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Répondre</span></a><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
+              <div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><a href="sujet.html"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Répondre</span></a><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button><a href="messages.html"><svg aria-hidden="true"><use href="#i-lettre"/></svg><span>Message</span></a></div>
             </div>
           </article>
         </div>
@@ -508,6 +500,7 @@
     <form class="gr-lec-rep" id="gr-lec-rep"><label class="sr" for="gr-lec-q">Répondre en message</label><input id="gr-lec-q" autocomplete="off" placeholder="Répondre en message privé"><button type="button" data-lec="utile" aria-pressed="false" aria-label="Utile"><svg><use href="#i-pouce"/></svg></button><button type="submit" aria-label="Envoyer"><svg><use href="#i-envoi"/></svg></button></form>
   </div>
 </div>
-<script src="../assets/js/pages/reseau.js?v=71"></script>
+<script src="../assets/js/social.js?v=73"></script>
+<script src="../assets/js/pages/reseau.js?v=73"></script>
 </body>
 </html>

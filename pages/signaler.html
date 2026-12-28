@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signaler un contenu · PME-Online</title>
 <meta name="description" content="Signaler un contenu ou un compte sur PME-Online, avec ou sans compte.">
-<link rel="stylesheet" href="../assets/css/socle.css?v=71">
-<link rel="stylesheet" href="../assets/css/pages/signaler.css?v=71">
+<link rel="stylesheet" href="../assets/css/socle.css?v=73">
+<link rel="stylesheet" href="../assets/css/pages/signaler.css?v=73">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,8 +35,8 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=71"></script>
-<script src="../assets/js/interrupteur.js?v=71"></script>
+<script src="../assets/js/socle.js?v=73"></script>
+<script src="../assets/js/interrupteur.js?v=73"></script>
 
 <main id="contenu" class="gs">
   <div class="gs-colonne">
@@ -47,7 +47,7 @@
     </header>
 
     <form class="gs-form entree-2" id="gs-form" action="signaler.html" novalidate>
-      <fieldset class="gs-q">
+      <p class="obl-note"><span class="statut-obl" aria-hidden="true">*</span> champ obligatoire</p><fieldset class="gs-q">
         <legend><span class="gs-n mono">1</span>Quoi <span class="statut">Déjà rempli</span></legend>
         <div class="gs-objet">
           <svg aria-hidden="true"><use href="#i-document"/></svg>
@@ -58,7 +58,7 @@
       </fieldset>
 
       <fieldset class="gs-q">
-        <legend><span class="gs-n mono">2</span>Pourquoi <span class="statut statut-obl">Obligatoire</span></legend>
+        <legend><span class="gs-n mono">2</span>Pourquoi <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></legend>
         <div class="gs-motifs" id="gs-motifs">
           <label><input type="radio" name="motif" value="illegal" required>Contenu illégal</label>
           <label><input type="radio" name="motif">Arnaque ou fraude, dont faux appel d'offres</label>
@@ -82,13 +82,13 @@
       </fieldset>
 
       <fieldset class="gs-q">
-        <legend><span class="gs-n mono">4</span>Votre adresse e-mail <span class="statut statut-obl">Obligatoire</span></legend>
+        <legend><span class="gs-n mono">4</span>Votre adresse e-mail <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></legend>
         <div class="champ">
           <label for="gs-email" class="sr">Adresse e-mail</label>
           <input class="saisie" id="gs-email" type="email" autocomplete="email" required placeholder="vous@entreprise.fr">
           <span class="aide">Vous y recevrez l'accusé de réception et la suite donnée. <a class="lien" href="connexion.html">Se connecter</a> évite cette étape.</span>
         </div>
-        <label class="case"><input type="checkbox" id="gs-foi" required> Je signale de bonne foi. Les signalements abusifs répétés peuvent être sanctionnés. <span class="statut statut-obl">Obligatoire</span></label>
+        <label class="case"><input type="checkbox" id="gs-foi" required> Je signale de bonne foi. Les signalements abusifs répétés peuvent être sanctionnés. <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></label>
       </fieldset>
 
       <p class="gs-erreur" id="gs-erreur" role="alert"></p>
@@ -116,7 +116,7 @@
     </section>
   </div>
 </main>
-<script src="../assets/js/pages/signaler.js?v=71"></script>
+<script src="../assets/js/pages/signaler.js?v=73"></script>
 
 <footer class="pied">
   <div class="conteneur">

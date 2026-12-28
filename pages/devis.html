@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demander un devis · PME-Online</title>
 <meta name="description" content="Décrivez votre besoin une fois, recevez jusqu'à cinq devis comparables d'entreprises vérifiées.">
-<link rel="stylesheet" href="../assets/css/socle.css?v=71">
-<link rel="stylesheet" href="../assets/css/pages/devis.css?v=71">
+<link rel="stylesheet" href="../assets/css/socle.css?v=73">
+<link rel="stylesheet" href="../assets/css/pages/devis.css?v=73">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,13 +35,13 @@
 </svg>
 
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=71"></script>
-<script src="../assets/js/interrupteur.js?v=71"></script>
+<script src="../assets/js/socle.js?v=73"></script>
+<script src="../assets/js/interrupteur.js?v=73"></script>
 
 <main id="contenu" class="gd">
   <div class="gd-progression">
     <div class="conteneur gd-progression-int">
-      <p class="gd-etape-nom"><span class="mono" id="gd-compteur">Étape 1 sur 7</span> <span id="gd-nom">Votre besoin</span> <span class="statut statut-obl" id="gd-statut">Obligatoire</span></p>
+      <p class="gd-etape-nom"><span class="mono" id="gd-compteur">Étape 1 sur 7</span> <span id="gd-nom">Votre besoin</span> <span class="statut statut-obl" id="gd-statut" role="img" aria-label="obligatoire">*</span></p>
       <div class="gd-piste" role="progressbar" aria-label="Progression de la demande" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span id="gd-barre"></span></div>
       <a class="btn btn-contour btn-petit gd-brouillon" href="mes-devis.html">Enregistrer le brouillon</a>
     </div>
@@ -70,7 +70,7 @@
       <div class="lndw-actions"><a class="btn btn-contour btn-petit" href="https://lanationduweb.fr" rel="noopener">En savoir plus</a></div>
     </div>
       <div class="gd-champs">
-        <div class="champ"><label for="gd-titre">Titre de la demande <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" id="gd-titre" placeholder="Ex. : Agencement d'un plateau de bureaux de 180 m²" autocomplete="off"></div>
+        <p class="obl-note"><span class="statut-obl" aria-hidden="true">*</span> champ obligatoire</p><div class="champ"><label for="gd-titre">Titre de la demande <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></label><input class="saisie" id="gd-titre" placeholder="Ex. : Agencement d'un plateau de bureaux de 180 m²" autocomplete="off"></div>
         <div class="champ"><label for="gd-desc">Description <span class="statut">Facultatif</span></label><textarea class="saisie" id="gd-desc" rows="5" placeholder="Ex. : Création de 4 bureaux fermés et d'une salle de réunion en cloisons vitrées, avec rangements sur mesure le long du mur nord. Locaux vides, accès par monte-charge."></textarea><span class="aide">Surface, quantités, contraintes d'accès, matériaux souhaités.</span></div>
       </div>
     </section>
@@ -192,7 +192,7 @@
     <p><svg aria-hidden="true"><use href="#i-bulle"/></svg><span><strong>Échanges dans la messagerie.</strong> Jusqu'à votre choix, personne ne vous appelle.</span></p>
   </aside>
 </main>
-<script src="../assets/js/pages/devis.js?v=71"></script>
+<script src="../assets/js/pages/devis.js?v=73"></script>
 
 <footer class="pied">
   <div class="conteneur">

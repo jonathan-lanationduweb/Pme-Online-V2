@@ -22,7 +22,3 @@ suivre.addEventListener('click', () => {
   suivre.querySelector('span').textContent = oui ? 'Suivie' : 'Suivre';
   annoncer(oui ? 'Vous suivez Atelier Morel SARL.' : 'Vous ne suivez plus Atelier Morel SARL.');
 });
-document.querySelector('.ge-partager').addEventListener('click', () => {
-  navigator.clipboard?.writeText(location.href).catch(() => {});
-  annoncer('Lien de la fiche copié.');
-});

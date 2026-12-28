@@ -47,3 +47,20 @@ voir.addEventListener('click', () => {
   document.querySelector('.ga-corps').classList.toggle('ga-carte-ouverte', o);
 });
 maj();
+
+/* Mobile : les filtres restent rangés derrière un seul bouton */
+{
+  const ouvrir = document.getElementById('ga-ouvrir'), voirRes = document.getElementById('ga-voir');
+  const etat = o => { f.classList.toggle('ouvert', o); ouvrir.setAttribute('aria-expanded', String(o)); };
+  const libelles = () => {
+    const n = [f.metier.value, f.region.value, f.taille.value, f.verifiees.checked, f.ao.checked].filter(Boolean).length;
+    ouvrir.querySelector('span').textContent = n ? `Filtrer (${n} choisi${n > 1 ? 's' : ''})` : 'Filtrer';
+    const r = +document.getElementById('ga-compte').textContent;
+    voirRes.textContent = r > 1 ? `Voir les ${r} entreprises` : r ? 'Voir l\'entreprise' : 'Aucun résultat';
+  };
+  ouvrir.addEventListener('click', () => etat(!f.classList.contains('ouvert')));
+  voirRes.addEventListener('click', () => { etat(false); document.querySelector('.ga-liste-tete').scrollIntoView({ block: 'start' }); });
+  f.addEventListener('input', libelles);
+  f.addEventListener('reset', () => setTimeout(libelles, 10));
+  libelles();
+}

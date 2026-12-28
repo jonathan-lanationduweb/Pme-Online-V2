@@ -3,7 +3,7 @@
   document.getElementById('gs-changer').onclick = () => { document.getElementById('gs-autre').hidden = false; document.getElementById('gs-url').focus(); };
   form.addEventListener('change', () => {
     const m = form.querySelector('input[name="motif"]:checked'), oblig = !!m && m.value === 'illegal', s = document.getElementById('gs-statut');
-    s.textContent = oblig ? 'Obligatoire' : 'Facultatif'; s.classList.toggle('statut-obl', oblig);
+    s.textContent = oblig ? '*' : 'Facultatif'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', oblig ? 'obligatoire' : 'facultatif'); s.classList.toggle('statut-obl', oblig);
   });
   form.onsubmit = e => {
     e.preventDefault();

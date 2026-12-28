@@ -129,3 +129,11 @@
 }
 
 .grs-lndw { padding-top: 32px; }
+
+/* Outil gratuit : 2 × 2 partout */
+.grs-calc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+.grs-calc label { grid-template-rows: 1fr auto; }
+.grs-calc label b { font-weight: 500; line-height: 1.35; }
+.grs-calc input { width: 100%; max-width: none; min-width: 0; min-height: 48px; }
+.grs-calc-res, .grs-calc .grs-meta { grid-column: 1 / -1; }
+@media (max-width: 720px) { .grs-calc { padding: 18px 14px; gap: 16px 12px; } .grs-calc input { padding-inline: 10px; } }

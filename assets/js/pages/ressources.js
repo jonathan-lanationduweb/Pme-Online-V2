@@ -91,3 +91,18 @@
   calc.addEventListener('input', calculer); calc.addEventListener('submit', function (e) { e.preventDefault(); });
   calculer(); dessiner();
 })();
+
+/* Mobile : les filtres restent rangés derrière un seul bouton */
+(function () {
+  var b = document.getElementById('grs-ouvrir'), z = document.getElementById('grs-filtres'), v = document.getElementById('grs-voir');
+  function etat(o) { z.classList.toggle('ouvert', o); b.setAttribute('aria-expanded', o); }
+  function libelles() {
+    var n = z.querySelectorAll('[type="checkbox"]:checked').length + (z.querySelector('[name="duree"]:checked').value !== '0' ? 1 : 0);
+    b.querySelector('span').textContent = n ? 'Filtrer (' + n + ' choisi' + (n > 1 ? 's' : '') + ')' : 'Filtrer';
+    var r = +document.querySelector('#grs-compte strong').textContent;
+    v.textContent = r > 1 ? 'Voir les ' + r + ' ressources' : r ? 'Voir la ressource' : 'Aucun résultat';
+  }
+  b.addEventListener('click', function () { etat(!z.classList.contains('ouvert')); });
+  v.addEventListener('click', function () { etat(false); b.scrollIntoView({ block: 'center' }); });
+  z.addEventListener('change', libelles); libelles();
+})();

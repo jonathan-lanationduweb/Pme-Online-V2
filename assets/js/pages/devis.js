@@ -18,7 +18,7 @@
     document.getElementById('gd-nom').textContent = ecrans[i].dataset.nom;
     const oblig = ecrans[i].dataset.oblig;
     $('gd-statut').hidden = !oblig;
-    $('gd-statut').textContent = oblig === '1' ? 'Obligatoire' : 'Facultatif';
+    $('gd-statut').textContent = oblig === '1' ? '*' : 'Facultatif'; $('gd-statut').setAttribute('aria-label', oblig === '1' ? 'obligatoire' : 'facultatif');
     $('gd-statut').classList.toggle('statut-obl', oblig === '1');
     const rayon = val('rayon');
     $('gd-aide-ent').textContent = `${val('metier')}, ${rayon === 'Toute la France' ? 'dans toute la France' : `à moins de ${rayon} de ${$('gd-cp').value.trim()}`}. Jusqu'à cinq entreprises.`;

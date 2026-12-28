@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Récupérer mon compte · PME-Online</title>
-<link rel="stylesheet" href="../assets/css/socle.css?v=71">
-<link rel="stylesheet" href="../assets/css/pages/recuperation.css?v=71">
+<link rel="stylesheet" href="../assets/css/socle.css?v=73">
+<link rel="stylesheet" href="../assets/css/pages/recuperation.css?v=73">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,8 +35,8 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=71"></script>
-<script src="../assets/js/interrupteur.js?v=71"></script>
+<script src="../assets/js/socle.js?v=73"></script>
+<script src="../assets/js/interrupteur.js?v=73"></script>
 
 <main id="contenu">
 <div class="gre-colonne">
@@ -52,7 +52,7 @@
       <div class="gre-corps">
         <h2>Votre adresse e-mail</h2>
         <form class="gre-form" onsubmit="event.preventDefault();greSuivant(1)">
-          <div class="champ"><label for="gre-mail">Adresse e-mail du compte <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" id="gre-mail" type="email" autocomplete="email" placeholder="prenom@votre-entreprise.fr" required></div>
+          <div class="champ"><label for="gre-mail">Adresse e-mail du compte <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></label><input class="saisie" id="gre-mail" type="email" autocomplete="email" placeholder="prenom@votre-entreprise.fr" required></div>
           <button class="btn btn-action" type="submit">Envoyer le lien</button>
         </form>
       </div>
@@ -71,8 +71,8 @@
       <div class="gre-corps">
         <h2>Nouveau mot de passe</h2>
         <form class="gre-form" action="connexion.html">
-          <div class="champ"><label for="gre-mdp1">Nouveau mot de passe <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" id="gre-mdp1" required type="password" autocomplete="new-password" minlength="12"><span class="aide">Au moins 12 caractères.</span></div>
-          <div class="champ"><label for="gre-mdp2">Confirmer le mot de passe <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" id="gre-mdp2" required type="password" autocomplete="new-password"></div>
+          <div class="champ"><label for="gre-mdp1">Nouveau mot de passe <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></label><input class="saisie" id="gre-mdp1" required type="password" autocomplete="new-password" minlength="12"><span class="aide">Au moins 12 caractères.</span></div>
+          <div class="champ"><label for="gre-mdp2">Confirmer le mot de passe <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></label><input class="saisie" id="gre-mdp2" required type="password" autocomplete="new-password"></div>
           <p class="gre-petit muet">Vos autres appareils seront déconnectés.</p>
           <button class="btn btn-action" type="submit">Enregistrer le mot de passe</button>
         </form>
@@ -88,7 +88,7 @@
     <details class="gre-option" open>
       <summary><span class="mono">A</span>J'ai un code de secours</summary>
       <form class="gre-form" action="connexion.html">
-        <div class="champ"><label for="gre-code">Code de secours <span class="statut statut-obl">Obligatoire</span></label><input class="saisie mono" required id="gre-code" autocomplete="one-time-code" placeholder="0000-0000"><span class="aide">Un des codes à usage unique enregistrés à l'activation de la double authentification.</span></div>
+        <div class="champ"><label for="gre-code">Code de secours <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></label><input class="saisie mono" required id="gre-code" autocomplete="one-time-code" placeholder="0000-0000"><span class="aide">Un des codes à usage unique enregistrés à l'activation de la double authentification.</span></div>
         <button class="btn btn-contour" type="submit">Utiliser un code de secours</button>
       </form>
     </details>
@@ -96,8 +96,8 @@
     <details class="gre-option">
       <summary><span class="mono">B</span>Je n'ai plus rien</summary>
       <form class="gre-form" onsubmit="event.preventDefault();greDemande(this)">
-        <div class="champ"><label for="gre-nom">Nom et prénom <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" required id="gre-nom" autocomplete="name"></div>
-        <div class="champ"><label for="gre-contact">Adresse e-mail où vous joindre <span class="statut statut-obl">Obligatoire</span></label><input class="saisie" required id="gre-contact" type="email"></div>
+        <div class="champ"><label for="gre-nom">Nom et prénom <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></label><input class="saisie" required id="gre-nom" autocomplete="name"></div>
+        <div class="champ"><label for="gre-contact">Adresse e-mail où vous joindre <span class="statut statut-obl" role="img" aria-label="obligatoire">*</span></label><input class="saisie" required id="gre-contact" type="email"></div>
         <div class="champ"><label for="gre-siren">SIREN de l'entreprise <span class="statut">Facultatif</span></label><input class="saisie mono" id="gre-siren" inputmode="numeric"></div>
         <div class="champ"><span class="libelle">Preuve du mandat</span><span class="aide">Exigée si le compte porte le badge bleu : délégation signée ou pièce d'identité d'un dirigeant inscrit. PDF, JPG ou PNG.</span><label class="btn btn-contour btn-petit gre-fichier"><input type="file" class="sr">Choisir un fichier</label></div>
         <p class="gre-delai"><svg><use href="#i-horloge"/></svg>Délai de sécurité de 24 à 72 heures <span class="fictif">(proposition)</span>. L'ancienne adresse est prévenue de la demande.</p>
@@ -121,6 +121,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/pages/recuperation.js?v=71"></script>
+<script src="../assets/js/pages/recuperation.js?v=73"></script>
 </body>
 </html>

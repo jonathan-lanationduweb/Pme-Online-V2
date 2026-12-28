@@ -5,13 +5,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Annuaire des entreprises · PME-Online</title>
-<link rel="stylesheet" href="../assets/css/socle.css?v=71">
-<link rel="stylesheet" href="../assets/css/pages/annuaire.css?v=71">
+<link rel="stylesheet" href="../assets/css/socle.css?v=73">
+<link rel="stylesheet" href="../assets/css/pages/annuaire.css?v=73">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reglages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-sceau" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" style="stroke:var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-fleche" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-loupe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g></symbol>
   <symbol id="i-lieu" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g></symbol>
@@ -34,8 +34,8 @@
 </svg>
 
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=71"></script>
-<script src="../assets/js/interrupteur.js?v=71"></script>
+<script src="../assets/js/socle.js?v=73"></script>
+<script src="../assets/js/interrupteur.js?v=73"></script>
 
 <main id="contenu" class="ga-page">
   <div class="ga-tete">
@@ -51,6 +51,7 @@
   <form class="ga-filtres" id="ga-filtres" role="search" aria-label="Filtrer l'annuaire">
     <div class="conteneur ga-filtres-grille">
       <div class="ga-cherche"><svg><use href="#i-loupe"/></svg><label class="sr" for="ga-q">Nom, métier ou SIREN</label><input class="saisie" id="ga-q" name="q" placeholder="Nom, métier ou SIREN"></div>
+      <button class="btn btn-contour ouvre-filtres" type="button" id="ga-ouvrir" aria-expanded="false" aria-controls="ga-filtres"><svg aria-hidden="true"><use href="#i-reglages"/></svg><span>Filtrer</span></button>
       <div class="ga-select"><label for="ga-metier">Métier</label><select class="saisie" id="ga-metier" name="metier">
         <option value="">Tous les métiers</option><option value="batiment">Bâtiment et agencement</option><option value="industrie">Industrie et fabrication</option><option value="alimentation">Alimentation</option><option value="services">Services aux entreprises</option><option value="numerique">Numérique</option><option value="transport">Transport et logistique</option>
       </select></div>
@@ -62,6 +63,8 @@
       </select></div>
       <label class="ga-bascule"><input type="checkbox" name="verifiees"><span><svg class="sceau"><use href="#i-sceau"/></svg>Vérifiées uniquement</span></label>
       <label class="ga-bascule"><input type="checkbox" name="ao"><span>Appels d'offres en cours</span></label>
+      <button class="btn btn-action ga-voir" type="button" id="ga-voir">Voir les résultats</button>
+      <button class="btn btn-contour ga-raz" type="reset">Tout effacer</button>
     </div>
   </form>
 
@@ -85,7 +88,7 @@
         <div class="ga-liste-outils">
           <button class="btn btn-contour btn-petit ga-voir-carte" type="button" aria-controls="ga-carte" aria-expanded="false"><svg><use href="#i-lieu"/></svg><span>Voir la carte</span></button>
           <label class="ga-tri"><span>Trier par</span><select class="saisie" id="ga-tri" form="ga-filtres"><option value="pertinence">Pertinence</option><option value="nom">Nom</option><option value="recentes">Plus récentes</option></select></label>
-          <button class="btn btn-contour btn-petit" type="reset" form="ga-filtres">Réinitialiser les filtres</button>
+          <button class="btn btn-contour btn-petit ga-raz-pc" type="reset" form="ga-filtres">Réinitialiser les filtres</button>
         </div>
       </div>
 
@@ -257,6 +260,6 @@
     <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs · Site conçu par <a href="https://lanationduweb.fr" rel="noopener">La Nation du Web</a></span></p>
   </div>
 </footer>
-<script src="../assets/js/pages/annuaire.js?v=71"></script>
+<script src="../assets/js/pages/annuaire.js?v=73"></script>
 </body>
 </html>

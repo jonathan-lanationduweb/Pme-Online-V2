@@ -87,10 +87,8 @@
     var a = e.target.closest('[data-act]'); if (!a) return;
     var post = a.closest('.gr-post'), act = a.dataset.act;
     if (act === 'partager') {
-      var lien = location.href.split('#')[0] + '#' + post.id, lib = a.querySelector('span');
-      if (navigator.clipboard) navigator.clipboard.writeText(lien).catch(function () {});
-      if (!a.dataset.fait) { a.dataset.fait = 1; nb(post.querySelector('[data-n="p"]'), 1); }
-      lib.textContent = 'Lien copié'; setTimeout(function () { lib.textContent = 'Partager'; }, 2000);
+      var o = fiche(post);
+      PMESocial.partager({ titre: o.titre, url: o.url, story: function () { story(o.titre); }, fini: function () { nb(post.querySelector('[data-n="p"]'), 1); } });
       return;
     }
     if (garde()) return;
@@ -124,34 +122,36 @@
     });
   });
 
+  /* Ce qu'on partage ou enregistre */
+  function fiche(post) {
+    var t = post.querySelector('.gr-ao-titre, .gr-question, a.gr-article, .gr-texte'), im = post.querySelector('img.gr-visuel');
+    return { id: 'reseau-' + post.id, titre: t ? t.textContent.trim().slice(0, 120) : 'Publication', sous: post.querySelector('.gr-nom').textContent, ini: post.querySelector('.gr-logo').textContent, img: im ? im.getAttribute('src') : '', url: 'reseau.html#' + post.id, tmp: post.dataset.auteur === 'moi' };
+  }
   /* Publier : publication ou story */
-  var compo = document.getElementById('gr-composer'), texte = document.getElementById('gr-texte'), etatCompo = document.getElementById('gr-compo-etat');
-  compo.addEventListener('change', function () { document.getElementById('gr-vers-forum').hidden = compo.querySelector('input:checked').value !== 'Question'; });
-  compo.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = texte.value.trim(); if (!v) { texte.focus(); etatCompo.textContent = 'Écrivez quelques mots avant de publier.'; return; }
+  function story(v) {
+    var s = document.getElementById('gr-story-moi'), r = s.querySelector('.gr-rond'), c = moi();
+    r.innerHTML = '<span class="gr-ini gr-ini-a"></span>'; r.firstChild.textContent = c ? c.ini : 'V'; r.classList.add('gr-neuf'); s.title = v;
+  }
+  function publier(p) {
+    var v = p.texte;
     var c = moi() || { ini: 'V', nom: 'Vous', role: '' }, tags = (v.match(/#[\wÀ-ÿ]+/g) || []).map(function (x) { return x.slice(1); });
     var art = document.createElement('article');
     art.className = 'gr-post'; art.id = 'pub-' + Date.now();
     art.dataset.type = 'actu'; art.dataset.auteur = 'moi'; art.dataset.secteur = ''; art.dataset.tags = tags.join(' ');
     art.innerHTML = '<div class="gr-tranche"><span class="gr-genre"></span><time class="mono">à l\'instant</time></div><div class="gr-post-corps"><header class="gr-post-tete"><span class="gr-logo gr-logo-a" aria-hidden="true"></span><div><span class="gr-nom"></span><span class="gr-meta"></span></div><details class="gr-plus"><summary aria-label="Plus d\'options"><svg><use href="#i-points"/></svg></summary><div class="gr-plus-menu"><button type="button" data-act="enregistrer"><svg><use href="#i-signet"/></svg><span>Enregistrer</span></button><button type="button" data-act="masquer"><svg><use href="#i-croix"/></svg><span>Masquer cette publication</span></button><a href="signaler.html"><svg><use href="#i-drapeau"/></svg><span>Signaler</span></a></div></details></header><p class="gr-texte"></p><p class="gr-tags"></p>' +
-      '<p class="gr-stats"><span><span class="mono" data-n="u">0</span> utile · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">0</span> commentaire · <span class="mono" data-n="p">0</span> partage</span></p><div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button></div></div>';
-    art.querySelector('.gr-genre').textContent = compo.querySelector('input:checked').value;
+      '<p class="gr-stats"><span><span class="mono" data-n="u">0</span> utile · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">0</span> commentaire · <span class="mono" data-n="p">0</span> partage</span></p><div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button></div></div>';
+    art.querySelector('.gr-genre').textContent = p.lib;
     art.querySelector('.gr-logo').textContent = c.ini; art.querySelector('.gr-nom').textContent = c.nom;
-    art.querySelector('.gr-meta').textContent = (c.role ? c.role + ' · ' : '') + 'visible par vos relations';
-    art.querySelector('.gr-texte').textContent = v;
+    art.querySelector('.gr-meta').textContent = (c.role ? c.role + ' · ' : '') + 'visible par : ' + p.portee.toLowerCase().replace('pme', 'PME');
+    if (v) art.querySelector('.gr-texte').textContent = v; else art.querySelector('.gr-texte').remove();
+    if (p.img) { var im = document.createElement('img'); im.className = 'gr-visuel'; im.src = p.img; im.alt = 'Photo de votre publication'; art.querySelector('.gr-tags').before(im); }
     var zt = art.querySelector('.gr-tags');
     if (tags.length) tags.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.tag = norm(x); b.textContent = '#' + x; zt.appendChild(b); }); else zt.remove();
-    fil.prepend(art); texte.value = ''; etatCompo.textContent = 'Publié en tête du fil (démonstration, rien n\'est envoyé).';
-    filtrer();
-  });
-  document.getElementById('gr-en-story').addEventListener('click', function () {
-    var v = texte.value.trim(); if (!v) { texte.focus(); etatCompo.textContent = 'Écrivez quelques mots pour votre story.'; return; }
-    var s = document.getElementById('gr-story-moi'), r = s.querySelector('.gr-rond'), c = moi();
-    r.innerHTML = '<span class="gr-ini gr-ini-a"></span>'; r.firstChild.textContent = c ? c.ini : 'V'; r.classList.add('gr-neuf'); s.title = v;
-    texte.value = ''; etatCompo.textContent = 'Story publiée pour 24 h, en tête de la rangée des vitrines (démonstration).';
-  });
-  document.getElementById('gr-story-moi').addEventListener('click', function () { texte.focus(); });
+    fil.prepend(art); vue('actualites'); document.getElementById('gr-raz').click();
+    return art;
+  }
+  PMESocial.installer({ types: [['Actualité', 'Actualité'], ['Offre', 'Offre'], ['Question', 'Question']], publie: publier, story: function (p) { story(p.texte || 'Photo'); } });
+  document.getElementById('gr-story-moi').addEventListener('click', function () { document.querySelector('.s-barre [data-creer="story"]').click(); });
 
   /* Invitations : rail et onglet synchronisés */
   var traitees = {};
@@ -300,15 +300,18 @@
       g.innerHTML = '<svg aria-hidden="true"><use href="#i-signet"/></svg><span>Enregistrer</span>';
       r.appendChild(g);
       var post = r.closest('.gr-post');
+      if (post) PMESocial.peindre(g, PMESocial.garde('reseau-' + post.id));
       if (post) post.querySelectorAll('.gr-plus [data-act="enregistrer"]').forEach(function (x) { x.remove(); });
     });
   }
   ajouterGarder();
   new MutationObserver(function () { ajouterGarder(); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
   document.addEventListener('click', function (e) {
-    var g = e.target.closest('.gr-actions [data-act="garder"]'); if (!g || visiteur()) return;
-    var on = g.getAttribute('aria-pressed') !== 'true'; g.setAttribute('aria-pressed', on);
-    g.querySelector('span').textContent = on ? 'Enregistré' : 'Enregistrer';
+    var g = e.target.closest('.gr-actions [data-act="garder"]'), p = g && g.closest('.gr-post');
+    if (p && !visiteur()) PMESocial.enregistrer(g, fiche(p));
+  });
+  document.addEventListener('pme-gardes', function () {
+    document.querySelectorAll('.gr-actions [data-act="garder"]').forEach(function (g) { PMESocial.peindre(g, PMESocial.garde('reseau-' + g.closest('.gr-post').id)); });
   });
 
   /* Menu ⋯ : enregistrer, masquer (avec annulation) */
@@ -344,7 +347,7 @@
       var art = document.createElement('article'); art.className = 'gr-post gr-arrive'; art.id = 'pub-n' + x.a;
       art.dataset.type = 'actu'; art.dataset.auteur = x.a; art.dataset.secteur = ''; art.dataset.tags = x.tags;
       art.innerHTML = '<div class="gr-tranche"><span class="gr-genre">Actualité</span><time class="mono">à l\'instant</time></div><div class="gr-post-corps"><header class="gr-post-tete"><span class="gr-logo' + (x.c ? ' gr-logo-' + x.c : '') + '" aria-hidden="true">' + x.ini + '</span><div><a class="gr-nom" href="entreprise.html">' + x.n + '</a> <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg><span class="gr-meta">' + x.m + '</span></div></header><p class="gr-texte">' + x.t + '</p><p class="gr-tags"><button type="button" data-tag="' + x.tags + '">#' + x.tags + '</button></p>' +
-        '<p class="gr-stats"><span><span class="mono" data-n="u">0</span> utile · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">0</span> commentaire · <span class="mono" data-n="p">0</span> partage</span></p><div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-partage"/></svg><span>Partager</span></button></div></div>';
+        '<p class="gr-stats"><span><span class="mono" data-n="u">0</span> utile · <span class="mono" data-n="i">0</span> inutile</span><span><span class="mono" data-n="c">0</span> commentaire · <span class="mono" data-n="p">0</span> partage</span></p><div class="gr-actions" role="group" aria-label="Réagir"><button type="button" data-act="utile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce"/></svg><span>Utile</span></button><button type="button" data-act="inutile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pouce-bas"/></svg><span>Inutile</span></button><button type="button" data-act="commenter" aria-expanded="false"><svg aria-hidden="true"><use href="#i-bulle"/></svg><span>Commenter</span></button><button type="button" data-act="partager"><svg aria-hidden="true"><use href="#i-envoi"/></svg><span>Partager</span></button></div></div>';
       fil.prepend(art);
     });
     filtrer();

@@ -22,7 +22,7 @@
         { id: "n5", txt: "Votre badge bleu est à renouveler dans 30 jours", quand: "hier", lien: "verification.html", ic: "i-sceau", nonlu: true },
         { id: "n6", txt: "Cercle <strong>Artisans Lyon 7e</strong> : l'achat groupé atteint 7 sur 10", quand: "lundi", lien: "cercle.html", ic: "i-grille" }
       ],
-      menu: [["profil.html", "Mon profil entreprise"], ["entreprise.html", "Voir ma fiche publique"], ["verification.html", "Vérification et badge"], ["mes-devis.html", "Mes devis"], ["parametres.html", "Paramètres"]]
+      menu: [["profil.html", "Mon profil entreprise"], ["entreprise.html", "Voir ma fiche publique"], ["verification.html", "Vérification et badge"], ["mes-devis.html", "Mes devis"], ["reseau.html#enregistres", "Mes enregistrements"], ["parametres.html", "Paramètres"]]
     },
     client: {
       ini: "JR", nom: "Julien Roux", role: "Compte client", type: "Acheteur", accueil: "opportunites.html",
@@ -36,7 +36,7 @@
         { id: "n3", txt: "Votre appel d'offres <strong>AO-0121</strong> a reçu 2 réponses", quand: "hier", lien: "appel-d-offres.html", ic: "i-mallette", nonlu: true },
         { id: "n4", txt: "Nouvelle fiche du guide : <strong>comparer trois devis</strong>", quand: "lundi", lien: "article.html", ic: "i-annuaire" }
       ],
-      menu: [["mes-devis.html", "Mes demandes de devis"], ["appels-d-offres.html", "Mes appels d'offres"], ["parametres.html", "Paramètres"], ["inscription.html", "Ajouter mon entreprise"]]
+      menu: [["mes-devis.html", "Mes demandes de devis"], ["reseau.html#enregistres", "Mes enregistrements"], ["appels-d-offres.html", "Mes appels d'offres"], ["parametres.html", "Paramètres"], ["inscription.html", "Ajouter mon entreprise"]]
     }
   };
 
@@ -353,3 +353,38 @@
     a.click();
   });
 })();
+
+/* Mobile : une rangée de filtres devient un menu déroulant avec un libellé clair.
+   Le menu appuie sur les vrais boutons, qui restent affichés sur ordinateur. */
+document.addEventListener('DOMContentLoaded', function () {
+  var MENUS = [
+    ['.gaol-filtres', '.puce', 'Secteur'], ['.gof-puces', '.puce', "Type d'offre"], ['.gno-filtres', '.puce', 'Afficher'],
+    ['.gbl-puces', '.puce', 'Sujet'], ['.gac-themes', '.puce', 'Thème'], ['.gg-rubriques', '.gg-rub', 'Thème'],
+    ['.gfm-onglets', 'a', 'Afficher'], ['.gpr-ancres', 'a', 'Aller à', 1], ['.gf-index', 'ol a', 'Thème', 1]
+  ];
+  function texte(el) {
+    var c = el.cloneNode(true), m = c.querySelector('.mono'), n = m && m.textContent.trim();
+    if (m) m.remove();
+    return c.textContent.trim() + (n ? ' (' + n + ')' : '');
+  }
+  MENUS.forEach(function (m, i) {
+    var zone = document.querySelector(m[0]); if (!zone) return;
+    var choix = [].slice.call(zone.querySelectorAll(m[1])).filter(function (e) { return getComputedStyle(e).display !== 'none'; });
+    if (choix.length < 2) return;
+    var bloc = document.createElement('div'), sel = document.createElement('select'), lab = document.createElement('label');
+    bloc.className = 'choix-mobile'; sel.className = 'saisie'; sel.id = 'choix-' + i; lab.htmlFor = sel.id; lab.textContent = m[2];
+    if (m[3]) sel.add(new Option('Choisir…', ''));
+    choix.forEach(function (c, k) { sel.add(new Option(texte(c), k)); c.classList.add('cache-mobile'); });
+    bloc.append(lab, sel); zone.prepend(bloc); zone.classList.add('a-menu');
+    function actif(c) { var a = c.getAttribute('aria-current'); return c.getAttribute('aria-pressed') === 'true' || (a !== null && a !== 'false'); }
+    function suivre() {
+      choix.forEach(function (c, k) {
+        var o = sel.options[k + (m[3] ? 1 : 0)], t = texte(c); if (o.text !== t) o.text = t;
+        if (!m[3] && actif(c)) sel.value = k;
+      });
+    }
+    choix.forEach(function (c) { new MutationObserver(suivre).observe(c, { attributes: true, childList: true, subtree: true, characterData: true }); });
+    sel.addEventListener('change', function () { if (sel.value !== '') choix[sel.value].click(); if (m[3]) sel.value = ''; });
+    suivre();
+  });
+});

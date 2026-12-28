@@ -238,3 +238,11 @@
   .gfi-invit .gfi-duo .btn { flex: 1; }
   .gfi-personnes li.gfi-invit > .gfi-duo { justify-self: stretch; }
 }
+
+/* Commentaires et texte d'une publication */
+.gfi-com { display: grid; gap: 8px; }
+.gfi-com[hidden] { display: none; }
+.gfi-com > p { display: flex; gap: 8px; }
+.gfi-com .saisie { flex: 1; min-width: 0; font-size: 16px; }
+.gfi-com > div p { font-size: 15px; padding: 6px 0; }
+.gfi-dit { white-space: pre-line; overflow-wrap: anywhere; }
