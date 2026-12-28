@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes devis · PME-Online</title>
 <meta name="description" content="Suivez vos demandes de devis, comparez les réponses et répondez aux demandes reçues.">
-<link rel="stylesheet" href="../assets/css/socle.css?v=84">
-<link rel="stylesheet" href="../assets/css/pages/mes-devis.css?v=84">
+<link rel="stylesheet" href="../assets/css/socle.css?v=85">
+<link rel="stylesheet" href="../assets/css/pages/mes-devis.css?v=85">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,8 +35,8 @@
 </svg>
 
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=84"></script>
-<script src="../assets/js/interrupteur.js?v=84"></script>
+<script src="../assets/js/socle.js?v=85"></script>
+<script src="../assets/js/interrupteur.js?v=85"></script>
 
 <main id="contenu" class="gmd">
   <div class="conteneur gmd-tete entree">
@@ -56,8 +56,8 @@
     <div class="conteneur gmd-tableau entree-2" data-pour="entreprise">
       <div class="gmd-col">
         <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-env"></span>Envoyées <span class="mono">2</span></h2>
-        <button class="gmd-carte gmd-carte-brouillon" data-num="D-0046" data-titre="Peinture de la cage d'escalier, 4 niveaux" data-statut="Brouillon · non envoyé" data-rep="0" data-lieu="Lyon 7e" data-date="(brouillon)">
-          <span class="mono">D-0046 · brouillon</span><span class="gmd-carte-titre">Peinture de la cage d'escalier</span><span class="gmd-carte-meta">À terminer avant l'envoi</span>
+        <button class="gmd-carte gmd-carte-brouillon" data-num="D-0048" data-titre="Peinture de la cage d'escalier, 4 niveaux" data-statut="Brouillon · non envoyé" data-rep="0" data-lieu="Lyon 7e" data-date="(brouillon)">
+          <span class="mono">D-0048 · brouillon</span><span class="gmd-carte-titre">Peinture de la cage d'escalier</span><span class="gmd-carte-meta">À terminer avant l'envoi</span>
         </button>
         <button class="gmd-carte" data-num="D-0045" data-titre="Contrat de nettoyage des bureaux, 3 passages par semaine" data-statut="Envoyée · en attente de réponses" data-rep="0" data-lieu="Villeurbanne" data-date="21/12/2026">
           <span class="mono">D-0045 · 21/12</span><span class="gmd-carte-titre">Contrat de nettoyage des bureaux</span><span class="gmd-carte-meta">4 entreprises sollicitées · 0 réponse</span>
@@ -77,13 +77,13 @@
       </div>
       <div class="gmd-col">
         <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-ret"></span>Choisi <span class="mono">1</span></h2>
-        <button class="gmd-carte" data-num="D-0039" data-titre="Maintenance informatique de 12 postes" data-statut="Entreprise retenue : Numéris Conseil" data-rep="4" data-lieu="Lyon 2e" data-date="28/11/2026">
+        <button class="gmd-carte" data-num="D-0039" data-retenue="0" data-titre="Maintenance informatique de 12 postes" data-statut="Entreprise retenue : Numéris Conseil" data-rep="4" data-lieu="Lyon 2e" data-date="28/11/2026">
           <span class="mono">D-0039 · 28/11</span><span class="gmd-carte-titre">Maintenance de 12 postes</span><span class="gmd-carte-meta">Retenue : Numéris Conseil</span>
         </button>
       </div>
       <div class="gmd-col">
         <h2 class="gmd-col-titre"><span class="gmd-pastille gmd-p-clos"></span>Clos <span class="mono">1</span></h2>
-        <button class="gmd-carte gmd-carte-close" data-num="D-0031" data-titre="Transport de deux machines vers Saint-Étienne" data-statut="Close · expirée sans choix" data-rep="1" data-lieu="Vénissieux" data-date="03/11/2026">
+        <button class="gmd-carte gmd-carte-close" data-num="D-0031" data-close data-titre="Transport de deux machines vers Saint-Étienne" data-statut="Close · expirée sans choix" data-rep="1" data-lieu="Vénissieux" data-date="03/11/2026">
           <span class="mono">D-0031 · 03/11</span><span class="gmd-carte-titre">Transport de deux machines</span><span class="gmd-carte-meta">Expirée sans choix</span>
         </button>
         <p class="gmd-vide">Les demandes closes restent consultables 12 mois.</p>
@@ -138,7 +138,7 @@
           <thead>
             <tr><th scope="col">Entreprise</th><th scope="col">Montant HT</th><th scope="col">Délai</th><th scope="col">Acompte</th><th scope="col">Validité</th><th scope="col">Message</th><th scope="col"><span class="sr">Actions</span></th></tr>
           </thead>
-          <tbody data-pour="entreprise">
+          <tbody data-pour="entreprise" data-dem="D-0042">
             <tr>
               <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">AM</span><span>Atelier Morel SARL <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
               <td data-l="Montant HT" class="mono gmd-chiffre">31 400 €</td><td data-l="Délai" class="mono">3 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">60 jours</td>
@@ -158,7 +158,55 @@
               <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
             </tr>
           </tbody>
-          <tbody data-pour="client">
+          <tbody data-pour="entreprise" data-dem="D-0044" hidden>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">EC</span><span>Éclairage Chambon <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">7 450 €</td><td data-l="Délai" class="mono">2 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">45 jours</td>
+              <td data-l="Message">24 dalles LED, ancien matériel repris. <a class="lien" href="#detail">devis-chambon.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo gmd-logo-a">EV</span><span>Électricité Vernay <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">6 980 €</td><td data-l="Délai" class="mono">4 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">30 jours</td>
+              <td data-l="Message">Pose le samedi, sans arrêter l'atelier. <a class="lien" href="#detail">devis-vernay.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+          </tbody>
+          <tbody data-pour="entreprise" data-dem="D-0039" hidden>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">NC</span><span>Numéris Conseil <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">420 € / mois</td><td data-l="Délai" class="mono">1 semaine</td><td data-l="Acompte" class="mono">Aucun</td><td data-l="Validité" class="mono">30 jours</td>
+              <td data-l="Message">Intervention sous 4 h, sauvegarde comprise. <a class="lien" href="#detail">devis-numeris.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo gmd-logo-a">BA</span><span>Bureautique Ainay <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">390 € / mois</td><td data-l="Délai" class="mono">2 semaines</td><td data-l="Acompte" class="mono">Aucun</td><td data-l="Validité" class="mono">30 jours</td>
+              <td data-l="Message">Intervention le jour suivant. <a class="lien" href="#detail">devis-ainay.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">OF</span><span>Octet et Fils <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">465 € / mois</td><td data-l="Délai" class="mono">1 semaine</td><td data-l="Acompte" class="mono">Aucun</td><td data-l="Validité" class="mono">60 jours</td>
+              <td data-l="Message">Un technicien sur place chaque mois. <a class="lien" href="#detail">devis-octet.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo gmd-logo-a">PS</span><span>Parc et Serveurs <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">510 € / mois</td><td data-l="Délai" class="mono">3 semaines</td><td data-l="Acompte" class="mono">10 %</td><td data-l="Validité" class="mono">45 jours</td>
+              <td data-l="Message">Remplacement des postes en panne compris. <a class="lien" href="#detail">devis-parc.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+          </tbody>
+          <tbody data-pour="entreprise" data-dem="D-0031" hidden>
+            <tr>
+              <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">TV</span><span>Transports Vasseur &amp; Fils <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
+              <td data-l="Montant HT" class="mono gmd-chiffre">1 850 €</td><td data-l="Délai" class="mono">5 jours</td><td data-l="Acompte" class="mono">Aucun</td><td data-l="Validité" class="mono">15 jours</td>
+              <td data-l="Message">Camion avec hayon, deux personnes. <a class="lien" href="#detail">devis-vasseur.pdf</a></td>
+              <td class="gmd-act"><button class="btn btn-action btn-petit" type="button">Retenir</button><a class="btn btn-contour btn-petit" href="messages.html">Écrire</a><button class="gmd-decliner" type="button">Décliner</button></td>
+            </tr>
+          </tbody>
+          <tbody data-pour="client" data-dem="D-0057">
             <tr>
               <th scope="row" data-l="Entreprise"><a class="gmd-ent" href="entreprise.html"><span class="gmd-logo">AM</span><span>Atelier Morel SARL <svg class="sceau" aria-label="Vérifiée"><use href="#i-sceau"/></svg></span></a></th>
               <td data-l="Montant HT" class="mono gmd-chiffre">5 900 €</td><td data-l="Délai" class="mono">3 semaines</td><td data-l="Acompte" class="mono">30 %</td><td data-l="Validité" class="mono">60 jours</td>
@@ -182,8 +230,8 @@
         <p class="fictif">Entreprises et montants fictifs. Retenir une entreprise lui transmet vos coordonnées et prévient les autres.</p>
       </div>
       <div class="gmd-attente" id="gmd-attente" hidden>
-        <p class="titre">Pas encore de réponse</p>
-        <p class="muet">Les entreprises sollicitées sont prévenues. Vous recevrez une notification à chaque devis.</p>
+        <p class="titre" id="gmd-att-titre">Pas encore de réponse</p>
+        <p class="muet" id="gmd-att-txt">Les entreprises sollicitées sont prévenues. Vous recevrez une notification à chaque devis.</p>
       </div>
     </section>
   </section>
@@ -216,7 +264,7 @@
     <p class="fictif">Demandes fictives.</p>
   </section>
 </main>
-<script src="../assets/js/pages/mes-devis.js?v=84"></script>
+<script src="../assets/js/pages/mes-devis.js?v=85"></script>
 
 <footer class="pied">
   <div class="conteneur">

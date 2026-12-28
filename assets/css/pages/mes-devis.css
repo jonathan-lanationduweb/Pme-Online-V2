@@ -52,7 +52,7 @@
 .gmd-retenue th { box-shadow: inset 3px 0 0 var(--bleu); }
 .gmd-declinee > :not(.gmd-act) { opacity: .55; }
 .gmd-act .btn[disabled] { opacity: .5; cursor: default; }
-.gmd-decliner[hidden] { display: none; }
+.gmd-decliner[hidden], .gmd-table tbody[hidden], #gmd-clore[hidden] { display: none; }
 /* Compte client : le détail attend sa demande, pour ne jamais montrer celle du compte entreprise */
 html[data-compte="client"] .gmd-detail:not([data-pret]) { visibility: hidden; }
 .gmd-comparer .fictif { margin-top: 12px; }
@@ -92,6 +92,8 @@ html[data-compte="client"] .gmd-detail:not([data-pret]) { visibility: hidden; }
   .gmd-table th, .gmd-table td[data-l="Message"], .gmd-act { grid-column: 1 / -1; }
   .gmd-table td[data-l]::before { content: attr(data-l); display: block; font-family: var(--interface); font-size: 12px; font-weight: 600; color: var(--t2); }
   .gmd-act { justify-content: flex-start; }
+  .gmd-table tr.gmd-retenue { margin-inline: -12px; padding-inline: 12px; border-radius: 12px; box-shadow: inset 3px 0 0 var(--bleu); }
+  .gmd-retenue th { box-shadow: none; }
   .gmd-form { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
