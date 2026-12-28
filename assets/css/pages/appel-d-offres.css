@@ -11,6 +11,7 @@
 .gaod-acheteur > span:last-child { display: grid; }
 .gaod-acheteur:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .gaod-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 14px; font-weight: 700; flex: none; }
+.gaod-logo svg { width: 20px; height: 20px; }
 .gaod-logo-a { background: var(--amarante); }
 
 .gaod-onglets { display: flex; gap: 24px; border-bottom: 1px solid var(--filet); overflow-x: auto; }
