@@ -3,11 +3,22 @@
   const prec = document.getElementById('gd-prec'), suiv = document.getElementById('gd-suiv');
   const val = nom => (document.querySelector(`input[name="${nom}"]:checked`) || {}).value || '';
   const $ = id => document.getElementById(id), erreur = $('gd-erreur');
+  const tetes = [...document.querySelectorAll('.gd-tete')], puces = [...document.querySelectorAll('.gd-etapes button')];
+  const titre = k => (tetes[k] || ecrans[k]).querySelector('h1, h2');
   let i = 0;
   const recap = () => {
     const ents = [...document.querySelectorAll('input[name="ent"]:checked')].map(e => e.value);
     const lignes = [['Métier', val('metier'), 0], ['Besoin', document.getElementById('gd-titre').value.trim() || 'À préciser', 0], ['Lieu', document.getElementById('gd-cp').value + ', ' + val('rayon'), 1], ['Début', val('delai'), 2], ['Budget HT', val('budget'), 3], ['Pièces jointes', document.querySelectorAll('.gd-fichiers li').length + ' fichiers', 4], ['Entreprises', val('mode') === 'Choisies par moi' ? ents.join(', ') : 'Proposées par PME-Online (5)', 5]];
     document.getElementById('gd-recap').innerHTML = lignes.map(([k, v, e]) => `<div><dt>${k}</dt><dd>${v}</dd><dd><button type="button" class="gd-modif" data-aller="${e}">Modifier</button></dd></div>`).join('');
+  };
+  const suivreEtapes = () => {
+    tetes.forEach((e, j) => e.hidden = j !== i);
+    $('gd-bandeau').hidden = $('gd-progression').hidden = i === n;
+    puces.forEach((b, j) => {
+      b.disabled = j > i;
+      b.parentNode.className = j < i ? 'fait' : j === i ? 'actif' : '';
+      j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+    });
   };
   const montrer = k => {
     erreur.textContent = '';
@@ -22,16 +33,18 @@
     $('gd-statut').classList.toggle('statut-obl', oblig === '1');
     const rayon = val('rayon');
     $('gd-aide-ent').textContent = `${val('metier')}, ${rayon === 'Toute la France' ? 'dans toute la France' : `à moins de ${rayon} de ${$('gd-cp').value.trim()}`}. Jusqu'à cinq entreprises.`;
-    document.getElementById('gd-barre').style.width = (i === n ? 100 : (etape / n) * 100) + '%';
-    document.querySelector('.gd-piste').setAttribute('aria-valuenow', etape);
+    suivreEtapes();
     prec.disabled = i === 0;
     suiv.innerHTML = i === n - 1 ? 'Envoyer la demande' : 'Suivant <svg><use href="#i-fleche"/></svg>';
     document.getElementById('gd-pied').hidden = i === n;
     ecrans[i].classList.remove('entree'); void ecrans[i].offsetWidth; ecrans[i].classList.add('entree');
-    if (k) ecrans[i].querySelector('h1, h2').focus({ preventScroll: true });
+    if (k) titre(i).focus({ preventScroll: true });
     scrollTo({ top: 0 });
   };
-  ecrans.forEach(e => e.querySelector('h1, h2').tabIndex = -1);
+  ecrans.forEach((e, j) => titre(j).tabIndex = -1);
+  /* On revient à une étape déjà faite en touchant son numéro */
+  puces.forEach((b, j) => b.onclick = () => { if (j < i) montrer(j); });
+  suivreEtapes();
   prec.onclick = () => montrer(Math.max(0, i - 1));
   /* Une étape obligatoire se vérifie avant de passer à la suivante */
   const manque = () => {

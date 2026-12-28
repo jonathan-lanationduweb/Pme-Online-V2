@@ -7,7 +7,7 @@ Maquette V1 du site, PC et mobile. HTML, CSS et JavaScript simples, sans compila
 ```
 index.html              Accueil
 404.html                Page introuvable, et redirection des anciennes adresses
-pages/                  Toutes les autres pages (34)
+pages/                  Toutes les autres pages (35)
 assets/
   css/
     socle.css           Styles communs : couleurs, boutons, en-tête, pied de page, mobile

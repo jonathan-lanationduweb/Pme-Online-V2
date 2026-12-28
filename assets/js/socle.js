@@ -71,7 +71,7 @@
     reseau: ["reseau.html", "cercles.html", "cercle.html"],
     forum: ["forum.html", "sujet.html", "nouveau-sujet.html"],
     opportunites: ["opportunites.html", "devis.html", "mes-devis.html", "publier.html", "appels-d-offres.html", "appel-d-offres.html"],
-    ressources: ["ressources.html", "guide.html", "article.html", "academie.html", "blog.html"]
+    ressources: ["ressources.html", "guide.html", "article.html", "academie.html", "cours.html", "blog.html"]
   };
   function rubrique(r) { return RUBRIQUES[r].indexOf(page) > -1; }
   function cur(r) { return rubrique(r) ? ' aria-current="page"' : ""; }

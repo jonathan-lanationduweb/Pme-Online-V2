@@ -137,3 +137,11 @@
 .grs-calc input { width: 100%; max-width: none; min-width: 0; min-height: 48px; }
 .grs-calc-res, .grs-calc .grs-meta { grid-column: 1 / -1; }
 @media (max-width: 720px) { .grs-calc { padding: 18px 14px; gap: 16px 12px; } .grs-calc input { padding-inline: 10px; } }
+
+/* Bandeau : titre sur deux lignes, chiffres alignés au centre */
+@media (min-width: 961px) {
+  .grs-tete { padding: 32px 0 72px; }
+  .grs-tete-grille { grid-template-columns: minmax(0, 1fr) 340px; align-items: center; }
+  .grs-h1 { max-width: 22ch; font-size: clamp(36px, 4.2vw, 54px); text-wrap: balance; }
+  .grs-chiffres > div { padding: 18px 20px; background: var(--neige); box-shadow: var(--ombre); }
+}
