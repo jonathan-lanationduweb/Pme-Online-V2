@@ -5,7 +5,7 @@
    À l'arrivée, le pouce finit sa course et le contenu entre du bon côté.
    GSAP est chargé à la demande sur mobile ; sans lui, transition de secours. Mouvement réduit : navigation directe. */
 (function () {
-  var GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js";
+  var GSAP = new URL("gsap.min.js", document.currentScript.src).href;
   var mobile = window.matchMedia("(max-width: 720px)");
   var calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var page = (location.pathname.split("/").pop() || "index.html");
@@ -49,7 +49,7 @@
     function sortie(sens) { return { x: 28 * sens, autoAlpha: 0, duration: 0.26, ease: "power2.in" }; }
     function partir(c) {
       if (parti) return; parti = true;
-      var href = liens[c].getAttribute("href") + (page === "connexion.html" || page === "inscription.html" ? location.search : "");
+      var href = liens[c].getAttribute("href");
       try { sessionStorage.setItem("pme-int", c); } catch (e) {}
       vibrer(12);
       var fait = false, fin = function () { if (fait) return; fait = true; location.href = href; };

@@ -12,9 +12,7 @@ window.PMESocial = (function () {
     mallette: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/>', sondage: '<path d="M5 19V11M12 19V5M19 19v-5" stroke-width="2.5"/>', lieu: '<path d="M12 20.5s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0c0 4.9 6.5 10.5 6.5 10.5z"/><circle cx="12" cy="10" r="2.3"/>', oeil: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', ecran: '<rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6M12 16.5V20"/>', gens: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 18.5c.5-3 2.7-4.7 5.5-4.7s5 1.7 5.5 4.7M15.5 6a3 3 0 0 1 0 5.4M17 14.3c1.9.6 3.1 2 3.5 4.2"/>', agenda: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', points: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'
   };
   function ic(n) { return '<svg class="s-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + '</svg>'; }
-  function ech(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function lire(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
-  function ecrire(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var O = window.PMEOutils, ech = O.ech;
   function type() { return window.PME ? PME.type() : null; }
   function garde() {
     if (type()) return false;
@@ -46,10 +44,10 @@ window.PMESocial = (function () {
   }
 
   /* ---------- Enregistrer ---------- */
-  var gardes = lire(CLE, []);
+  var gardes = O.lireCompte(CLE, []);
   function trouver(id) { return gardes.filter(function (x) { return x.id === id; })[0]; }
-  function sauver() { ecrire(CLE, gardes.filter(function (x) { return !x.tmp; })); }
-  function collections() { return lire(CLE_COL, ['À recontacter', 'Idées']); }
+  function sauver() { O.ecrireCompte(CLE, gardes.filter(function (x) { return !x.tmp; })); }
+  function collections() { return O.lireCompte(CLE_COL, ['À recontacter', 'Idées']); }
   function peindre(b, on) {
     b.setAttribute('aria-pressed', on);
     var s = b.querySelector('span:not(.mono)'); if (s) s.textContent = on ? 'Enregistré' : 'Enregistrer';
@@ -75,7 +73,7 @@ window.PMESocial = (function () {
     fCol.querySelectorAll('[data-col]').forEach(function (b) { b.addEventListener('click', function () { mettre(b.dataset.col); }); });
     fCol.querySelector('form').addEventListener('submit', function (e) {
       e.preventDefault(); var v = fCol.querySelector('#s-col').value.trim(); if (!v) return;
-      var l = collections(); if (l.indexOf(v) < 0) { l.push(v); ecrire(CLE_COL, l); } mettre(v);
+      var l = collections(); if (l.indexOf(v) < 0) { l.push(v); O.ecrireCompte(CLE_COL, l); } mettre(v);
     });
     fCol.ouvrir();
   }
@@ -127,8 +125,8 @@ window.PMESocial = (function () {
     });
     var q = fPar.querySelector('#s-qui');
     if (q) q.addEventListener('input', function () {
-      var n = 0, v = q.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-      fPar.querySelectorAll('.s-gens li').forEach(function (li) { var ok = li.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(v) > -1; li.hidden = !ok; if (ok) n++; });
+      var n = 0;
+      fPar.querySelectorAll('.s-gens li').forEach(function (li) { var ok = O.contient(li.textContent, q.value); li.hidden = !ok; if (ok) n++; });
       fPar.querySelector('[data-rien]').hidden = n > 0;
     });
     envoi.addEventListener('submit', function (e) {

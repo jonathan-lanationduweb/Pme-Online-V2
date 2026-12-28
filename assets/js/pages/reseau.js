@@ -3,7 +3,7 @@
   function visiteur() { return html.getAttribute('data-compte') === 'visiteur'; }
   /* Visiteur : les actions de membre passent par la connexion, puis reviennent ici */
   function garde() { if (visiteur()) { location.href = 'connexion.html?retour=reseau.html'; return true; } return false; }
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, ''); }
+  function norm(s) { return PMEOutils.norm(s).replace(/[^a-z0-9]/g, ''); }
   function nb(el, d) { el.textContent = Math.max(0, +el.textContent + d); }
   function moi() { return window.PME && PME.type() ? PME.comptes[PME.type()] : null; }
 

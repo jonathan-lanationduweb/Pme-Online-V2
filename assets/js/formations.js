@@ -105,10 +105,11 @@ window.PMEFormations = (function () {
 
   /* Progression gardée dans ce navigateur : { cours: { faits: [étapes], scores: {étape: %}, ici: étape, fini: date } } */
   var CLE = "pme-academie";
-  function tout() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
+  var O = window.PMEOutils; /* une progression par compte */
+  function tout() { return O.lireCompte(CLE, {}); }
   function suivi(id) { var s = tout()[id] || {}; return { faits: s.faits || [], scores: s.scores || {}, ici: s.ici || "", fini: s.fini || "" }; }
-  function garder(id, s) { try { var t = tout(); t[id] = s; localStorage.setItem(CLE, JSON.stringify(t)); } catch (e) {} }
-  function membre() { try { var t = localStorage.getItem("pme-demo"); return t === "entreprise" || t === "client"; } catch (e) { return false; } }
+  function garder(id, s) { var t = tout(); t[id] = s; O.ecrireCompte(CLE, t); }
+  function membre() { return !!O.compte(); }
 
   /* Toutes les étapes d'un cours, dans l'ordre : leçons, quiz de module, examen */
   function etapes(id) {
@@ -125,5 +126,5 @@ window.PMEFormations = (function () {
   function ecusson(nom, gagne) {
     return '<svg class="ecusson' + (gagne ? " gagne" : "") + '" viewBox="0 0 120 132" aria-hidden="true"><path class="e-fond" d="M60 4 112 33v66L60 128 8 99V33z"/><path class="e-trait" d="M60 14 103 38v56L60 118 17 94V38z"/><circle class="e-rond" cx="60" cy="58" r="22"/><path class="e-coche" d="m49 59 8 8 15-17"/><path class="e-ruban" d="M40 98h40"/></svg>';
   }
-  return { PARCOURS: PARCOURS, COURS: COURS, SEUIL: 70, tout: tout, suivi: suivi, garder: garder, membre: membre, etapes: etapes, pct: pct, ecusson: ecusson };
+  return { PARCOURS: PARCOURS, COURS: COURS, SEUIL: 70, suivi: suivi, garder: garder, membre: membre, etapes: etapes, pct: pct, ecusson: ecusson };
 })();

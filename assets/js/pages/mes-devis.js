@@ -1,6 +1,5 @@
 (() => {
-  const onglets = document.querySelectorAll('.gmd-onglet');
-  onglets.forEach(o => o.onclick = () => onglets.forEach(x => { const s = x === o; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !s; }));
+  PMEOutils.onglets(document.querySelectorAll('.gmd-onglet'));
   const cartes = document.querySelectorAll('.gmd-carte');
   cartes.forEach(c => c.onclick = () => {
     cartes.forEach(x => x.removeAttribute('aria-current')); c.setAttribute('aria-current', 'true');

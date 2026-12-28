@@ -1,9 +1,8 @@
 (function () {
   var html = document.documentElement;
   function membre() { return html.getAttribute('data-compte') !== 'visiteur'; }
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  var O = window.PMEOutils, esc = O.ech;
   function fr(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var GROUPES = [
     { nom: 'Piloter l\'entreprise', cats: ['gestion', 'juridique', 'rh'] },
@@ -99,13 +98,13 @@
       '<div class="gfm-der" role="cell"><span class="avatar">' + ini(x.d) + '</span><span><strong>' + esc(x.d) + '</strong><small>' + esc(x.dq) + '</small></span></div></div>';
   }
   function liste() {
-    var q = norm(vue.q).trim(), l = S.filter(function (x) {
+    var q = vue.q, l = S.filter(function (x) {
       if (vue.cat && x.cat !== vue.cat) return false;
       if (vue.sous && x.s !== vue.sous) return false;
       if (vue.v === 'sans-reponse' && (x.r || x.ferme)) return false;
       if (vue.v === 'resolus' && !x.resolu) return false;
       if (vue.v === 'suivis' && !suivis[x.id]) return false;
-      if (q && norm(x.t + ' ' + x.a + ' ' + x.e + ' ' + x.s).indexOf(q) < 0) return false;
+      if (q && !O.contient(x.t + ' ' + x.a + ' ' + x.e + ' ' + x.s, q)) return false;
       return true;
     });
     var cle = { activite: function (x) { return x.o; }, reponses: function (x) { return -x.r; }, vues: function (x) { return -x.v; }, creation: function (x) { return -x.c; } }[vue.tri];
@@ -129,10 +128,11 @@
 
   /* Navigation entre vues, fil d'Ariane, titre */
   var titres = { recents: 'Derniers sujets', 'sans-reponse': 'Sans réponse', resolus: 'Sujets résolus', suivis: 'Mes sujets suivis' };
+  function decoder(s) { try { return decodeURIComponent(s); } catch (e) { return ''; } }
   function aller(h, garderQ) {
     var m = /^c=([a-z]+)(?:&s=(.+))?$/.exec(h || '');
     vue.cat = m && CATS[m[1]] ? m[1] : '';
-    vue.sous = m && m[2] ? decodeURIComponent(m[2]) : '';
+    vue.sous = m && m[2] ? decoder(m[2]) : '';
     vue.v = vue.cat ? 'cat' : titres[h] ? h : 'index';
     if (vue.v === 'suivis' && !membre()) { location.href = 'connexion.html?retour=forum.html'; return; }
     if (!garderQ) { vue.q = ''; document.getElementById('gfm-q').value = ''; }
@@ -158,7 +158,7 @@
     }
     document.querySelectorAll('.gfm-onglets a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.aller === (vue.cat ? '' : vue.v) ? 'page' : 'false'); });
     if (vue.v !== 'index') dessinerListe();
-    var url = vue.v === 'index' ? location.pathname : '#' + (h || '');
+    var url = vue.v === 'index' ? location.pathname : (garderQ ? '' : location.pathname) + '#' + (h || '');
     history.replaceState(null, '', url);
   }
   document.addEventListener('click', function (e) {
@@ -184,5 +184,7 @@
   });
   document.getElementById('gfm-nb-sr').textContent = S.filter(function (x) { return !x.r && !x.ferme; }).length;
   dessinerIndex();
-  aller(location.hash.slice(1));
+  /* forum.html?q=… : recherche lancée depuis la loupe de l'en-tête */
+  var q0 = O.parametre('q');
+  if (q0) { vue.q = q.value = q0; aller('recents', true); } else aller(location.hash.slice(1));
 })();

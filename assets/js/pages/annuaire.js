@@ -3,17 +3,17 @@ const f = document.getElementById('ga-filtres');
 const liste = document.getElementById('ga-resultats');
 const cartes = [...liste.children];
 const pin = id => document.querySelector(`[data-pin="${id}"]`);
-const q0 = new URLSearchParams(location.search).get('q');
+const q0 = PMEOutils.parametre('q');
 if (q0) f.q.value = q0;
 
 function maj() {
-  const q = f.q.value.trim().toLowerCase();
+  const q = f.q.value.trim();
   let n = 0;
   cartes.forEach(c => {
     const d = c.dataset;
     const ok = (!f.metier.value || d.metier === f.metier.value) && (!f.region.value || d.region === f.region.value)
       && (!f.taille.value || d.taille === f.taille.value) && (!f.verifiees.checked || d.v === '1')
-      && (!f.ao.checked || d.ao === '1') && (!q || c.textContent.toLowerCase().includes(q));
+      && (!f.ao.checked || d.ao === '1') && (!q || PMEOutils.contient(c.textContent, q));
     c.hidden = !ok;
     pin(d.id).classList.toggle('ga-pin-off', !ok);
     if (ok) n++;

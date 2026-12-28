@@ -1,11 +1,11 @@
 (() => {
   const corps = document.querySelector('#gaol-table tbody'), lignes = [...corps.rows];
-  let vue = 'tous', secteur = '', tri = { col: 4, sens: 1 };
+  let vue = 'tous', secteur = '', q = PMEOutils.parametre('q'), tri = { col: 4, sens: 1 };
   const filtrer = () => {
     const bientot = document.getElementById('gaol-bientot').checked; let n = 0;
     lignes.forEach(l => {
       const k = l.dataset.k.split('|');
-      const ok = l.dataset.v.split(' ').includes(vue) && (!secteur || l.dataset.s === secteur) && (!bientot || +k[4] <= 7);
+      const ok = l.dataset.v.split(' ').includes(vue) && (!secteur || l.dataset.s === secteur) && (!bientot || +k[4] <= 7) && (!q || PMEOutils.contient(l.textContent, q));
       l.hidden = !ok; if (ok) n++;
     });
     document.getElementById('gaol-compte').textContent = `${n} appel${n > 1 ? 's' : ''} d'offres`;
@@ -23,6 +23,12 @@
     lignes.sort((a, z) => { const x = a.dataset.k.split('|')[c], y = z.dataset.k.split('|')[c]; return (num ? x - y : x.localeCompare(y, 'fr')) * tri.sens; }).forEach(l => corps.append(l));
     document.querySelectorAll('.gaol-table th').forEach((th, i) => th.setAttribute('aria-sort', i === c ? (tri.sens > 0 ? 'ascending' : 'descending') : 'none'));
   });
+  /* appels-d-offres.html?q=… : recherche lancée depuis la loupe de l'en-tête */
+  if (q) {
+    const ligne = document.getElementById('gaol-q');
+    ligne.hidden = false; ligne.querySelector('strong').textContent = q; filtrer();
+    ligne.querySelector('button').onclick = () => { q = ''; ligne.hidden = true; history.replaceState(null, '', location.pathname + location.hash); filtrer(); document.querySelector('[data-secteur]').focus(); };
+  }
   document.getElementById('gaol-alerte').onclick = () => document.getElementById('gaol-alerte-ok').hidden = false;
 })();
 

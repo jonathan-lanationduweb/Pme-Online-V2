@@ -8,8 +8,7 @@
     ['Renouvellement du bail commercial : le propriétaire peut-il tout augmenter ?', 11],
     ['Assurance du véhicule utilisé par un apprenti', 3]
   ];
-  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  var norm = PMEOutils.norm, esc = PMEOutils.ech;
   var form = document.getElementById('gns-form');
   var titre = document.getElementById('gns-titre'), texte = document.getElementById('gns-texte');
   var simB = document.getElementById('gns-similaires'), simL = document.getElementById('gns-similaires-liste');

@@ -2,7 +2,7 @@
    Démonstration : tout reste dans ce navigateur (localStorage « pme-rdv », séparé par compte). */
 window.PMERdv = (function () {
   'use strict';
-  var S = window.PMESocial, CLE = 'pme-rdv', ic = S.ic, ech = S.ech;
+  var S = window.PMESocial, O = window.PMEOutils, CLE = 'pme-rdv', ic = S.ic, ech = S.ech;
   /* Exemples fictifs. places : 0 = sans limite */
   var EXEMPLES = [
     { id: 'gerland', titre: 'Petit-déjeuner : recruter un apprenti en 2027', qui: 'Cercle Dirigeants de Gerland', date: '2027-01-13', de: '08:30', a: '10:00', lieu: 'Café du Port Édouard-Herriot, Lyon 7e', n: 14, places: 20 },
@@ -11,9 +11,8 @@ window.PMERdv = (function () {
   ];
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   function qui() { return window.PME ? PME.type() : null; }
-  function tout() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
-  function etat() { var e = tout()[qui()] || {}; return { oui: e.oui || {}, moi: e.moi || [] }; }
-  function sauver(e) { var t = tout(); t[qui()] = e; try { localStorage.setItem(CLE, JSON.stringify(t)); } catch (x) {} peindre(); document.dispatchEvent(new Event('pme-rdv')); }
+  function etat() { var e = O.lireCompte(CLE, {}); return { oui: O.objet(e.oui) ? e.oui : {}, moi: Array.isArray(e.moi) ? e.moi : [] }; }
+  function sauver(e) { O.ecrireCompte(CLE, e); peindre(); document.dispatchEvent(new Event('pme-rdv')); }
   function trouver(id) { return EXEMPLES.concat(etat().moi).filter(function (r) { return r.id === id; })[0]; }
   function jour(r) { var d = r.date.split('-'); return new Date(+d[0], d[1] - 1, +d[2]); }
   function dateLongue(r) { var d = jour(r); return JOURS[d.getDay()] + ' ' + d.getDate() + (d.getDate() === 1 ? 'er ' : ' ') + MOIS[d.getMonth()]; }

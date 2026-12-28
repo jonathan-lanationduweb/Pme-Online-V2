@@ -1,10 +1,58 @@
+/* Outils communs à toutes les pages : texte sûr, recherche, stockage séparé par compte, onglets */
+window.PMEOutils = (function () {
+  "use strict";
+  var TYPES = ["entreprise", "client"];
+  /* Tout texte saisi passe par ech() avant d'entrer dans du HTML */
+  function ech(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  /* Minuscules, sans accents */
+  function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  /* Vrai si le texte contient tous les mots cherchés, dans n'importe quel ordre (ou le même numéro écrit sans espaces) */
+  function contient(texte, q) {
+    var t = norm(texte), mots = norm(q).split(/[\s\-’',.]+/).filter(Boolean);
+    return mots.every(function (m) { return t.indexOf(m) > -1; }) || (/^[\d\s]+$/.test(q) && t.replace(/\s/g, "").indexOf(q.replace(/\s/g, "")) > -1);
+  }
+  function parametre(nom) { return (new URLSearchParams(location.search).get(nom) || "").trim(); }
+  function objet(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+  function compte() { var t = null; try { t = localStorage.getItem("pme-demo"); } catch (e) {} return TYPES.indexOf(t) > -1 ? t : null; }
+  function ecrire(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} }
+  /* { entreprise: …, client: … }. Un ancien enregistrement, commun aux deux comptes, revient au compte connecté. */
+  function tout(cle) {
+    var t = null, c = compte();
+    try { t = JSON.parse(localStorage.getItem(cle)); } catch (e) {}
+    if (!t || typeof t !== "object") return {};
+    if (!Array.isArray(t) && Object.keys(t).every(function (k) { return TYPES.indexOf(k) > -1; })) return t;
+    if (!c) return {};
+    var n = {}; n[c] = t; ecrire(cle, n); return n;
+  }
+  function lireCompte(cle, defaut) {
+    var c = compte(), v = c && tout(cle)[c];
+    return (Array.isArray(defaut) ? Array.isArray(v) : objet(v)) ? v : defaut;
+  }
+  function ecrireCompte(cle, v) { var c = compte(); if (!c) return; var t = tout(cle); t[c] = v; ecrire(cle, t); }
+  /* Onglets : clic, et flèches gauche et droite au clavier */
+  function onglets(liste) {
+    liste = [].slice.call(liste);
+    function choisir(o) {
+      liste.forEach(function (x) { var on = x === o; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    }
+    liste.forEach(function (o, i) {
+      o.addEventListener("click", function () { choisir(o); });
+      o.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+        e.preventDefault(); var n = liste[(i + d + liste.length) % liste.length]; choisir(n); n.focus();
+      });
+    });
+  }
+  return { ech: ech, norm: norm, contient: contient, parametre: parametre, objet: objet, compte: compte, lireCompte: lireCompte, ecrireCompte: ecrireCompte, onglets: onglets };
+})();
+
 /* PME-Online · en-tête commun de la maquette v5 (23/12/2026)
    - Dessine l'en-tête selon l'état : visiteur, compte démo « entreprise » ou compte démo « client ».
    - Bulles : loupe (recherche), messages, notifications. Chaque ligne mène à la bonne page.
    - Comptes démo fictifs, gardés dans le navigateur (localStorage). Aucun envoi réseau. */
 (function () {
   "use strict";
-  var CLE = "pme-demo", CLE_LU = "pme-lu";
+  var O = window.PMEOutils, CLE = "pme-demo", CLE_LU = "pme-lu";
   var COMPTES = {
     entreprise: {
       ini: "CM", nom: "Claire Morel", role: "Atelier Morel SARL", type: "Entreprise vérifiée", accueil: "fil.html",
@@ -42,7 +90,7 @@
 
   function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ecrire(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
-  function lus() { try { return JSON.parse(lire(CLE_LU) || "{}"); } catch (e) { return {}; } }
+  function lus() { try { var l = JSON.parse(lire(CLE_LU)); return O.objet(l) ? l : {}; } catch (e) { return {}; } }
   function marquer(id) { var l = lus(); l[id] = 1; ecrire(CLE_LU, JSON.stringify(l)); }
 
   /* Racine du site, déduite de l'emplacement de ce script (assets/js/) : les liens marchent depuis index.html comme depuis pages/ */
@@ -137,9 +185,10 @@
   }
 
   function menuCompte() {
-    var autre = type === "entreprise" ? "client" : "entreprise";
-    return '<details class="deroulant compte"><summary class="avatar" aria-label="Menu du compte de ' + compte.nom + '">' + compte.ini + "</summary>" +
-      '<div class="compte-menu"><div class="compte-qui"><span class="avatar">' + compte.ini + "</span><span><strong>" + compte.nom + "</strong><small>" + compte.role + " · " + compte.type + "</small></span></div>" +
+    /* Nom et initiales viennent de l'inscription : toujours échappés */
+    var autre = type === "entreprise" ? "client" : "entreprise", nom = O.ech(compte.nom), ini = O.ech(compte.ini);
+    return '<details class="deroulant compte"><summary class="avatar" aria-label="Menu du compte de ' + nom + '">' + ini + "</summary>" +
+      '<div class="compte-menu"><div class="compte-qui"><span class="avatar">' + ini + "</span><span><strong>" + nom + "</strong><small>" + O.ech(compte.role) + " · " + O.ech(compte.type) + "</small></span></div>" +
       compte.menu.map(function (m) { return '<a href="' + m[0] + '">' + m[1] + "</a>"; }).join("") +
       '<button type="button" class="compte-bascule" data-basculer="' + autre + '">Passer au compte démo ' + autre + "</button>" +
       '<a href="index.html" data-deconnexion>Déconnexion</a></div></details>';
@@ -230,6 +279,11 @@
   };
 
   dessiner();
+
+  /* De la connexion à l'inscription (et retour), on garde la page que le visiteur voulait ouvrir */
+  if (/^(connexion|inscription)\.html$/.test(page) && O.parametre("retour")) document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('a[href$="connexion.html"], a[href$="inscription.html"]').forEach(function (a) { a.setAttribute("href", a.getAttribute("href") + "?retour=" + encodeURIComponent(O.parametre("retour"))); });
+  });
 
   /* Connecté : les actions qui demandaient la connexion font ce qu'elles annoncent */
   function activerActions() {

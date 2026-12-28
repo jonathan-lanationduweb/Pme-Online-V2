@@ -49,6 +49,7 @@ a.gm-conv:hover { background: rgb(254 249 253 / .7); }
 .gm-retour { display: none; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--nuit); cursor: pointer; }
 .gm-retour:hover { background: var(--glace-voile); }
 .gm-contexte { display: flex; align-items: center; gap: 10px; margin: 12px 24px 0; padding: 10px 14px; border-radius: var(--r-controle); background: var(--glace-voile); font-size: 14px; text-decoration: none; }
+.gm-contexte[hidden] { display: none; }
 .gm-contexte svg { color: var(--bleu); flex: none; }
 .gm-contexte span { flex: 1; min-width: 0; }
 .gm-contexte:hover { background: var(--glace); }

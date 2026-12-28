@@ -5,11 +5,12 @@
   const $ = id => document.getElementById(id), erreur = $('gd-erreur');
   const tetes = [...document.querySelectorAll('.gd-tete')], puces = [...document.querySelectorAll('.gd-etapes button')];
   const titre = k => (tetes[k] || ecrans[k]).querySelector('h1, h2');
+  const echap = PMEOutils.ech;
   let i = 0;
   const recap = () => {
-    const ents = [...document.querySelectorAll('input[name="ent"]:checked')].map(e => e.value);
-    const lignes = [['Métier', val('metier'), 0], ['Besoin', document.getElementById('gd-titre').value.trim() || 'À préciser', 0], ['Lieu', document.getElementById('gd-cp').value + ', ' + val('rayon'), 1], ['Début', val('delai'), 2], ['Budget HT', val('budget'), 3], ['Pièces jointes', document.querySelectorAll('.gd-fichiers li').length + ' fichiers', 4], ['Entreprises', val('mode') === 'Choisies par moi' ? ents.join(', ') : 'Proposées par PME-Online (5)', 5]];
-    document.getElementById('gd-recap').innerHTML = lignes.map(([k, v, e]) => `<div><dt>${k}</dt><dd>${v}</dd><dd><button type="button" class="gd-modif" data-aller="${e}">Modifier</button></dd></div>`).join('');
+    const pieces = document.querySelectorAll('.gd-fichiers li').length, ents = [...document.querySelectorAll('input[name="ent"]:checked')].map(e => e.value);
+    const lignes = [['Métier', val('metier'), 0], ['Besoin', document.getElementById('gd-titre').value.trim() || 'À préciser', 0], ['Lieu', document.getElementById('gd-cp').value + ', ' + val('rayon'), 1], ['Début', val('delai'), 2], ['Budget HT', val('budget'), 3], ['Pièces jointes', pieces ? pieces + (pieces > 1 ? ' fichiers' : ' fichier') : 'Aucune', 4], ['Entreprises', val('mode') === 'Choisies par moi' ? ents.join(', ') : 'Proposées par PME-Online (5)', 5]];
+    document.getElementById('gd-recap').innerHTML = lignes.map(([k, v, e]) => `<div><dt>${k}</dt><dd>${echap(v)}</dd><dd><button type="button" class="gd-modif" data-aller="${e}">Modifier</button></dd></div>`).join('');
   };
   const suivreEtapes = () => {
     tetes.forEach((e, j) => e.hidden = j !== i);
@@ -72,7 +73,6 @@
   const liste = document.querySelector('.gd-fichiers'), champ = document.getElementById('gd-fichiers'), depot = document.querySelector('.gd-depot');
   liste.addEventListener('click', e => { const b = e.target.closest('.gd-retirer'); if (b) { const li = b.closest('li'); const img = li.querySelector('img'); if (img) URL.revokeObjectURL(img.src); li.remove(); } });
   const taille = o => o < 1048576 ? Math.max(1, Math.round(o / 1024)) + ' ko' : (o / 1048576).toFixed(1).replace('.', ',') + ' Mo';
-  const echap = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ajouter = fichiers => {
     [...fichiers].forEach(f => {
       const li = document.createElement('li');

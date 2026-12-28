@@ -1,16 +1,5 @@
 (function () {
-  var onglets = document.querySelectorAll('[role="tab"]');
-  onglets.forEach(function (o, i) {
-    function choisir(x) {
-      onglets.forEach(function (y) { var on = y === x; y.setAttribute('aria-selected', on); y.tabIndex = on ? 0 : -1; document.getElementById(y.getAttribute('aria-controls')).hidden = !on; });
-      x.focus();
-    }
-    o.addEventListener('click', function () { choisir(o); });
-    o.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') choisir(onglets[(i + 1) % onglets.length]);
-      if (e.key === 'ArrowLeft') choisir(onglets[(i - 1 + onglets.length) % onglets.length]);
-    });
-  });
+  PMEOutils.onglets(document.querySelectorAll('[role="tab"]'));
   document.querySelectorAll('.gce-filtres .puce').forEach(function (b, i, tous) {
     b.addEventListener('click', function () { tous.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); });
   });

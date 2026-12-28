@@ -9,9 +9,9 @@
   });
   var type = 'tout', q = document.getElementById('gcs-q');
   function appliquer() {
-    var v = q.value.toLowerCase(), n = 0;
+    var v = q.value, n = 0;
     document.querySelectorAll('.gcs-carte').forEach(function (c) {
-      var ok = (type === 'tout' || c.dataset.t === type) && c.textContent.toLowerCase().indexOf(v) > -1;
+      var ok = (type === 'tout' || c.dataset.t === type) && PMEOutils.contient(c.textContent, v);
       c.hidden = !ok; if (ok) n++;
     });
     document.getElementById('gcs-vide').hidden = n > 0;

@@ -1,5 +1,5 @@
 (function () {
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  var norm = PMEOutils.norm, ech = PMEOutils.ech;
   var THEMES = [
     { k: 'gestion', n: 'Gestion et trésorerie', img: 'devis.webp' }, { k: 'juridique', n: 'Juridique', img: 'juridique.webp' },
     { k: 'rh', n: 'Ressources humaines', img: 'forum.webp' }, { k: 'commercial', n: 'Commercial et marchés', img: 'petitdej.webp' },
@@ -63,7 +63,7 @@
     document.getElementById('grs-grille').innerHTML = l.slice(0, etat.n).map(carte).join('');
     document.getElementById('grs-vide').hidden = l.length > 0;
     document.getElementById('grs-plus').hidden = l.length <= etat.n;
-    document.getElementById('grs-compte').innerHTML = '<strong class="mono">' + l.length + '</strong> ressource' + (l.length > 1 ? 's' : '') + (etat.q ? ' pour « ' + etat.q.replace(/</g, '') + ' »' : '');
+    document.getElementById('grs-compte').innerHTML = '<strong class="mono">' + l.length + '</strong> ressource' + (l.length > 1 ? 's' : '') + (etat.q ? ' pour « ' + ech(etat.q) + ' »' : '');
     Object.keys(FMT).forEach(function (k) { document.querySelector('[data-c="' + k + '"]').textContent = R.filter(function (r) { return r.f === k && ok(r, 'fmt'); }).length; });
     var ta = document.getElementById('grs-theme-actif'), t = THEMES.filter(function (x) { return x.k === etat.th; })[0];
     ta.hidden = !t; ta.innerHTML = t ? '· ' + t.n + ' <button type="button" data-th-raz aria-label="Retirer le thème">×</button>' : '';
