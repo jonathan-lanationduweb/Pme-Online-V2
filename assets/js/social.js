@@ -147,98 +147,50 @@ window.PMESocial = (function () {
     fPar.ouvrir();
   }
 
-  /* ---------- Publier : 1. les photos, 2. la retouche, 3. la légende (texte, #, sondage) ---------- */
-  var conf = null, fPub, importees = [], plusieurs = false, brouillon;
-  function vider() { brouillon = { mode: 'publication', imgs: [], vue: '', filtre: '', texte: '', type: '', portee: 'Toutes les PME', lieu: '', opts: null, duree: '3 jours', cite: null }; importees = []; plusieurs = false; }
+  /* ---------- Publier : tout sur un seul écran ---------- */
+  var conf = null, fPub, brouillon;
+  function vider() { brouillon = { mode: 'publication', imgs: [], filtre: '', texte: '', type: '', portee: 'Toutes les PME', lieu: null, opts: null, duree: '3 jours', cite: null }; }
   vider();
-  var EXEMPLES = ['etabli', 'metallerie', 'bureaux', 'entrepot', 'boulangerie', 'petitdej', 'numerique'].map(function (n) { return '../assets/images/' + n + '.webp'; });
   var FILTRES = [['Original', ''], ['Clair', 'brightness(1.12) contrast(.96)'], ['Chaud', 'sepia(.28) saturate(1.25)'], ['Froid', 'hue-rotate(-10deg) saturate(.85) brightness(1.05)'], ['Net', 'contrast(1.2) saturate(1.1)'], ['Noir et blanc', 'grayscale(1) contrast(1.08)']];
   var DIESES = ['devis', 'chantier', 'recrutement', 'soustraitance', 'fournisseur', 'artisanat', 'partenariat', 'formation', 'gestion', 'facturationelectronique', 'emploi', 'livraison', 'renovation', 'evenement'];
   var MAX = 5;
-  function teteP(titre, retour, suite) {
-    return '<header class="s-tete s-tete-pub"><button type="button" class="s-rond" ' + (retour ? 'data-retour aria-label="Retour">' + ic('retour') : 'data-fermer aria-label="Fermer">' + ic('croix')) + '</button><h2>' + titre + '</h2>' +
-      (suite ? '<button type="button" class="s-suite" data-suite>' + suite + '</button>' : '<span></span>') + '</header>';
-  }
   function creer(mode, genre, cite) {
     if (garde() || !conf) return;
     fPub = fPub || fenetre('s-publier', 'Créer une publication');
-    brouillon.mode = mode || 'publication'; brouillon.cite = cite || null;
-    brouillon.opts = mode === 'sondage' ? brouillon.opts || ['', ''] : null;
-    if (genre || !brouillon.type) brouillon.type = genre || conf.types[0][0];
-    if (cite || mode === 'sondage') legende(); else photos();
-    fPub.ouvrir();
+    var b = brouillon; b.mode = mode === 'story' ? 'story' : 'publication'; b.cite = cite || null;
+    if (b.mode === 'story' || cite) b.opts = null;
+    else if (mode === 'sondage') b.opts = b.opts || ['', ''];
+    else if (b.opts && !b.opts.join('').trim()) b.opts = null;
+    if (genre || !b.type) b.type = genre || conf.types[0][0];
+    ecran(); fPub.ouvrir();
+    var c = fPub.querySelector('#s-texte'); if (b.mode !== 'story') c.focus();
   }
-  function titreP() { return brouillon.mode === 'story' ? 'Nouvelle story' : brouillon.mode === 'sondage' ? 'Nouveau sondage' : 'Nouvelle publication'; }
-  function photos() {
-    var b = brouillon, vieux = fPub.querySelector('.s-corps-photos'), haut = vieux ? vieux.scrollTop : 0;
-    if (b.mode === 'story') { plusieurs = false; b.imgs = b.imgs.slice(-1); }
-    if (b.imgs.indexOf(b.vue) < 0) b.vue = b.imgs[b.imgs.length - 1] || '';
-    var modes = [['publication', 'Publication']].concat(conf.story ? [['story', 'Story']] : [], [['sondage', 'Sondage']]);
-    fPub.innerHTML = teteP(titreP(), false, b.imgs.length ? 'Suivant' : 'Sans photo') + '<div class="s-corps s-corps-photos">' +
-      (b.vue ? '<div class="s-vue"><img src="' + ech(b.vue) + '" alt="Photo choisie"></div>' : '<label class="s-vue s-vue-vide">' + ic('photo') + '<strong>Choisissez une photo</strong><span>depuis votre téléphone ou votre ordinateur</span><input type="file" accept="image/*" multiple></label>') +
-      '<div class="s-galerie-tete"><strong>Vos photos</strong>' + (b.mode === 'story' ? '' : '<button type="button" class="s-plusieurs" aria-pressed="' + plusieurs + '">Plusieurs photos</button>') + '</div>' +
-      '<div class="s-galerie"><label class="s-tuile-ajout">' + ic('plus') + '<span>Ajouter</span><input type="file" accept="image/*" multiple aria-label="Ajouter des photos"></label>' + importees.concat(EXEMPLES).map(function (s, i) {
-        var n = b.imgs.indexOf(s); return '<button type="button" data-img="' + ech(s) + '" aria-pressed="' + (n > -1) + '" aria-label="Photo ' + (i + 1) + '"><img src="' + ech(s) + '" alt="">' + (plusieurs ? '<span class="s-rang">' + (n > -1 ? n + 1 : '') + '</span>' : '') + '</button>';
-      }).join('') + '</div></div><div class="s-onglets-pub" role="group" aria-label="Que voulez-vous créer ?">' + modes.map(function (m) { return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (m[0] === b.mode) + '">' + m[1] + '</button>'; }).join('') + '</div>';
-    fPub.querySelector('.s-corps-photos').scrollTop = haut;
-    fPub.querySelectorAll('[data-m]').forEach(function (x) { x.addEventListener('click', function () { b.mode = x.dataset.m; if (b.mode === 'sondage') { b.opts = b.opts || ['', '']; legende(); } else { b.opts = null; photos(); } }); });
-    fPub.querySelectorAll('[data-img]').forEach(function (x) {
-      x.addEventListener('click', function () {
-        var s = x.dataset.img, n = b.imgs.indexOf(s);
-        if (!plusieurs) b.imgs = n > -1 ? [] : [s];
-        else if (n > -1) b.imgs.splice(n, 1);
-        else if (b.imgs.length < MAX) b.imgs.push(s);
-        else { toast(MAX + ' photos au maximum'); return; }
-        b.vue = b.imgs.indexOf(s) > -1 ? s : ''; photos();
-        var y = fPub.querySelector('[data-img="' + s + '"]'); if (y) y.focus({ preventScroll: true });
-      });
-    });
-    var pl = fPub.querySelector('.s-plusieurs'); if (pl) pl.addEventListener('click', function () { plusieurs = !plusieurs; if (!plusieurs) b.imgs = b.vue ? [b.vue] : []; photos(); });
-    fPub.querySelectorAll('input[type=file]').forEach(function (f) {
-      f.addEventListener('change', function () {
-        var l = [].slice.call(f.files).filter(function (x) { return /^image\//.test(x.type); }).slice(0, MAX).map(function (x) { return URL.createObjectURL(x); });
-        if (!l.length) return;
-        importees = l.concat(importees); if (l.length > 1 && b.mode !== 'story') plusieurs = true;
-        b.imgs = plusieurs ? b.imgs.concat(l).slice(0, MAX) : [l[0]]; b.vue = b.imgs[b.imgs.length - 1]; photos();
-      });
-    });
-    fPub.querySelector('[data-suite]').addEventListener('click', function () { if (b.imgs.length) retouche(); else legende(); });
-  }
-  function retouche() {
-    var b = brouillon;
-    fPub.innerHTML = teteP('Retoucher', true, 'Suivant') + '<div class="s-corps s-corps-photos"><div class="s-vue s-vue-suite">' + b.imgs.map(function (s) { return '<img src="' + ech(s) + '" alt="">'; }).join('') + '</div>' +
-      '<div class="s-filtres" role="group" aria-label="Filtres">' + FILTRES.map(function (f) { return '<button type="button" data-f="' + f[1] + '" aria-pressed="' + (f[1] === b.filtre) + '"><img src="' + ech(b.imgs[0]) + '" alt="" style="filter:' + f[1] + '"><span>' + f[0] + '</span></button>'; }).join('') + '</div></div>';
-    function peins() { fPub.querySelectorAll('.s-vue img').forEach(function (i) { i.style.filter = b.filtre; }); }
-    peins();
-    fPub.querySelectorAll('[data-f]').forEach(function (x) { x.addEventListener('click', function () { b.filtre = x.dataset.f; fPub.querySelectorAll('[data-f]').forEach(function (y) { y.setAttribute('aria-pressed', y === x); }); peins(); }); });
-    fPub.querySelector('[data-retour]').addEventListener('click', photos);
-    fPub.querySelector('[data-suite]').addEventListener('click', legende);
-  }
-  function legende() {
-    var b = brouillon, st = b.mode === 'story', k = (type() && PME.comptes[type()]) || {};
-    fPub.innerHTML = teteP(b.cite ? 'Publier ma réponse' : titreP(), true) + '<form class="s-forme"><div class="s-corps">' +
-      (b.cite ? citation(b.cite) : '') +
-      '<div class="s-legende">' + (b.imgs.length ? '<span class="s-mini"><img src="' + ech(b.imgs[0]) + '" alt="" style="filter:' + b.filtre + '">' + (b.imgs.length > 1 ? '<b class="mono">' + b.imgs.length + '</b>' : '') + '</span>' : '<span class="s-avatar s-avatar-mini s-a2" aria-hidden="true">' + ech(k.ini || 'V') + '</span>') +
-      '<label class="sr" for="s-texte">Votre texte</label><textarea id="s-texte" rows="4" maxlength="1000"></textarea></div>' +
-      (st ? '<p class="s-note">Votre story disparaît toute seule après 24 h.</p>' : '<div class="s-dieses" role="group" aria-label="Ajouter un hashtag"></div>') +
-      '<p class="s-erreur" role="alert"></p><div class="s-zone-sondage"></div>' +
-      (st ? '' : '<div class="s-rangs">' + (b.cite ? '' : '<button type="button" class="s-rang-ligne" data-sondage>' + ic('sondage') + '<span>Ajouter un sondage</span>' + ic('plus') + '</button>') +
-        '<label class="s-rang-ligne">' + ic('lieu') + '<span>Lieu</span><input id="s-lieu" placeholder="Ajouter un lieu" maxlength="40" autocomplete="off"></label>' +
-        '<label class="s-rang-ligne">' + ic('oeil') + '<span>Visible par</span><select id="s-portee">' + ['Toutes les PME', 'Mes relations', 'Entreprises à 30 km', 'Mes cercles'].map(function (p) { return '<option' + (p === b.portee ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label></div>' +
-        '<fieldset class="s-types"><legend>C\'est…</legend>' + conf.types.map(function (x) { return '<label><input type="radio" name="s-type" value="' + x[0] + '"' + (x[0] === b.type ? ' checked' : '') + '><span>' + x[1] + '</span></label>'; }).join('') + '</fieldset>') +
-      '</div><div class="s-pied"><button type="submit" class="btn btn-action s-large">' + (st ? 'Partager ma story' : 'Publier') + '</button></div></form>';
-    var $ = function (s) { return fPub.querySelector(s); }, tx = $('#s-texte'), f = $('form'), po = $('#s-portee'), li = $('#s-lieu'), zd = $('.s-dieses'), zs = $('.s-zone-sondage');
-    tx.value = b.texte; if (li) li.value = b.lieu;
+  function ecran() {
+    var b = brouillon, st = b.mode === 'story', k = PME.comptes[type()] || {};
+    if (st) b.imgs = b.imgs.slice(0, 1);
+    fPub.innerHTML = '<header class="s-tete s-tete-pub"><button type="button" class="s-rond" data-fermer aria-label="Fermer">' + ic('croix') + '</button><h2></h2><button type="submit" form="s-form" class="btn btn-action s-envoyer">Publier</button></header>' +
+      '<form class="s-forme" id="s-form"><div class="s-corps">' + (b.cite ? citation(b.cite) : '') +
+      '<div class="s-auteur"><span class="s-avatar s-avatar-mini s-a2" aria-hidden="true">' + ech(k.ini || 'V') + '</span><p><strong>' + ech(k.nom || 'Vous') + '</strong>' +
+      (st ? '<span class="s-note">Visible pendant 24 h</span>' : '<label class="s-portee"><span class="sr">Visible par</span>' + ic('oeil') + '<select id="s-portee">' + ['Toutes les PME', 'Mes relations', 'Entreprises à 30 km', 'Mes cercles'].map(function (p) { return '<option' + (p === b.portee ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label>') + '</p></div>' +
+      '<label class="sr" for="s-texte">Votre texte</label><textarea id="s-texte" class="s-texte" rows="' + (st ? 2 : 4) + '" maxlength="1000"></textarea><p class="s-erreur" role="alert"></p>' +
+      '<div class="s-photos"></div><div class="s-zone-sondage"></div><div class="s-zone-lieu"></div>' +
+      '<div class="s-outils"><label>' + ic('photo') + '<span>Photo</span><input type="file" accept="image/*"' + (st ? '' : ' multiple') + '></label>' +
+      (st ? '' : (b.cite ? '' : '<button type="button" data-outil="sondage">' + ic('sondage') + '<span>Sondage</span></button>') + '<button type="button" data-outil="lieu">' + ic('lieu') + '<span>Lieu</span></button>') + '</div>' +
+      (st ? '' : '<div class="s-dieses" role="group" aria-label="Ajouter un hashtag"></div>') +
+      (st || b.cite ? '' : '<fieldset class="s-types"><legend>C\'est…</legend>' + conf.types.map(function (x) { return '<label><input type="radio" name="s-type" value="' + x[0] + '"' + (x[0] === b.type ? ' checked' : '') + '><span>' + x[1] + '</span></label>'; }).join('') + '</fieldset>') +
+      '</div></form>';
+    var $ = function (s) { return fPub.querySelector(s); }, tx = $('#s-texte'), f = $('form'), zd = $('.s-dieses'), zs = $('.s-zone-sondage'), zp = $('.s-photos'), zl = $('.s-zone-lieu');
+    tx.value = b.texte;
     function erreur(t, ou) { $('.s-erreur').textContent = t; if (t && ou) ou.focus(); }
     function noter() {
-      b.texte = tx.value; if (po) b.portee = po.value; if (li) b.lieu = li.value.trim();
-      var r = $('[name="s-type"]:checked'); if (r) b.type = r.value;
+      b.texte = tx.value; var po = $('#s-portee'), li = $('#s-lieu'), r = $('[name="s-type"]:checked');
+      if (po) b.portee = po.value; if (li) b.lieu = li.value; if (r) b.type = r.value;
       if (b.opts) { b.opts = [].map.call(zs.querySelectorAll('.s-choix input'), function (i) { return i.value; }); b.duree = zs.querySelector('select').value; }
     }
     /* # : propositions pendant la frappe, sinon les plus utilisés */
     function dieses() {
       if (!zd) return;
-      var av = tx.value.slice(0, tx.selectionStart), m = av.match(/#([\wÀ-ÿ]*)$/), deb = m ? m[1].toLowerCase() : '', mis = (tx.value.toLowerCase().match(/#[\wÀ-ÿ]+/g) || []);
+      var m = tx.value.slice(0, tx.selectionStart).match(/#([\wÀ-ÿ]*)$/), deb = m ? m[1].toLowerCase() : '', mis = (tx.value.toLowerCase().match(/#[\wÀ-ÿ]+/g) || []);
       var l = DIESES.filter(function (d) { return d.indexOf(deb) === 0 && d !== deb && mis.indexOf('#' + d) < 0; }).slice(0, 8);
       zd.innerHTML = l.map(function (d) { return '<button type="button" data-d="' + d + '">#' + d + '</button>'; }).join(''); zd.hidden = !l.length;
     }
@@ -249,27 +201,48 @@ window.PMESocial = (function () {
       av += '#' + d.dataset.d + ' '; tx.value = (av + ap).slice(0, 1000); tx.focus(); tx.setSelectionRange(av.length, av.length); noter(); dieses();
     });
     ['input', 'click', 'keyup'].forEach(function (ev) { tx.addEventListener(ev, dieses); });
+    /* Photos : le bouton ouvre directement l'appareil photo ou la galerie du téléphone */
+    function photos() {
+      zp.innerHTML = !b.imgs.length ? '' : '<ul>' + b.imgs.map(function (s, i) { return '<li><img src="' + ech(s) + '" alt="Photo ' + (i + 1) + '" style="filter:' + b.filtre + '"><button type="button" class="s-rond" data-oter="' + i + '" aria-label="Retirer la photo ' + (i + 1) + '">' + ic('croix') + '</button></li>'; }).join('') + '</ul>' +
+        '<label class="s-filtre">Filtre <select>' + FILTRES.map(function (x) { return '<option value="' + x[1] + '"' + (x[1] === b.filtre ? ' selected' : '') + '>' + x[0] + '</option>'; }).join('') + '</select></label>';
+    }
+    zp.addEventListener('click', function (e) { var x = e.target.closest('[data-oter]'); if (x) { b.imgs.splice(+x.dataset.oter, 1); photos(); } });
+    zp.addEventListener('change', function (e) { b.filtre = e.target.value; zp.querySelectorAll('img').forEach(function (i) { i.style.filter = b.filtre; }); });
+    $('.s-outils input').addEventListener('change', function () {
+      var l = [].filter.call(this.files, function (x) { return /^image\//.test(x.type); }).map(function (x) { return URL.createObjectURL(x); }); this.value = '';
+      if (!l.length) return;
+      if (!st && b.imgs.length + l.length > MAX) toast(MAX + ' photos au maximum');
+      b.imgs = st ? [l[0]] : b.imgs.concat(l).slice(0, MAX); erreur(''); photos();
+    });
     function sondage(viser) {
-      var o = b.opts, bs = $('[data-sondage]'), ty = $('.s-types');
-      if (bs) bs.hidden = !!o; if (ty) ty.hidden = !!o || !!b.cite;
-      $('h2').textContent = b.cite ? 'Publier ma réponse' : o ? 'Nouveau sondage' : titreP();
-      tx.placeholder = st ? 'Quelques mots pour votre story' : b.cite ? 'Expliquez votre choix, ajoutez des #' : o ? 'Posez votre question, ajoutez des #' : 'Écrire une légende, ajouter des #';
+      var o = b.opts, bo = $('[data-outil="sondage"]'), ty = $('.s-types');
+      if (bo) bo.setAttribute('aria-pressed', !!o); if (ty) ty.hidden = !!o;
+      $('h2').textContent = b.cite ? 'Ma réponse' : st ? 'Story' : o ? 'Sondage' : 'Publication';
+      tx.placeholder = st ? 'Ajouter un texte' : b.cite ? 'Expliquez votre choix' : o ? 'Posez votre question' : 'Quoi de neuf dans votre entreprise ?';
       zs.innerHTML = !o ? '' : '<fieldset class="s-bloc-sondage"><legend>Réponses possibles</legend>' + o.map(function (v, i) {
         return '<p class="s-choix"><label class="sr" for="s-o' + i + '">Réponse ' + (i + 1) + '</label><input class="saisie" id="s-o' + i + '" maxlength="40" autocomplete="off" placeholder="Réponse ' + (i + 1) + '" value="' + ech(v) + '">' + (o.length > 2 ? '<button type="button" class="s-rond" data-retirer="' + i + '" aria-label="Retirer la réponse ' + (i + 1) + '">' + ic('croix') + '</button>' : '') + '</p>';
-      }).join('') + (o.length < 4 ? '<button type="button" class="s-ajout" data-ajouter>' + ic('plus') + 'Ajouter une réponse</button>' : '') +
-        '<p class="s-sondage-bas"><label>Durée <select>' + ['1 jour', '3 jours', '1 semaine'].map(function (d) { return '<option' + (d === b.duree ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label><button type="button" class="s-ajout" data-sans>Enlever le sondage</button></p></fieldset>';
+      }).join('') + '<p class="s-sondage-bas">' + (o.length < 4 ? '<button type="button" class="s-ajout" data-ajouter>' + ic('plus') + 'Ajouter une réponse</button>' : '') +
+        '<label>Durée <select>' + ['1 jour', '3 jours', '1 semaine'].map(function (d) { return '<option' + (d === b.duree ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label></p></fieldset>';
       if (viser != null) { var c = zs.querySelector('#s-o' + viser); if (c) c.focus(); }
     }
     zs.addEventListener('click', function (e) {
       var x = e.target.closest('button'); if (!x) return; noter();
-      if ('ajouter' in x.dataset) { b.opts.push(''); sondage(b.opts.length - 1); }
-      else if (x.dataset.retirer) { b.opts.splice(+x.dataset.retirer, 1); sondage(0); }
-      else if ('sans' in x.dataset) { b.opts = null; if (b.mode === 'sondage') b.mode = 'publication'; erreur(''); sondage(); tx.focus(); }
+      if ('ajouter' in x.dataset) { b.opts.push(''); sondage(b.opts.length - 1); } else { b.opts.splice(+x.dataset.retirer, 1); sondage(0); }
     });
-    var bs = $('[data-sondage]'); if (bs) bs.addEventListener('click', function () { b.opts = ['', '']; sondage(0); });
-    sondage(); dieses();
+    function lieu(viser) {
+      var bo = $('[data-outil="lieu"]'); if (bo) bo.setAttribute('aria-pressed', b.lieu != null);
+      zl.innerHTML = b.lieu == null || st ? '' : '<label class="s-lieu">' + ic('lieu') + '<span class="sr">Lieu</span><input class="saisie" id="s-lieu" maxlength="40" autocomplete="off" placeholder="Ville ou adresse" value="' + ech(b.lieu) + '"></label>';
+      if (viser && b.lieu != null) $('#s-lieu').focus();
+    }
+    fPub.querySelectorAll('[data-outil]').forEach(function (x) {
+      x.addEventListener('click', function () {
+        noter(); erreur('');
+        if (x.dataset.outil === 'lieu') { b.lieu = b.lieu == null ? '' : null; lieu(true); }
+        else { b.opts = b.opts ? null : ['', '']; sondage(tx.value.trim() ? 0 : null); if (!tx.value.trim()) tx.focus(); }
+      });
+    });
+    photos(); sondage(); lieu(); dieses();
     f.addEventListener('input', function () { noter(); erreur(''); }); f.addEventListener('change', noter);
-    $('[data-retour]').addEventListener('click', function () { noter(); if (b.mode === 'sondage') b.mode = 'publication'; if (b.imgs.length) retouche(); else photos(); });
     f.addEventListener('submit', function (e) {
       e.preventDefault(); noter();
       var t = b.texte.trim(), o = null;
@@ -280,14 +253,64 @@ window.PMESocial = (function () {
         if (o.some(function (x, i) { return o.map(function (y) { return y.toLowerCase(); }).indexOf(x.toLowerCase()) !== i; })) return erreur('Deux réponses sont identiques.', zs.querySelector('.s-choix input'));
       }
       if (!t && !b.imgs.length && !b.cite) return erreur('Ajoutez une photo ou écrivez quelques mots.', tx);
-      var p = { type: b.type, texte: t, imgs: b.imgs.slice(), img: b.imgs[0] || '', filtre: b.filtre, portee: b.portee, lieu: b.lieu, opts: o, duree: b.duree, cite: b.cite };
+      var p = { type: b.type, texte: t, imgs: b.imgs.slice(), img: b.imgs[0] || '', filtre: b.filtre, portee: b.portee, lieu: (b.lieu || '').trim(), opts: o, duree: b.duree, cite: b.cite };
       p.lib = o ? 'Sondage' : b.cite ? 'Réponse à un sondage' : (conf.types.filter(function (x) { return x[0] === p.type; })[0] || conf.types[0])[1];
       vider(); fPub.close();
-      if (st) { conf.story(p); toast('Votre story est en ligne pour 24 h'); return; }
+      if (st) { (conf.story || function () {})(p); toast('Votre story est en ligne pour 24 h'); return; }
       var art = conf.publie(p);
       toast(o ? 'Votre sondage est en ligne' : p.cite ? 'Votre réponse est en ligne' : 'Votre publication est en ligne'); if (art) { suivrePhotos(art); setTimeout(function () { art.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); }
     });
-    tx.focus();
+  }
+
+  /* ---------- Commentaires : un aperçu sous la publication, tout le fil dans une fenêtre ---------- */
+  var fCom, fils = {};
+  function fil(id) {
+    return fils[id] = fils[id] || ((window.PMECommentaires || {})[id] || []).map(function (c) { return { ini: c[0], nom: c[1], ent: c[2], txt: c[3], q: c[4], u: c[5], r: !!c[6] }; });
+  }
+  function nbCom(id) { return fil(id).length; }
+  /* o = { id, titre, maj(n) } */
+  function apercu(ancre, o) {
+    var z = ancre.parentNode.querySelector('.s-com-apercu'), l = fil(o.id);
+    if (!z) { z = document.createElement('button'); z.type = 'button'; z.className = 's-com-apercu'; ancre.after(z); z.addEventListener('click', function () { commentaires(o); }); o.peindre = function () { apercu(ancre, o); }; }
+    z.hidden = !l.length;
+    if (l.length) z.innerHTML = '<span class="s-com-un"><strong>' + ech(l[0].nom) + '</strong> ' + ech(l[0].txt) + '</span><span class="s-com-tous">' + (l.length > 1 ? 'Voir les ' + l.length + ' commentaires' : 'Voir le commentaire') + '</span>';
+  }
+  function commentaires(o, ecrireTout) {
+    var l = fil(o.id), k = type() && PME.comptes[type()], rep = null;
+    fCom = fCom || fenetre('s-coms', 'Commentaires');
+    fCom.innerHTML = tete('Commentaires') + '<div class="s-corps"><ul class="s-com-liste"></ul></div><div class="s-pied">' + (k ?
+      '<p class="s-com-a" hidden><span></span><button type="button" data-annuler>Annuler</button></p><form class="s-com-ecrire"><span class="s-avatar s-avatar-mini s-a2" aria-hidden="true">' + ech(k.ini) + '</span><label class="sr" for="s-com-t">Votre commentaire</label><input class="saisie" id="s-com-t" required maxlength="500" autocomplete="off" placeholder="Écrire un commentaire"><button class="btn btn-action" type="submit">Envoyer</button></form>' :
+      '<button type="button" class="btn btn-action s-large" data-connexion>Se connecter pour commenter</button>') + '</div>';
+    var ul = fCom.querySelector('ul'), champ = fCom.querySelector('#s-com-t'), a = fCom.querySelector('.s-com-a');
+    function maj() { if (o.maj) o.maj(l.length); if (o.peindre) o.peindre(); }
+    function dessiner() {
+      fCom.querySelector('h2').textContent = l.length ? l.length + (l.length > 1 ? ' commentaires' : ' commentaire') : 'Commentaires';
+      ul.innerHTML = l.length ? l.map(function (c, i) {
+        return '<li' + (c.r ? ' class="s-com-r"' : '') + '><span class="s-avatar s-avatar-mini s-a' + (c.moi ? 2 : c.nom.length % 2) + '" aria-hidden="true">' + ech(c.ini) + '</span><div><p class="s-com-qui"><strong>' + ech(c.nom) + '</strong><span>' + ech(c.ent) + '</span></p><p class="s-com-txt">' + ech(c.txt) + '</p>' +
+          '<p class="s-com-act"><span>' + ech(c.q) + '</span><button type="button" data-utile="' + i + '" aria-pressed="' + !!c.ok + '">Utile' + (c.u ? ' · ' + c.u : '') + '</button><button type="button" data-rep="' + i + '">Répondre</button>' + (c.moi ? '<button type="button" data-suppr="' + i + '">Supprimer</button>' : '') + '</p></div></li>';
+      }).join('') : '<li class="s-com-rien">Aucun commentaire pour le moment. Écrivez le premier.</li>';
+    }
+    function viser(i) {
+      rep = i; a.hidden = i == null; if (i != null) { a.firstChild.textContent = 'Réponse à ' + l[i].nom; champ.placeholder = 'Votre réponse'; champ.focus(); } else champ.placeholder = 'Écrire un commentaire';
+    }
+    ul.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || garde()) return;
+      if (b.dataset.utile) { var c = l[+b.dataset.utile]; c.ok = !c.ok; c.u += c.ok ? 1 : -1; dessiner(); ul.querySelector('[data-utile="' + b.dataset.utile + '"]').focus(); }
+      else if (b.dataset.rep) viser(+b.dataset.rep);
+      else { l.splice(+b.dataset.suppr, 1); viser(null); dessiner(); maj(); }
+    });
+    if (k) {
+      a.querySelector('button').addEventListener('click', function () { viser(null); champ.focus(); });
+      fCom.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault(); var v = champ.value.trim(); if (!v) return;
+        var c = { ini: k.ini, nom: k.nom, ent: 'Vous', txt: v, q: 'à l\'instant', u: 0, moi: true, r: rep != null }, ou = l.length;
+        if (rep != null) { ou = rep + 1; while (l[ou] && l[ou].r) ou++; }
+        l.splice(ou, 0, c); champ.value = ''; viser(null); dessiner(); maj();
+        ul.children[ou].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    } else fCom.querySelector('[data-connexion]').addEventListener('click', garde);
+    dessiner(); fCom.ouvrir(); fCom.querySelector('.s-corps').scrollTop = 0;
+    if (champ && ecrireTout && !l.length) champ.focus();
   }
 
   /* Morceaux d'une publication, communs au Réseau et à l'accueil du compte */
@@ -344,5 +367,5 @@ window.PMESocial = (function () {
   function ancre() { if (location.hash === '#enregistres') { history.replaceState(null, '', location.pathname); voirGardes(); } }
   window.addEventListener('hashchange', ancre); setTimeout(ancre, 0);
 
-  return { installer: installer, repondre: function (c) { creer('publication', '', c); }, texte: texteHtml, images: imagesHtml, bloc: blocHtml, partager: partager, enregistrer: enregistrer, garde: function (id) { return !!trouver(id); }, peindre: peindre, ic: ic, toast: toast };
+  return { installer: installer, repondre: function (c) { creer('publication', '', c); }, texte: texteHtml, images: imagesHtml, bloc: blocHtml, commentaires: commentaires, apercu: apercu, nbCom: nbCom, partager: partager, enregistrer: enregistrer, garde: function (id) { return !!trouver(id); }, peindre: peindre, ic: ic, toast: toast };
 })();

@@ -150,11 +150,9 @@
     liens.push(["reseau.html", "Réseau"]);
     liens.push(["forum.html", "Forum"]);
     liens.push(["opportunites.html", "Opportunités"], ["appels-d-offres.html", "Appels d'offres"]);
-    if (compte) liens.push(["messages.html", "Messages"]);
     liens.push(["ressources.html", "Ressources"], ["guide.html", "Guide PME"], ["academie.html", "Académie"], ["blog.html", "Blog"]);
     liens.push(["faq.html", "Questions fréquentes"]);
-    /* Tout ce qui concerne le compte est dans le menu des initiales, en haut */
-    if (!compte) liens.push(["connexion.html", "Connexion"], ["inscription.html", "Créer un compte"]);
+    /* Uniquement les pages du site : compte, messages, connexion et inscription sont en haut */
     var h = liens.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("");
     return '<details class="menu-mobile"><summary class="icone-btn" aria-label="Menu">' + ico("i-menu") + "</summary><div>" + h + "</div></details>";
   }
@@ -168,7 +166,7 @@
       [accueil, ico("i-maison"), "Accueil", page === accueil],
       ["reseau.html", reseauIco, "Réseau", rubrique("reseau")],
       ["annuaire.html", ico("i-annuaire"), "Annuaire", rubrique("annuaire")],
-      compte && accueil === "opportunites.html" ? ["messages.html", ico("i-bulle"), "Messages", page === "messages.html"] : ["opportunites.html", ico("i-mallette"), "Opportunités", rubrique("opportunites")]
+      compte && accueil === "opportunites.html" ? ["forum.html", ico("i-bulle"), "Forum", rubrique("forum")] : ["opportunites.html", ico("i-mallette"), "Opportunités", rubrique("opportunites")]
     ];
     var b = document.createElement("nav");
     b.className = "barre-mobile";

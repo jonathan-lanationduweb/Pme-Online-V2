@@ -91,27 +91,12 @@
       PMESocial.partager({ titre: o.titre, url: o.url, story: function () { story(o.titre); }, fini: function () { nb(post.querySelector('[data-n="p"]'), 1); } });
       return;
     }
+    if (act === 'commenter') { PMESocial.commentaires(suivi(post), true); return; }
     if (garde()) return;
     if (act === 'utile' || act === 'inutile') {
       var on2 = a.getAttribute('aria-pressed') !== 'true', autre = post.querySelector('[data-act="' + (act === 'utile' ? 'inutile' : 'utile') + '"]');
       a.setAttribute('aria-pressed', on2); nb(post.querySelector('[data-n="' + act[0] + '"]'), on2 ? 1 : -1);
       if (on2 && autre.getAttribute('aria-pressed') === 'true') { autre.setAttribute('aria-pressed', 'false'); nb(post.querySelector('[data-n="' + autre.dataset.act[0] + '"]'), -1); }
-    }
-    if (act === 'commenter') {
-      var f = post.querySelector('.gr-com');
-      if (!f) {
-        f = document.createElement('form'); f.className = 'gr-com';
-        f.innerHTML = '<div class="gr-com-fil"></div><label class="sr" for="c-' + post.id + '">Votre commentaire</label><div class="gr-com-ligne"><input class="saisie" id="c-' + post.id + '" required autocomplete="off" placeholder="Votre commentaire"><button class="btn btn-action btn-petit" type="submit">Envoyer</button></div>';
-        f.addEventListener('submit', function (ev) {
-          ev.preventDefault(); var i = f.querySelector('input'), p = document.createElement('p'), c = moi();
-          p.innerHTML = '<strong></strong> <span></span> <time class="mono">à l\'instant</time>';
-          p.querySelector('strong').textContent = c ? c.nom : 'Vous'; p.querySelector('span').textContent = i.value;
-          f.firstChild.appendChild(p); i.value = ''; nb(post.querySelector('[data-n="c"]'), 1);
-        });
-        a.closest('.gr-actions').after(f);
-      } else f.hidden = !f.hidden;
-      a.setAttribute('aria-expanded', !f.hidden);
-      if (!f.hidden) f.querySelector('input').focus();
     }
   });
   document.querySelectorAll('.gr-sondage button').forEach(function (b) {
@@ -125,6 +110,13 @@
       r.onclick = function () { PMESocial.repondre({ nom: post.querySelector('.gr-nom').textContent.trim(), question: post.querySelector('.gr-texte').textContent.trim(), reponse: b.querySelector('.gr-opt span').textContent.trim() }); };
     });
   });
+
+  /* Commentaires : compteur, aperçu et fenêtre */
+  function suivi(post) { return post.coms = post.coms || { id: post.id, maj: function (n) { var c = post.querySelector('[data-n="c"]'); c.textContent = n; c.nextSibling.textContent = ' commentaire' + (n > 1 ? 's' : '') + ' · '; } }; }
+  function brancher(post) {
+    if (post.coms || !post.querySelector('[data-act="commenter"]')) return;
+    var o = suivi(post); o.maj(PMESocial.nbCom(post.id)); PMESocial.apercu(post.querySelector('.gr-actions'), o);
+  }
 
   /* Ce qu'on partage ou enregistre */
   function fiche(post) {
@@ -295,6 +287,7 @@
   /* Enregistrer : dans la rangée Utile · Inutile · Commenter · Partager */
   function ajouterGarder(racine) {
     (racine || document).querySelectorAll('.gr-actions').forEach(function (r) {
+      if (r.closest('.gr-post')) brancher(r.closest('.gr-post'));
       if (r.querySelector('[data-act="garder"]')) return;
       var g = document.createElement('button'); g.type = 'button'; g.dataset.act = 'garder'; g.setAttribute('aria-pressed', 'false');
       g.innerHTML = '<svg aria-hidden="true"><use href="#i-signet"/></svg><span>Enregistrer</span>';

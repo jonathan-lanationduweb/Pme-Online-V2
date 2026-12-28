@@ -52,6 +52,8 @@
     pa.insertAdjacentHTML('afterend', '<button class="gfi-action gfi-garder" type="button" aria-pressed="false">' + S.ic('signet') + '<span>Enregistrer</span></button>');
     if (p.classList.contains('sur-sombre')) r.querySelectorAll('.gfi-partager, .gfi-garder').forEach(function (b) { b.classList.add('gfi-action-clair'); });
     S.peindre(r.querySelector('.gfi-garder'), S.garde('fil-' + p.id));
+    var bc = [].filter.call(r.querySelectorAll('button'), function (x) { return /^\s*Commenter/.test(x.textContent); })[0];
+    if (bc) { p.coms = { id: p.id, maj: function (n) { bc.querySelector('.mono').textContent = n; } }; p.coms.maj(S.nbCom(p.id)); S.apercu(r, p.coms); }
   }
   pubs.forEach(equiper);
   document.addEventListener('pme-gardes', function () { document.querySelectorAll('.gfi-garder').forEach(function (g) { S.peindre(g, S.garde('fil-' + g.closest('.gfi-pub').id)); }); });
@@ -59,19 +61,7 @@
     var b = e.target.closest('button.gfi-action'); if (!b) return; var p = b.closest('.gfi-pub');
     if (b.classList.contains('gfi-partager')) { var o = fiche(p); S.partager({ titre: o.titre, url: o.url }); }
     else if (b.classList.contains('gfi-garder')) S.enregistrer(b, fiche(p));
-    else if (/^\s*Commenter/.test(b.textContent)) {
-      var f = p.querySelector('.gfi-com');
-      if (f) f.hidden = !f.hidden; else {
-        f = document.createElement('form'); f.className = 'gfi-com';
-        f.innerHTML = '<div></div><p><input class="saisie" required aria-label="Votre commentaire" placeholder="Votre commentaire" autocomplete="off"><button class="btn btn-action" type="submit">Envoyer</button></p>';
-        f.addEventListener('submit', function (ev) {
-          ev.preventDefault(); var i = f.querySelector('input'), l = document.createElement('p'), n = b.querySelector('.mono');
-          l.innerHTML = '<strong></strong> <span></span>'; l.firstChild.textContent = compte.nom || 'Vous'; l.lastChild.textContent = i.value; f.firstChild.appendChild(l); i.value = ''; if (n) n.textContent = +n.textContent + 1;
-        });
-        b.closest('.gfi-actions').after(f);
-      }
-      b.setAttribute('aria-expanded', !f.hidden); if (!f.hidden) f.querySelector('input').focus();
-    }
+    else if (p.coms && /^\s*Commenter/.test(b.textContent)) S.commentaires(p.coms, true);
   });
   S.installer({
     types: [['travail', 'Un travail'], ['besoin', 'Un besoin'], ['rdv', 'Un rendez-vous'], ['question', 'Une question']],

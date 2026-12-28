@@ -158,12 +158,6 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
 .gr-article:hover strong { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 3px; }
 
 /* Commentaires */
-.gr-com { display: grid; gap: 8px; padding-bottom: 12px; }
-.gr-com-fil { display: grid; gap: 6px; }
-.gr-com-fil p { padding: 8px 12px; border-radius: 10px; background: var(--surface); font-size: 14px; }
-.gr-com-fil time { font-size: 12px; color: var(--t2); }
-.gr-com-ligne { display: flex; gap: 8px; }
-.gr-com-ligne .saisie { min-height: 40px; }
 
 .gr-vide { display: grid; justify-items: start; gap: 12px; padding: 20px; }
 
@@ -383,3 +377,4 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
 .gr-post .gr-texte { white-space: normal; }
 .gr-post[data-auteur="moi"] .gr-texte { white-space: pre-line; }
 @media (max-width: 720px) { .gr-repondre { justify-self: stretch; justify-content: center; } }
+.gr-stats a { color: inherit; text-underline-offset: 3px; }
