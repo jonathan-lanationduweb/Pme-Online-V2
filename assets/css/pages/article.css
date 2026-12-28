@@ -22,6 +22,7 @@
 .gar-som ol a[aria-current="true"] { color: var(--nuit); font-weight: 600; border-left-color: var(--amarante); }
 .gar-som-actions { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--filet); }
 .gar-act { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; color: var(--nuit); text-decoration: none; font-weight: 500; }
+button.gar-act { border: 0; background: none; font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
 .gar-act svg { width: 14px; height: 14px; color: var(--bleu); }
 .gar-act:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -83,3 +84,7 @@
   .gar-chiffre > p { justify-self: start; font-size: 26px; }
   .gar-lies-grille { grid-template-columns: 1fr; }
 }
+
+/* Modèles de courrier */
+.gar-modele { padding: 20px 24px; border: 1px solid var(--filet-fort); border-radius: var(--r-carte); font-size: 16px; line-height: 1.6; }
+.gar-modele h3 { margin-bottom: 8px; font-size: 16px; font-weight: 600; }

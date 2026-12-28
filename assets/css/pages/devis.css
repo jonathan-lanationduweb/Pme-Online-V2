@@ -234,3 +234,12 @@
   .gd-carte { min-height: 0; }
 }
 @media (max-width: 720px) { .gd-pied .btn { padding-inline: 10px; white-space: nowrap; } .gd-pied #gd-suiv { flex: 1.4; } }
+
+/* « Suivant » toujours à l'écran, « Finir plus tard » discret */
+.gd-pied { align-items: center; }
+.gd-brouillon { margin-left: auto; }
+@media (min-width: 721px) {
+  .gd-pied { position: sticky; bottom: 0; z-index: 5; margin-top: 24px; padding: 16px 0; background: var(--neige); }
+  .gd-pied .btn { min-height: 52px; min-width: 160px; font-size: 16px; }
+  .gd-erreur { position: sticky; bottom: 92px; z-index: 6; margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: var(--amarante); color: var(--neige); }
+}

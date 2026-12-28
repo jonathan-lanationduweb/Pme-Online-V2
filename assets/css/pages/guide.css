@@ -95,3 +95,18 @@
   .gg-etapes { grid-template-columns: 1fr; }
   .gg-parcours { padding: 48px 0; }
 }
+
+/* Extrait : remplit la hauteur libre de la carte et s'estompe en bas */
+.gg-f-extrait { flex: 1 1 0; min-height: calc(3 * 1.55em); overflow: hidden; font-size: 15px; line-height: 1.55; color: var(--t2); -webkit-mask-image: linear-gradient(#000 calc(100% - 2.6em), transparent); mask-image: linear-gradient(#000 calc(100% - 2.6em), transparent); }
+.gg-f-suite { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.gg-f-suite svg { width: 16px; height: 16px; transition: translate .2s var(--courbe); }
+:is(.gg-f, .gg-une-lien):hover .gg-f-suite { text-decoration: underline; text-underline-offset: 3px; }
+:is(.gg-f, .gg-une-lien):hover .gg-f-suite svg { translate: 3px 0; }
+.gg-f-glace .gg-f-extrait { color: var(--nuit); }
+.gg-f-nuit .gg-f-extrait { color: var(--c2); }
+.gg-f-nuit .gg-f-suite { color: var(--glace); }
+.gg-f-image .gg-f-extrait { min-height: calc(2 * 1.55em); }
+@media (max-width: 720px) { .gg-f-extrait { flex: none; height: calc(4 * 1.55em); } }
+.gg-f-bas { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; }
+.gg-f-bas > :first-child { min-width: 0; line-height: 1.4; }
+.gg-f-suite { flex: none; white-space: nowrap; }

@@ -379,3 +379,7 @@ a.gr-nom:hover { text-decoration: underline; text-decoration-color: var(--bleu);
   .gr-onglets button { font-size: 12px; }
   .gr-actions > *, .gr-actions > *:nth-child(n) { padding-inline: 1px; letter-spacing: -.01em; }
 }
+.gr-repondre { justify-self: start; }
+.gr-post .gr-texte { white-space: normal; }
+.gr-post[data-auteur="moi"] .gr-texte { white-space: pre-line; }
+@media (max-width: 720px) { .gr-repondre { justify-self: stretch; justify-content: center; } }

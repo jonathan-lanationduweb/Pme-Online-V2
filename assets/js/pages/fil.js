@@ -77,11 +77,10 @@
     types: [['travail', 'Un travail'], ['besoin', 'Un besoin'], ['rdv', 'Un rendez-vous'], ['question', 'Une question']],
     publie: function (p) {
       var a = document.createElement('article'); a.className = 'gfi-pub'; a.id = 'fil-m' + Date.now(); a.dataset.type = p.type; a.dataset.moi = 1;
-      a.innerHTML = '<header class="gfi-pub-tete"><span class="gfi-carre" aria-hidden="true"></span><div><a class="gfi-auteur" href="entreprise.html"></a><p class="gfi-meta"></p></div><p class="gfi-type"></p></header>' + (p.img ? '<img class="gfi-photo" alt="Photo de votre publication">' : '') + (p.texte ? '<p class="gfi-dit"></p>' : '') + '<footer class="gfi-actions"><button class="gfi-action" type="button">' + S.ic('bulle') + 'Commenter <span class="mono">0</span></button></footer>';
+      a.innerHTML = '<header class="gfi-pub-tete"><span class="gfi-carre" aria-hidden="true"></span><div><a class="gfi-auteur" href="entreprise.html"></a><p class="gfi-meta"></p></div><p class="gfi-type"></p></header>' + S.images(p, 'gfi-photo') + (p.texte ? '<p class="gfi-dit">' + S.texte(p.texte) + '</p>' : '') + S.bloc(p) + '<footer class="gfi-actions"><button class="gfi-action" type="button">' + S.ic('bulle') + 'Commenter <span class="mono">0</span></button></footer>';
       a.querySelector('.gfi-carre').textContent = compte.ini || 'V'; a.querySelector('.gfi-auteur').textContent = compte.nom || 'Vous';
       a.querySelector('.gfi-meta').textContent = 'À l\'instant · visible par : ' + p.portee.toLowerCase().replace('pme', 'PME');
       a.querySelector('.gfi-type').textContent = p.lib.replace(/^Une? /, '').replace(/^./, function (c) { return c.toUpperCase(); });
-      if (p.img) a.querySelector('.gfi-photo').src = p.img; if (p.texte) a.querySelector('.gfi-dit').textContent = p.texte;
       puces[0].click(); flux.prepend(a); equiper(a); return a;
     }
   });

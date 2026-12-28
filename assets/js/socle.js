@@ -151,10 +151,11 @@
     liens.push(["forum.html", "Forum"]);
     liens.push(["opportunites.html", "Opportunités"], ["appels-d-offres.html", "Appels d'offres"]);
     if (compte) liens.push(["messages.html", "Messages"]);
-    liens.push(["ressources.html", "Ressources"], ["guide.html", "Guide PME"], ["academie.html", "Académie (bientôt)"], ["blog.html", "Blog"]);
-    if (compte) liens = liens.concat(compte.menu); else liens.push(["faq.html", "Questions fréquentes"], ["connexion.html", "Connexion"], ["inscription.html", "Créer un compte"]);
+    liens.push(["ressources.html", "Ressources"], ["guide.html", "Guide PME"], ["academie.html", "Académie"], ["blog.html", "Blog"]);
+    liens.push(["faq.html", "Questions fréquentes"]);
+    /* Tout ce qui concerne le compte est dans le menu des initiales, en haut */
+    if (!compte) liens.push(["connexion.html", "Connexion"], ["inscription.html", "Créer un compte"]);
     var h = liens.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("");
-    if (compte) h = '<p class="menu-qui">' + compte.nom + " · " + compte.type + "</p>" + h + '<button type="button" class="compte-bascule" data-basculer="' + (type === "entreprise" ? "client" : "entreprise") + '">Passer au compte démo ' + (type === "entreprise" ? "client" : "entreprise") + '</button><a href="index.html" data-deconnexion>Déconnexion</a>';
     return '<details class="menu-mobile"><summary class="icone-btn" aria-label="Menu">' + ico("i-menu") + "</summary><div>" + h + "</div></details>";
   }
 
