@@ -1,7 +1,21 @@
 (() => {
   /* article.html?f=<id> : affiche la fiche demandée à la place de « Recruter son premier salarié » */
-  const F = window.PMEFiches, f = F[new URLSearchParams(location.search).get('f')], $ = s => document.querySelector(s);
+  const F = window.PMEFiches, id = new URLSearchParams(location.search).get('f'), f = Object.hasOwn(F, id) ? F[id] : null, $ = s => document.querySelector(s);
   const lien = id => id === 'recruter' ? 'article.html' : 'article.html?f=' + id;
+  /* Fiche inconnue : on le dit, sans afficher une autre fiche à la place */
+  if (id && !f) {
+    document.title = 'Fiche introuvable · Guide PME · PME-Online';
+    $('meta[name=description]').content = "Cette fiche n'existe pas ou plus. Retrouvez toutes les fiches du Guide PME.";
+    $('.gar-fil a:last-of-type').replaceWith('Fiche introuvable');
+    $('.gar-type').textContent = 'Fiche introuvable';
+    $('.gar-titre').textContent = "Cette fiche n'existe pas, ou plus.";
+    $('.gar-chapo').textContent = 'Le lien est peut-être incomplet. Vous pouvez reprendre depuis le Guide, ou ouvrir une des pages ci-dessous.';
+    $('.gar-signature').innerHTML = '<a class="btn btn-action" href="guide.html">Voir toutes les fiches</a>';
+    $('.gar-plan').remove();
+    $('#gar-lecture').remove();
+    $('.gar-lies-titre').textContent = 'À lire aussi';
+    return;
+  }
   if (f && f.parties) {
     document.title = f.titre + ' · Guide PME · PME-Online';
     $('meta[name=description]').content = f.chapo;

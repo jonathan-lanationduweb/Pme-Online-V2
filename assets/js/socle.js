@@ -97,6 +97,8 @@ window.PMEOutils = (function () {
   function ecrire(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function lus() { try { var l = JSON.parse(lire(CLE_LU)); return O.objet(l) ? l : {}; } catch (e) { return {}; } }
   function marquer(id) { var l = lus(); l[id] = 1; ecrire(CLE_LU, JSON.stringify(l)); }
+  /* Prévient la page Notifications quand la cloche change */
+  function prevenir() { document.dispatchEvent(new CustomEvent("pme-lu")); }
 
   /* Racine du site, déduite de l'emplacement de ce script (assets/js/) : les liens marchent depuis index.html comme depuis pages/ */
   var RACINE = new URL("../../", document.currentScript.src).href;
@@ -272,6 +274,9 @@ window.PMEOutils = (function () {
   /* API pour la page de connexion */
   window.PME = {
     comptes: COMPTES,
+    /* Notifications lues : même mémoire pour la cloche et pour la page Notifications */
+    estLu: function (id) { return !!lus()[type + id]; },
+    marquerLus: function (ids) { ids.forEach(function (id) { marquer(type + id); }); dessiner(); },
     connecter: function (t, garderProfil) {
       if (!COMPTES[t]) return;
       if (!garderProfil) ecrire("pme-profil", null);
@@ -359,10 +364,11 @@ window.PMEOutils = (function () {
       return;
     }
     var lu = e.target.closest("[data-lu]");
-    if (lu) marquer(type + lu.getAttribute("data-lu"));
+    if (lu) { marquer(type + lu.getAttribute("data-lu")); prevenir(); }
     if (e.target.closest("[data-tout-lu]")) {
       compte.notifs.forEach(function (x) { marquer(type + x.id); });
       var d = e.target.closest("details"); dessiner(); var n = entete.querySelector(".bulle-notifs"); if (n && d) n.open = true;
+      prevenir();
       return;
     }
     var b = e.target.closest("[data-basculer]");

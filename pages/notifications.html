@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notifications · PME-Online</title>
 <meta name="description" content="Vos dernières notifications PME-Online : messages, devis, appels d'offres et réseau.">
-<link rel="stylesheet" href="../assets/css/socle.css?v=95">
-<link rel="stylesheet" href="../assets/css/pages/notifications.css?v=95">
+<link rel="stylesheet" href="../assets/css/socle.css?v=96">
+<link rel="stylesheet" href="../assets/css/pages/notifications.css?v=96">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -36,8 +36,8 @@
 </svg>
 
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=95"></script>
-<script src="../assets/js/interrupteur.js?v=95"></script>
+<script src="../assets/js/socle.js?v=96"></script>
+<script src="../assets/js/interrupteur.js?v=96"></script>
 
 <main id="contenu">
 <div class="gno-page">
@@ -68,23 +68,29 @@
     <section class="gno-groupe" data-pour="entreprise" aria-labelledby="gno-g1">
       <h2 id="gno-g1">Aujourd'hui <span class="mono">23/12</span></h2>
       <ol>
-        <li class="gno-item" data-type="reseau" data-nonlu>
-          <time class="mono">09:42</time>
-          <span class="gno-ico"><svg><use href="#i-partage"/></svg></span>
-          <div class="gno-texte"><p><strong>Sophie Lemaire</strong> (Boulangerie Lemaire, Villeurbanne) souhaite rejoindre votre réseau.</p>
-            <div class="gno-actions"><a class="btn btn-action btn-petit" href="reseau.html">Accepter</a><button class="btn btn-contour btn-petit" type="button" data-ignorer>Ignorer</button></div></div>
-        </li>
-        <li class="gno-item" data-type="devis" data-nonlu>
-          <time class="mono">08:15</time>
+        <li class="gno-item" data-type="devis" data-id="n1" data-nonlu>
+          <time class="mono">11:45</time>
           <span class="gno-ico"><svg><use href="#i-document"/></svg></span>
-          <div class="gno-texte"><p>Nouvelle réponse à votre demande de devis <strong>« Agencement d'un comptoir »</strong> par Métallerie Fabre.</p>
+          <div class="gno-texte"><p><strong>Fermetures Bonnard</strong> a répondu à votre demande de devis D-0042.</p>
             <div class="gno-actions"><a class="lien" href="mes-devis.html">Voir la réponse</a></div></div>
         </li>
-        <li class="gno-item" data-type="messages" data-nonlu>
-          <time class="mono">07:58</time>
+        <li class="gno-item" data-type="reseau" data-id="n2" data-nonlu>
+          <time class="mono">11:05</time>
+          <span class="gno-ico"><svg><use href="#i-coche"/></svg></span>
+          <div class="gno-texte"><p><strong>Hélène Bonnard</strong> a accepté votre invitation.</p>
+            <div class="gno-actions"><a class="lien" href="reseau.html">Voir mon réseau</a></div></div>
+        </li>
+        <li class="gno-item" data-type="messages">
+          <time class="mono">10:42</time>
           <span class="gno-ico"><svg><use href="#i-bulle"/></svg></span>
-          <div class="gno-texte"><p><strong>Karim Benali</strong> vous a écrit : « Je peux passer voir le chantier jeudi matin. »</p>
-            <div class="gno-actions"><a class="lien" href="messages.html">Répondre</a></div></div>
+          <div class="gno-texte"><p><strong>Hélène Bonnard</strong> (Fermetures Bonnard) vous a écrit : « Parfait, je vous envoie la version signée. »</p>
+            <div class="gno-actions"><a class="lien" href="messages.html#c=bonnard">Voir la conversation</a></div></div>
+        </li>
+        <li class="gno-item" data-type="ao" data-id="n3" data-nonlu>
+          <time class="mono">09:05</time>
+          <span class="gno-ico"><svg><use href="#i-horloge"/></svg></span>
+          <div class="gno-texte"><p>L'appel d'offres <strong>Agencement de 3 boutiques</strong> se termine dans 3 jours.</p>
+            <div class="gno-actions"><a class="lien" href="appel-d-offres.html">Voir l'appel d'offres</a></div></div>
         </li>
       </ol>
     </section>
@@ -92,17 +98,35 @@
     <section class="gno-groupe" data-pour="entreprise" aria-labelledby="gno-g2">
       <h2 id="gno-g2">Cette semaine</h2>
       <ol>
-        <li class="gno-item" data-type="verification" data-nonlu>
+        <li class="gno-item" data-type="forum" data-id="n4" data-nonlu>
+          <time class="mono">22/12</time>
+          <span class="gno-ico"><svg><use href="#i-bulle"/></svg></span>
+          <div class="gno-texte"><p><strong>Thomas Vasseur</strong> a répondu à votre sujet du forum.</p>
+            <div class="gno-actions"><a class="lien" href="sujet.html">Lire la réponse</a></div></div>
+        </li>
+        <li class="gno-item" data-type="verification" data-id="n5" data-nonlu>
           <time class="mono">22/12</time>
           <span class="gno-ico gno-ico-bleu"><svg class="sceau"><use href="#i-sceau"/></svg></span>
-          <div class="gno-texte"><p>Votre demande de vérification est <strong>en revue</strong>. Délai indicatif : 2 à 5 jours.</p>
-            <div class="gno-actions"><a class="lien" href="verification.html">Suivre le dossier</a></div></div>
+          <div class="gno-texte"><p>Votre badge bleu est à renouveler dans 30 jours.</p>
+            <div class="gno-actions"><a class="lien" href="verification.html">Renouveler le badge</a></div></div>
         </li>
-        <li class="gno-item" data-type="ao" data-nonlu>
+        <li class="gno-item" data-type="reseau">
+          <time class="mono">21/12</time>
+          <span class="gno-ico"><svg><use href="#i-grille"/></svg></span>
+          <div class="gno-texte"><p>Cercle <strong>Artisans Lyon 7e</strong> : l'achat groupé atteint 7 sur 10.</p>
+            <div class="gno-actions"><a class="lien" href="cercle.html">Voir le cercle</a></div></div>
+        </li>
+        <li class="gno-item" data-type="ao">
           <time class="mono">21/12</time>
           <span class="gno-ico"><svg><use href="#i-mallette"/></svg></span>
           <div class="gno-texte"><p>Un appel d'offres correspond à votre alerte : <strong>Rénovation de l'accueil de la mairie de Bron</strong>. Clôture le 15/01/2027.</p>
             <div class="gno-actions"><a class="lien" href="appel-d-offres.html">Voir l'appel d'offres</a></div></div>
+        </li>
+        <li class="gno-item" data-type="reseau">
+          <time class="mono">20/12</time>
+          <span class="gno-ico"><svg><use href="#i-partage"/></svg></span>
+          <div class="gno-texte"><p><strong>Sophie Lemaire</strong> (Boulangerie Lemaire, Villeurbanne) souhaite rejoindre votre réseau.</p>
+            <div class="gno-actions"><a class="btn btn-action btn-petit" href="reseau.html">Accepter</a><button class="btn btn-contour btn-petit" type="button" data-ignorer>Ignorer</button></div></div>
         </li>
         <li class="gno-item" data-type="forum">
           <time class="mono">20/12</time>
@@ -141,13 +165,13 @@
     <section class="gno-groupe" data-pour="client" aria-labelledby="gno-c1">
       <h2 id="gno-c1">Aujourd'hui <span class="mono">23/12</span></h2>
       <ol>
-        <li class="gno-item" data-type="devis" data-nonlu>
+        <li class="gno-item" data-type="devis" data-id="n1" data-nonlu>
           <time class="mono">11:50</time>
           <span class="gno-ico"><svg><use href="#i-document"/></svg></span>
           <div class="gno-texte"><p><strong>3 entreprises</strong> ont répondu à votre demande de devis D-0057, <strong>« Rénovation de la vitrine »</strong>.</p>
             <div class="gno-actions"><a class="lien" href="mes-devis.html">Comparer les réponses</a></div></div>
         </li>
-        <li class="gno-item" data-type="messages" data-nonlu>
+        <li class="gno-item" data-type="messages" data-id="n2" data-nonlu>
           <time class="mono">11:05</time>
           <span class="gno-ico"><svg><use href="#i-bulle"/></svg></span>
           <div class="gno-texte"><p><strong>Claire Morel</strong> (Atelier Morel SARL) vous a écrit : « Je peux passer mesurer jeudi matin, ça vous va ? »</p>
@@ -159,7 +183,7 @@
     <section class="gno-groupe" data-pour="client" aria-labelledby="gno-c2">
       <h2 id="gno-c2">Cette semaine</h2>
       <ol>
-        <li class="gno-item" data-type="ao" data-nonlu>
+        <li class="gno-item" data-type="ao" data-id="n3" data-nonlu>
           <time class="mono">22/12</time>
           <span class="gno-ico"><svg><use href="#i-mallette"/></svg></span>
           <div class="gno-texte"><p>Votre appel d'offres <strong>AO-0121</strong> a reçu 2 réponses. Clôture le 04/01/2027.</p>
@@ -217,6 +241,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/pages/notifications.js?v=95"></script>
+<script src="../assets/js/pages/notifications.js?v=96"></script>
 </body>
 </html>
