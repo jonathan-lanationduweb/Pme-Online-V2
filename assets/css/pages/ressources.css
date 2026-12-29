@@ -54,6 +54,9 @@
 .grs-parcours li::before { content: counter(e); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bleu); color: var(--nuit); font-size: 12px; font-weight: 700; }
 .grs-parcours a { color: var(--c1); text-decoration: none; }
 .grs-parcours li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.grs-parcours li > span { color: var(--c2); }
+.grs-prep { font-size: 12px; white-space: nowrap; }
+.grs-prep::before { content: "· "; }
 .grs-parcours .btn { justify-self: start; color: var(--neige); border-color: var(--filet-clair); }
 .grs-parcours .btn:hover { border-color: var(--glace); background: rgb(254 249 253 / .06); }
 
@@ -72,8 +75,9 @@
 .grs-compte { font-size: 14px; color: var(--t2); margin: -8px 0 14px; }
 .grs-compte strong { color: var(--nuit); }
 .grs-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.grs-r a { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; height: 100%; padding: 18px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); color: var(--nuit); text-decoration: none; transition: border-color .2s var(--courbe), box-shadow .2s var(--courbe), transform .2s var(--courbe); }
+.grs-r a, .grs-r > div { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; height: 100%; padding: 18px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); color: var(--nuit); text-decoration: none; transition: border-color .2s var(--courbe), box-shadow .2s var(--courbe), transform .2s var(--courbe); }
 .grs-r a:hover { border-color: var(--filet-fort); box-shadow: var(--ombre); transform: translateY(-2px); }
+.grs-r > div { border-style: dashed; background: none; }
 .grs-r-haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .grs-fmt { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); font-size: 12px; font-weight: 600; }
 .grs-fmt svg { width: 13px; height: 13px; }
