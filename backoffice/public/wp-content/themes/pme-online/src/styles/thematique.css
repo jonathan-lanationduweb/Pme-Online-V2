@@ -30,8 +30,13 @@ main:focus { outline: none; }
 @media (min-width: 1081px) { .menu-mobile { display: none; } }
 
 /* Accueil : héros du front V2, posé sur une section Elementor modifiable (classe CSS pme-heros). */
-.pme-heros { color: var(--c1); }
+/* Le fond sombre reste sous la photo : le texte clair se lit même si elle ne charge pas. */
+.pme-heros { color: var(--c1); background-color: var(--nuit); }
 .pme-heros h1 { font-weight: 600; letter-spacing: -.03em; line-height: 1.04; text-wrap: balance; }
 .pme-heros h1 em { font-style: normal; color: var(--glace); }
 .pme-heros p { color: var(--c2); max-width: 60ch; }
+@media (max-width: 1080px) { .pme-heros p { color: var(--c1); } }
+/* Bouton Elementor aux couleurs du site. Une couleur choisie dans l'éditeur reste prioritaire. */
+.elementor-widget-button .elementor-button { min-height: 44px; padding: 12px 22px; border-radius: var(--r-controle); background-color: var(--amarante); color: var(--neige); font-weight: 600; font-size: 15px; }
+.elementor-widget-button .elementor-button:hover, .elementor-widget-button .elementor-button:focus { background-color: var(--nuit); color: var(--neige); }
 body:has(.pme-scene) .pied { margin-top: 0; }
