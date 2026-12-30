@@ -16,7 +16,7 @@ Tous les droits sont contrôlés côté serveur, à l'écran comme dans l'action
 | E14, E15, E16 | Appels d'offres | Suivi | `pme_echanges` | appels | Comparaison au seul demandeur, 10 jours |
 | E17, E17a | Guide | Liste, fiche | `pme_rediger`, `pme_publier` | contenus/guide | Conflit, date de vérification |
 | E18, E18a | Académie | Liste, cours et modules | `pme_rediger`, `pme_publier` | contenus/academie | Progression |
-| E24 | Notifications | Courriels | `pme_technique` | notifications, moi | Envoi, relance, unicité |
+| E24 | Notifications | Courriels, page publique `/notifications/` | `pme_technique` | notifications, moi | Envoi, relance, unicité |
 | E25 | Pages légales | Versions | `pme_legal` | pages | Versions, mot de passe |
 | E26 | Offres | État « non décidé » | `pme_equipe` | aucune | Rien d'actif |
 | E27, E28 | Signalements | Signalements, recours | `pme_moderer`, `pme_recours` | signalements, decisions | Décision, recours, juge et partie |
@@ -67,7 +67,12 @@ Côté membres : **membre** (compte confirmé), **vérifié** (entreprise au bad
 | Page légale | brouillon → publiée → archivée | Responsable |
 | API | en attente → saine, dégradée ou en échec ; désactivée ; supprimée | Gestion des API, planificateur |
 
+| Inscription | demandée → confirmée par le lien → compte créé avec son mot de passe ; → expirée | Propriétaire de l'adresse |
+| Invitation | envoyée → acceptée ou refusée ; refusée → nouvelle invitation après 30 jours, ou tout de suite si elle vient de la personne qui a refusé | Destinataire |
+| Blocage | posé → levé. Distinct du refus : aucun délai ne le lève | La personne qui bloque |
+| Alerte API | à traiter → mise en file → envoyée ou en échec ; sans destinataire → à traiter | Registre API, planificateur |
+
 Deux modifications simultanées : la première gagne, la seconde reçoit « Cet élément a changé entre-temps ». Une création peut porter `Idempotency-Key` : renvoyée, elle ne crée rien de plus.
 
 ## Migrations
-`001-comptes-entreprises`, `002-echanges`, `003-contenus-notifications`, `004-sessions`. Chacune a son retour arrière. Préfixe des tables : `pmeo_pme_`.
+`001-comptes-entreprises`, `002-echanges`, `003-contenus-notifications`, `004-sessions`, `005-sources-etablissements`, `006-inscriptions`, `007-avis-et-invitations`. Chacune a son retour arrière. Préfixe des tables : `pmeo_pme_`.

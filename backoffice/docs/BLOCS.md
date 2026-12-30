@@ -188,15 +188,15 @@ Tests communs : `node tests/site.mjs editeur` insère, affiche et publie chaque 
 | | |
 |---|---|
 | Page | Inscription |
-| Service utilisé | API /inscription, /confirmation |
+| Service utilisé | API /inscription, /confirmation, /inscription/fin |
 | Droits | Visiteur |
 | États | Erreur par champ, e-mail à confirmer, lien expiré |
 
 | Réglage | Libellé | Type | Par défaut |
 |---|---|---|---|
 | `titre` | Titre | Texte | Créer un compte |
-| `texte` | Texte | Texte long | Le compte est gratuit. Un e-mail vous demandera de confirmer votre adresse. |
-| `bouton` | Bouton | Texte | Créer mon compte |
+| `texte` | Texte | Texte long | Le compte est gratuit. Un e-mail vous permettra de confirmer votre adresse et de choisir votre mot de passe. |
+| `bouton` | Bouton | Texte | Recevoir le lien |
 
 ## Mot de passe oublié (`pme-mot-de-passe`)
 

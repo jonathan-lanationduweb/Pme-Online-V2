@@ -7,12 +7,16 @@
 | Passer du public à l'administration | Hôtes, clés de cookies et sessions séparés. Un compte d'équipe est refusé côté public, et l'inverse | Recette, sessions |
 | Voir les données d'un autre | Contrôle à chaque lecture et écriture, réponse « introuvable » | Accès croisés |
 | Deviner un mot de passe | 12 caractères au moins, compteurs par compte et par adresse, message neutre | Limitation |
+| Créer un compte avec l'adresse d'un tiers | Aucun compte ni mot de passe avant la confirmation. Le lien, à usage unique, permet au propriétaire de choisir son mot de passe. Un nouveau lien annule l'ancien | `tests/inscription.py` |
 | Rejouer une session | Révocation immédiate en base, cookie `Secure`, `HttpOnly`, `SameSite` | Révocation, inactivité |
 | Action à l'insu de la personne | Jeton par action, origine contrôlée, JSON obligatoire pour l'API | CSRF sur chaque action |
 | Injection SQL ou script | Requêtes préparées, échappement, politique de contenu sans script intégré | Injections |
 | Champ ajouté à la requête | Liste fermée des champs, sinon refus | Affectation de masse |
 | Fichier piégé | Types contrôlés sur le contenu, quarantaine, antivirus, chiffrement, hors du dossier web | Fichiers |
 | Registre API détourné vers le réseau interne | HTTPS public seulement, adresse résolue puis figée, redirections refusées, réponse limitée | Registre |
+| Clé d'API expirée ou fournisseur modifié | Appel et activation bloqués. Les données enregistrées sous une autre version du contrat ne sont plus servies | `fiabilite-tests.php` |
+| Écrire à un membre suspendu ou bloqué | Contrôle côté serveur au moment de l'envoi, y compris si la suspension arrive en même temps | `tests/membres.py` |
+| Contourner wp-admin par une ancienne adresse | Redirection sans contenu, aucune action acceptée, droit contrôlé à l'arrivée | Recette, anciennes adresses |
 | Abus d'un membre de l'équipe | Droits fins, journal en ajout seul, messages privés lisibles seulement s'ils sont signalés et pris en charge | Matrice, journal |
 | Extension ou thème piégé | Droit réservé à des personnes nommées, éditeur de code fermé, chaque action au journal | Écrans natifs, actions natives |
 | Script extérieur dans l'administration | Politique de contenu sur tout wp-admin et dans l'éditeur Elementor. WordPress et Elementor imposent d'y autoriser les scripts intégrés à la page | Écrans natifs |

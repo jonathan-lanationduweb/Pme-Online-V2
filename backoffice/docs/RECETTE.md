@@ -1,4 +1,4 @@
-# Rapport de recette, lot 1, 30/12/2026
+# Rapport de recette, corrections avant le lot 2, 30/12/2026
 
 Poste local, Windows 11, Apache 2.4.65, PHP 8.3.28, MySQL 8.4.7, WordPress 7.2, Elementor 4.4.5 gratuit, Vite 8.4.6. Données fictives, base jetable `pme_online_v2_test`, instance séparée sur le port 9443. TLS vérifié dans tous les tests. Aucun fournisseur d'API contacté.
 
@@ -6,38 +6,49 @@ Poste local, Windows 11, Apache 2.4.65, PHP 8.3.28, MySQL 8.4.7, WordPress 7.2, 
 
 | Série | Réussies | Échecs |
 |---|---|---|
-| `recette.py ecrans` dans wp-admin : 9 rôles × 42 écrans | 710 | 0 |
-| `recette.py actions` dans wp-admin : 9 rôles × 47 actions, jeton absent ou faux | 485 | 0 |
-| `recette.py hotes` dans wp-admin : hôtes, TLS, sessions, 76 routes d'API, injections | 405 | 0 |
-| `recette.py natif` dans wp-admin : écrans natifs × rôles, extensions, comptes, REST, profil, session | 584 | 0 |
-| `recette.py parcours` dans wp-admin : accès croisés, fichiers, parcours, équipe, registre API, concurrence | 202 | 0 |
-| `recette.py ecrans` dans l'ancienne interface : 9 rôles × 42 écrans | 710 | 0 |
-| `recette.py actions` dans l'ancienne interface : 9 rôles × 47 actions, jeton absent ou faux | 485 | 0 |
-| `recette.py hotes` dans l'ancienne interface : hôtes, TLS, sessions, 76 routes d'API, injections | 405 | 0 |
-| `recette.py parcours` dans l'ancienne interface : accès croisés, fichiers, parcours, équipe, registre API, concurrence | 202 | 0 |
-| `site.mjs parcours` : annuaire → fiche → revendication → justificatif → validation → badge, refus, doublons, panne | 61 | 0 |
+| `recette.py ecrans` : 9 rôles × 41 écrans dans wp-admin, puis leurs anciennes adresses | 1498 | 0 |
+| `recette.py actions` : 9 rôles × 46 actions, jeton absent ou faux, essais par les anciennes adresses | 895 | 0 |
+| `recette.py hotes` : hôtes, TLS, sessions, 78 routes d'API, injections | 406 | 0 |
+| `recette.py natif` : écrans natifs × rôles, extensions, comptes, REST, profil, session | 584 | 0 |
+| `recette.py parcours` : accès croisés, fichiers, parcours, équipe, registre API, concurrence | 202 | 0 |
+| `inscription.py` : liens expirés, réutilisés, falsifiés, révoqués, demandes simultanées, connexion avant confirmation | 39 | 0 |
+| `membres.py` : liens des avis, messages, suspension, invitations, blocage, préférences | 95 | 0 |
+| `site.mjs parcours` : inscription, annuaire → badge, refus, doublons, panne | 65 | 0 |
 | `site.mjs editeur` : 12 blocs insérés, réglés, publiés ; droits ; Elementor coupé puis remis | 47 | 0 |
-| `site.mjs pages` : 16 pages en 3 largeurs, clavier, contraste mesuré sur la photo, sans JavaScript | 92 | 0 |
+| `site.mjs pages` : 18 pages en 3 largeurs, clavier, contraste mesuré, sans JavaScript | 103 | 0 |
 | `ecrans.mjs` : écrans d'administration en 1366 et 390 px, clavier, étiquettes, contrastes | 89 | 0 |
 | `vite.mjs` : construction, développement HTTPS, rechargement, manifeste cassé | 13 | 0 |
 | `metier.php` : échéances, sources, NAF, migrations dans les deux sens | 52 | 0 |
-| Registre API : unitaires, intégration, migration | 117 | 0 |
-| Front statique, comparé à `5805d49` | 133 | 0 |
-| **Total** | **4792** | **0** |
+| Registre API : unitaires 61, intégration 48, migration 13, fiabilité 0.3.1 58 | 180 | 0 |
+| `front.py` : fichiers du front statique identiques à `5805d49` | 133 | 0 |
+| **Total** | **4401** | **0** |
 
-Quelques vérifications de connexion sont communes à plusieurs séries et comptées dans chacune. Les séries dans l'ancienne interface disparaîtront avec elle.
+Quelques vérifications de connexion sont communes à plusieurs séries et comptées dans chacune. L'ancienne interface étant retirée, ses séries ont disparu : elles comptaient 1 802 vérifications en double au lot 1. L'accueil et la déconnexion sont désormais ceux de WordPress, d'où 41 écrans et 46 actions métier au lieu de 42 et 47.
 
-Autres contrôles : installation neuve du thème (`npm ci`, construction identique, 0 vulnérabilité), sauvegarde restaurée à l'identique (51 tables), historique Git sans secret trouvé.
+Autres contrôles : installation neuve du thème (`npm ci`, construction identique, 0 vulnérabilité), sauvegarde restaurée à l'identique, planificateur suspendu (54 tables, deux essais), historique Git sans secret trouvé.
 
 ## Rejouer
 Depuis `backoffice/`, avec `PME_ENV=test` : `php outils/preparer.php`, une instance Apache sur 9443 utilisant `apache/pme-online-https.conf`, Mailpit lancé, puis :
 
     bash tests/lancer.sh
     node tests/vite.mjs
+    python tests/front.py
 
 Python avec Pillow est nécessaire pour la mesure de contraste. Ces scripts refusent toute base qui n'est pas de test.
 
+## Restauration
+Planificateur PME-Online suspendu : 54 tables identiques, deux fois. Planificateur en marche : trois tables diffèrent. `options` et `taches` gardent l'heure du dernier passage, `sessions` celle de la dernière activité d'une personne connectée. Aucune table métier n'est touchée.
+
 ## Défauts trouvés et corrigés
+### Avant le lot 2
+- Un compte était créé avant la confirmation de l'adresse. Il ne l'est plus qu'après, avec un mot de passe choisi par le propriétaire de l'adresse.
+- Le compteur de demandes refusait tout le monde quand plusieurs demandes arrivaient ensemble.
+- Registre API 0.3.1 : voir `MODIFICATIONS-0.3.1.md`.
+- Liens des avis en erreur, avis perdus, envoi à un membre suspendu, refus d'invitation définitif, préférences effacées.
+- Deux invitations simultanées pouvaient provoquer une erreur 500. Deux avis du même genre créés dans la même seconde n'en faisaient qu'un.
+- Pour contrôler les essais, 12 protections ont été retirées une à une, plus celle des avis : chaque retrait est détecté.
+
+### Lot 1
 - Publier une page dans Elementor avec le rôle « Mise en page » la remettait en attente : elle quittait le site. Il manquait le droit `publish_posts`. Les articles restent fermés à ce rôle.
 - Texte d'accueil trop peu contrasté sur mobile (4,25 pour 4,5 exigés), et aucun fond sombre si la photo ne charge pas.
 - **WordPress remplaçait notre politique de contenu dans tout wp-admin.** Un script extérieur se chargeait dans l'éditeur Elementor. La politique complète est rétablie et contrôlée sur chaque écran, pour chaque rôle.
