@@ -13,18 +13,36 @@ final class Admin {
         try {
             if ($m === 'POST' && ($_SERVER['HTTP_ORIGIN'] ?? '') !== PME_URL_ADMIN) { throw Refus::interdit('Origine refusée.'); }
             if (self::$chemin === '/connexion') { self::aller('/acces-equipe/'); } // Ancienne adresse.
+            if (self::$chemin === '/deconnexion' && is_user_logged_in()) { if ($m !== 'GET' || !wp_verify_nonce(self::get('_wpnonce'), 'log-out')) { self::aller('/wp-admin/'); } Journal::noter('deconnexion', 'compte', get_current_user_id()); Sessions::fermer(); self::aller('/acces-equipe/'); }
             $porte = in_array(self::$chemin, ['/acces-equipe', '/oubli', '/nouveau-mot-de-passe'], true);
             if (!is_user_logged_in()) { if ($porte) { self::porte($m); } self::aller('/acces-equipe/' . (self::$chemin !== '/' && $m === 'GET' ? '?retour=' . rawurlencode(self::$chemin) : '')); }
             if ($porte) { self::aller('/'); }
-            if ($m === 'GET' && \PME_Separation::apercu()) { Roles::exiger('pme_pages'); return; } // Aperçu Elementor : le thème s'affiche ici, pour les personnes autorisées.
-            Roles::exiger('pme_acces_admin'); self::$flash = self::prendreFlash();
+            if ($m === 'GET' && \PME_Separation::apercu()) { if (!current_user_can('edit_posts')) { Roles::exiger('pme_pages'); } return; } // Aperçu Elementor ou WordPress : le thème s'affiche ici, pour les personnes autorisées.
+            Roles::exiger('pme_acces_admin'); if (self::$chemin === '/' && $m !== 'POST') { self::aller('/wp-admin/'); } // L'accueil est le tableau de bord de WordPress.
+            if (!self::ancienne()) { foreach (Ecrans::carte() as [$re]) { if ($m !== 'POST' && preg_match('#^' . $re . '$#D', self::$chemin)) { self::aller(Natif::url(self::$chemin . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''))); } } throw Refus::absent('Cette page n\'existe pas.'); }
+            self::$flash = self::prendreFlash();
             if ($m === 'POST') { self::poster(); }
             foreach (Ecrans::carte() as [$re, $cap, $f]) { if (preg_match('#^' . $re . '$#D', self::$chemin, $x)) { if ($cap) { Roles::exiger($cap); } $h = Ecrans::$f(...array_map('intval', array_slice($x, 1))); self::page($h); } }
             throw Refus::absent('Cette page n\'existe pas.');
         } catch (Refus $e) { status_header($e->http); self::erreur($e->getMessage(), $e->http); }
         catch (\Throwable $e) { $n = bin2hex(random_bytes(4)); error_log("PME admin $n " . self::$chemin . ' : ' . $e->getMessage() . ' @ ' . basename($e->getFile()) . ':' . $e->getLine()); status_header(500); self::erreur("Une erreur est survenue. Votre action n'a peut-être pas été enregistrée. Référence : $n.", 500); }
     }
-    static function aller(string $c): never { header('Location: ' . PME_URL_ADMIN . $c, true, 303); exit; }
+    /** L'ancienne interface répond encore à ses adresses tant que l'option n'est pas à 0. À 0, elles mènent aux écrans de wp-admin. */
+    static function ancienne(): bool { return get_option('pme_ancienne_interface', '1') === '1'; }
+    /** Même écran, mêmes droits et mêmes actions, rendus pour wp-admin. */
+    static function natif(string $chemin): string {
+        self::$chemin = $chemin; $m = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        if ($m === 'POST' && ($_SERVER['HTTP_ORIGIN'] ?? '') !== PME_URL_ADMIN) { throw Refus::interdit('Origine refusée.'); }
+        Roles::exiger('pme_acces_admin'); self::$flash = self::prendreFlash(); if ($m === 'POST') { self::poster(); }
+        foreach (Ecrans::carte() as [$re, $cap, $f]) { if (preg_match('#^' . $re . '$#D', $chemin, $x)) {
+            if ($cap) { Roles::exiger($cap); } $h = Ecrans::$f(...array_map('intval', array_slice($x, 1))); $o = '';
+            foreach (self::$fil as $c => $l) { $o .= '<p class="fil"><a href="' . esc_attr(self::url($c)) . '">' . esc_html($l) . '</a></p>'; }
+            return $o . '<h1>' . esc_html(self::$titre) . '</h1><hr class="wp-header-end">' . (self::$flash ? '<div class="notice notice-' . (self::$flash['type'] === 'ok' ? 'success' : 'error') . '"><p class="avis ' . (self::$flash['type'] === 'ok' ? 'ok" role="status' : 'erreur" role="alert') . '">' . esc_html(self::$flash['texte']) . '</p></div>' : '') . $h;
+        } }
+        throw Refus::absent('Cette page n\'existe pas.');
+    }
+    static function url(string $c): string { return Natif::$actif ? Natif::url($c) : $c; }
+    static function aller(string $c): never { header('Location: ' . PME_URL_ADMIN . self::url($c), true, 303); exit; }
     /** Retour après connexion : chemin interne seulement. */
     static function interne(string $c): string { return preg_match('#^/(?!/)[A-Za-z0-9/_.?=&%-]*$#D', $c) && !str_contains($c, '\\') ? $c : '/'; }
 
@@ -92,29 +110,29 @@ final class Admin {
     // --- Briques d'écran ---------------------------------------------------
     static function get(string $k, string $defaut = ''): string { return isset($_GET[$k]) && is_string($_GET[$k]) ? mb_substr(sanitize_text_field(wp_unslash($_GET[$k])), 0, 80) : $defaut; }
     static function choix(string $k, array $parmi): string { $v = self::get($k); return isset($parmi[$v]) ? $v : ''; }
-    static function p(): int { return max(1, min(100000, (int) self::get('page', '1'))); }
+    static function p(): int { return max(1, min(100000, (int) self::get(Natif::$actif ? 'paged' : 'page', '1'))); }
     static function etat(string $code, string $texte): string { return '<span class="etat e-' . esc_attr($code) . '">' . esc_html($texte) . '</span>'; }
-    static function lien(string $c, string $t): string { return '<a href="' . esc_attr($c) . '">' . esc_html($t) . '</a>'; }
+    static function lien(string $c, string $t): string { return '<a href="' . esc_attr(self::url($c)) . '">' . esc_html($t) . '</a>'; }
     static function externe(string $u, string $t): string { return preg_match('#^https?://#i', $u) ? '<a href="' . esc_url($u) . '" target="_blank" rel="noopener noreferrer nofollow">' . esc_html($t) . '</a>' : esc_html($t); }
     static function table(array $cols, array $lignes, string $vide): string {
         if (!$lignes) { return '<p class="vide">' . esc_html($vide) . '</p>'; }
-        $o = '<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr>'; foreach ($cols as $c) { $o .= '<th scope="col">' . esc_html($c) . '</th>'; } $o .= '</tr></thead><tbody>';
+        $o = '<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="widefat striped"><thead><tr>'; foreach ($cols as $c) { $o .= '<th scope="col">' . esc_html($c) . '</th>'; } $o .= '</tr></thead><tbody>';
         foreach ($lignes as $l) { $o .= '<tr>'; foreach (array_values($l) as $i => $v) { $o .= '<td data-col="' . esc_attr($cols[$i]) . '">' . $v . '</td>'; } $o .= '</tr>'; } return $o . '</tbody></table></div>';
     }
     static function pages(array $r): string {
         $o = '<div class="pages"><p>' . number_format_i18n($r['total']) . ($r['total'] > 1 ? ' résultats' : ' résultat') . '</p>'; if ($r['pages'] < 2) { return $o . '</div>'; }
-        $g = array_filter(array_map(static fn($v) => is_string($v) ? wp_unslash($v) : '', $_GET), 'strlen'); $u = static fn($n) => esc_attr(self::$chemin . '?' . http_build_query(['page' => $n] + $g));
+        $g = array_filter(array_map(static fn($v) => is_string($v) ? wp_unslash($v) : '', $_GET), 'strlen'); if (Natif::$actif) { unset($g['page'], $g['id']); } $u = static fn($n) => esc_attr(self::url(self::$chemin . '?' . http_build_query([Natif::$actif ? 'paged' : 'page' => $n] + $g)));
         return $o . '<nav aria-label="Pagination">' . ($r['page'] > 1 ? '<a href="' . $u($r['page'] - 1) . '">Précédent</a>' : '') . '<span>Page ' . $r['page'] . ' sur ' . $r['pages'] . '</span>' . ($r['page'] < $r['pages'] ? '<a href="' . $u($r['page'] + 1) . '">Suivant</a>' : '') . '</nav></div>';
     }
     /** $f : nom => [libellé, options] ; sans options, un champ de recherche. */
     static function filtres(array $f): string {
-        $o = '<form class="filtres" method="get">'; $actif = false;
+        $o = '<form class="filtres" method="get">' . (Natif::$actif ? self::caches(['page' => self::get('page')]) : ''); $actif = false;
         foreach ($f as $n => [$l, $opts]) { $v = self::get($n); $actif = $actif || $v !== ''; $o .= '<div class="champ"><label for="f-' . $n . '">' . esc_html($l) . '</label>'; if ($opts === null) { $o .= '<input id="f-' . $n . '" type="search" name="' . $n . '" maxlength="80" value="' . esc_attr($v) . '">'; } else { $o .= '<select id="f-' . $n . '" name="' . $n . '"><option value="">Tous</option>'; foreach ($opts as $k => $t) { $o .= '<option value="' . esc_attr((string) $k) . '"' . ((string) $k === $v ? ' selected' : '') . '>' . esc_html($t) . '</option>'; } $o .= '</select>'; } $o .= '</div>'; }
-        return $o . '<button class="bouton second">Filtrer</button>' . ($actif ? '<a class="effacer" href="' . esc_attr(self::$chemin) . '">Effacer les filtres</a>' : '') . '</form>';
+        return $o . '<button class="bouton second button">Filtrer</button>' . ($actif ? '<a class="effacer" href="' . esc_attr(self::url(self::$chemin)) . '">Effacer les filtres</a>' : '') . '</form>';
     }
     static function jeton(string $action): string { return '<input type="hidden" name="_action" value="' . esc_attr($action) . '"><input type="hidden" name="_jeton" value="' . wp_create_nonce('pme|' . $action) . '">'; }
     static function caches(array $c): string { $o = ''; foreach ($c as $k => $v) { $o .= '<input type="hidden" name="' . esc_attr($k) . '" value="' . esc_attr((string) $v) . '">'; } return $o; }
-    static function bouton(string $action, string $texte, array $caches = [], string $classe = 'bouton second'): string { return '<form method="post" class="ligne">' . self::jeton($action) . self::caches($caches) . '<button class="' . $classe . '">' . esc_html($texte) . '</button></form>'; }
+    static function bouton(string $action, string $texte, array $caches = [], string $classe = 'bouton second'): string { return '<form method="post" class="ligne">' . self::jeton($action) . self::caches($caches) . '<button class="' . $classe . ($classe === 'bouton second' ? ' button' : ' button button-primary') . '">' . esc_html($texte) . '</button></form>'; }
     /** $champs : nom => [libellé, type, valeur, options/aide…]. En cas de refus, la saisie est remise en place. */
     static function form(string $action, array $champs, string $bouton, array $caches = [], array $o = []): string {
         static $n = 0; $n++; $avant = self::$flash['saisie'][$action] ?? []; foreach ($caches as $k => $v) { if ($k !== 'version' && $avant && (string) ($avant[$k] ?? '') !== (string) $v) { $avant = []; } }
@@ -129,7 +147,7 @@ final class Admin {
             elseif ($t === 'long') { $h .= '<textarea ' . $a . ' rows="' . ($c['lignes'] ?? 5) . '">' . "\n" . esc_textarea($v) . '</textarea>'; } else { $h .= '<input type="' . $t . '" ' . $a . ' value="' . ($t === 'password' ? '' : esc_attr($v)) . '"' . ($t === 'password' ? ' autocomplete="' . ($c['ac'] ?? 'new-password') . '"' : '') . '>'; } $h .= '</div>';
         }
         if (!empty($o['mdp'])) { $h .= '<div class="champ"><label for="m' . $n . '">Votre mot de passe</label><p class="aide" id="m' . $n . '-a">Demandé pour confirmer cette opération.</p><input id="m' . $n . '" type="password" name="_mdp" autocomplete="current-password" required aria-describedby="m' . $n . '-a"></div>'; }
-        return $h . '<button class="bouton' . (!empty($o['danger']) ? ' danger' : '') . '">' . esc_html($bouton) . '</button></form>';
+        return $h . '<button class="bouton button button-primary' . (!empty($o['danger']) ? ' danger' : '') . '">' . esc_html($bouton) . '</button></form>';
     }
     /** Opération à confirmer : le formulaire n'apparaît qu'après un premier clic. */
     static function replie(string $titre, string $contenu, bool $danger = false): string { return '<details class="replie' . ($danger ? ' risque' : '') . '"' . '><summary>' . esc_html($titre) . '</summary><div>' . $contenu . '</div></details>'; }

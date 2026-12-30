@@ -4,7 +4,7 @@ namespace PME;
 
 /** Rôles de l'équipe et capacités. Un compte d'équipe n'est jamais un compte membre. */
 final class Roles {
-    const VERSION = '2';
+    const VERSION = '3';
     const CAPS = [
         'pme_acces_admin' => "Ouvrir l'administration", 'pme_entreprises' => 'Gérer les entreprises et les secteurs', 'pme_verifier' => 'Traiter les vérifications et les badges',
         'pme_pieces' => 'Ouvrir les justificatifs', 'pme_membres' => 'Gérer les comptes membres', 'pme_moderer' => 'Traiter les signalements et masquer', 'pme_recours' => 'Traiter les recours',
@@ -19,12 +19,18 @@ final class Roles {
         'pme_integrateur' => ['Mise en page', ['pme_pages']],
         'pme_support' => ['Support', ['pme_membres', 'pme_echanges']],
         'pme_api' => ['Gestion des API', ['pme_view_apis', 'pme_manage_apis', 'pme_technique']],
-        'pme_audit' => ['Audit (lecture)', ['pme_journal', 'pme_view_apis']]];
+        'pme_audit' => ['Audit (lecture)', ['pme_journal', 'pme_view_apis']],
+        // Rôles d'origine de WordPress : leurs droits natifs, sans aucun droit métier.
+        'editor' => ['Éditeur WordPress', []], 'author' => ['Auteur WordPress', []], 'contributor' => ['Contributeur WordPress', []]];
+    const NATIFS = ['editor', 'author', 'contributor', 'subscriber'];
 
     /** Droits WordPress du seul rôle « Mise en page » : pages et médias, rien d'autre. */
-    const PAGES_WP = ['edit_pages', 'edit_others_pages', 'edit_published_pages', 'publish_pages', 'upload_files', 'edit_posts'];
+    // publish_posts : Elementor le demande même pour une page. Sans lui, il remet la page « en attente » et elle quitte le site. Les articles restent fermés par PME_Separation.
+    const PAGES_WP = ['edit_pages', 'edit_others_pages', 'edit_published_pages', 'publish_pages', 'upload_files', 'edit_posts', 'publish_posts'];
 
     static function installer(): void {
+        // Un rôle natif absent est recréé avec les droits prévus par WordPress. Aucun compte existant ne change de rôle.
+        if (array_filter(self::NATIFS, static fn($r) => !get_role($r))) { require_once ABSPATH . 'wp-admin/includes/schema.php'; populate_roles(); wp_roles()->for_site(); }
         foreach (self::EQUIPE as $role => [$nom, $caps]) {
             $r = get_role($role) ?? add_role($role, $nom, ['read' => true]);
             $veut = $caps === '*' ? array_keys(self::CAPS) : array_merge(['pme_acces_admin'], $caps);
@@ -32,7 +38,6 @@ final class Roles {
         }
         foreach (self::PAGES_WP as $c) { get_role('pme_integrateur')->add_cap($c); }
         if (!get_role('pme_membre')) { add_role('pme_membre', 'Membre', ['read' => true]); }
-        foreach (['editor', 'author', 'contributor', 'subscriber'] as $r) { remove_role($r); }
         update_option('pme_roles', self::VERSION, false);
     }
     static function equipe(int $uid): bool { return $uid > 0 && user_can($uid, 'pme_acces_admin'); }
@@ -55,6 +60,7 @@ final class Sessions {
         add_filter('determine_current_user', [self::class, 'verifier'], 99);
         add_filter('auth_cookie_expiration', static fn(int $d, int $uid): int => Roles::equipe($uid) ? self::EQUIPE_MAX : self::MEMBRE_MAX, 99, 2);
         add_action('set_user_role', static function (int $uid, string $role, array $avant): void {
+            if ($role !== 'administrator') { (new \WP_User($uid))->remove_cap('pme_extensions'); }
             if (!$avant || $avant === [$role]) { return; }
             self::revoquer($uid); Journal::noter('role_change', 'compte', $uid, '', ['avant' => implode(',', $avant), 'apres' => $role]);
         }, 10, 3);
@@ -77,7 +83,9 @@ final class Sessions {
         $ok = $s && ($s['pme_contexte'] ?? '') === PME_CONTEXTE && $equipe === (PME_CONTEXTE === 'admin') && $t - (int) ($s['pme_vu'] ?? 0) < ($equipe ? self::EQUIPE_INACTIF : self::MEMBRE_INACTIF)
             && !get_user_meta($uid, 'pme_desactive', true);
         if (!$ok) { if ($s) { $gestion->destroy($jeton); } return false; }
-        if ($t - (int) $s['pme_vu'] > 60) { TableSessions::toucher($uid, $jeton); }
+        // Un onglet oublié ne garde pas la session ouverte : le battement de WordPress ne compte que si la personne est active.
+        $battement = defined('DOING_AJAX') && DOING_AJAX && ($_POST['action'] ?? '') === 'heartbeat' && ($_POST['has_focus'] ?? '') !== 'true';
+        if (!$battement && $t - (int) $s['pme_vu'] > 60) { TableSessions::toucher($uid, $jeton); }
         return $uid;
     }
     static function revoquer(int $uid): void { \WP_Session_Tokens::get_instance($uid)->destroy_all(); }

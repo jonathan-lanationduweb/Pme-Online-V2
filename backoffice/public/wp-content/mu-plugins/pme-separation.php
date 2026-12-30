@@ -59,7 +59,7 @@ final class PME_Separation {
     private static function politique(): string {
         $w = PME_URL_PUBLIC;
         if (PME_CONTEXTE === 'admin' && (is_admin() || self::apercu())) {
-            return "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' $w; img-src 'self' data: blob: $w https://secure.gravatar.com https://s.w.org; font-src 'self' data: $w; connect-src 'self' $w; frame-src 'self'; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'";
+            return "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' $w; img-src 'self' data: blob: $w https://secure.gravatar.com https://s.w.org https://ps.w.org https://ts.w.org; font-src 'self' data: $w; connect-src 'self' $w; frame-src 'self'; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'";
         }
         if (PME_CONTEXTE === 'public' && !str_starts_with(strtolower(self::chemin()), '/wp-json')) {
             // Elementor écrit des styles dans la page : seuls les styles sont ouverts. Un script intégré sans jeton reste bloqué.
@@ -80,12 +80,11 @@ final class PME_Separation {
     /** Page du site ouverte sur l'hôte d'administration, pour l'éditeur Elementor. Le droit est vérifié ensuite. */
     static function apercu(): bool { return PME_CONTEXTE === 'admin' && !str_starts_with(strtolower(self::chemin()), '/wp-') && (isset($_GET['elementor-preview']) || isset($_GET['preview'])); }
 
-    /** Le rôle « Mise en page » n'atteint dans wp-admin que l'éditeur de pages et les médias. */
+    /** Le rôle « Mise en page » n'atteint que l'accueil, son profil, nos écrans, l'éditeur de pages et les médias. */
     private static function miseEnPage(bool $rest): bool {
-        if (!current_user_can('pme_pages')) { return false; }
         if ($rest) { return (bool) preg_match('#^/wp-json/(elementor/|wp/v2/(media|pages|types|taxonomies|users/me|elementor)|wp/v2/?$|wp-block-editor/v1/url-details|oembed/1\.0/proxy)#', self::chemin()); }
         $s = strtolower(basename((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')));
-        if (in_array($s, ['admin-ajax.php', 'async-upload.php', 'upload.php', 'media-new.php'], true)) { return true; }
+        if (in_array($s, ['admin-ajax.php', 'async-upload.php', 'upload.php', 'media-new.php', 'index.php', 'profile.php', 'admin.php', 'admin-post.php', 'load-styles.php', 'load-scripts.php'], true)) { return true; }
         if ($s === 'post.php') { return get_post_type((int) ($_REQUEST['post'] ?? $_POST['post_ID'] ?? 0)) === 'page'; }
         return in_array($s, ['edit.php', 'post-new.php'], true) && ($_GET['post_type'] ?? '') === 'page';
     }
@@ -99,8 +98,11 @@ final class PME_Separation {
             if ($rest || wp_doing_ajax() || ($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') { self::refuser(403); }
             return; // auth_redirect() mène à /acces-equipe/
         }
-        // wp-admin sert à la maintenance de WordPress (responsables) et à la mise en page (rôle dédié, écrans limités).
-        if (!current_user_can('manage_options') && !self::miseEnPage($rest)) { self::refuser(403); }
+        // Réservé à l'équipe. Ensuite, WordPress et nos écrans vérifient chacun le droit précis.
+        if (!current_user_can('pme_acces_admin')) { self::refuser(403); }
+        if (current_user_can('manage_options')) { return; }
+        if (in_array('pme_integrateur', wp_get_current_user()->roles, true)) { if (!self::miseEnPage($rest)) { self::refuser(403); } return; }
+        if ($rest && !current_user_can('edit_posts')) { self::refuser(403); } // L'API de WordPress ne sert qu'à écrire des contenus.
     }
 
     static function routesRest($resultat, $serveur, $requete) {
@@ -145,10 +147,10 @@ foreach (['rsd_link', 'wlwmanifest_link', 'wp_generator', 'wp_shortlink_wp_head'
 remove_action('template_redirect', 'rest_output_link_header', 11);
 // Les adresses enregistrées dans une page ou un média sont toujours celles du site public, même depuis l'administration.
 if (PME_CONTEXTE === 'admin') {
-    add_filter('page_link', static fn(string $u): string => str_replace(PME_URL_ADMIN, PME_URL_PUBLIC, $u));
+    foreach (['page_link', 'post_link', 'attachment_link', 'term_link'] as $f) { add_filter($f, static fn(string $u): string => str_replace(PME_URL_ADMIN, PME_URL_PUBLIC, $u)); }
     add_filter('upload_dir', static function (array $d): array { foreach (['url', 'baseurl'] as $k) { $d[$k] = str_replace(PME_URL_ADMIN, PME_URL_PUBLIC, $d[$k]); } return $d; });
     foreach (['preview_post_link', 'elementor/document/urls/preview', 'elementor/document/urls/wp_preview'] as $f) { add_filter($f, static fn($u) => is_string($u) ? str_replace(PME_URL_PUBLIC, PME_URL_ADMIN, $u) : $u); }
-    add_filter('elementor/document/urls/exit_to_dashboard', static fn(): string => PME_URL_ADMIN . '/pages-du-site');
+    add_filter('elementor/document/urls/exit_to_dashboard', static fn(): string => PME_URL_ADMIN . '/wp-admin/admin.php?page=pme-pages-du-site');
 }
 // Elementor : aucun envoi d'information ni bibliothèque distante, aucune police externe.
 add_filter('pre_http_request', static function ($r, array $a, string $u) { $h = strtolower((string) wp_parse_url($u, PHP_URL_HOST)); return $h === 'elementor.com' || str_ends_with($h, '.elementor.com') ? new WP_Error('ferme', 'Service externe non autorisé.') : $r; }, 10, 3);

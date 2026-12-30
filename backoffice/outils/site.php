@@ -5,6 +5,10 @@ function pme_site(): void {
     require_once ABSPATH . 'wp-admin/includes/plugin.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
     if (get_option('stylesheet') !== 'pme-online') { switch_theme('pme-online'); }
     foreach (['elementor_allow_tracking' => 'no', 'elementor_tracker_notice' => '1', 'elementor_onboarded' => '1', 'elementor_cpt_support' => ['page'], 'elementor_disable_color_schemes' => 'yes', 'elementor_disable_typography_schemes' => 'yes', 'elementor_google_font' => '0', 'elementor_css_print_method' => 'internal', 'elementor_element_cache_ttl' => 'disable', 'elementor_load_fa4_shim' => '', 'elementor_lazy_load_background_images' => '0'] as $k => $v) { if (get_option($k) !== $v) { update_option($k, $v); } }
+    // Avatars coupés : WordPress enverrait l'empreinte des e-mails à Gravatar. Posé une seule fois, modifiable dans Réglages > Commentaires.
+    if (!get_option('pme_avatars_regles')) { update_option('show_avatars', '0'); update_option('pme_avatars_regles', '1', false); }
+    // Elementor réservé aux responsables et à la mise en page. Posé une seule fois : le réglage reste modifiable dans Elementor > Rôles.
+    if (get_option('elementor_exclude_user_roles') === false) { update_option('elementor_exclude_user_roles', ['editor', 'author', 'contributor']); }
     foreach (['elementor/elementor.php', 'pme-online-widgets/pme-online-widgets.php'] as $p) { if (is_file(WP_PLUGIN_DIR . "/$p") && !is_plugin_active($p)) { $r = activate_plugin($p, '', false, true); echo is_wp_error($r) ? "$p : " . $r->get_error_message() . "\n" : "Extension activée : $p\n"; } }
     if (class_exists('Elementor\Core\Kits\Manager') && !get_post((int) get_option('elementor_active_kit'))) { delete_option('elementor_active_kit'); Elementor\Core\Kits\Manager::create_default_kit(); }
     $f = WP_PLUGIN_DIR . '/pme-online-widgets/modeles/pages.php'; $image = pme_media('heros.webp', 'Atelier'); $n = 0; $ids = [];

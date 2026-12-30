@@ -1,0 +1,44 @@
+/* Écrans métier dans wp-admin : couleurs, boutons, avis et tableaux restent ceux de WordPress. */
+.pme { --trait: #c3c4c7; --gris: #50575e; --r: 4px; }
+.wrap.pme > h1 { margin-bottom: 12px; }
+.pme .fil { margin: 0 0 -4px; } .pme .fil a::before { content: "‹ "; }
+.pme .notice .avis { margin: .5em 0; }
+.pme small { display: block; color: var(--gris); font-size: 12px; }
+.pme p:not(.avis) { max-width: 80ch; }
+.pme .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pme .aide, .pme .fraicheur, .pme .vide, .pme .rien, .pme .facultatif { color: var(--gris); font-weight: 400; }
+.pme > .avis.erreur, .postbox .pme .avis.erreur { background: #fcf0f1; border: 1px solid #d63638; border-radius: var(--r); padding: 8px 12px; }
+
+.pme .bloc { background: #fff; border: 1px solid var(--trait); border-radius: 8px; padding: 16px 20px 20px; margin: 20px 0; max-width: 1200px; }
+.pme .bloc > h2 { margin: 0 0 12px; font-size: 14px; }
+.pme .fiche { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 14px 28px; margin: 0; }
+.pme .fiche dt { color: var(--gris); font-size: 12px; } .pme .fiche dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.pme .cite { background: #f6f7f7; border-radius: var(--r); padding: 12px 16px; max-width: 80ch; overflow-wrap: anywhere; margin-top: 12px; }
+.pme .apercu { max-width: 72ch; } .pme .apercu ul { list-style: disc; padding-left: 20px; }
+
+.pme .attente { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 0; }
+.pme .attente li { margin: 0; } .pme .attente a { display: block; height: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--trait); border-radius: var(--r); color: #1d2327; text-decoration: none; }
+.pme .attente a:hover { background: #f6f7f7; } .pme .attente strong { display: block; font-size: 24px; line-height: 1.2; font-weight: 600; } .pme .attend strong { color: #b32d2e; }
+
+.pme .tableau { overflow-x: auto; margin: 12px 0; } .pme .bloc .tableau { margin: 0; }
+.pme .tableau th { font-weight: 600; white-space: nowrap; } .pme .tableau td { overflow-wrap: break-word; }
+.pme .etat { display: inline-block; font-size: 12px; line-height: 1.5; padding: 1px 8px; border-radius: 3px; background: #f0f0f1; color: #2c3338; white-space: nowrap; }
+.pme :is(.e-active, .e-actif, .e-verifie, .e-approuvee, .e-publie, .e-publish, .e-publiee, .e-sain, .e-healthy, .e-envoye, .e-accepte, .e-attribue, .e-choisie) { background: #d5f0dc; color: #00450c; }
+.pme :is(.e-suspendue, .e-suspendu, .e-retire, .e-refusee, .e-masque, .e-rejete, .e-panne, .e-echec, .e-auth_error, .e-http_error, .e-check_failed, .e-schema_error) { background: #facfd2; color: #691c1c; }
+.pme :is(.e-deposee, .e-nouveau, .e-depose, .e-a_renouveler, .e-complement, .e-pending, .e-degrade, .e-perime, .e-quarantaine, .e-demande, .e-rate_limited) { background: #f5e6ab; color: #4a3500; }
+.pme .pages { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; } .pme .pages nav { display: flex; gap: 12px; align-items: center; } .pme .pages a { padding: 6px 0; }
+
+.pme .champ > label, .pme legend { font-weight: 600; } .pme .formulaire { display: grid; gap: 16px; max-width: 640px; } .pme .champ { display: grid; gap: 4px; } .pme .champ .aide { margin: 0; } .pme fieldset.champ { border: 0; padding: 0; margin: 0; }
+.pme .champ :is(input:not([type=checkbox]), select, textarea) { width: 100%; max-width: none; margin: 0; }
+.pme .coche { grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; } .pme .coche input { margin: 0; } .pme .coche .aide { grid-column: 2; } .pme .option { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; } .pme .option input { margin: 2px 0 0; }
+.pme .formulaire > .button { justify-self: start; } .pme .button-primary.danger { background: #b32d2e; border-color: #b32d2e; } .pme .button-primary.danger:is(:hover, :focus) { background: #8a2424; border-color: #8a2424; } .pme .button[aria-disabled=true] { opacity: .6; cursor: progress; }
+.pme .ligne { display: inline-block; margin: 0 6px 6px 0; } .pme a.button { margin: 0 6px 6px 0; } .pme .rang { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; }
+.pme .filtres { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 12px 0; } .pme .filtres .champ { min-width: 160px; } .pme .filtres .champ > label { font-weight: 400; } .pme .effacer { padding: 6px 0; }
+.pme .replie { margin: 6px 0; } .pme .replie summary { cursor: pointer; color: #2271b1; padding: 4px 0; width: fit-content; } .pme .replie.risque > summary { color: #b32d2e; } .pme .replie[open] > div { padding: 8px 0 12px; } .pme td .replie { margin: 0; } .pme td .replie[open] { min-width: 260px; }
+
+.pme .tableau:focus-visible { outline: 2px solid #3858e9; outline-offset: 2px; }
+@media (max-width: 782px) {
+  .pme .bloc { padding: 14px; }
+  .pme .tableau thead { position: absolute; clip-path: inset(50%); } .pme .tableau tr { display: block; padding: 8px 0; }
+  .pme .tableau td { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 10px; padding: 4px 12px; } .pme .tableau td::before { content: attr(data-col); color: var(--gris); } .pme .tableau td:empty { display: none; } .pme .tableau td > * { grid-column: 2; } .pme .tableau td > .etat { justify-self: start; } .pme td .replie[open] { min-width: 0; } .pme .filtres .champ { flex: 1 1 100%; }
+}

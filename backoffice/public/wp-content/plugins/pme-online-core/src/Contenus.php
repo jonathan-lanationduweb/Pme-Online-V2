@@ -4,6 +4,13 @@ namespace PME;
 
 /** Notifications et courriels. Une même clé n'est jamais envoyée deux fois. */
 final class Avis {
+    private static bool $envoi = false;
+    /** Un courriel préparé par WordPress ou une extension passe par la même file, chiffré, que les nôtres. */
+    static function natif($r, array $a) {
+        if ($r !== null || self::$envoi || !empty($a['attachments'])) { return $r; }
+        foreach (is_array($a['to']) ? $a['to'] : explode(',', (string) $a['to']) as $x) { self::courriel(trim($x), mb_substr(wp_specialchars_decode((string) $a['subject'], ENT_QUOTES), 0, 190), trim(wp_strip_all_tags((string) $a['message'])), 'wp|' . $x . '|' . microtime()); }
+        return true;
+    }
     const GENRES = ['message' => 'Messages', 'reseau' => 'Réseau', 'forum' => 'Forum', 'devis' => 'Devis', 'appel' => "Appels d'offres", 'entreprise' => 'Entreprise', 'verification' => 'Vérification', 'moderation' => 'Modération', 'compte' => 'Compte'];
     private static function sceller(string $t): string { $n = random_bytes(24); return base64_encode($n . sodium_crypto_secretbox($t, $n, base64_decode(PME_CLE_FICHIERS, true))); }
     private static function ouvrir(string $t): string { $b = (string) base64_decode($t, true); $o = strlen($b) > 24 ? sodium_crypto_secretbox_open(substr($b, 24), substr($b, 0, 24), base64_decode(PME_CLE_FICHIERS, true)) : false; if ($o === false) { throw new \RuntimeException('courriel_illisible'); } return $o; }
@@ -27,10 +34,11 @@ final class Avis {
         foreach (Db::lignes("SELECT * FROM {courriels} WHERE etat='a_envoyer' AND prochain<=%d ORDER BY id LIMIT %d", time(), $max) as $c) {
             // Réservé avant l'envoi : deux passages simultanés n'envoient pas deux fois.
             if (Db::exec('UPDATE {courriels} SET essais=essais+1, prochain=%d WHERE id=%d AND essais=%d AND etat=%s', time() + min(3600, 60 * 2 ** (int) $c['essais']), $c['id'], $c['essais'], 'a_envoyer') !== 1) { continue; }
+            self::$envoi = true;
             if (wp_mail($c['destinataire'], $c['sujet'], self::ouvrir($c['texte']), ['Content-Type: text/plain; charset=UTF-8'])) { Db::modifier('courriels', ['etat' => 'envoye', 'texte' => '', 'envoye_le' => Temps::sql()], ['id' => $c['id']]); $ok++; }
             else { $ko++; if ((int) $c['essais'] >= 5) { Db::modifier('courriels', ['etat' => 'echec'], ['id' => $c['id']]); } if ($ko >= 3 && !$ok) { break; } } // serveur injoignable : on n'insiste pas
         }
-        remove_action('phpmailer_init', $regler); remove_filter('wp_mail_from', $de); remove_filter('wp_mail_from_name', $nom); return "$ok envoyé(s), $ko échec(s)";
+        self::$envoi = false; remove_action('phpmailer_init', $regler); remove_filter('wp_mail_from', $de); remove_filter('wp_mail_from_name', $nom); return "$ok envoyé(s), $ko échec(s)";
     }
     static function relancer(int $id): void { if (Db::exec("UPDATE {courriels} SET etat='a_envoyer', essais=0, prochain=0 WHERE id=%d AND etat='echec'", $id) !== 1) { throw Refus::conflit(); } Journal::noter('courriel_relance', 'courriel', $id); }
     static function liste(int $page): array { $uid = Membre::connecte(); return Liste::page('id,genre,titre,lien,lu_le,cree_le', 'FROM {notifications} WHERE user_id=%d', [$uid], $page, 30) + ['non_lues' => Db::n('SELECT COUNT(*) FROM {notifications} WHERE user_id=%d AND lu_le IS NULL', $uid)]; }
