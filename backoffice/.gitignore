@@ -1,0 +1,21 @@
+# WordPress lui-même n'est pas versionné : voir docs/INSTALLATION.md
+/public/*
+!/public/wp-content/
+/public/wp-content/*
+!/public/wp-content/mu-plugins/
+!/public/wp-content/plugins/
+/public/wp-content/plugins/*
+!/public/wp-content/plugins/pme-online-core/
+!/public/wp-content/plugins/pme-online-api-manager/
+# Jamais de secret, de copie de base ni de certificat
+*.sql
+*.sql.gz
+*.enc
+*.pem
+*.key
+*.crt
+*.log
+.env*
+secrets*.php
+/tests/.sortie/
+__pycache__/
