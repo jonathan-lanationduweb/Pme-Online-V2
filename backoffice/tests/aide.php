@@ -14,4 +14,5 @@ elseif ($c === 'source') { // panne | retour | retrait REF : la source fictive r
     try { echo PME\Sources::synchroniser(true); } catch (RuntimeException $x) { echo 'échec : ' . $x->getMessage(); }
 }
 elseif ($c === 'elementor') { require_once ABSPATH . 'wp-admin/includes/plugin.php'; $a === 'non' ? deactivate_plugins('elementor/elementor.php', true) : activate_plugin('elementor/elementor.php', '', false, true); echo is_plugin_active('elementor/elementor.php') ? 'actif' : 'coupé'; }
+elseif ($c === 'role') { echo implode(',', get_userdata((int) $a)->roles ?? []); }
 elseif ($c === 'liberer') { PME\Db::exec('DELETE FROM {freins}'); }
