@@ -1,0 +1,3611 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "PME-Online",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "https://www.pme-online.local/wp-json/pme/v1"
+        }
+    ],
+    "paths": {
+        "/session": {
+            "get": {
+                "summary": "Session en cours et jeton anti-CSRF",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Connexion",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "mot_de_passe": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "mot_de_passe"
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Déconnexion",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/inscription": {
+            "post": {
+                "summary": "Création de compte",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "mot_de_passe": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    },
+                                    "prenom": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "nom": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "fonction": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    },
+                                    "conditions": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "mot_de_passe",
+                                    "prenom",
+                                    "nom"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/confirmation": {
+            "post": {
+                "summary": "Confirmation de l'adresse",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "jeton": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    }
+                                },
+                                "required": [
+                                    "jeton"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mot-de-passe/oubli": {
+            "post": {
+                "summary": "Demande de nouveau mot de passe",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    }
+                                },
+                                "required": [
+                                    "email"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mot-de-passe": {
+            "post": {
+                "summary": "Nouveau mot de passe",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "cle": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    },
+                                    "mot_de_passe": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    }
+                                },
+                                "required": [
+                                    "cle",
+                                    "mot_de_passe"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/moi/mot-de-passe": {
+            "put": {
+                "summary": "Changement de mot de passe",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "actuel": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    },
+                                    "mot_de_passe": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    }
+                                },
+                                "required": [
+                                    "actuel",
+                                    "mot_de_passe"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/moi": {
+            "put": {
+                "summary": "Profil et préférences",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "prenom": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "nom": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "fonction": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    },
+                                    "nom_complet_public": {
+                                        "type": "boolean"
+                                    },
+                                    "sans_email": {
+                                        "type": "array",
+                                        "maxItems": 9,
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "message",
+                                                "reseau",
+                                                "forum",
+                                                "devis",
+                                                "appel",
+                                                "entreprise",
+                                                "verification",
+                                                "moderation",
+                                                "compte"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "prenom",
+                                    "nom"
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Suppression de mon compte",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "mot_de_passe": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    }
+                                },
+                                "required": [
+                                    "mot_de_passe"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/moi/export": {
+            "get": {
+                "summary": "Copie de mes données",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/moi/decisions": {
+            "get": {
+                "summary": "Décisions de modération me concernant",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/decisions/{id}/recours": {
+            "post": {
+                "summary": "Recours",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 2000
+                                    }
+                                },
+                                "required": [
+                                    "texte"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/secteurs": {
+            "get": {
+                "summary": "Secteurs",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/entreprises": {
+            "get": {
+                "summary": "Annuaire des entreprises vérifiées",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 80
+                        }
+                    },
+                    {
+                        "name": "secteur",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "departement",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 3
+                        }
+                    }
+                ]
+            },
+            "post": {
+                "summary": "Rattachement à une entreprise",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "siren": {
+                                        "type": "string",
+                                        "pattern": "^[0-9]{9}$"
+                                    },
+                                    "nom": {
+                                        "type": "string",
+                                        "maxLength": 160
+                                    },
+                                    "forme": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "secteur_id": {
+                                        "type": "integer"
+                                    },
+                                    "code_postal": {
+                                        "type": "string",
+                                        "maxLength": 5
+                                    },
+                                    "ville": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    }
+                                },
+                                "required": [
+                                    "siren"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/entreprises/{id}": {
+            "get": {
+                "summary": "Fiche publique",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "put": {
+                "summary": "Vitrine de l'entreprise",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "presentation": {
+                                        "type": "string",
+                                        "maxLength": 3000
+                                    },
+                                    "services": {
+                                        "type": "array",
+                                        "maxItems": 12,
+                                        "items": {
+                                            "type": "string",
+                                            "maxLength": 120
+                                        }
+                                    },
+                                    "site": {
+                                        "type": "string",
+                                        "format": "uri"
+                                    },
+                                    "reseaux": {
+                                        "type": "array",
+                                        "maxItems": 6,
+                                        "items": {
+                                            "type": "string",
+                                            "format": "uri"
+                                        }
+                                    },
+                                    "secteur_id": {
+                                        "type": "integer"
+                                    },
+                                    "visible": {
+                                        "type": "boolean"
+                                    },
+                                    "version": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "version"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/entreprises/{id}/membres": {
+            "get": {
+                "summary": "Membres de l'entreprise",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/entreprises/{id}/membres/{membre}/decision": {
+            "post": {
+                "summary": "Décision sur un rattachement",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "accepter": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "accepter"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "membre",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/entreprises/{id}/membres/{membre}": {
+            "delete": {
+                "summary": "Retrait ou départ",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "membre",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/entreprises/{id}/suivi": {
+            "put": {
+                "summary": "Suivre une entreprise",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "suivre": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "suivre"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/fichiers": {
+            "post": {
+                "summary": "Dépôt de pièce (multipart, champ « fichier »)",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "usage": {
+                                        "type": "string",
+                                        "enum": [
+                                            "verification",
+                                            "devis",
+                                            "devis_reponse",
+                                            "appel",
+                                            "offre",
+                                            "message",
+                                            "signalement"
+                                        ]
+                                    },
+                                    "fichier": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "required": [
+                                    "usage"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fichiers/{id}": {
+            "get": {
+                "summary": "Téléchargement de pièce",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/verifications": {
+            "get": {
+                "summary": "Mes dossiers de vérification",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Dépôt d'un dossier",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "methode": {
+                                        "type": "string",
+                                        "enum": [
+                                            "A",
+                                            "B",
+                                            "C",
+                                            "D"
+                                        ]
+                                    },
+                                    "fichiers": {
+                                        "type": "array",
+                                        "maxItems": 4,
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "methode"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/verifications/{id}/complement": {
+            "post": {
+                "summary": "Complément",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "fichiers": {
+                                        "type": "array",
+                                        "maxItems": 4,
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "fichiers"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/verifications/{id}": {
+            "delete": {
+                "summary": "Annulation d'un dossier",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/publications": {
+            "get": {
+                "summary": "Fil du réseau",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "post": {
+                "summary": "Publier ou commenter",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 3000
+                                    },
+                                    "parent_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "texte"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/publications/{id}/commentaires": {
+            "get": {
+                "summary": "Commentaires",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/publications/{id}": {
+            "put": {
+                "summary": "Modifier",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 3000
+                                    }
+                                },
+                                "required": [
+                                    "texte"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "delete": {
+                "summary": "Supprimer",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/relations": {
+            "get": {
+                "summary": "Mes relations",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/membres/{id}/invitation": {
+            "post": {
+                "summary": "Inviter",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/membres/{id}/invitation/reponse": {
+            "post": {
+                "summary": "Répondre à une invitation",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "accepter": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "accepter"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/membres/{id}/blocage": {
+            "put": {
+                "summary": "Bloquer ou débloquer",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "bloquer": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "bloquer"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/conversations": {
+            "get": {
+                "summary": "Conversations",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "post": {
+                "summary": "Premier message",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "membre_id": {
+                                        "type": "integer"
+                                    },
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 5000
+                                    }
+                                },
+                                "required": [
+                                    "membre_id",
+                                    "texte"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/conversations/{id}": {
+            "get": {
+                "summary": "Messages",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "apres",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/conversations/{id}/messages": {
+            "post": {
+                "summary": "Envoyer",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 5000
+                                    },
+                                    "fichier_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "texte"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/conversations/{id}/decision": {
+            "post": {
+                "summary": "Accepter ou refuser",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "accepter": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "accepter"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/forum/categories": {
+            "get": {
+                "summary": "Catégories",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/forum/sujets": {
+            "get": {
+                "summary": "Sujets",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 80
+                        }
+                    },
+                    {
+                        "name": "categorie",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "post": {
+                "summary": "Nouveau sujet",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "categorie_id": {
+                                        "type": "integer"
+                                    },
+                                    "titre": {
+                                        "type": "string",
+                                        "maxLength": 160
+                                    },
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 10000
+                                    }
+                                },
+                                "required": [
+                                    "categorie_id",
+                                    "titre",
+                                    "texte"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/forum/sujets/{id}": {
+            "get": {
+                "summary": "Sujet et réponses",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/forum/sujets/{id}/reponses": {
+            "post": {
+                "summary": "Répondre",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 5000
+                                    }
+                                },
+                                "required": [
+                                    "texte"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/forum/{objet}/{id}": {
+            "put": {
+                "summary": "Modifier",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 5000
+                                    }
+                                },
+                                "required": [
+                                    "texte"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objet",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sujets",
+                                "reponses"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "delete": {
+                "summary": "Supprimer",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objet",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sujets",
+                                "reponses"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/forum/sujets/{id}/solution": {
+            "put": {
+                "summary": "Marquer la solution",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "reponse_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "reponse_id"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/devis": {
+            "get": {
+                "summary": "Mes demandes",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "post": {
+                "summary": "Créer un brouillon",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "titre": {
+                                        "type": "string",
+                                        "maxLength": 160
+                                    },
+                                    "besoin": {
+                                        "type": "string",
+                                        "maxLength": 5000
+                                    },
+                                    "secteur_id": {
+                                        "type": "integer"
+                                    },
+                                    "lieu": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    },
+                                    "budget": {
+                                        "type": "string",
+                                        "maxLength": 80
+                                    },
+                                    "echeance": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "fichier_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "titre",
+                                    "besoin"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/devis/recus": {
+            "get": {
+                "summary": "Demandes reçues",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/devis/{id}": {
+            "get": {
+                "summary": "Une demande",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "put": {
+                "summary": "Modifier le brouillon",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "titre": {
+                                        "type": "string",
+                                        "maxLength": 160
+                                    },
+                                    "besoin": {
+                                        "type": "string",
+                                        "maxLength": 5000
+                                    },
+                                    "secteur_id": {
+                                        "type": "integer"
+                                    },
+                                    "lieu": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    },
+                                    "budget": {
+                                        "type": "string",
+                                        "maxLength": 80
+                                    },
+                                    "echeance": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "version": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "titre",
+                                    "besoin",
+                                    "version"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/devis/{id}/envoi": {
+            "post": {
+                "summary": "Envoyer à 1 à 5 entreprises",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "entreprises": {
+                                        "type": "array",
+                                        "maxItems": 5,
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "entreprises"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/devis/{id}/reponse": {
+            "post": {
+                "summary": "Répondre",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "accepter": {
+                                        "type": "boolean"
+                                    },
+                                    "montant": {
+                                        "type": "string",
+                                        "description": "Euros, par exemple 1250,50"
+                                    },
+                                    "delai": {
+                                        "type": "string",
+                                        "maxLength": 80
+                                    },
+                                    "message": {
+                                        "type": "string",
+                                        "maxLength": 5000
+                                    },
+                                    "fichier_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "accepter"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/devis/{id}/choix": {
+            "post": {
+                "summary": "Retenir une réponse",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "entreprise_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "entreprise_id"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/devis/{id}/cloture": {
+            "post": {
+                "summary": "Clore",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/appels": {
+            "get": {
+                "summary": "Appels d'offres ouverts",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 80
+                        }
+                    },
+                    {
+                        "name": "secteur",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "post": {
+                "summary": "Créer un brouillon",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "titre": {
+                                        "type": "string",
+                                        "maxLength": 160
+                                    },
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 10000
+                                    },
+                                    "secteur_id": {
+                                        "type": "integer"
+                                    },
+                                    "zone": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    },
+                                    "budget_min": {
+                                        "type": "string",
+                                        "description": "Euros, par exemple 1250,50"
+                                    },
+                                    "budget_max": {
+                                        "type": "string",
+                                        "description": "Euros, par exemple 1250,50"
+                                    },
+                                    "limite": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "visibilite": {
+                                        "type": "string",
+                                        "enum": [
+                                            "membres",
+                                            "verifiees"
+                                        ]
+                                    },
+                                    "fichier_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "titre",
+                                    "texte",
+                                    "limite"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/appels/miens": {
+            "get": {
+                "summary": "Appels d'offres de mon entreprise",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/appels/{id}": {
+            "get": {
+                "summary": "Un appel d'offres",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "put": {
+                "summary": "Modifier le brouillon",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "titre": {
+                                        "type": "string",
+                                        "maxLength": 160
+                                    },
+                                    "texte": {
+                                        "type": "string",
+                                        "maxLength": 10000
+                                    },
+                                    "secteur_id": {
+                                        "type": "integer"
+                                    },
+                                    "zone": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    },
+                                    "budget_min": {
+                                        "type": "string",
+                                        "description": "Euros, par exemple 1250,50"
+                                    },
+                                    "budget_max": {
+                                        "type": "string",
+                                        "description": "Euros, par exemple 1250,50"
+                                    },
+                                    "limite": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "visibilite": {
+                                        "type": "string",
+                                        "enum": [
+                                            "membres",
+                                            "verifiees"
+                                        ]
+                                    },
+                                    "version": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "titre",
+                                    "texte",
+                                    "limite",
+                                    "version"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/appels/{id}/etat": {
+            "post": {
+                "summary": "Publier, clore ou annuler",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "etat": {
+                                        "type": "string",
+                                        "enum": [
+                                            "publie",
+                                            "clos",
+                                            "annule"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "etat"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/appels/{id}/offre": {
+            "put": {
+                "summary": "Répondre",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "proposition": {
+                                        "type": "string",
+                                        "maxLength": 10000
+                                    },
+                                    "montant": {
+                                        "type": "string",
+                                        "description": "Euros, par exemple 1250,50"
+                                    },
+                                    "envoyer": {
+                                        "type": "boolean"
+                                    },
+                                    "fichier_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "proposition"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            },
+            "delete": {
+                "summary": "Retirer ma réponse",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/appels/{id}/offres": {
+            "get": {
+                "summary": "Comparer les réponses (demandeur seulement)",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/appels/{id}/offres/{offre}/choix": {
+            "post": {
+                "summary": "Présélectionner ou attribuer",
+                "x-acces": "verifie",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "choix": {
+                                        "type": "string",
+                                        "enum": [
+                                            "preselection",
+                                            "retenue",
+                                            "non_retenue"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "choix"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "offre",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/signalements": {
+            "post": {
+                "summary": "Signaler un contenu",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "objet": {
+                                        "type": "string",
+                                        "enum": [
+                                            "publication",
+                                            "sujet",
+                                            "reponse",
+                                            "message",
+                                            "appel",
+                                            "entreprise",
+                                            "compte"
+                                        ]
+                                    },
+                                    "objet_id": {
+                                        "type": "integer"
+                                    },
+                                    "motif": {
+                                        "type": "string",
+                                        "enum": [
+                                            "illegal",
+                                            "arnaque",
+                                            "usurpation",
+                                            "hameconnage",
+                                            "demarchage",
+                                            "harcelement",
+                                            "donnees",
+                                            "hors_sujet",
+                                            "autre"
+                                        ]
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "maxLength": 2000
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "fichier_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "objet",
+                                    "objet_id",
+                                    "motif"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/contenus/{genre}": {
+            "get": {
+                "summary": "Guide ou Académie",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "genre",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "guide",
+                                "academie"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 80
+                        }
+                    }
+                ]
+            }
+        },
+        "/contenus/{genre}/{id}": {
+            "get": {
+                "summary": "Fiche ou cours",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "genre",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "guide",
+                                "academie"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/contenus/academie/{id}/progression": {
+            "put": {
+                "summary": "Progression",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "module": {
+                                        "type": "string",
+                                        "maxLength": 20
+                                    },
+                                    "fait": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "module",
+                                    "fait"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/pages/{code}": {
+            "get": {
+                "summary": "Page légale publiée",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "conditions",
+                                "confidentialite",
+                                "mentions-legales"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "/notifications": {
+            "get": {
+                "summary": "Notifications",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/notifications/lues": {
+            "post": {
+                "summary": "Marquer comme lues",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "id": {
+                                        "type": "integer"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "session": {
+                "type": "apiKey",
+                "in": "cookie",
+                "name": "wordpress_logged_in_*"
+            },
+            "csrf": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "X-WP-Nonce"
+            }
+        }
+    }
+}
