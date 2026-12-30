@@ -18,6 +18,11 @@ window.PMESocial = (function () {
     if (type()) return false;
     location.href = 'connexion.html?retour=' + encodeURIComponent(location.pathname.split('/').pop() + location.search + location.hash); return true;
   }
+  /* Connecté mais sans badge bleu : message, et rien n'est publié */
+  function badge() {
+    var s = window.PME && PME.sansBadge(); if (!s) return false;
+    toast('Réservé aux entreprises vérifiées.', s.lib, function () { location.href = s.lien; }); return true;
+  }
   function vignette(o) { return o.img ? '<img src="' + ech(o.img) + '" alt="">' : '<span class="s-ini">' + ech(o.ini || 'PO') + '</span>'; }
 
   /* Fenêtre : feuille en bas de l'écran sur mobile, centrée sur ordinateur */
@@ -153,6 +158,7 @@ window.PMESocial = (function () {
   var DIESES = ['devis', 'chantier', 'recrutement', 'soustraitance', 'fournisseur', 'artisanat', 'partenariat', 'formation', 'gestion', 'facturationelectronique', 'emploi', 'livraison', 'renovation', 'evenement'];
   var MAX = 5, PORTEES = ['Toutes les PME', 'Mes relations', 'Entreprises à 30 km', 'Mes cercles'];
   function creer(mode, genre, cite) {
+    if (badge()) return;
     if (genre === 'rdv' || mode === 'rdv') { PMERdv.proposer(); return; }
     if (garde() || !conf) return;
     fPub = fPub || fenetre('s-publier', 'Créer une publication');
@@ -276,10 +282,12 @@ window.PMESocial = (function () {
     if (l.length) z.innerHTML = '<span class="s-com-un"><strong>' + ech(l[0].nom) + '</strong> ' + ech(l[0].txt) + '</span><span class="s-com-tous">' + (l.length > 1 ? 'Voir les ' + l.length + ' commentaires' : 'Voir le commentaire') + '</span>';
   }
   function commentaires(o, ecrireTout) {
-    var l = fil(o.id), k = type() && PME.comptes[type()], rep = null;
+    var l = fil(o.id), k = type() && PME.comptes[type()], rep = null, sb = k && PME.sansBadge();
+    if (sb) k = null;
     fCom = fCom || fenetre('s-coms', 'Commentaires');
     fCom.innerHTML = tete('Commentaires') + '<div class="s-corps"><ul class="s-com-liste"></ul></div><div class="s-pied">' + (k ?
       '<p class="s-com-a" hidden><span></span><button type="button" data-annuler>Annuler</button></p><form class="s-com-ecrire"><span class="s-avatar s-avatar-mini s-a2" aria-hidden="true">' + ech(k.ini) + '</span><label class="sr" for="s-com-t">Votre commentaire</label><input class="saisie" id="s-com-t" required maxlength="500" autocomplete="off" placeholder="Écrire un commentaire"><button class="btn btn-action" type="submit">Envoyer</button></form>' :
+      sb ? '<div class="badge-requis"><p><strong>Réservé aux entreprises vérifiées.</strong> ' + sb.texte + '</p><a class="btn btn-contour" href="' + sb.lien + '">' + sb.lib + '</a></div>' :
       '<button type="button" class="btn btn-action s-large" data-connexion>Se connecter pour commenter</button>') + '</div>';
     var ul = fCom.querySelector('ul'), champ = fCom.querySelector('#s-com-t'), a = fCom.querySelector('.s-com-a');
     function maj() { if (o.maj) o.maj(l.length); if (o.peindre) o.peindre(); }
@@ -287,8 +295,8 @@ window.PMESocial = (function () {
       fCom.querySelector('h2').textContent = l.length ? l.length + (l.length > 1 ? ' commentaires' : ' commentaire') : 'Commentaires';
       ul.innerHTML = l.length ? l.map(function (c, i) {
         return '<li' + (c.r ? ' class="s-com-r"' : '') + '><span class="s-avatar s-avatar-mini s-a' + (c.moi ? 2 : c.nom.length % 2) + '" aria-hidden="true">' + ech(c.ini) + '</span><div><p class="s-com-qui"><strong>' + ech(c.nom) + '</strong><span>' + ech(c.ent) + '</span></p><p class="s-com-txt">' + ech(c.txt) + '</p>' +
-          '<p class="s-com-act"><span>' + ech(c.q) + '</span><button type="button" data-utile="' + i + '" aria-pressed="' + !!c.ok + '">Utile' + (c.u ? ' · ' + c.u : '') + '</button><button type="button" data-rep="' + i + '">Répondre</button>' + (c.moi ? '<button type="button" data-suppr="' + i + '">Supprimer</button>' : '') + '</p></div></li>';
-      }).join('') : '<li class="s-com-rien">Aucun commentaire pour le moment. Écrivez le premier.</li>';
+          '<p class="s-com-act"><span>' + ech(c.q) + '</span><button type="button" data-utile="' + i + '" aria-pressed="' + !!c.ok + '">Utile' + (c.u ? ' · ' + c.u : '') + '</button>' + (sb ? '' : '<button type="button" data-rep="' + i + '">Répondre</button>') + (c.moi ? '<button type="button" data-suppr="' + i + '">Supprimer</button>' : '') + '</p></div></li>';
+      }).join('') : '<li class="s-com-rien">Aucun commentaire pour le moment.' + (sb ? '' : ' Écrivez le premier.') + '</li>';
     }
     function viser(i) {
       rep = i; a.hidden = i == null; if (i != null) { a.firstChild.textContent = 'Réponse à ' + l[i].nom; champ.placeholder = 'Votre réponse'; champ.focus(); } else champ.placeholder = 'Écrire un commentaire';
@@ -308,7 +316,7 @@ window.PMESocial = (function () {
         l.splice(ou, 0, c); champ.value = ''; viser(null); dessiner(); maj();
         ul.children[ou].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
-    } else fCom.querySelector('[data-connexion]').addEventListener('click', garde);
+    } else if (!sb) fCom.querySelector('[data-connexion]').addEventListener('click', garde);
     dessiner(); fCom.ouvrir(); fCom.querySelector('.s-corps').scrollTop = 0;
     if (champ && ecrireTout && !l.length) champ.focus();
   }
@@ -369,6 +377,6 @@ window.PMESocial = (function () {
   function ancre() { if (location.hash === '#enregistres') { history.replaceState(null, '', location.pathname); voirGardes(); } }
   window.addEventListener('hashchange', ancre); setTimeout(ancre, 0);
 
-  var api = { installer: installer, fenetre: fenetre, tete: tete, ech: ech, connecter: garde, portees: PORTEES, repondre: function (c) { creer('publication', '', c); }, texte: texteHtml, images: imagesHtml, bloc: blocHtml, commentaires: commentaires, apercu: apercu, nbCom: nbCom, partager: partager, enregistrer: enregistrer, garde: function (id) { return !!trouver(id); }, peindre: peindre, ic: ic, toast: toast };
+  var api = { installer: installer, fenetre: fenetre, tete: tete, ech: ech, connecter: garde, badge: badge, portees: PORTEES, repondre: function (c) { creer('publication', '', c); }, texte: texteHtml, images: imagesHtml, bloc: blocHtml, commentaires: commentaires, apercu: apercu, nbCom: nbCom, partager: partager, enregistrer: enregistrer, garde: function (id) { return !!trouver(id); }, peindre: peindre, ic: ic, toast: toast };
   return api;
 })();

@@ -603,3 +603,14 @@ input[type="date"].saisie::-webkit-calendar-picker-indicator { position: absolut
 @media (max-width: 720px) { .entete .compte-menu { max-height: calc(100dvh - 164px) !important; } }
 .lien-discret { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 14px; color: var(--t2); text-underline-offset: 3px; }
 .lien-discret:hover { color: var(--nuit); }
+
+/* Connecté sans badge bleu : le formulaire laisse la place à une explication */
+html[data-sans-badge] :is(.s-barre, .s-flottant, .gns-scinde, .gs-repondre-cadre, .gaod-depli, .gce-ecrire, .gce-post > .btn, #gns-brouillon),
+html[data-compte="visiteur"] :is(.gce-ecrire, .gce-post > .btn) { display: none !important; }
+.badge-requis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px; border: 1px solid var(--filet-fort); border-radius: var(--r-carte); background: var(--neige); color: var(--nuit); font-size: 15px; line-height: 1.5; }
+.badge-requis p { flex: 1 1 280px; margin: 0; }
+.badge-requis .btn { flex: none; min-height: 44px; }
+.gns-page > .badge-requis { width: min(760px, 100% - 32px); margin: 32px auto; }
+html[data-sans-badge] .gs-repondre { position: static; }
+.gs-repondre > .badge-requis { width: min(760px, 100% - 32px); margin-inline: auto; }
+@media (max-width: 720px) { .badge-requis .btn { flex: 1 1 100%; } }

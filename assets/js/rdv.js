@@ -96,7 +96,7 @@ window.PMERdv = (function () {
   }
   function vide() { return { titre: '', date: '', de: '09:00', a: '10:00', visio: false, lieu: '', places: '', texte: '', portee: 'Toutes les PME' }; }
   function proposer(texte) {
-    if (S.connecter()) return;
+    if (S.connecter() || S.badge()) return;
     if (fListe && fListe.open) fListe.close();
     var non = bloque(); if (non) return refuser(non);
     b = b || vide(); if (texte && !b.texte) b.texte = texte;
