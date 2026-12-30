@@ -1,48 +1,66 @@
-# Rapport de recette, 30/12/2026
+# Rapport de recette, lot 1, 30/12/2026
 
-Poste local, Windows 11, Apache 2.4.65, PHP 8.3.28, MySQL 8.4.7, WordPress 7.2. Données fictives, base jetable `pme_online_v2_test`, instance séparée sur le port 9443. TLS vérifié dans tous les tests. Aucun service extérieur contacté pour les tests d'API.
+Poste local, Windows 11, Apache 2.4.65, PHP 8.3.28, MySQL 8.4.7, WordPress 7.2, Elementor 4.4.5 gratuit, Vite 8.4.6. Données fictives, base jetable `pme_online_v2_test`, instance séparée sur le port 9443. TLS vérifié dans tous les tests. Aucun fournisseur d'API contacté.
 
 ## Résultats
 
-| Série | Vérifications | Échecs | Durée |
-|---|---|---|---|
-| `recette.py droits` : hôtes, sessions, 7 rôles × 41 écrans, 7 rôles × 38 actions, 76 routes, CSRF, injections | 1264 | 0 | 72 s |
-| `recette.py parcours` : accès croisés, fichiers, parcours, équipe, registre API, concurrence, traces | 197 | 0 | 87 s |
-| `metier.php` : échéances, droits hors écran, saisies, migrations dans les deux sens | 35 | 0 | 5 s |
-| Registre API : `tests.php` | 61 | 0 | 1 s |
-| Registre API : `integration-tests.php` | 48 | 0 | 10 s |
-| Registre API : `migration-tests.php` | 8 | 0 | 5 s |
-| `ecrans.mjs` : 39 écrans en 1366 et 390 px, clavier, étiquettes, contrastes, débordements, erreurs JavaScript | 83 | 0 | 20 s |
-| `front.py` : front servi en HTTPS comparé à la version `5805d49` | 133 | 0 | 5 s |
-| `sauvegarde.php essai` : 48 tables restaurées, sommes identiques ; fichier altéré refusé | 2 | 0 | 4 s |
+| Série | Réussies | Échecs |
+|---|---|---|
+| `recette.py ecrans` dans wp-admin : 9 rôles × 42 écrans | 710 | 0 |
+| `recette.py actions` dans wp-admin : 9 rôles × 47 actions, jeton absent ou faux | 485 | 0 |
+| `recette.py hotes` dans wp-admin : hôtes, TLS, sessions, 76 routes d'API, injections | 405 | 0 |
+| `recette.py natif` dans wp-admin : écrans natifs × rôles, extensions, comptes, REST, profil, session | 584 | 0 |
+| `recette.py parcours` dans wp-admin : accès croisés, fichiers, parcours, équipe, registre API, concurrence | 202 | 0 |
+| `recette.py ecrans` dans l'ancienne interface : 9 rôles × 42 écrans | 710 | 0 |
+| `recette.py actions` dans l'ancienne interface : 9 rôles × 47 actions, jeton absent ou faux | 485 | 0 |
+| `recette.py hotes` dans l'ancienne interface : hôtes, TLS, sessions, 76 routes d'API, injections | 405 | 0 |
+| `recette.py parcours` dans l'ancienne interface : accès croisés, fichiers, parcours, équipe, registre API, concurrence | 202 | 0 |
+| `site.mjs parcours` : annuaire → fiche → revendication → justificatif → validation → badge, refus, doublons, panne | 61 | 0 |
+| `site.mjs editeur` : 12 blocs insérés, réglés, publiés ; droits ; Elementor coupé puis remis | 47 | 0 |
+| `site.mjs pages` : 16 pages en 3 largeurs, clavier, contraste mesuré sur la photo, sans JavaScript | 92 | 0 |
+| `ecrans.mjs` : écrans d'administration en 1366 et 390 px, clavier, étiquettes, contrastes | 89 | 0 |
+| `vite.mjs` : construction, développement HTTPS, rechargement, manifeste cassé | 13 | 0 |
+| `metier.php` : échéances, sources, NAF, migrations dans les deux sens | 52 | 0 |
+| Registre API : unitaires, intégration, migration | 117 | 0 |
+| Front statique, comparé à `5805d49` | 133 | 0 |
+| **Total** | **4792** | **0** |
 
-La recette ouvre deux sessions communes à ses deux parties : quelques vérifications y sont comptées deux fois.
+Quelques vérifications de connexion sont communes à plusieurs séries et comptées dans chacune. Les séries dans l'ancienne interface disparaîtront avec elle.
+
+Autres contrôles : installation neuve du thème (`npm ci`, construction identique, 0 vulnérabilité), sauvegarde restaurée à l'identique (51 tables), historique Git sans secret trouvé.
 
 ## Rejouer
 Depuis `backoffice/`, avec `PME_ENV=test` : `php outils/preparer.php`, une instance Apache sur 9443 utilisant `apache/pme-online-https.conf`, Mailpit lancé, puis :
 
     bash tests/lancer.sh
-    php tests/metier.php migrations
-    php outils/installer.php && php tests/jeu.php && node tests/ecrans.mjs captures
+    node tests/vite.mjs
 
-`metier.php migrations` vide les tables : relancer `installer.php` et `jeu.php` ensuite. Ces scripts refusent toute base qui n'est pas de test.
+Python avec Pillow est nécessaire pour la mesure de contraste. Ces scripts refusent toute base qui n'est pas de test.
 
 ## Défauts trouvés et corrigés
-- Deux connexions simultanées au même compte s'effaçaient l'une l'autre, et une session révoquée pouvait réapparaître. Les sessions ont maintenant leur propre table.
-- La redirection de l'alias aurait contenu un nom de variable avec le port 443.
-- Un serveur de courriels arrêté bloquait longtemps le planificateur. Il s'arrête après trois échecs de suite.
-- Liens trop petits au doigt, pastilles étirées sur mobile, libellés du journal peu clairs.
+- Publier une page dans Elementor avec le rôle « Mise en page » la remettait en attente : elle quittait le site. Il manquait le droit `publish_posts`. Les articles restent fermés à ce rôle.
+- Texte d'accueil trop peu contrasté sur mobile (4,25 pour 4,5 exigés), et aucun fond sombre si la photo ne charge pas.
+- **WordPress remplaçait notre politique de contenu dans tout wp-admin.** Un script extérieur se chargeait dans l'éditeur Elementor. La politique complète est rétablie et contrôlée sur chaque écran, pour chaque rôle.
+- L'administration native appelait Gravatar et Google Fonts. Les deux sont coupés. Les avatars se réactivent dans Réglages > Commentaires.
+- Changer d'e-mail depuis le profil natif envoyait la confirmation avant de demander le mot de passe.
+- Un écran refusé répondait « introuvable » au lieu de « accès refusé ».
+- Tableau défilant sans contour visible au clavier.
 
 ## Réserves
-- **Le front public n'est pas relié à l'API.** Il garde ses comptes de démonstration dans le navigateur. La refonte du front est hors mission.
-- Antivirus : Windows Defender a analysé un vrai fichier sain. La détection d'un virus est testée par simulation, pour ne pas déclencher d'alerte sur le poste.
-- Registre API : délais, erreurs 429 et 503 testés avec des réponses simulées. Aucun vrai fournisseur n'est branché.
+- **Elementor 4.4.5 laisse deux avertissements PHP** quand une personne non responsable enregistre une page contenant un titre. Sans effet constaté. Code tiers, non modifié, ignoré précisément par la recette.
+- Elementor charge l'éditeur de code de son bloc « HTML » depuis un site extérieur. Notre politique de contenu le bloque : ce champ reste un texte simple, sans coloration.
+- Pages Message et Devis non faites : leurs boutons sont masqués sur la fiche.
+- Annuaire France Gratuit : aucune API publique trouvée, données fictives seulement. Recherche d'Entreprises et Google : aucun appel réel.
+- Les encarts promotionnels d'Elementor restent affichés dans wp-admin, comme toute fonction native.
+- Antivirus : la détection d'un virus est testée par simulation.
 - Accessibilité : contrôles automatiques et clavier. Pas d'essai avec un lecteur d'écran, ni d'audit WCAG complet.
-- Performance : 0,15 à 0,25 s par page sans Xdebug, environ 1,7 s sous Wamp, où Xdebug est actif. Pas de test de charge.
-- Pas de test d'intrusion par un tiers. Ces tests ne prouvent pas l'absence de faille.
+- Pas de test de charge, pas de test d'intrusion par un tiers. Ces tests ne prouvent pas l'absence de faille.
 - Journal en ajout seul dans l'application, pas dans la base.
-- Le magasin de certificats de Firefox n'a pas été essayé.
-- `curl` de Windows demande `--ssl-revoke-best-effort` : un certificat local n'a pas de liste de révocation.
+- Firefox n'a pas été essayé.
+
+## Licences
+- Le thème est écrit pour PME-Online. Le modèle de départ `oguilleux`, sans licence, n'a pas été copié.
+- WordPress et Elementor sont sous GPL et ne sont pas versionnés. Outils de construction : MIT, MPL-2.0, Apache-2.0, ISC, BSD. Ils ne sont pas livrés au navigateur.
 
 ## Décisions à prendre
 Rien de ce qui suit n'est actif.

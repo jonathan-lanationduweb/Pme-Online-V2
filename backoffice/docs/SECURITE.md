@@ -14,6 +14,9 @@
 | Fichier piégé | Types contrôlés sur le contenu, quarantaine, antivirus, chiffrement, hors du dossier web | Fichiers |
 | Registre API détourné vers le réseau interne | HTTPS public seulement, adresse résolue puis figée, redirections refusées, réponse limitée | Registre |
 | Abus d'un membre de l'équipe | Droits fins, journal en ajout seul, messages privés lisibles seulement s'ils sont signalés et pris en charge | Matrice, journal |
+| Extension ou thème piégé | Droit réservé à des personnes nommées, éditeur de code fermé, chaque action au journal | Écrans natifs, actions natives |
+| Script extérieur dans l'administration | Politique de contenu sur tout wp-admin et dans l'éditeur Elementor. WordPress et Elementor imposent d'y autoriser les scripts intégrés à la page | Écrans natifs |
+| Prise de contrôle par les écrans natifs | Mot de passe actuel demandé pour changer un accès, membres protégés, REST fermée aux rôles sans contenu | Actions natives |
 | Vol de la base ou d'une sauvegarde | Pièces, courriels en attente, clés d'API et sauvegardes chiffrés, clés hors de la base | Sauvegarde, disque |
 | Nom d'hôte forgé | Liste fermée, `X-Forwarded-Host` ignoré | Hôtes |
 

@@ -8,7 +8,7 @@ Tous les droits sont contrôlés côté serveur, à l'écran comme dans l'action
 |---|---|---|---|---|---|
 | E02, E03, E04, E23 | Comptes | Membres, fiche, export, effacement | `pme_membres` | session, inscription, confirmation, mot-de-passe, moi | Connexion, parcours, effacement |
 | E19, E20 | Vérification et badge | Vérifications, dossier, pièces | `pme_verifier`, `pme_pieces` | verifications, fichiers | Dossier, badge, quarantaine |
-| E01, E05, E06 | Annuaire | Entreprises, fiche, secteurs | `pme_entreprises` | entreprises, secteurs | Recherche, accès croisés, conflit |
+| E01, E05, E06 | Annuaire | Entreprises, fiche, secteurs, sources | `pme_entreprises` | entreprises, secteurs | Recherche, accès croisés, conflit |
 | E07, E21 | Réseau | Réseau | `pme_moderer` | publications, relations, suivi, blocage | Droits, XSS |
 | E08 | Messagerie | Compteurs, jamais les textes | `pme_moderer` | conversations | Contenu caché, lecture tracée |
 | E09, E10, E11 | Forum | Sujets, réponses, catégories | `pme_forum` | forum | Idempotence, solution |
@@ -38,6 +38,11 @@ Présents dans le front mais absents de la mission, donc non faits : Cercles, Re
 | Support | Membres, suivi des devis et des appels |
 | Gestion des API | Registre, tâches, courriels |
 | Audit | Lecture du journal et du registre API |
+| Mise en page | Pages du site dans Elementor, médias. Ni articles, ni réglages |
+| Éditeur, Auteur, Contributeur | Rôles d'origine de WordPress, droits d'origine. Pas d'Elementor, aucun écran métier |
+| Abonné | Rôle d'origine, sans accès à l'administration |
+
+Le droit « Extensions et thèmes » s'ajoute à un responsable, personne par personne. Un membre du site ne peut recevoir aucun rôle d'équipe depuis WordPress, et son compte ne s'efface que par Comptes > Membres.
 
 Côté membres : **membre** (compte confirmé), **vérifié** (entreprise au badge valable) et **administrateur de l'entreprise**.
 
