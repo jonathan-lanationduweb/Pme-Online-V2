@@ -1,0 +1,37 @@
+/* En-tête, pied et pages simples, au-dessus de la base. */
+.entete .conteneur { gap: 24px; }
+.nav { margin-left: 8px; }
+.nav-liste { display: flex; gap: 4px; }
+.nav-liste a { display: inline-flex; padding: 10px 12px; border-radius: 8px; font-size: 15px; font-weight: 500; color: var(--c2); text-decoration: none; }
+.nav-liste a:hover { color: var(--c1); background: rgb(254 249 253 / .08); }
+.nav-liste a[aria-current="page"] { color: var(--c1); box-shadow: inset 0 -2px 0 var(--glace); border-radius: 8px 8px 0 0; }
+.home .entete { background: var(--amarante); }
+.home .entete .btn-action { background: var(--neige); color: var(--nuit); }
+.home .entete .btn-action:hover { background: var(--glace); }
+.home .entete :focus-visible, .entete :focus-visible, .pied :focus-visible { outline-color: var(--glace); }
+.outils-nom { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--c2); }
+.entete .outils .btn-petit { min-height: 44px; }
+.mobile-liste + .mobile-liste { margin-top: 16px; }
+.mobile-liste a, .mobile-liste button { display: block; width: 100%; min-height: 52px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--filet-clair); background: none; text-align: left; text-decoration: none; font-size: 17px; color: var(--c1); cursor: pointer; }
+.menu-ouvert { overflow: hidden; }
+.menu-mobile > summary { width: 44px; height: 44px; cursor: pointer; }
+.pied .logo { font-size: 18px; }
+.pied-texte { margin-top: 12px; max-width: 34ch; }
+.pied ul { display: grid; gap: 4px; }
+.pied li + li { margin-top: 0; }
+.pied li a { display: inline-block; padding: 6px 0; }
+.page-simple { padding: 56px 0 24px; display: grid; gap: 20px; justify-items: start; }
+.page-simple .titre { font-size: clamp(34px, 4vw, 52px); }
+.texte { max-width: 72ch; display: grid; gap: 14px; }
+.texte h2 { font-size: 24px; line-height: 1.25; margin-top: 16px; }
+.texte ul { list-style: disc; padding-left: 20px; }
+main:focus { outline: none; }
+@media (max-width: 1080px) { .entete .outils .btn, .outils-nom { display: none; } .menu-mobile { margin-left: auto; } .outils { display: none; } }
+@media (min-width: 1081px) { .menu-mobile { display: none; } }
+
+/* Accueil : héros du front V2, posé sur une section Elementor modifiable (classe CSS pme-heros). */
+.pme-heros { color: var(--c1); }
+.pme-heros h1 { font-weight: 600; letter-spacing: -.03em; line-height: 1.04; text-wrap: balance; }
+.pme-heros h1 em { font-style: normal; color: var(--glace); }
+.pme-heros p { color: var(--c2); max-width: 60ch; }
+body:has(.pme-scene) .pied { margin-top: 0; }

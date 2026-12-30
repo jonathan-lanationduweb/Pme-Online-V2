@@ -26,7 +26,7 @@ final class Entreprises {
                 Db::inserer('rattachements', ['entreprise_id' => $id, 'user_id' => $uid, 'etat' => 'actif', 'cree_le' => Temps::sql()]);
                 Journal::noter('entreprise_creee', 'entreprise', $id); return ['entreprise_id' => $id, 'etat' => 'actif'];
             }
-            $id = (int) $e['id'];
+            $id = (int) $e['id']; if (self::provenance($id) === Sources::AFG && !self::membres($id)) { throw new Refus('fiche_a_revendiquer', "Cette entreprise est déjà dans l'annuaire : ouvrez sa fiche et revendiquez-la.", 409); }
             Db::exec("INSERT INTO {rattachements} (entreprise_id,user_id,etat,cree_le) VALUES (%d,%d,'demande',%s) ON DUPLICATE KEY UPDATE etat='demande', role='membre', cree_le=VALUES(cree_le), decide_par=0", $id, $uid, Temps::sql());
             foreach (self::membres($id, 'proprietaire') as $p) { Avis::envoyer($p, 'entreprise', 'Une personne demande à rejoindre votre entreprise.', '/pages/profil.html', "rat|$id|$uid|" . gmdate('Ymd')); }
             Journal::noter('rattachement_demande', 'entreprise', $id, '', ['membre' => $uid]); return ['entreprise_id' => $id, 'etat' => 'demande'];
@@ -34,6 +34,7 @@ final class Entreprises {
     }
     /** Décision par l'administrateur de l'entreprise ou par l'équipe : le droit est contrôlé par l'appelant. */
     static function deciderRattachement(int $entreprise, int $uid, bool $oui): void {
+        if (Db::n('SELECT COUNT(*) FROM {verifications} WHERE revendication=1 AND entreprise_id=%d AND user_id=%d AND etat IN (' . Verifications::OUVERTES . ')', $entreprise, $uid)) { throw Refus::conflit('Cette personne a revendiqué la fiche : la décision se prend dans son dossier de vérification.'); }
         if (Db::exec("UPDATE {rattachements} SET etat=%s, decide_par=%d WHERE entreprise_id=%d AND user_id=%d AND etat='demande'", $oui ? 'actif' : 'refuse', get_current_user_id(), $entreprise, $uid) !== 1) { throw Refus::conflit(); }
         Journal::noter($oui ? 'rattachement_accepte' : 'rattachement_refuse', 'entreprise', $entreprise, '', ['membre' => $uid]);
         Avis::envoyer($uid, 'entreprise', $oui ? "Votre rattachement à l'entreprise est accepté." : "Votre rattachement à l'entreprise est refusé.", '/pages/profil.html', "ratd|$entreprise|$uid|" . time());
@@ -79,14 +80,43 @@ final class Entreprises {
     static function retirerBadge(int $id, string $motif): void {
         if (Db::exec("UPDATE {entreprises} SET badge='retire', badge_motif=%s, badge_fin=NULL, version=version+1, modifie_le=%s WHERE id=%d AND badge IN ('verifie','a_renouveler')", $motif, Temps::sql(), $id) !== 1) { throw Refus::conflit("Cette entreprise n'a pas de badge à retirer."); }
         Journal::noter('badge_retire', 'entreprise', $id, $motif);
-        foreach (self::membres($id) as $u) { Avis::envoyer($u, 'verification', 'Le badge de votre entreprise a été retiré.', '/pages/verification.html', "badge|$id|" . time(), true); }
+        foreach (self::membres($id) as $u) { Avis::envoyer($u, 'verification', 'Le badge de votre entreprise a été retiré.', '/mon-dossier/', "badge|$id|" . time(), true); }
     }
+    private static function provenance(int $id): string { return (string) Db::val('SELECT provenance FROM {entreprises} WHERE id=%d', $id); }
     static function publique(array $e): array {
-        return ['id' => (int) $e['id'], 'nom' => $e['nom'], 'siren' => $e['siren'], 'forme' => $e['forme'], 'secteur' => $e['secteur'] ?? null, 'code_postal' => $e['code_postal'], 'ville' => $e['ville'], 'presentation' => $e['presentation'],
-            'services' => json_decode($e['services'] ?: '[]', true), 'site' => $e['site'], 'reseaux' => json_decode($e['reseaux'] ?: '[]', true), 'verifiee' => Membre::badge($e), 'verifiee_le' => Membre::badge($e) ? Temps::iso($e['badge_le']) : null];
+        return ['id' => (int) $e['id'], 'nom' => $e['nom'], 'siren' => $e['siren'], 'forme' => $e['forme'], 'secteur' => $e['secteur'] ?? null, 'activite' => $e['activite'], 'naf' => $e['naf'], 'effectif' => $e['effectif'], 'creation' => $e['creation'], 'adresse' => $e['adresse'], 'code_postal' => $e['code_postal'], 'ville' => $e['ville'],
+            'latitude' => $e['latitude'] === null ? null : (float) $e['latitude'], 'longitude' => $e['longitude'] === null ? null : (float) $e['longitude'], 'presentation' => $e['presentation'],
+            'services' => json_decode($e['services'] ?: '[]', true), 'site' => $e['site'], 'reseaux' => json_decode($e['reseaux'] ?: '[]', true), 'verifiee' => Membre::badge($e), 'verifiee_le' => Membre::badge($e) ? Temps::iso($e['badge_le']) : null,
+            'source' => $e['provenance'] === Sources::AFG ? ['nom' => 'Annuaire France Gratuit', 'mise_a_jour' => Temps::iso($e['source_le'])] : null];
     }
-    /** Annuaire public : entreprises actives, visibles et vérifiées seulement (règle V-22). */
-    const PUBLIEE = "e.etat='active' AND e.visible=1 AND e.badge IN ('verifie','a_renouveler')";
+    /** Une fiche est publique si elle vient de la source officielle ou si l'entreprise est vérifiée. Un retrait confirmé par la source l'emporte toujours. */
+    const PUBLIEE = "e.etat='active' AND e.visible=1 AND e.source_etat<>'retiree' AND (e.badge IN ('verifie','a_renouveler') OR e.source_etat='a_jour')";
+    /** Seules les entreprises vérifiées reçoivent des demandes. */
+    const VERIFIEE = "e.etat='active' AND e.visible=1 AND e.source_etat<>'retiree' AND e.badge IN ('verifie','a_renouveler')";
+    const REGIONS = ['ara' => ['Auvergne-Rhône-Alpes', ['01', '03', '07', '15', '26', '38', '42', '43', '63', '69', '73', '74']], 'bfc' => ['Bourgogne-Franche-Comté', ['21', '25', '39', '58', '70', '71', '89', '90']], 'bre' => ['Bretagne', ['22', '29', '35', '56']], 'cvl' => ['Centre-Val de Loire', ['18', '28', '36', '37', '41', '45']], 'cor' => ['Corse', ['20']],
+        'ge' => ['Grand Est', ['08', '10', '51', '52', '54', '55', '57', '67', '68', '88']], 'hdf' => ['Hauts-de-France', ['02', '59', '60', '62', '80']], 'idf' => ['Île-de-France', ['75', '77', '78', '91', '92', '93', '94', '95']], 'nor' => ['Normandie', ['14', '27', '50', '61', '76']], 'naq' => ['Nouvelle-Aquitaine', ['16', '17', '19', '23', '24', '33', '40', '47', '64', '79', '86', '87']],
+        'occ' => ['Occitanie', ['09', '11', '12', '30', '31', '32', '34', '46', '48', '65', '66', '81', '82']], 'pdl' => ['Pays de la Loire', ['44', '49', '53', '72', '85']], 'paca' => ["Provence-Alpes-Côte d'Azur", ['04', '05', '06', '13', '83', '84']], 'dom' => ['Outre-mer', ['97', '98']]];
+    const TAILLES = ['tpe' => 'Moins de 10 salariés', 'pe' => '10 à 49 salariés', 'me' => '50 à 249 salariés'], TRIS = ['nom' => 'Nom', 'recentes' => 'Plus récentes', 'verifiees' => "Vérifiées d'abord"];
+    const RECHERCHE = ['q' => ['max' => 80, 'defaut' => ''], 'secteur' => ['type' => 'entier', 'defaut' => 0], 'departement' => ['max' => 3, 'defaut' => ''], 'region' => ['type' => 'choix', 'parmi' => ['ara', 'bfc', 'bre', 'cvl', 'cor', 'ge', 'hdf', 'idf', 'nor', 'naq', 'occ', 'pdl', 'paca', 'dom'], 'defaut' => ''], 'taille' => ['type' => 'choix', 'parmi' => ['tpe', 'pe', 'me'], 'defaut' => ''], 'verifiees' => ['type' => 'bool', 'defaut' => 0], 'tri' => ['type' => 'choix', 'parmi' => ['nom', 'recentes', 'verifiees'], 'defaut' => 'nom']];
+
+    /** Recherche commune à l'API et aux widgets. $d a déjà été validé par RECHERCHE. */
+    static function chercher(array $d, int $page = 1, int $par = 20): array {
+        $ou = $d['verifiees'] ? self::VERIFIEE : self::PUBLIEE; $a = [];
+        if ($d['q'] !== '') {
+            $n = preg_replace('/\s/', '', $d['q']);
+            if (preg_match('/^\d{9}$/D', $n)) { $ou .= ' AND e.siren=%s'; $a[] = $n; } elseif (preg_match('/^\d{14}$/D', $n)) { $ou .= ' AND e.id IN (SELECT entreprise_id FROM {etablissements} WHERE siret=%s)'; $a[] = $n; }
+            else { foreach (array_slice(preg_split('/\s+/', $d['q']), 0, 6) as $mot) { $ou .= ' AND (e.nom LIKE %s OR e.ville LIKE %s OR e.activite LIKE %s OR s.nom LIKE %s)'; array_push($a, ...array_fill(0, 4, Liste::comme($mot))); } }
+        }
+        if ($d['secteur']) { $ou .= ' AND e.secteur_id=%d'; $a[] = $d['secteur']; } if ($d['departement'] !== '') { $ou .= ' AND e.code_postal LIKE %s'; $a[] = preg_replace('/\D/', '', $d['departement']) . '%'; }
+        if ($d['region'] !== '') { $x = self::REGIONS[$d['region']][1]; $ou .= ' AND LEFT(e.code_postal,2) IN (' . implode(',', array_fill(0, count($x), '%s')) . ')'; array_push($a, ...$x); }
+        if ($d['taille'] !== '') { $ou .= ' AND e.taille=%s'; $a[] = $d['taille']; }
+        $r = Liste::page('e.*, s.nom secteur', "FROM {entreprises} e LEFT JOIN {secteurs} s ON s.id=e.secteur_id WHERE $ou", $a, $page, $par, ['nom' => 'e.nom, e.id', 'recentes' => 'e.creation DESC, e.id DESC', 'verifiees' => "e.badge IN ('verifie','a_renouveler') DESC, e.nom, e.id"][$d['tri']]);
+        $r['elements'] = array_map([self::class, 'publique'], $r['elements']); return $r;
+    }
+    static function fiche(int $id): array {
+        $f = self::publique(Db::ligne('SELECT e.*, s.nom secteur FROM {entreprises} e LEFT JOIN {secteurs} s ON s.id=e.secteur_id WHERE e.id=%d AND ' . self::PUBLIEE, $id) ?? throw Refus::absent('Entreprise introuvable.'));
+        $f['etablissements'] = array_map(static fn($b) => ['siege' => (bool) $b['siege']] + $b, Db::lignes("SELECT siret,siege,nom,adresse,code_postal,ville FROM {etablissements} WHERE entreprise_id=%d AND etat='ouvert' ORDER BY siege DESC, siret LIMIT 50", $id)); return $f;
+    }
 }
 
 final class Verifications {
@@ -107,6 +137,29 @@ final class Verifications {
             Journal::noter('verification_deposee', 'verification', $id); return $id;
         });
     }
+    /** Revendication d'une fiche existante : la personne n'est rattachée qu'après décision de l'équipe. */
+    static function revendiquer(int $entreprise, string $methode, array $fichiers): int {
+        $uid = Membre::actif(); Frein::compter("revendiquer|$uid", 10, 86400);
+        if (in_array($methode, ['C', 'D'], true)) { throw new Refus('methode_indisponible', "Cette méthode n'est pas encore ouverte."); }
+        if (!$fichiers) { throw new Refus('piece_requise', 'Ajoutez au moins un justificatif.'); }
+        return Db::tx(static function () use ($uid, $entreprise, $methode, $fichiers) {
+            Db::ligne('SELECT user_id FROM {membres} WHERE user_id=%d FOR UPDATE', $uid);
+            $e = Db::ligne('SELECT * FROM {entreprises} e WHERE e.id=%d AND ' . Entreprises::PUBLIEE . ' FOR UPDATE', $entreprise) ?? throw Refus::absent('Entreprise introuvable.');
+            if (Db::n("SELECT COUNT(*) FROM {rattachements} WHERE user_id=%d AND etat IN ('actif','demande')", $uid)) { throw Refus::conflit('Votre compte est déjà rattaché à une entreprise, ou une demande est en cours.'); }
+            if (Db::n("SELECT COUNT(*) FROM {rattachements} WHERE entreprise_id=%d AND etat='actif'", $entreprise)) { throw new Refus('deja_revendiquee', 'Cette fiche est déjà gérée par un autre compte. Demandez à rejoindre cette entreprise.', 409); }
+            if (Db::n('SELECT COUNT(*) FROM {verifications} WHERE entreprise_id=%d AND etat IN (' . self::OUVERTES . ')', $entreprise)) { throw Refus::conflit('Un dossier est déjà en cours pour cette entreprise.'); }
+            self::exigerSource($e);
+            Db::exec("INSERT INTO {rattachements} (entreprise_id,user_id,etat,cree_le) VALUES (%d,%d,'demande',%s) ON DUPLICATE KEY UPDATE etat='demande', role='membre', cree_le=VALUES(cree_le), decide_par=0", $entreprise, $uid, Temps::sql());
+            $id = Db::inserer('verifications', ['entreprise_id' => $entreprise, 'user_id' => $uid, 'methode' => $methode, 'revendication' => 1, 'cree_le' => Temps::sql()]);
+            foreach ($fichiers as $f) { Fichiers::joindre($f, 'verification', $id, $uid); }
+            Journal::noter('fiche_revendiquee', 'verification', $id, '', ['entreprise' => $entreprise]); return $id;
+        });
+    }
+    /** Sans source officielle joignable, aucune nouvelle décision ne s'appuie sur une donnée qu'on ne peut pas confirmer. */
+    private static function exigerSource(array $e): void {
+        if ($e['source_etat'] === 'retiree') { throw Refus::conflit('Cette fiche a été retirée par la source officielle.'); }
+        if ($e['provenance'] === Sources::AFG && !Sources::disponible()) { throw new Refus('source_indisponible', 'La source officielle ne répond pas pour le moment. Réessayez plus tard : rien n\'a été enregistré.', 503); }
+    }
     static function completer(int $id, array $fichiers): void {
         $uid = Membre::actif();
         Db::tx(static function () use ($id, $fichiers, $uid) {
@@ -117,9 +170,14 @@ final class Verifications {
         });
     }
     static function annuler(int $id): void {
-        if (Db::exec("UPDATE {verifications} SET etat='annulee', decide_le=%s, version=version+1 WHERE id=%d AND user_id=%d AND etat IN ('deposee','complement')", Temps::sql(), $id, Membre::actif()) !== 1) { throw Refus::conflit(); }
-        Journal::noter('verification_annulee', 'verification', $id);
+        $uid = Membre::actif();
+        Db::tx(static function () use ($id, $uid) {
+            $v = Db::ligne("SELECT * FROM {verifications} WHERE id=%d AND user_id=%d AND etat IN ('deposee','complement') FOR UPDATE", $id, $uid) ?? throw Refus::conflit();
+            Db::modifier('verifications', ['etat' => 'annulee', 'decide_le' => Temps::sql(), 'version' => $v['version'] + 1], ['id' => $id]); self::libererDemande($v, 'retire');
+            Journal::noter('verification_annulee', 'verification', $id);
+        });
     }
+    private static function libererDemande(array $v, string $etat): void { if ((int) $v['revendication']) { Db::exec("UPDATE {rattachements} SET etat=%s, decide_par=%d WHERE entreprise_id=%d AND user_id=%d AND etat='demande'", $etat, get_current_user_id(), $v['entreprise_id'], $v['user_id']); } }
     static function prendre(int $id): void {
         if (Db::exec("UPDATE {verifications} SET etat='en_revue', agent_id=%d, version=version+1 WHERE id=%d AND etat='deposee'", get_current_user_id(), $id) !== 1) { throw Refus::conflit('Ce dossier est déjà pris en charge.'); }
         Journal::noter('verification_prise', 'verification', $id);
@@ -133,16 +191,22 @@ final class Verifications {
             if ($decision === 'approuvee') {
                 if (count(array_intersect(['existence', 'mandat', 'pieces'], $controles)) !== 3) { throw new Refus('controles', "Cochez les trois points de contrôle avant d'approuver."); }
                 if (Db::n("SELECT COUNT(*) FROM {fichiers} WHERE usage_type='verification' AND usage_id=%d AND etat='sain'", $id) < 1) { throw new Refus('piece_requise', "Aucune pièce saine dans ce dossier : attendez la fin de l'analyse ou demandez un complément."); }
+                if ((Membre::charger((int) $v['user_id'])['etat'] ?? '') !== 'actif') { throw Refus::conflit("Le compte du demandeur n'est pas actif."); }
+                self::exigerSource(Entreprises::charger($eid));
+                if ((int) $v['revendication']) {
+                    if (Db::n("SELECT COUNT(*) FROM {rattachements} WHERE entreprise_id=%d AND etat='actif'", $eid)) { throw Refus::conflit('Cette fiche a été attribuée à un autre compte entre-temps.'); }
+                    if (Db::exec("UPDATE {rattachements} SET etat='actif', decide_par=%d WHERE entreprise_id=%d AND user_id=%d AND etat='demande'", get_current_user_id(), $eid, $v['user_id']) !== 1) { throw Refus::conflit("La demande de rattachement n'existe plus."); }
+                }
                 if (Db::exec("UPDATE {entreprises} SET badge='verifie', badge_le=%s, badge_fin=%s, badge_motif='', version=version+1, modifie_le=%s WHERE id=%d AND etat='active'", Temps::sql(), gmdate('Y-m-d H:i:s', strtotime('+12 months')), Temps::sql(), $eid) !== 1) { throw Refus::conflit("L'entreprise est suspendue."); }
                 // Seule une preuve forte (A ou B) donne l'administration de l'entreprise.
                 if (Db::exec("UPDATE {rattachements} SET role=%s WHERE entreprise_id=%d AND user_id=%d AND etat='actif'", in_array($v['methode'], ['A', 'B'], true) ? 'proprietaire' : 'membre', $eid, $v['user_id']) === 0 && !Db::n("SELECT COUNT(*) FROM {rattachements} WHERE entreprise_id=%d AND user_id=%d AND etat='actif'", $eid, $v['user_id'])) { throw Refus::conflit("Le demandeur n'est plus rattaché à l'entreprise."); }
-            } elseif ($decision === 'refusee') { if (!in_array($motif, self::MOTIFS, true)) { throw new Refus('motif', 'Choisissez un motif de refus.'); } }
+            } elseif ($decision === 'refusee') { if (!in_array($motif, self::MOTIFS, true)) { throw new Refus('motif', 'Choisissez un motif de refus.'); } self::libererDemande($v, 'refuse'); }
             elseif ($decision === 'complement') { if (mb_strlen($motif) < 10) { throw new Refus('motif', 'Précisez ce qui manque (10 caractères au moins).'); } $c['message'] = $motif; }
             else { throw Refus::interdit(); }
             $c += ['etat' => $decision, 'motif' => $decision === 'refusee' ? $motif : '', 'decide_le' => $decision === 'complement' ? null : Temps::sql()];
             Db::modifier('verifications', $c, ['id' => $id]);
             Journal::noter('verification_' . $decision, 'verification', $id, $motif, ['entreprise' => $eid, 'methode' => $v['methode']]);
-            Avis::envoyer((int) $v['user_id'], 'verification', ['approuvee' => 'Votre entreprise est vérifiée : le badge bleu est actif.', 'refusee' => 'Votre demande de vérification est refusée. Le motif est dans votre dossier.', 'complement' => 'Un complément est demandé pour votre vérification.'][$decision], '/pages/verification.html', "ver|$id|" . $c['version'], true);
+            Avis::envoyer((int) $v['user_id'], 'verification', ['approuvee' => 'Votre entreprise est vérifiée : le badge bleu est actif.', 'refusee' => 'Votre demande de vérification est refusée. Le motif est dans votre dossier.', 'complement' => 'Un complément est demandé pour votre vérification.'][$decision], '/mon-dossier/', "ver|$id|" . $c['version'], true);
         });
     }
 }

@@ -138,7 +138,7 @@ final class Migrations {
         $nom = (string) Db::val('SELECT nom FROM {migrations} ORDER BY nom DESC LIMIT 1'); if ($nom === '') { return ''; }
         $tables = (require self::fichiers()[$nom])['descente'];
         if (PME_ENV !== 'test') { foreach ($tables as $t) { if (Db::n("SELECT COUNT(*) FROM {{$t}}")) { throw new \RuntimeException("La table $t contient des données : sauvegardez puis restaurez, ne reculez pas."); } } }
-        foreach ($tables as $t) { Db::exec("DROP TABLE {{$t}}"); }
+        foreach ($tables as $t) { Db::exec("DROP TABLE {{$t}}"); } foreach ((require self::fichiers()[$nom])['annulation'] ?? [] as $q) { Db::exec($q); }
         Db::exec('DELETE FROM {migrations} WHERE nom=%s', $nom); return $nom;
     }
     static function fichiers(): array { $o = []; foreach (glob(dirname(__DIR__) . '/migrations/*.php') as $f) { $o[basename($f, '.php')] = $f; } ksort($o); return $o; }

@@ -4,21 +4,25 @@ namespace PME;
 
 /** Rôles de l'équipe et capacités. Un compte d'équipe n'est jamais un compte membre. */
 final class Roles {
-    const VERSION = '1';
+    const VERSION = '2';
     const CAPS = [
         'pme_acces_admin' => "Ouvrir l'administration", 'pme_entreprises' => 'Gérer les entreprises et les secteurs', 'pme_verifier' => 'Traiter les vérifications et les badges',
         'pme_pieces' => 'Ouvrir les justificatifs', 'pme_membres' => 'Gérer les comptes membres', 'pme_moderer' => 'Traiter les signalements et masquer', 'pme_recours' => 'Traiter les recours',
         'pme_forum' => 'Gérer les catégories du forum', 'pme_echanges' => "Suivre devis et appels d'offres", 'pme_rediger' => 'Rédiger guide et Académie', 'pme_publier' => 'Publier guide et Académie',
-        'pme_legal' => 'Gérer les pages légales', 'pme_equipe' => "Gérer l'équipe et les rôles", 'pme_technique' => 'Suivre les tâches et les courriels', 'pme_journal' => 'Lire le journal',
+        'pme_legal' => 'Gérer les pages légales', 'pme_pages' => 'Mettre en page le site (Elementor)', 'pme_sources' => "Suivre les sources d'entreprises", 'pme_equipe' => "Gérer l'équipe et les rôles", 'pme_technique' => 'Suivre les tâches et les courriels', 'pme_journal' => 'Lire le journal',
         'pme_view_apis' => 'Voir le registre API', 'pme_manage_apis' => 'Gérer le registre API'];
     const EQUIPE = [
         'administrator' => ['Responsable de la plateforme', '*'],
-        'pme_verificateur' => ['Vérification', ['pme_entreprises', 'pme_verifier', 'pme_pieces']],
+        'pme_verificateur' => ['Vérification', ['pme_entreprises', 'pme_verifier', 'pme_pieces', 'pme_sources']],
         'pme_moderateur' => ['Modération', ['pme_moderer', 'pme_forum']],
         'pme_redacteur' => ['Rédaction', ['pme_rediger', 'pme_publier']],
+        'pme_integrateur' => ['Mise en page', ['pme_pages']],
         'pme_support' => ['Support', ['pme_membres', 'pme_echanges']],
         'pme_api' => ['Gestion des API', ['pme_view_apis', 'pme_manage_apis', 'pme_technique']],
         'pme_audit' => ['Audit (lecture)', ['pme_journal', 'pme_view_apis']]];
+
+    /** Droits WordPress du seul rôle « Mise en page » : pages et médias, rien d'autre. */
+    const PAGES_WP = ['edit_pages', 'edit_others_pages', 'edit_published_pages', 'publish_pages', 'upload_files', 'edit_posts'];
 
     static function installer(): void {
         foreach (self::EQUIPE as $role => [$nom, $caps]) {
@@ -26,6 +30,7 @@ final class Roles {
             $veut = $caps === '*' ? array_keys(self::CAPS) : array_merge(['pme_acces_admin'], $caps);
             foreach (array_keys(self::CAPS) as $c) { in_array($c, $veut, true) ? $r->add_cap($c) : $r->remove_cap($c); }
         }
+        foreach (self::PAGES_WP as $c) { get_role('pme_integrateur')->add_cap($c); }
         if (!get_role('pme_membre')) { add_role('pme_membre', 'Membre', ['read' => true]); }
         foreach (['editor', 'author', 'contributor', 'subscriber'] as $r) { remove_role($r); }
         update_option('pme_roles', self::VERSION, false);

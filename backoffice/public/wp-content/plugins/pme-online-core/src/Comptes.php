@@ -65,7 +65,7 @@ final class Comptes {
         try { Frein::compter('confirmation|' . $u->ID, 5, 3600); } catch (Refus) { return; }
         $j = bin2hex(random_bytes(32));
         Db::inserer('jetons', ['user_id' => $u->ID, 'genre' => 'confirmation', 'empreinte' => hash('sha256', $j), 'expire_le' => Temps::sql(86400)]);
-        Avis::courriel($u->user_email, 'Confirmez votre adresse e-mail', "Bonjour,\n\nConfirmez votre adresse pour ouvrir votre compte PME-Online :\n" . PME_URL_PUBLIC . "/pages/inscription.html#confirmer=$j\n\nCe lien est valable 24 heures et ne sert qu'une fois.", 'conf|' . hash('sha256', $j));
+        Avis::courriel($u->user_email, 'Confirmez votre adresse e-mail', "Bonjour,\n\nConfirmez votre adresse pour ouvrir votre compte PME-Online :\n" . PME_URL_PUBLIC . "/inscription/#confirmer=$j\n\nCe lien est valable 24 heures et ne sert qu'une fois.", 'conf|' . hash('sha256', $j));
     }
 
     static function confirmer(string $j): void {
@@ -89,7 +89,7 @@ final class Comptes {
     static function lienMdp(\WP_User $u): string {
         $k = get_password_reset_key($u); if (is_wp_error($k)) { throw new \RuntimeException($k->get_error_code()); }
         // Après le # : la clé ne part ni dans les journaux du serveur, ni dans l'en-tête Referer.
-        return (Roles::equipe($u->ID) ? PME_URL_ADMIN . '/nouveau-mot-de-passe' : PME_URL_PUBLIC . '/pages/recuperation.html') . '#cle=' . $u->ID . '.' . $k;
+        return (Roles::equipe($u->ID) ? PME_URL_ADMIN . '/nouveau-mot-de-passe' : PME_URL_PUBLIC . '/mot-de-passe/') . '#cle=' . $u->ID . '.' . $k;
     }
     static function reinitialiser(string $cle, string $mdp): void {
         Frein::compter('reinit|' . Frein::ip(), 20, 3600);
@@ -130,6 +130,7 @@ final class Comptes {
         Db::tx(static function () use ($uid) {
             foreach (Db::lignes("SELECT entreprise_id FROM {rattachements} WHERE user_id=%d AND etat='actif' AND role='proprietaire'", $uid) as $r) { Entreprises::departProprietaire((int) $r['entreprise_id'], $uid); }
             Db::exec("UPDATE {rattachements} SET etat='retire' WHERE user_id=%d", $uid);
+            Db::exec("UPDATE {verifications} SET etat='annulee', decide_le=%s, version=version+1 WHERE user_id=%d AND etat IN (" . Verifications::OUVERTES . ')', Temps::sql(), $uid);
             Db::exec("UPDATE {messages} SET etat='supprime', texte='' WHERE user_id=%d", $uid);
             foreach (['notifications', 'consentements', 'progressions', 'suivis', 'jetons'] as $t) { Db::exec("DELETE FROM {{$t}} WHERE user_id=%d", $uid); }
             Db::exec('DELETE FROM {blocages} WHERE user_id=%d OR bloque_id=%d', $uid, $uid); Db::exec('DELETE FROM {relations} WHERE petit_id=%d OR grand_id=%d', $uid, $uid);
@@ -155,7 +156,7 @@ final class Membre {
         $uid = get_current_user_id(); if (!$uid) { throw new Refus('connexion_requise', 'Connectez-vous pour continuer.', 401); }
         if (!in_array(self::charger($uid)['etat'] ?? '', ['actif', 'suspendu'], true)) { throw Refus::interdit(); } return $uid;
     }
-    static function badge(?array $e): bool { return $e && $e['etat'] === 'active' && in_array($e['badge'], ['verifie', 'a_renouveler'], true); }
+    static function badge(?array $e): bool { return $e && $e['etat'] === 'active' && ($e['source_etat'] ?? '') !== 'retiree' && in_array($e['badge'], ['verifie', 'a_renouveler'], true); }
     /** Entreprise vérifiée du membre, ou refus. */
     static function verifiee(): array { $e = self::entreprise(self::actif()); if (!self::badge($e)) { throw new Refus('badge_requis', 'Réservé aux entreprises vérifiées. Faites vérifier votre entreprise pour continuer.', 403); } return $e; }
     static function proprietaire(int $entreprise): array { $e = self::entreprise(self::actif()); if (!$e || (int) $e['id'] !== $entreprise || $e['role'] !== 'proprietaire') { throw Refus::interdit("Réservé à l'administrateur de l'entreprise."); } return $e; }
@@ -168,10 +169,10 @@ final class Membre {
     static function auteurs(array $ids): array {
         $ids = array_values(array_unique(array_map('intval', $ids))); if (!$ids) { return []; }
         $p = implode(',', $ids); $o = []; $visiteur = !get_current_user_id();
-        foreach (Db::lignes("SELECT u.ID id, u.display_name nom, m.etat, m.nom_complet_public c, e.id eid, e.nom enom, e.badge, e.etat eetat FROM {users} u LEFT JOIN {membres} m ON m.user_id=u.ID LEFT JOIN {rattachements} r ON r.user_id=u.ID AND r.etat='actif' LEFT JOIN {entreprises} e ON e.id=r.entreprise_id WHERE u.ID IN ($p)") as $l) {
+        foreach (Db::lignes("SELECT u.ID id, u.display_name nom, m.etat, m.nom_complet_public c, e.id eid, e.nom enom, e.badge, e.etat eetat, e.source_etat FROM {users} u LEFT JOIN {membres} m ON m.user_id=u.ID LEFT JOIN {rattachements} r ON r.user_id=u.ID AND r.etat='actif' LEFT JOIN {entreprises} e ON e.id=r.entreprise_id WHERE u.ID IN ($p)") as $l) {
             $n = $l['etat'] === 'supprime' ? 'Ancien membre' : $l['nom'];
             if ($visiteur && !$l['c'] && $l['etat'] !== 'supprime') { $x = explode(' ', $n, 2); $n = $x[0] . (isset($x[1]) ? ' ' . mb_substr($x[1], 0, 1) . '.' : ''); }
-            $o[(int) $l['id']] = ['id' => (int) $l['id'], 'nom' => $n, 'entreprise' => $l['eid'] ? ['id' => (int) $l['eid'], 'nom' => $l['enom'], 'verifiee' => self::badge(['etat' => $l['eetat'], 'badge' => $l['badge']])] : null];
+            $o[(int) $l['id']] = ['id' => (int) $l['id'], 'nom' => $n, 'entreprise' => $l['eid'] ? ['id' => (int) $l['eid'], 'nom' => $l['enom'], 'verifiee' => self::badge(['etat' => $l['eetat'], 'badge' => $l['badge'], 'source_etat' => $l['source_etat']])] : null];
         }
         return $o;
     }

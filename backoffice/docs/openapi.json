@@ -550,7 +550,7 @@
         },
         "/entreprises": {
             "get": {
-                "summary": "Annuaire des entreprises vérifiées",
+                "summary": "Annuaire public",
                 "x-acces": "public",
                 "security": [],
                 "responses": {
@@ -594,6 +594,64 @@
                         "schema": {
                             "type": "string",
                             "maxLength": 3
+                        }
+                    },
+                    {
+                        "name": "region",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ara",
+                                "bfc",
+                                "bre",
+                                "cvl",
+                                "cor",
+                                "ge",
+                                "hdf",
+                                "idf",
+                                "nor",
+                                "naq",
+                                "occ",
+                                "pdl",
+                                "paca",
+                                "dom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "taille",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "tpe",
+                                "pe",
+                                "me"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "verifiees",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "tri",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "nom",
+                                "recentes",
+                                "verifiees"
+                            ]
                         }
                     }
                 ]
@@ -753,6 +811,74 @@
                                 },
                                 "required": [
                                     "version"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/entreprises/{id}/revendication": {
+            "post": {
+                "summary": "Revendication d'une fiche",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "methode": {
+                                        "type": "string",
+                                        "enum": [
+                                            "A",
+                                            "B",
+                                            "C",
+                                            "D"
+                                        ]
+                                    },
+                                    "fichiers": {
+                                        "type": "array",
+                                        "maxItems": 4,
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "methode"
                                 ]
                             }
                         }

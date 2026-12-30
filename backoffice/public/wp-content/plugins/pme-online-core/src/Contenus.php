@@ -125,12 +125,13 @@ final class Taches {
     static function liste(): array {
         return ['courriels' => ['Envoi des courriels', 60, static fn() => Avis::expedier()], 'antivirus' => ['Analyse des pièces', 60, static fn() => Fichiers::analyser()],
             'echeances' => ['Fin des devis, appels et badges', 300, static fn() => self::echeances()], 'menage' => ['Ménage technique', 3600, static fn() => self::menage()],
+            'source' => ['Fiches Annuaire France Gratuit', 3600, static fn() => Sources::synchroniser()],
             'api' => ['Contrôle des API', 60, static fn() => class_exists('PME_API_Manager') ? self::api() : 'Extension absente']];
     }
     private static function api(): string { \PME_API_Manager::run(); return 'Registre contrôlé'; }
     static function echeances(): string {
         $t = Temps::sql(); $d = Db::exec("UPDATE {devis} SET etat='expiree', version=version+1 WHERE etat='envoyee' AND expire_le<=%s", $t); $a = Db::exec("UPDATE {appels} SET etat='clos', version=version+1 WHERE etat='publie' AND limite_le<=%s", $t); $b = 0;
-        foreach (Db::lignes("SELECT id FROM {entreprises} WHERE badge='verifie' AND badge_fin<=%s", Temps::sql(30 * 86400)) as $e) { if (Db::exec("UPDATE {entreprises} SET badge='a_renouveler' WHERE id=%d AND badge='verifie'", $e['id'])) { $b++; foreach (Entreprises::membres((int) $e['id']) as $u) { Avis::envoyer($u, 'verification', 'Le badge de votre entreprise arrive à échéance : pensez à le renouveler.', '/pages/verification.html', 'fin|' . $e['id'] . '|' . gmdate('Ym'), true); } } }
+        foreach (Db::lignes("SELECT id FROM {entreprises} WHERE badge='verifie' AND badge_fin<=%s", Temps::sql(30 * 86400)) as $e) { if (Db::exec("UPDATE {entreprises} SET badge='a_renouveler' WHERE id=%d AND badge='verifie'", $e['id'])) { $b++; foreach (Entreprises::membres((int) $e['id']) as $u) { Avis::envoyer($u, 'verification', 'Le badge de votre entreprise arrive à échéance : pensez à le renouveler.', '/mon-dossier/', 'fin|' . $e['id'] . '|' . gmdate('Ym'), true); } } }
         foreach (Db::lignes("SELECT id FROM {entreprises} WHERE badge='a_renouveler' AND badge_fin<=%s", Temps::sql(-30 * 86400)) as $e) { Entreprises::retirerBadge((int) $e['id'], 'Vérification non renouvelée.'); }
         return "$d devis, $a appel(s), $b badge(s)";
     }

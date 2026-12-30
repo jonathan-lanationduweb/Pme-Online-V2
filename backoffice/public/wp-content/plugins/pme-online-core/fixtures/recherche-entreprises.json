@@ -1,0 +1,282 @@
+{
+ "avertissement": "Réponses inventées, au format documenté de l’API Recherche d’Entreprises. Aucun appel réel.",
+ "results": [
+  {
+   "siren": "000411371",
+   "nom_complet": "ATELIER MOREL",
+   "etat_administratif": "A",
+   "activite_principale": "43.32A",
+   "activite_principale_naf25": "43.32A",
+   "siege": {
+    "siret": "00041137100016",
+    "code_postal": "69007"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000412742",
+   "nom_complet": "BOIS ET VOLUMES",
+   "etat_administratif": "A",
+   "activite_principale": "43.32C",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00041274200017",
+    "code_postal": "38000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000414110",
+   "nom_complet": "MÉTALLERIE ROCHER",
+   "etat_administratif": "A",
+   "activite_principale": "25.12Z",
+   "activite_principale_naf25": "25.12Z",
+   "siege": {
+    "siret": "00041411000015",
+    "code_postal": "44000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000415489",
+   "nom_complet": "FOURNIL LEBRUN",
+   "etat_administratif": "A",
+   "activite_principale": "10.71C",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00041548900012",
+    "code_postal": "59000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000416859",
+   "nom_complet": "TRANSPORTS GARNIER",
+   "etat_administratif": "A",
+   "activite_principale": "49.41B",
+   "activite_principale_naf25": "49.41B",
+   "siege": {
+    "siret": "00041685900015",
+    "code_postal": "80000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000418228",
+   "nom_complet": "STUDIO RANCE",
+   "etat_administratif": "A",
+   "activite_principale": "62.01Z",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00041822800011",
+    "code_postal": "35000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000419598",
+   "nom_complet": "CABINET AUBRY CONSEIL",
+   "etat_administratif": "A",
+   "activite_principale": "69.20Z",
+   "activite_principale_naf25": "69.20Z",
+   "siege": {
+    "siret": "00041959800016",
+    "code_postal": "31000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000420968",
+   "nom_complet": "IMPRIMERIE MARCEL",
+   "etat_administratif": "C",
+   "activite_principale": "18.12Z",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00042096800018",
+    "code_postal": "33000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000422337",
+   "nom_complet": "MÉCANIQUE FABRE",
+   "etat_administratif": "A",
+   "activite_principale": "25.62B",
+   "activite_principale_naf25": "25.62B",
+   "siege": {
+    "siret": "00042233700014",
+    "code_postal": "67000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000423707",
+   "nom_complet": "SUD FROID SERVICES",
+   "etat_administratif": "A",
+   "activite_principale": "43.22B",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00042370700017",
+    "code_postal": "13002"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000425074",
+   "nom_complet": "PÉPINIÈRE DES ESSARTS",
+   "etat_administratif": "A",
+   "activite_principale": "01.30Z",
+   "activite_principale_naf25": "01.30Z",
+   "siege": {
+    "siret": "00042507400010",
+    "code_postal": "21000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000426445",
+   "nom_complet": "LES ATELIERS COLIN",
+   "etat_administratif": "A",
+   "activite_principale": "31.09B",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00042644500011",
+    "code_postal": "37000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000427815",
+   "nom_complet": "NORMANDIE EMBALLAGE",
+   "etat_administratif": "A",
+   "activite_principale": "46.76Z",
+   "activite_principale_naf25": "46.76Z",
+   "siege": {
+    "siret": "00042781500014",
+    "code_postal": "76000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000429183",
+   "nom_complet": "AGENCE LISIÈRE",
+   "etat_administratif": "A",
+   "activite_principale": "73.11Z",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00042918300015",
+    "code_postal": "34000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000430553",
+   "nom_complet": "VOLCAN ÉNERGIES",
+   "etat_administratif": "A",
+   "activite_principale": "43.21A",
+   "activite_principale_naf25": "43.21A",
+   "siege": {
+    "siret": "00043055300016",
+    "code_postal": "63000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000431924",
+   "nom_complet": "FORMATIONS CLAIRVAL",
+   "etat_administratif": "A",
+   "activite_principale": "85.59A",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00043192400018",
+    "code_postal": "51100"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000433292",
+   "nom_complet": "RIVIERA GESTION",
+   "etat_administratif": "A",
+   "activite_principale": "68.32A",
+   "activite_principale_naf25": "68.32A",
+   "siege": {
+    "siret": "00043329200018",
+    "code_postal": "06000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000434662",
+   "nom_complet": "IROISE SANTÉ TRAVAIL",
+   "etat_administratif": "A",
+   "activite_principale": "46.46Z",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00043466200011",
+    "code_postal": "29200"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000436030",
+   "nom_complet": "PORCELAINES VALADE",
+   "etat_administratif": "A",
+   "activite_principale": "23.41Z",
+   "activite_principale_naf25": "23.41Z",
+   "siege": {
+    "siret": "00043603000019",
+    "code_postal": "87000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000437400",
+   "nom_complet": "COURSIERS BASTIDE",
+   "etat_administratif": "A",
+   "activite_principale": "53.20Z",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00043740000013",
+    "code_postal": "75011"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000438770",
+   "nom_complet": "MENUISERIE SANTONI",
+   "etat_administratif": "A",
+   "activite_principale": "43.32A",
+   "activite_principale_naf25": "43.32A",
+   "siege": {
+    "siret": "00043877000018",
+    "code_postal": "20000"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000440149",
+   "nom_complet": "DONNÉES CLAIRES",
+   "etat_administratif": "A",
+   "activite_principale": "62.02A",
+   "activite_principale_naf25": null,
+   "siege": {
+    "siret": "00044014900011",
+    "code_postal": "75011"
+   },
+   "statut_diffusion": "O"
+  },
+  {
+   "siren": "000441519",
+   "nom_complet": "TRAITEUR BELIN",
+   "etat_administratif": "A",
+   "activite_principale": "56.21Z",
+   "activite_principale_naf25": "56.21Z",
+   "siege": {
+    "siret": "00044151900014",
+    "code_postal": "69007"
+   },
+   "statut_diffusion": "O"
+  }
+ ],
+ "total_results": 23
+}

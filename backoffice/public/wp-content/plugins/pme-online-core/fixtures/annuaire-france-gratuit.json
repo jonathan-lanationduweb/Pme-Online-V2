@@ -1,0 +1,722 @@
+{
+ "avertissement": "Entreprises inventées pour les essais. Aucune ne correspond à une entreprise réelle. Le format est celui attendu par PME-Online, à confirmer avec Annuaire France Gratuit.",
+ "fiches": [
+  {
+   "ref": "FICTIF-0001",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000411371",
+   "nom": "Atelier Morel",
+   "forme": "SARL",
+   "secteur": "batiment-et-travaux-publics",
+   "activite": "Menuiserie et agencement",
+   "naf": "43.32A",
+   "taille": "pe",
+   "effectif": "10 à 19 salariés",
+   "creation": "2009-03-14",
+   "adresse": "27 rue Fictive",
+   "code_postal": "69007",
+   "ville": "Lyon",
+   "latitude": 45.732,
+   "longitude": 4.835,
+   "etablissements": [
+    {
+     "siret": "00041137100016",
+     "siege": true,
+     "nom": "Atelier Morel",
+     "adresse": "27 rue Fictive",
+     "code_postal": "69007",
+     "ville": "Lyon",
+     "etat": "ouvert"
+    },
+    {
+     "siret": "00041137100024",
+     "siege": false,
+     "nom": "Atelier Morel (atelier)",
+     "adresse": "100 zone Fictive",
+     "code_postal": "21000",
+     "ville": "Dijon",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0002",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000412742",
+   "nom": "Bois et Volumes",
+   "forme": "SAS",
+   "secteur": "batiment-et-travaux-publics",
+   "activite": "Agencement de commerces",
+   "naf": "43.32C",
+   "taille": "tpe",
+   "effectif": "6 à 9 salariés",
+   "creation": "2016-05-02",
+   "adresse": "4 allée des Essais",
+   "code_postal": "38000",
+   "ville": "Grenoble",
+   "latitude": 45.188,
+   "longitude": 5.724,
+   "etablissements": [
+    {
+     "siret": "00041274200017",
+     "siege": true,
+     "nom": "Bois et Volumes",
+     "adresse": "4 allée des Essais",
+     "code_postal": "38000",
+     "ville": "Grenoble",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0003",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000414110",
+   "nom": "Métallerie Rocher",
+   "forme": "SARL",
+   "secteur": "industrie",
+   "activite": "Serrurerie et métallerie",
+   "naf": "25.12Z",
+   "taille": "pe",
+   "effectif": "20 à 49 salariés",
+   "creation": "2004-09-20",
+   "adresse": "11 quai du Modèle",
+   "code_postal": "44000",
+   "ville": "Nantes",
+   "latitude": 47.218,
+   "longitude": -1.554,
+   "etablissements": [
+    {
+     "siret": "00041411000015",
+     "siege": true,
+     "nom": "Métallerie Rocher",
+     "adresse": "11 quai du Modèle",
+     "code_postal": "44000",
+     "ville": "Nantes",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0004",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000415489",
+   "nom": "Fournil Lebrun",
+   "forme": "EURL",
+   "secteur": "hotellerie-et-restauration",
+   "activite": "Boulangerie, plateaux pour entreprises",
+   "naf": "10.71C",
+   "taille": "tpe",
+   "effectif": "3 à 5 salariés",
+   "creation": "2021-02-01",
+   "adresse": "8 rue du Levain fictif",
+   "code_postal": "59000",
+   "ville": "Lille",
+   "latitude": 50.633,
+   "longitude": 3.066,
+   "etablissements": [
+    {
+     "siret": "00041548900012",
+     "siege": true,
+     "nom": "Fournil Lebrun",
+     "adresse": "8 rue du Levain fictif",
+     "code_postal": "59000",
+     "ville": "Lille",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0005",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000416859",
+   "nom": "Transports Garnier",
+   "forme": "SAS",
+   "secteur": "transport-et-logistique",
+   "activite": "Transport et logistique",
+   "naf": "49.41B",
+   "taille": "me",
+   "effectif": "50 à 99 salariés",
+   "creation": "1998-11-05",
+   "adresse": "2 route des Tests",
+   "code_postal": "80000",
+   "ville": "Amiens",
+   "latitude": 49.894,
+   "longitude": 2.295,
+   "etablissements": [
+    {
+     "siret": "00041685900015",
+     "siege": true,
+     "nom": "Transports Garnier",
+     "adresse": "2 route des Tests",
+     "code_postal": "80000",
+     "ville": "Amiens",
+     "etat": "ouvert"
+    },
+    {
+     "siret": "00041685900023",
+     "siege": false,
+     "nom": "Transports Garnier (dépôt)",
+     "adresse": "100 zone Fictive",
+     "code_postal": "21000",
+     "ville": "Dijon",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0006",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000418228",
+   "nom": "Studio Rance",
+   "forme": "SAS",
+   "secteur": "numerique",
+   "activite": "Agence numérique",
+   "naf": "62.01Z",
+   "taille": "tpe",
+   "effectif": "3 à 5 salariés",
+   "creation": "2019-01-15",
+   "adresse": "15 rue de la Maquette",
+   "code_postal": "35000",
+   "ville": "Rennes",
+   "latitude": 48.117,
+   "longitude": -1.678,
+   "etablissements": [
+    {
+     "siret": "00041822800011",
+     "siege": true,
+     "nom": "Studio Rance",
+     "adresse": "15 rue de la Maquette",
+     "code_postal": "35000",
+     "ville": "Rennes",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0007",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000419598",
+   "nom": "Cabinet Aubry Conseil",
+   "forme": "SELARL",
+   "secteur": "conseil-et-services-aux-entreprises",
+   "activite": "Expertise comptable",
+   "naf": "69.20Z",
+   "taille": "pe",
+   "effectif": "10 à 19 salariés",
+   "creation": "2011-06-30",
+   "adresse": "31 boulevard Exemple",
+   "code_postal": "31000",
+   "ville": "Toulouse",
+   "latitude": 43.604,
+   "longitude": 1.444,
+   "etablissements": [
+    {
+     "siret": "00041959800016",
+     "siege": true,
+     "nom": "Cabinet Aubry Conseil",
+     "adresse": "31 boulevard Exemple",
+     "code_postal": "31000",
+     "ville": "Toulouse",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0008",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000420968",
+   "nom": "Imprimerie Marcel",
+   "forme": "SARL",
+   "secteur": "industrie",
+   "activite": "Imprimerie et signalétique",
+   "naf": "18.12Z",
+   "taille": "tpe",
+   "effectif": "6 à 9 salariés",
+   "creation": "1987-04-01",
+   "adresse": "6 cours des Épreuves",
+   "code_postal": "33000",
+   "ville": "Bordeaux",
+   "latitude": 44.838,
+   "longitude": -0.579,
+   "etablissements": [
+    {
+     "siret": "00042096800018",
+     "siege": true,
+     "nom": "Imprimerie Marcel",
+     "adresse": "6 cours des Épreuves",
+     "code_postal": "33000",
+     "ville": "Bordeaux",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0009",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000422337",
+   "nom": "Mécanique Fabre",
+   "forme": "SAS",
+   "secteur": "industrie",
+   "activite": "Usinage et sous-traitance mécanique",
+   "naf": "25.62B",
+   "taille": "pe",
+   "effectif": "10 à 19 salariés",
+   "creation": "2007-10-10",
+   "adresse": "9 rue du Prototype",
+   "code_postal": "67000",
+   "ville": "Strasbourg",
+   "latitude": 48.573,
+   "longitude": 7.752,
+   "etablissements": [
+    {
+     "siret": "00042233700014",
+     "siege": true,
+     "nom": "Mécanique Fabre",
+     "adresse": "9 rue du Prototype",
+     "code_postal": "67000",
+     "ville": "Strasbourg",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0010",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000423707",
+   "nom": "Sud Froid Services",
+   "forme": "SARL",
+   "secteur": "batiment-et-travaux-publics",
+   "activite": "Froid commercial et climatisation",
+   "naf": "43.22B",
+   "taille": "pe",
+   "effectif": "10 à 19 salariés",
+   "creation": "2013-03-18",
+   "adresse": "44 avenue du Bac à sable",
+   "code_postal": "13002",
+   "ville": "Marseille",
+   "latitude": 43.296,
+   "longitude": 5.37,
+   "etablissements": [
+    {
+     "siret": "00042370700017",
+     "siege": true,
+     "nom": "Sud Froid Services",
+     "adresse": "44 avenue du Bac à sable",
+     "code_postal": "13002",
+     "ville": "Marseille",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0011",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000425074",
+   "nom": "Pépinière des Essarts",
+   "forme": "EARL",
+   "secteur": "agriculture-et-environnement",
+   "activite": "Pépinière et aménagement paysager",
+   "naf": "01.30Z",
+   "taille": "tpe",
+   "effectif": "3 à 5 salariés",
+   "creation": "2002-02-11",
+   "adresse": "1 chemin des Boutures",
+   "code_postal": "21000",
+   "ville": "Dijon",
+   "latitude": 47.322,
+   "longitude": 5.041,
+   "etablissements": [
+    {
+     "siret": "00042507400010",
+     "siege": true,
+     "nom": "Pépinière des Essarts",
+     "adresse": "1 chemin des Boutures",
+     "code_postal": "21000",
+     "ville": "Dijon",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0012",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000426445",
+   "nom": "Les Ateliers Colin",
+   "forme": "SARL",
+   "secteur": "artisanat",
+   "activite": "Ébénisterie et restauration de meubles",
+   "naf": "31.09B",
+   "taille": "tpe",
+   "effectif": "1 à 2 salariés",
+   "creation": "2018-09-03",
+   "adresse": "12 place du Gabarit",
+   "code_postal": "37000",
+   "ville": "Tours",
+   "latitude": 47.394,
+   "longitude": 0.685,
+   "etablissements": [
+    {
+     "siret": "00042644500011",
+     "siege": true,
+     "nom": "Les Ateliers Colin",
+     "adresse": "12 place du Gabarit",
+     "code_postal": "37000",
+     "ville": "Tours",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0013",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000427815",
+   "nom": "Normandie Emballage",
+   "forme": "SAS",
+   "secteur": "commerce-et-distribution",
+   "activite": "Emballages pour professionnels",
+   "naf": "46.76Z",
+   "taille": "pe",
+   "effectif": "20 à 49 salariés",
+   "creation": "1995-07-07",
+   "adresse": "70 quai Témoin",
+   "code_postal": "76000",
+   "ville": "Rouen",
+   "latitude": 49.443,
+   "longitude": 1.099,
+   "etablissements": [
+    {
+     "siret": "00042781500014",
+     "siege": true,
+     "nom": "Normandie Emballage",
+     "adresse": "70 quai Témoin",
+     "code_postal": "76000",
+     "ville": "Rouen",
+     "etat": "ouvert"
+    },
+    {
+     "siret": "00042781500022",
+     "siege": false,
+     "nom": "Normandie Emballage (dépôt)",
+     "adresse": "100 zone Fictive",
+     "code_postal": "21000",
+     "ville": "Dijon",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0014",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000429183",
+   "nom": "Agence Lisière",
+   "forme": "SAS",
+   "secteur": "communication-et-marketing",
+   "activite": "Communication et édition",
+   "naf": "73.11Z",
+   "taille": "tpe",
+   "effectif": "3 à 5 salariés",
+   "creation": "2020-10-12",
+   "adresse": "5 rue du Brouillon",
+   "code_postal": "34000",
+   "ville": "Montpellier",
+   "latitude": 43.611,
+   "longitude": 3.877,
+   "etablissements": [
+    {
+     "siret": "00042918300015",
+     "siege": true,
+     "nom": "Agence Lisière",
+     "adresse": "5 rue du Brouillon",
+     "code_postal": "34000",
+     "ville": "Montpellier",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0015",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000430553",
+   "nom": "Volcan Énergies",
+   "forme": "SAS",
+   "secteur": "energie",
+   "activite": "Installation de panneaux solaires",
+   "naf": "43.21A",
+   "taille": "pe",
+   "effectif": "10 à 19 salariés",
+   "creation": "2014-04-22",
+   "adresse": "18 rue de la Simulation",
+   "code_postal": "63000",
+   "ville": "Clermont-Ferrand",
+   "latitude": 45.777,
+   "longitude": 3.087,
+   "etablissements": [
+    {
+     "siret": "00043055300016",
+     "siege": true,
+     "nom": "Volcan Énergies",
+     "adresse": "18 rue de la Simulation",
+     "code_postal": "63000",
+     "ville": "Clermont-Ferrand",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0016",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000431924",
+   "nom": "Formations Clairval",
+   "forme": "SARL",
+   "secteur": "formation",
+   "activite": "Formation continue en gestion",
+   "naf": "85.59A",
+   "taille": "tpe",
+   "effectif": "6 à 9 salariés",
+   "creation": "2010-01-04",
+   "adresse": "3 rue de l’Échantillon",
+   "code_postal": "51100",
+   "ville": "Reims",
+   "latitude": 49.258,
+   "longitude": 4.032,
+   "etablissements": [
+    {
+     "siret": "00043192400018",
+     "siege": true,
+     "nom": "Formations Clairval",
+     "adresse": "3 rue de l’Échantillon",
+     "code_postal": "51100",
+     "ville": "Reims",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0017",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000433292",
+   "nom": "Riviera Gestion",
+   "forme": "SARL",
+   "secteur": "immobilier",
+   "activite": "Gestion de locaux professionnels",
+   "naf": "68.32A",
+   "taille": "tpe",
+   "effectif": "3 à 5 salariés",
+   "creation": "2006-12-01",
+   "adresse": "21 promenade Provisoire",
+   "code_postal": "06000",
+   "ville": "Nice",
+   "latitude": 43.71,
+   "longitude": 7.262,
+   "etablissements": [
+    {
+     "siret": "00043329200018",
+     "siege": true,
+     "nom": "Riviera Gestion",
+     "adresse": "21 promenade Provisoire",
+     "code_postal": "06000",
+     "ville": "Nice",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0018",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000434662",
+   "nom": "Iroise Santé Travail",
+   "forme": "SAS",
+   "secteur": "sante-et-social",
+   "activite": "Matériel médical pour entreprises",
+   "naf": "46.46Z",
+   "taille": "pe",
+   "effectif": "10 à 19 salariés",
+   "creation": "2012-05-29",
+   "adresse": "7 rue du Point zéro",
+   "code_postal": "29200",
+   "ville": "Brest",
+   "latitude": 48.39,
+   "longitude": -4.486,
+   "etablissements": [
+    {
+     "siret": "00043466200011",
+     "siege": true,
+     "nom": "Iroise Santé Travail",
+     "adresse": "7 rue du Point zéro",
+     "code_postal": "29200",
+     "ville": "Brest",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0019",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000436030",
+   "nom": "Porcelaines Valade",
+   "forme": "SA",
+   "secteur": "industrie",
+   "activite": "Porcelaine et arts de la table",
+   "naf": "23.41Z",
+   "taille": "me",
+   "effectif": "100 à 199 salariés",
+   "creation": "1962-01-01",
+   "adresse": "50 rue du Four fictif",
+   "code_postal": "87000",
+   "ville": "Limoges",
+   "latitude": 45.833,
+   "longitude": 1.261,
+   "etablissements": [
+    {
+     "siret": "00043603000019",
+     "siege": true,
+     "nom": "Porcelaines Valade",
+     "adresse": "50 rue du Four fictif",
+     "code_postal": "87000",
+     "ville": "Limoges",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0020",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000437400",
+   "nom": "Coursiers Bastide",
+   "forme": "SCOP",
+   "secteur": "transport-et-logistique",
+   "activite": "Livraison à vélo pour entreprises",
+   "naf": "53.20Z",
+   "taille": "pe",
+   "effectif": "20 à 49 salariés",
+   "creation": "2017-03-06",
+   "adresse": "90 passage de l’Essai",
+   "code_postal": "75011",
+   "ville": "Paris",
+   "latitude": 48.859,
+   "longitude": 2.38,
+   "etablissements": [
+    {
+     "siret": "00043740000013",
+     "siege": true,
+     "nom": "Coursiers Bastide",
+     "adresse": "90 passage de l’Essai",
+     "code_postal": "75011",
+     "ville": "Paris",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0021",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000438770",
+   "nom": "Menuiserie Santoni",
+   "forme": "SARL",
+   "secteur": "batiment-et-travaux-publics",
+   "activite": "Menuiserie et charpente",
+   "naf": "43.32A",
+   "taille": "tpe",
+   "effectif": "6 à 9 salariés",
+   "creation": "2005-08-16",
+   "adresse": "2 route du Jeu de données",
+   "code_postal": "20000",
+   "ville": "Ajaccio",
+   "latitude": 41.919,
+   "longitude": 8.738,
+   "etablissements": [
+    {
+     "siret": "00043877000018",
+     "siege": true,
+     "nom": "Menuiserie Santoni",
+     "adresse": "2 route du Jeu de données",
+     "code_postal": "20000",
+     "ville": "Ajaccio",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0022",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000440149",
+   "nom": "Données Claires",
+   "forme": "SAS",
+   "secteur": "numerique",
+   "activite": "Tableaux de bord pour PME",
+   "naf": "62.02A",
+   "taille": "tpe",
+   "effectif": "1 à 2 salariés",
+   "creation": "2023-01-09",
+   "adresse": "14 rue du Prototype",
+   "code_postal": "75011",
+   "ville": "Paris",
+   "latitude": 48.859,
+   "longitude": 2.38,
+   "etablissements": [
+    {
+     "siret": "00044014900011",
+     "siege": true,
+     "nom": "Données Claires",
+     "adresse": "14 rue du Prototype",
+     "code_postal": "75011",
+     "ville": "Paris",
+     "etat": "ouvert"
+    }
+   ]
+  },
+  {
+   "ref": "FICTIF-0023",
+   "statut": "publie",
+   "maj": "2026-12-20",
+   "siren": "000441519",
+   "nom": "Traiteur Belin",
+   "forme": "SARL",
+   "secteur": "hotellerie-et-restauration",
+   "activite": "Traiteur et réceptions",
+   "naf": "56.21Z",
+   "taille": "tpe",
+   "effectif": "6 à 9 salariés",
+   "creation": "2008-06-02",
+   "adresse": "33 rue Fictive",
+   "code_postal": "69007",
+   "ville": "Lyon",
+   "latitude": 45.732,
+   "longitude": 4.835,
+   "etablissements": [
+    {
+     "siret": "00044151900014",
+     "siege": true,
+     "nom": "Traiteur Belin",
+     "adresse": "33 rue Fictive",
+     "code_postal": "69007",
+     "ville": "Lyon",
+     "etat": "ouvert"
+    }
+   ]
+  }
+ ]
+}

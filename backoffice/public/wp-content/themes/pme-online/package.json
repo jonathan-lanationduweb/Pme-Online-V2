@@ -1,0 +1,19 @@
+{
+  "name": "pme-online-theme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Styles et scripts du thème PME-Online",
+  "engines": {
+    "node": ">=22.12",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node outils/verifier.mjs",
+    "verifier": "node outils/verifier.mjs"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}

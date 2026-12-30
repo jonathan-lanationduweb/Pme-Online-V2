@@ -1,0 +1,65 @@
+<?php
+declare(strict_types=1);
+namespace PME;
+
+/** Ce que le thème et les widgets peuvent demander : adresses, fiche en cours, contact possible, état du visiteur. */
+final class Site {
+    const PAGES = ['accueil' => '/', 'annuaire' => '/annuaire/', 'connexion' => '/connexion/', 'inscription' => '/inscription/', 'mot-de-passe' => '/mot-de-passe/', 'revendiquer' => '/revendiquer/', 'dossier' => '/mon-dossier/'];
+    /** Anciennes adresses du front statique, encore présentes dans des courriels ou des favoris. */
+    const ANCIENNES = ['index' => '/', 'annuaire' => '/annuaire/', 'entreprise' => '/annuaire/', 'connexion' => '/connexion/', 'inscription' => '/inscription/', 'recuperation' => '/mot-de-passe/', 'verification' => '/mon-dossier/', 'profil' => '/mon-dossier/', 'conditions' => '/conditions/', 'confidentialite' => '/confidentialite/', 'mentions-legales' => '/mentions-legales/'];
+    private static ?array $fiche = null; private static ?array $legale = null;
+
+    static function brancher(): void {
+        add_action('init', [self::class, 'adresses'], 4);
+        add_filter('query_vars', static fn(array $v): array => [...$v, 'pme_fiche', 'pme_legale']);
+        add_action('template_redirect', [self::class, 'preparer'], 1);
+        add_filter('redirect_canonical', static fn($u) => get_query_var('pme_fiche') || get_query_var('pme_legale') ? false : $u);
+        add_filter('document_title_parts', static function (array $t): array { if (self::$fiche) { $t['title'] = self::$fiche['nom'] . (self::$fiche['ville'] ? ' à ' . self::$fiche['ville'] : ''); } elseif (self::$legale) { $t['title'] = self::$legale['titre']; } return $t; });
+        add_filter('get_canonical_url', static fn($u) => self::$fiche ? self::lienFiche(self::$fiche) : $u);
+        add_filter('wp_sitemaps_enabled', '__return_false');
+    }
+    static function adresses(): void {
+        add_rewrite_rule('^entreprise/(\d{1,15})(?:-[a-z0-9-]*)?/?$', 'index.php?pagename=entreprise&pme_fiche=$matches[1]', 'top');
+        add_rewrite_rule('^(conditions|confidentialite|mentions-legales)/?$', 'index.php?pme_legale=$matches[1]', 'top');
+    }
+    static function url(string $page): string { return PME_URL_PUBLIC . (self::PAGES[$page] ?? '/'); }
+    static function lienFiche(array $f): string { return PME_URL_PUBLIC . '/entreprise/' . (int) $f['id'] . '-' . (sanitize_title($f['nom']) ?: 'fiche') . '/'; }
+
+    /** Une fiche absente, masquée ou retirée répond 404, y compris si la page Elementor existe. */
+    static function preparer(): void {
+        if (PME_CONTEXTE !== 'public') { return; }
+        if (is_404() && preg_match('#^/(?:pages/)?([a-z-]+)\.html$#D', \PME_Separation::chemin(), $m) && isset(self::ANCIENNES[$m[1]])) { wp_safe_redirect(PME_URL_PUBLIC . self::ANCIENNES[$m[1]], 301); exit; }
+        $id = (int) get_query_var('pme_fiche'); $code = (string) get_query_var('pme_legale');
+        try { if ($code !== '') { self::$legale = Legal::publique($code); return; } if ($id) { self::$fiche = Entreprises::fiche($id); } elseif (is_page('entreprise')) { throw Refus::absent(); } }
+        catch (Refus) { global $wp_query; $wp_query->set_404(); status_header(404); nocache_headers(); return; }
+        if (self::$fiche && \PME_Separation::chemin() !== parse_url(self::lienFiche(self::$fiche), PHP_URL_PATH)) { wp_safe_redirect(self::lienFiche(self::$fiche), 301); exit; }
+    }
+    static function ficheCourante(): ?array { return self::$fiche; }
+    static function legaleCourante(): ?array { return self::$legale; }
+    /** Pages légales réellement publiées. */
+    static function legales(): array { $o = []; foreach (Db::lignes("SELECT code,titre FROM {pages} WHERE etat='publiee'") as $p) { $o[$p['code']] = $p['titre']; } return $o; }
+
+    /** État du visiteur, pour l'affichage seulement : chaque service recontrôle les droits. */
+    static function visiteur(): array {
+        $u = get_current_user_id(); $m = $u ? Membre::charger($u) : null; if (!$m) { return ['connecte' => false, 'actif' => false, 'nom' => '', 'entreprise' => null, 'demande' => null]; }
+        return ['connecte' => true, 'actif' => $m['etat'] === 'actif', 'nom' => get_userdata($u)->display_name, 'entreprise' => Membre::entreprise($u), 'demande' => Db::ligne("SELECT entreprise_id FROM {rattachements} WHERE user_id=%d AND etat='demande'", $u)];
+    }
+    /** Message et devis : seulement s'il existe un destinataire vérifié, et si le visiteur y a droit. */
+    static function contact(int $entreprise): array {
+        $e = Db::ligne('SELECT * FROM {entreprises} e WHERE e.id=%d AND ' . Entreprises::PUBLIEE, $entreprise); $non = static fn(string $m) => ['message' => false, 'devis' => false, 'motif' => $m];
+        if (!$e || !Membre::badge($e) || !Entreprises::membres($entreprise)) { return $non('sans_destinataire'); }
+        $v = self::visiteur(); if (!$v['connecte']) { return $non('connexion'); } if (!$v['actif']) { return $non('compte'); } if ($v['entreprise'] && (int) $v['entreprise']['id'] === $entreprise) { return $non('la_mienne'); }
+        return ['message' => true, 'devis' => true, 'motif' => ''];
+    }
+    /** Où en est la fiche pour une revendication : libre, revendiquee, en_cours, suspendue (source en panne). */
+    static function revendication(int $entreprise): string {
+        if (Db::n("SELECT COUNT(*) FROM {rattachements} WHERE entreprise_id=%d AND etat='actif'", $entreprise)) { return 'revendiquee'; }
+        if (Db::n('SELECT COUNT(*) FROM {verifications} WHERE entreprise_id=%d AND etat IN (' . Verifications::OUVERTES . ')', $entreprise)) { return 'en_cours'; }
+        $e = Entreprises::charger($entreprise); return $e['provenance'] === Sources::AFG && !Sources::disponible() ? 'suspendue' : 'libre';
+    }
+    /** Dossiers du membre connecté, avec leurs pièces (nom et état, jamais le contenu). */
+    static function dossiers(): array {
+        $u = Membre::connecte(); $l = Db::lignes('SELECT v.id,v.methode,v.etat,v.message,v.motif,v.revendication,v.cree_le,v.decide_le,v.entreprise_id,e.nom,e.badge,e.badge_le,e.badge_fin,e.badge_motif,e.etat ent_etat,e.source_etat FROM {verifications} v JOIN {entreprises} e ON e.id=v.entreprise_id WHERE v.user_id=%d ORDER BY v.id DESC LIMIT 20', $u);
+        foreach ($l as &$v) { $v['pieces'] = Db::lignes("SELECT id,nom,taille,etat,cree_le FROM {fichiers} WHERE usage_type='verification' AND usage_id=%d AND user_id=%d ORDER BY id", $v['id'], $u); } return $l;
+    }
+}

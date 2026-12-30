@@ -8,6 +8,7 @@ final class Liste {
         $total = Db::n("SELECT COUNT(*) $corps", ...$args); $page = max(1, min($page, max(1, (int) ceil($total / $par))));
         return ['elements' => Db::lignes("SELECT $select $corps ORDER BY $ordre LIMIT %d OFFSET %d", ...[...$args, $par, ($page - 1) * $par]), 'total' => $total, 'page' => $page, 'pages' => max(1, (int) ceil($total / $par))];
     }
+    static function secteurs(): array { return Db::lignes('SELECT id,code,nom FROM {secteurs} WHERE actif=1 ORDER BY position,nom'); }
     static function comme(string $q): string { global $wpdb; return '%' . $wpdb->esc_like($q) . '%'; }
 }
 
@@ -191,7 +192,7 @@ final class Devis {
         Db::tx(static function () use ($id, $entreprises) {
             self::mien($id, true); $moi = (int) (Membre::entreprise(get_current_user_id())['id'] ?? 0);
             foreach ($entreprises as $e) {
-                if ($e === $moi || !Db::n('SELECT COUNT(*) FROM {entreprises} e WHERE e.id=%d AND ' . Entreprises::PUBLIEE, $e)) { throw new Refus('destinataires', 'Une des entreprises choisies ne peut pas recevoir de demande.'); }
+                if ($e === $moi || !Db::n('SELECT COUNT(*) FROM {entreprises} e WHERE e.id=%d AND ' . Entreprises::VERIFIEE, $e)) { throw new Refus('destinataires', 'Une des entreprises choisies ne peut pas recevoir de demande.'); }
                 Db::inserer('devis_reponses', ['devis_id' => $id, 'entreprise_id' => $e, 'message' => '']);
             }
             if (Db::exec("UPDATE {devis} SET etat='envoyee', envoye_le=%s, expire_le=%s, version=version+1 WHERE id=%d AND etat='brouillon'", Temps::sql(), Temps::sql(self::JOURS * 86400), $id) !== 1) { throw Refus::conflit(); }

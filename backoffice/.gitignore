@@ -7,6 +7,14 @@
 /public/wp-content/plugins/*
 !/public/wp-content/plugins/pme-online-core/
 !/public/wp-content/plugins/pme-online-api-manager/
+!/public/wp-content/plugins/pme-online-widgets/
+!/public/wp-content/themes/
+/public/wp-content/themes/*
+!/public/wp-content/themes/pme-online/
+# Fabriqués sur place : npm ci, puis npm run build
+node_modules/
+/public/wp-content/themes/pme-online/dist/
+/public/wp-content/themes/pme-online/.vite-dev
 # Jamais de secret, de copie de base ni de certificat
 *.sql
 *.sql.gz
@@ -16,6 +24,7 @@
 *.crt
 *.log
 .env*
+!.env.example
 secrets*.php
 /tests/.sortie/
 __pycache__/
