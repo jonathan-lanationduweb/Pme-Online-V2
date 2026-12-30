@@ -39,6 +39,17 @@ final class Entreprises {
         Journal::noter($oui ? 'rattachement_accepte' : 'rattachement_refuse', 'entreprise', $entreprise, '', ['membre' => $uid]);
         Avis::envoyer($uid, 'entreprise', $oui ? "Votre rattachement à l'entreprise est accepté." : "Votre rattachement à l'entreprise est refusé.", '/mon-dossier/', "ratd|$entreprise|$uid|" . microtime());
     }
+    /** Le membre renonce à sa demande de rejoindre une entreprise. Une revendication s'annule depuis son dossier. */
+    static function annulerDemande(): void {
+        $uid = Membre::actif();
+        Db::tx(static function () use ($uid) {
+            Db::ligne('SELECT user_id FROM {membres} WHERE user_id=%d FOR UPDATE', $uid);
+            $r = Db::ligne("SELECT id,entreprise_id FROM {rattachements} WHERE user_id=%d AND etat='demande' FOR UPDATE", $uid) ?? throw Refus::absent('Aucune demande en cours.');
+            if (Db::n('SELECT COUNT(*) FROM {verifications} WHERE revendication=1 AND entreprise_id=%d AND user_id=%d AND etat IN (' . Verifications::OUVERTES . ')', $r['entreprise_id'], $uid)) { throw Refus::conflit('Cette demande est liée à un justificatif : annulez-la depuis votre dossier.'); }
+            Db::exec("UPDATE {rattachements} SET etat='retire', decide_par=%d WHERE id=%d AND etat='demande'", $uid, $r['id']);
+            Journal::noter('rattachement_annule', 'entreprise', (int) $r['entreprise_id'], '', ['membre' => $uid]);
+        });
+    }
     static function retirer(int $entreprise, int $uid, string $motif = ''): void {
         Db::tx(static function () use ($entreprise, $uid, $motif) {
             $r = Db::ligne("SELECT role FROM {rattachements} WHERE entreprise_id=%d AND user_id=%d AND etat='actif' FOR UPDATE", $entreprise, $uid) ?? throw Refus::absent();

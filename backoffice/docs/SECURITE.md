@@ -8,6 +8,7 @@
 | Voir les données d'un autre | Contrôle à chaque lecture et écriture, réponse « introuvable » | Accès croisés |
 | Deviner un mot de passe | 12 caractères au moins, compteurs par compte et par adresse, message neutre | Limitation |
 | Créer un compte avec l'adresse d'un tiers | Aucun compte ni mot de passe avant la confirmation. Le lien, à usage unique, permet au propriétaire de choisir son mot de passe. Un nouveau lien annule l'ancien | `tests/inscription.py` |
+| S'attribuer une entreprise | Une fiche libre demande un justificatif et une décision de l'équipe. Une fiche gérée demande l'accord de son administrateur. Une entreprise ajoutée reste invisible jusqu'à sa vérification, et son auteur n'en devient pas administrateur. Le nom d'une fiche non publiée n'est pas dévoilé | `tests/rattachement.py` |
 | Rejouer une session | Révocation immédiate en base, cookie `Secure`, `HttpOnly`, `SameSite` | Révocation, inactivité |
 | Action à l'insu de la personne | Jeton par action, origine contrôlée, JSON obligatoire pour l'API | CSRF sur chaque action |
 | Injection SQL ou script | Requêtes préparées, échappement, politique de contenu sans script intégré | Injections |

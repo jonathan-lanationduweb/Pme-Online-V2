@@ -165,8 +165,27 @@ Tests communs : `node tests/site.mjs editeur` insère, affiche et publie chaque 
 | Réglage | Libellé | Type | Par défaut |
 |---|---|---|---|
 | `titre` | Titre | Texte | Mon dossier |
-| `vide` | Texte sans dossier | Texte long | Vous n'avez pas encore de demande. Trouvez votre entreprise dans l'annuaire, puis revendiquez sa fiche. |
+| `vide` | Texte sans dossier | Texte long | Vous n'avez pas encore de demande. Rattachez d'abord votre compte à votre entreprise. |
 | `historique` | Afficher les anciens dossiers | Oui ou non | Oui |
+
+## Mon entreprise : rattachement (`pme-rattachement`)
+
+| | |
+|---|---|
+| Page | Mon entreprise |
+| Service utilisé | Site::trouver, Site::monEntreprise, API /entreprises, /verifications, /moi/rattachement |
+| Droits | Membre actif |
+| États | Visiteur, recherche, aucun résultat, fiche libre, fiche gérée, demande en attente, entreprise ajoutée, examen en cours, vérifiée, fiche non publiée, compte suspendu |
+
+| Réglage | Libellé | Type | Par défaut |
+|---|---|---|---|
+| `titre` | Titre | Texte | Mon entreprise |
+| `texte` | Texte avant la recherche | Texte long | Cherchez votre entreprise dans l'annuaire pour y rattacher votre compte. |
+| `label` | Libellé de la recherche | Texte | Nom, SIREN ou SIRET |
+| `bouton` | Bouton | Texte | Rechercher |
+| `creation` | Permettre d'ajouter une entreprise absente | Oui ou non | Oui |
+| `texte_creation` | Texte de l'ajout | Texte long | L'entreprise apparaîtra dans l'annuaire après vérification de votre justificatif. |
+| `aide` | Aide du justificatif | Texte long | Votre justificatif est chiffré et vu seulement par l'équipe de vérification. |
 
 ## Connexion membre (`pme-connexion`)
 
@@ -190,7 +209,7 @@ Tests communs : `node tests/site.mjs editeur` insère, affiche et publie chaque 
 | Page | Inscription |
 | Service utilisé | API /inscription, /confirmation, /inscription/fin |
 | Droits | Visiteur |
-| États | Erreur par champ, e-mail à confirmer, lien expiré |
+| États | Erreur par champ, e-mail à confirmer, renvoi du lien, lien expiré, étape suivante selon le choix |
 
 | Réglage | Libellé | Type | Par défaut |
 |---|---|---|---|

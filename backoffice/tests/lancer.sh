@@ -9,6 +9,6 @@ py2() { python "$1.py" > "$S/$1.txt" 2>&1; }
 for g in $G; do case $g in
   droits) neuf; py ecrans & py actions & wait; "$PHP" aide.php liberer; py natif & py hotes & wait; neuf; py parcours;;
   navigateur) neuf; node ecrans.mjs "$S/ecrans" > "$S/ecrans-visuels.txt" 2>&1 & sleep 12; node site.mjs editeur "$S/site" > "$S/site-editeur.txt" 2>&1 & wait; neuf; node site.mjs pages "$S/site" > "$S/site-pages.txt" 2>&1 & sleep 12; node site.mjs parcours "$S/site" > "$S/site-parcours.txt" 2>&1 & wait;;
-  serveur) neuf; A=../public/wp-content/plugins/pme-online-api-manager; "$PHP" $A/tests.php > "$S/api-unitaires.txt" 2>&1; "$PHP" api-manager/integration-tests.php > "$S/api-integration.txt" 2>&1; "$PHP" api-manager/migration-tests.php > "$S/api-migration.txt" 2>&1; "$PHP" api-manager/fiabilite-tests.php > "$S/api-fiabilite.txt" 2>&1; py2 inscription; py2 membres; "$PHP" metier.php migrations > "$S/metier.txt" 2>&1; neuf;;
+  serveur) neuf; A=../public/wp-content/plugins/pme-online-api-manager; "$PHP" $A/tests.php > "$S/api-unitaires.txt" 2>&1; "$PHP" api-manager/integration-tests.php > "$S/api-integration.txt" 2>&1; "$PHP" api-manager/migration-tests.php > "$S/api-migration.txt" 2>&1; "$PHP" api-manager/fiabilite-tests.php > "$S/api-fiabilite.txt" 2>&1; py2 inscription; py2 rattachement; py2 membres; "$PHP" metier.php migrations > "$S/metier.txt" 2>&1; neuf;;
 esac; done
 grep -hE "ÉCHEC|échec\(s\)|problème\(s\)|tests OK|^PASS|^ - |Traceback|ARRÊT" "$S"/*.txt | sort -u

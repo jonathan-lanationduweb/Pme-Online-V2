@@ -50,7 +50,8 @@ final class FicheDetails extends Bloc { const BLOC = 'fiche-details'; }
 final class FicheActions extends Bloc { const BLOC = 'fiche-actions'; }
 final class Revendication extends Bloc { const BLOC = 'revendication'; }
 final class Dossier extends Bloc { const BLOC = 'dossier'; }
+final class Rattachement extends Bloc { const BLOC = 'rattachement'; }
 final class Connexion extends Bloc { const BLOC = 'connexion'; }
 final class Inscription extends Bloc { const BLOC = 'inscription'; }
 final class MotDePasse extends Bloc { const BLOC = 'mot-de-passe'; }
-function classes(): array { return [Recherche::class, AnnuaireFiltres::class, AnnuaireListe::class, AnnuaireCarte::class, FicheIdentite::class, FicheDetails::class, FicheActions::class, Revendication::class, Dossier::class, Connexion::class, Inscription::class, MotDePasse::class]; }
+function classes(): array { return [Recherche::class, AnnuaireFiltres::class, AnnuaireListe::class, AnnuaireCarte::class, FicheIdentite::class, FicheDetails::class, FicheActions::class, Revendication::class, Dossier::class, Rattachement::class, Connexion::class, Inscription::class, MotDePasse::class]; }

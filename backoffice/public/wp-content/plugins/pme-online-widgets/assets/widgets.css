@@ -185,6 +185,17 @@
 .gco-carte .lien { display: inline-block; padding: 4px 0; }
 .pme-succes { padding: 16px; border-radius: var(--r-controle); background: var(--glace-voile); } .pme-succes:focus { outline: none; }
 
+/* Mon entreprise */
+.pmew-rattachement { max-width: 760px; display: grid; gap: 18px; } .pmew-rattachement > h1 { font-size: clamp(32px, 4vw, 48px); }
+.pme-etapes { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--t2); } .pme-etapes li { display: inline-flex; align-items: center; gap: 8px; } .pme-etapes .mono { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--filet-fort); border-radius: 8px; font-size: 13px; }
+.pme-etapes [aria-current] { color: var(--nuit); font-weight: 600; } .pme-etapes [aria-current] .mono { background: var(--nuit); border-color: var(--nuit); color: var(--neige); }
+.pmew-rattachement > .pme-h2 { margin: 12px 0 -10px; }
+.pme-renvoi { display: grid; gap: 12px; }
+.pme-trouver { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+#pme-trouvees { scroll-margin-top: 84px; } .pme-ents { display: grid; gap: 12px; }
+.pme-ents > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--filet); border-radius: var(--r-carte); } .pme-ents .pme-rappel { padding: 0; background: none; } .pme-ents .pme-form { gap: 8px; } .pme-ents .pme-form > .btn { justify-self: stretch; min-height: 36px; padding: 6px 14px; font-size: 14px; } .pme-ents > li > .muet { max-width: 28ch; }
+.pme-ajout { border-top: 1px solid var(--filet); padding-top: 18px; } .pme-ajout summary { cursor: pointer; font-weight: 600; padding: 6px 0; } .pme-ajout[open] > p { margin: 6px 0 18px; }
+
 @media (max-width: 1080px) { .ga-res article { grid-template-columns: 48px minmax(0, 1fr); } .ga-logo { width: 48px; height: 48px; } .ga-res-actions { grid-column: 2; } .ga-select { flex: 1 1 180px; } }
 @media (max-width: 900px) {
   .elementor-element:has(> .pmew > .ga-collant), .elementor-element:has(> .ga-collant) { position: static !important; }
@@ -192,7 +203,7 @@
   .ga-filtres-grille { display: grid; grid-template-columns: 1fr auto; } .ga-ouvrir { display: inline-flex; } .ga-plus, .ga-valider, .ga-filtres-grille > a { grid-column: 1 / -1; } .ga-plus { display: none; } .ga-plus[data-ouvert] { display: grid; } .ga-bascule span { width: 100%; justify-content: center; }
 }
 @media (max-width: 720px) {
-  .pme-cherche, .pme-cherche:not(:has(#pme-r-ou)), .pme-duo { grid-template-columns: 1fr; }
+  .pme-cherche, .pme-cherche:not(:has(#pme-r-ou)), .pme-duo, .pme-trouver, .pme-ents > li { grid-template-columns: 1fr; }
   .ga-res article { grid-template-columns: 1fr; gap: 12px; padding: 16px; } .ga-res-actions { grid-column: auto; } .ga-tri { flex: 1; } .ga-tri .saisie { flex: 1; width: 100%; } .ga-pages .btn { margin-left: 0; width: 100%; }
   .ge-ariane, .ge-identite { width: calc(100% - 32px); } .ge-banniere { height: 200px; } .ge-banniere.ge-banniere-unie { height: 110px; } .ge-identite { grid-template-columns: 1fr; gap: 12px; } .ge-identite-texte { padding-top: 0; } .ge-logo { width: 96px; height: 96px; font-size: 28px; } .ge-registre dl { grid-template-columns: 1fr; }
   .gve-bloc { padding: 20px 16px; } .gve-pieces li { grid-template-columns: 32px 1fr; } .gve-pieces .etat { grid-column: 2; padding-top: 0; white-space: normal; } .gco-carte { padding: 28px 20px; } .gco-carte h1 { font-size: 32px; }

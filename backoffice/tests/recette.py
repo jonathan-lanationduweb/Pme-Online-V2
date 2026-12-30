@@ -199,7 +199,7 @@ if PARTIE in ('', 'droits', 'hotes'):
         u = re.sub(r'\{(\w+)\}', lambda x: str(V[x[1]]), ch_); an = Nav(WWW).api(m.upper(), u); verifie(an.status != 401 if acces == 'public' else an.status == 401, f'anonyme {m} {ch_}', f'{an.status} {acces}')
         if acces == 'verifie': r = MB['g'].api(m.upper(), u); verifie(r.status == 403 and r.j.get('code') == 'badge_requis', f'non vérifié {m} {ch_}', r.texte)
         if acces != 'public' and m != 'get': n = Nav(WWW); n.cookies = dict(MB['g'].cookies); r = n.api(m.upper(), u); verifie(r.status == 401, f'CSRF API {m} {ch_}', r.status)
-    L = [(c, m, d['x-acces']) for c, ms in desc.items() for m, d in ms.items()]; tout(route, L); verifie(len(L) == 78, 'routes décrites', len(L))
+    L = [(c, m, d['x-acces']) for c, ms in desc.items() for m, d in ms.items()]; tout(route, L); verifie(len(L) == 79, 'routes décrites', len(L))
     r = MB['a']('POST', '/wp-json/pme/v1/publications', {'texte': 'formulaire'}); verifie(r.status == 415, 'formulaire HTML refusé', r.status); r = MB['a'].api('POST', '/publications', {'texte': 'x y'}, entetes={'Origin': 'https://evil.example'}); verifie(r.status == 403, 'origine refusée', r.status); r = MB['a'].api('POST', '/publications', {'texte': 'ok ok', 'entreprise_id': 2, 'user_id': 1}); verifie(r.status == 422 and r.j['code'] == 'champ_inconnu', 'affectation de masse', r.texte)
 
 if PARTIE in ('', 'parcours'):

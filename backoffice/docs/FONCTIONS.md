@@ -10,6 +10,7 @@ Tous les droits sont contrôlés côté serveur, à l'écran comme dans l'action
 | E19, E20 | Vérification et badge | Vérifications, dossier, pièces | `pme_verifier`, `pme_pieces` | verifications, fichiers | Dossier, badge, quarantaine |
 | E01, E05, E06 | Annuaire | Entreprises, fiche, secteurs, sources | `pme_entreprises` | entreprises, secteurs | Recherche, accès croisés, conflit |
 | E07, E21 | Réseau | Réseau | `pme_moderer` | publications, relations, suivi, blocage | Droits, XSS |
+| E02, E19 | Rattachement | Page publique `/mon-entreprise/` ; décisions dans la fiche entreprise | Membre actif | entreprises, verifications, moi/rattachement | `tests/rattachement.py` |
 | E08 | Messagerie | Compteurs, jamais les textes | `pme_moderer` | conversations | Contenu caché, lecture tracée |
 | E09, E10, E11 | Forum | Sujets, réponses, catégories | `pme_forum` | forum | Idempotence, solution |
 | E12, E13, E13a | Devis | Suivi sans le texte des demandes | `pme_echanges` | devis | 5 destinataires au plus, choix unique, expiration |
@@ -68,6 +69,7 @@ Côté membres : **membre** (compte confirmé), **vérifié** (entreprise au bad
 | API | en attente → saine, dégradée ou en échec ; désactivée ; supprimée | Gestion des API, planificateur |
 
 | Inscription | demandée → confirmée par le lien → compte créé avec son mot de passe ; → expirée | Propriétaire de l'adresse |
+| Rattachement à une entreprise | demandé → accepté ou refusé ; demandé → annulé par le membre ; accepté → retiré. Une fiche libre se revendique avec un justificatif, une entreprise absente s'ajoute | Administrateur de l'entreprise ou équipe ; le membre pour annuler |
 | Invitation | envoyée → acceptée ou refusée ; refusée → nouvelle invitation après 30 jours, ou tout de suite si elle vient de la personne qui a refusé | Destinataire |
 | Blocage | posé → levé. Distinct du refus : aucun délai ne le lève | La personne qui bloque |
 | Alerte API | à traiter → mise en file → envoyée ou en échec ; sans destinataire → à traiter | Registre API, planificateur |

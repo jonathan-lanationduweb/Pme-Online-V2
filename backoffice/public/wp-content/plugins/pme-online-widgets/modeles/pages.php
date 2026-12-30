@@ -44,6 +44,7 @@ return static function (array $img): array {
         'inscription' => ['Créer un compte', $compte('pme-inscription')],
         'mot-de-passe' => ['Mot de passe oublié', $compte('pme-mot-de-passe')],
         'revendiquer' => ['Revendiquer une fiche', [$boite(['padding' => $px(56, 32, 72, 32), 'padding_mobile' => $px(32, 16, 48, 16)] + $large, [$bloc('pme-revendication')])]],
+        'mon-entreprise' => ['Mon entreprise', [$boite(['padding' => $px(56, 32, 72, 32), 'padding_mobile' => $px(32, 16, 48, 16)] + $large, [$bloc('pme-rattachement')])]],
         'mon-dossier' => ['Mon dossier', [$boite(['padding' => $px(56, 32, 72, 32), 'padding_mobile' => $px(32, 16, 48, 16)] + $large, [$bloc('pme-dossier')])]],
     ];
 };

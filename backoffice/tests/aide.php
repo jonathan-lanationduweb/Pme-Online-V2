@@ -16,6 +16,7 @@ elseif ($c === 'source') { // panne | retour | retrait REF : la source fictive r
 }
 elseif ($c === 'elementor') { require_once ABSPATH . 'wp-admin/includes/plugin.php'; $a === 'non' ? deactivate_plugins('elementor/elementor.php', true) : activate_plugin('elementor/elementor.php', '', false, true); echo is_plugin_active('elementor/elementor.php') ? 'actif' : 'coupé'; }
 elseif ($c === 'role') { echo implode(',', get_userdata((int) $a)->roles ?? []); }
+elseif ($c === 'siren') { for ($i = 0; $i < 10; $i++) { if (PME\Saisie::siren(substr($a, 0, 8) . $i)) { echo substr($a, 0, 8) . $i; break; } } }
 elseif ($c === 'liberer') { PME\Db::exec('DELETE FROM {freins}'); }
 elseif ($c === 'inscription_expiree') { PME\Db::exec('UPDATE {inscriptions} SET expire_le=%s WHERE email=%s', PME\Temps::sql(-1), $a); }
 elseif ($c === 'compte_a_confirmer') { [$m, $p] = explode('|', $a); $u = wp_insert_user(['user_login' => 'm-' . bin2hex(random_bytes(6)), 'user_pass' => $p, 'user_email' => $m, 'display_name' => 'Faux Nom', 'role' => 'pme_membre']); PME\Db::inserer('membres', ['user_id' => $u, 'etat' => 'a_confirmer', 'cree_le' => PME\Temps::sql()]); }

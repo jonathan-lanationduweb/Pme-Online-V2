@@ -17,16 +17,25 @@
   const cle = () => ({ 'Idempotency-Key': crypto.randomUUID() });
   const succes = (f, texte) => { const z = f.closest('.pmew').querySelector('.pme-succes'); z.textContent = texte; z.hidden = false; f.hidden = true; z.focus(); };
 
+  // Après la demande de lien : renvoi possible au bout d'une minute, ou retour à l'adresse.
+  const patienter = (b) => { clearInterval(b.pmeAttente); let n = 60; const t = b.dataset.texte ??= b.textContent; b.disabled = true; const dire = () => { b.textContent = n ? `${t} (${n} s)` : t; if (!n--) { clearInterval(b.pmeAttente); b.disabled = false; } }; b.pmeAttente = setInterval(dire, 1000); dire(); };
+  const demandee = (f, email) => { succes(f, `Un e-mail vient de partir vers ${email}. Ouvrez le lien qu'il contient pour confirmer votre adresse et choisir votre mot de passe. Il est valable 24 heures.`); const z = f.closest('.pmew').querySelector('[data-pme-renvoi]'); z.pmeEmail = email; z.hidden = false; patienter(z.querySelector('[data-pme-renvoyer]')); };
+
   const ACTIONS = {
     connexion: async (f, d) => { await envoyer('POST', '/session', { email: d.get('email'), mot_de_passe: d.get('mot_de_passe') }); location.assign(interne(new URLSearchParams(location.search).get('retour'), f.dataset.suite)); },
-    inscription: async (f, d) => { await envoyer('POST', '/inscription', { email: d.get('email') }); succes(f, 'Un e-mail vient de partir. Ouvrez le lien qu\'il contient pour confirmer votre adresse et choisir votre mot de passe. Il est valable 24 heures.'); },
-    terminer: async (f, d) => { if (d.get('mot_de_passe') !== d.get('confirmation')) throw new Error('Les deux mots de passe sont différents.'); await envoyer('POST', '/inscription/fin', { jeton: f.pmeJeton, prenom: d.get('prenom'), nom: d.get('nom'), mot_de_passe: d.get('mot_de_passe'), conditions: d.get('conditions') ? 1 : 0 }); f.pmeJeton = ''; f.closest('[data-pme-terminer]').hidden = true; succes(f, 'Votre adresse est confirmée et votre compte est créé. Vous pouvez vous connecter.'); },
+    inscription: async (f, d) => { await envoyer('POST', '/inscription', { email: d.get('email') }); demandee(f, d.get('email')); },
+    terminer: async (f, d) => { if (d.get('mot_de_passe') !== d.get('confirmation')) throw new Error('Les deux mots de passe sont différents.'); await envoyer('POST', '/inscription/fin', { jeton: f.pmeJeton, prenom: d.get('prenom'), nom: d.get('nom'), mot_de_passe: d.get('mot_de_passe'), conditions: d.get('conditions') ? 1 : 0 }); f.pmeJeton = '';
+      try { await envoyer('POST', '/session', { email: f.pmeEmail, mot_de_passe: d.get('mot_de_passe') }); location.assign(d.get('suite') === 'client' ? f.dataset.client : f.dataset.entreprise); } catch { f.closest('[data-pme-terminer]').hidden = true; succes(f, 'Votre adresse est confirmée et votre compte est créé. Vous pouvez vous connecter.'); } },
     oubli: async (f, d) => { await envoyer('POST', '/mot-de-passe/oubli', { email: d.get('email') }); succes(f, 'Si un compte correspond à cette adresse, un lien vient de lui être envoyé. Il est valable 30 minutes.'); },
     nouveau: async (f, d) => { if (d.get('mot_de_passe') !== d.get('confirmation')) throw new Error('Les deux mots de passe sont différents.'); await envoyer('POST', '/mot-de-passe', { cle: f.dataset.cle, mot_de_passe: d.get('mot_de_passe') }); succes(f.closest('[data-pme-nouveau]').firstElementChild, 'Votre mot de passe est enregistré. Vous pouvez vous connecter.'); },
     revendiquer: async (f, d) => {
       const fichiers = f.pmeFichiers ??= await deposer(f.elements.pieces); f.pmeCle ??= cle();
       await envoyer('POST', `/entreprises/${f.dataset.fiche}/revendication`, { methode: d.get('methode'), fichiers }, f.pmeCle); location.assign(f.dataset.suite);
     },
+    rejoindre: async (f) => { await envoyer('POST', '/entreprises', { siren: f.dataset.siren }); location.assign(f.dataset.suite); },
+    renoncer: async (f) => { await envoyer('DELETE', '/moi/rattachement'); location.assign(f.dataset.suite); },
+    ajouter: async (f, d) => { const c = Object.fromEntries(['siren', 'nom', 'forme', 'code_postal', 'ville'].map((k) => [k, d.get(k).trim()])); if (d.get('secteur_id')) c.secteur_id = Number(d.get('secteur_id')); await envoyer('POST', '/entreprises', c); location.assign(f.dataset.suite); },
+    verifier: async (f, d) => { const fichiers = f.pmeFichiers ??= await deposer(f.elements.pieces); f.pmeCle ??= cle(); await envoyer('POST', '/verifications', { methode: d.get('methode'), fichiers }, f.pmeCle); location.assign(f.dataset.suite); },
     completer: async (f) => { const fichiers = f.pmeFichiers ??= await deposer(f.elements.pieces); await envoyer('POST', `/verifications/${f.dataset.dossier}/complement`, { fichiers }, cle()); location.reload(); },
   };
   const dire = (zone, texte) => { zone.textContent = texte; zone.hidden = !texte; };
@@ -50,6 +59,8 @@
     const v = e.target.closest('[data-pme-voir]'); if (v) { const i = document.getElementById(v.dataset.pmeVoir), on = i.type === 'password'; i.type = on ? 'text' : 'password'; v.textContent = on ? 'Masquer' : 'Afficher'; v.setAttribute('aria-pressed', on); return; }
     const o = e.target.closest('[data-pme-filtres]'); if (o) { const z = document.getElementById(o.getAttribute('aria-controls')), on = z.toggleAttribute('data-ouvert'); o.setAttribute('aria-expanded', on); return; }
     const p = e.target.closest('.ga-pin'); if (p) { const r = document.getElementById('fiche-' + p.dataset.fiche); if (r) { e.preventDefault(); document.querySelectorAll('.ga-res-actif').forEach((x) => x.classList.remove('ga-res-actif')); r.classList.add('ga-res-actif'); r.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); r.querySelector('a').focus({ preventScroll: true }); } return; }
+    const re = e.target.closest('[data-pme-renvoyer]'); if (re) { const z = re.closest('[data-pme-renvoi]'), er = z.querySelector('.pme-avis-erreur'); dire(er, ''); re.disabled = true; try { await envoyer('POST', '/inscription', { email: z.pmeEmail }); patienter(re); } catch (x) { dire(er, x.message); re.disabled = false; } return; }
+    const co = e.target.closest('[data-pme-corriger]'); if (co) { const w = co.closest('.pmew'); w.querySelector('.pme-succes').hidden = w.querySelector('[data-pme-renvoi]').hidden = true; const g = w.querySelector('[data-pme="inscription"]'); g.hidden = false; g.elements.email.focus(); return; }
     const a = e.target.closest('[data-pme-annuler]'); if (a) {
       const z = a.closest('section').querySelector('.pme-avis-erreur'); if (!a.dataset.sur) { a.dataset.sur = 1; a.textContent = "Confirmer l'annulation"; return; }
       a.disabled = true; try { await envoyer('DELETE', '/verifications/' + a.dataset.pmeAnnuler); location.reload(); } catch (x) { dire(z, x.message); a.disabled = false; }
@@ -59,7 +70,7 @@
   const h = location.hash, ins = document.querySelector('[data-pme="inscription"]'), mdp = document.querySelector('[data-pme="nouveau"]');
   if (h.startsWith('#confirmer=') && ins) {
     history.replaceState(null, '', location.pathname); const z = document.querySelector('[data-pme-terminer]'), f = z.querySelector('form'), j = h.slice(11);
-    envoyer('POST', '/confirmation', { jeton: j }).then((r) => { f.pmeJeton = j; ins.hidden = true; z.hidden = false; const p = z.querySelector('.pme-adresse'); p.textContent = `Adresse confirmée : ${r.email}. Choisissez votre mot de passe pour créer le compte.`; p.focus(); }).catch((x) => dire(ins.querySelector('.pme-avis-erreur'), x.message));
+    envoyer('POST', '/confirmation', { jeton: j }).then((r) => { f.pmeJeton = j; f.pmeEmail = r.email; ins.hidden = true; [...document.querySelectorAll('.pme-etapes li')].forEach((x, i) => (i === 1 ? x.setAttribute('aria-current', 'step') : x.removeAttribute('aria-current'))); z.hidden = false; const p = z.querySelector('.pme-adresse'); p.textContent = `Adresse confirmée : ${r.email}. Choisissez votre mot de passe pour créer le compte.`; p.focus(); }).catch((x) => dire(ins.querySelector('.pme-avis-erreur'), x.message));
   }
   if (h.startsWith('#cle=') && mdp) { history.replaceState(null, '', location.pathname); mdp.dataset.cle = decodeURIComponent(h.slice(5)); document.querySelector('[data-pme="oubli"]').hidden = true; mdp.closest('[data-pme-nouveau]').hidden = false; mdp.querySelector('input').focus(); }
 })();

@@ -927,6 +927,32 @@
                 ]
             }
         },
+        "/moi/rattachement": {
+            "delete": {
+                "summary": "Renoncer à sa demande de rejoindre une entreprise",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
         "/entreprises/{id}/membres": {
             "get": {
                 "summary": "Membres de l'entreprise",

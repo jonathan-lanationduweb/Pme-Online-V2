@@ -4,7 +4,7 @@ namespace PME;
 
 /** Ce que le thème et les widgets peuvent demander : adresses, fiche en cours, contact possible, état du visiteur. */
 final class Site {
-    const PAGES = ['accueil' => '/', 'annuaire' => '/annuaire/', 'connexion' => '/connexion/', 'inscription' => '/inscription/', 'mot-de-passe' => '/mot-de-passe/', 'revendiquer' => '/revendiquer/', 'dossier' => '/mon-dossier/', 'notifications' => '/notifications/'];
+    const PAGES = ['accueil' => '/', 'annuaire' => '/annuaire/', 'connexion' => '/connexion/', 'inscription' => '/inscription/', 'mot-de-passe' => '/mot-de-passe/', 'revendiquer' => '/revendiquer/', 'dossier' => '/mon-dossier/', 'mon-entreprise' => '/mon-entreprise/', 'notifications' => '/notifications/'];
     /** Anciennes adresses du front statique, encore présentes dans des courriels ou des favoris. */
     const ANCIENNES = ['index' => '/', 'annuaire' => '/annuaire/', 'entreprise' => '/annuaire/', 'connexion' => '/connexion/', 'inscription' => '/inscription/', 'recuperation' => '/mot-de-passe/', 'verification' => '/mon-dossier/', 'profil' => '/mon-dossier/', 'conditions' => '/conditions/', 'confidentialite' => '/confidentialite/', 'mentions-legales' => '/mentions-legales/'];
     /** Adresses déjà écrites dans des avis envoyés. Redirection provisoire : ces écrans auront leur propre page. */
@@ -56,7 +56,7 @@ final class Site {
     /** État du visiteur, pour l'affichage seulement : chaque service recontrôle les droits. */
     static function visiteur(): array {
         $u = get_current_user_id(); $m = $u ? Membre::charger($u) : null; if (!$m) { return ['connecte' => false, 'actif' => false, 'nom' => '', 'entreprise' => null, 'demande' => null]; }
-        return ['connecte' => true, 'actif' => $m['etat'] === 'actif', 'nom' => get_userdata($u)->display_name, 'entreprise' => Membre::entreprise($u), 'demande' => Db::ligne("SELECT entreprise_id FROM {rattachements} WHERE user_id=%d AND etat='demande'", $u)];
+        return ['connecte' => true, 'actif' => $m['etat'] === 'actif', 'nom' => get_userdata($u)->display_name, 'entreprise' => Membre::entreprise($u), 'demande' => Db::ligne("SELECT r.entreprise_id, e.nom, e.siren, (" . Entreprises::PUBLIEE . ") publiee, EXISTS(SELECT 1 FROM {verifications} v WHERE v.entreprise_id=r.entreprise_id AND v.user_id=r.user_id AND v.revendication=1 AND v.etat IN (" . Verifications::OUVERTES . ")) revendication FROM {rattachements} r JOIN {entreprises} e ON e.id=r.entreprise_id WHERE r.user_id=%d AND r.etat='demande'", $u)];
     }
     /** Message et devis : seulement s'il existe un destinataire vérifié, et si le visiteur y a droit. */
     static function contact(int $entreprise): array {
@@ -71,6 +71,18 @@ final class Site {
         if (Db::n('SELECT COUNT(*) FROM {verifications} WHERE entreprise_id=%d AND etat IN (' . Verifications::OUVERTES . ')', $entreprise)) { return 'en_cours'; }
         $e = Entreprises::charger($entreprise); return $e['provenance'] === Sources::AFG && !Sources::disponible() ? 'suspendue' : 'libre';
     }
+    /** Entreprise du membre connecté : son rôle, sa publication, et s'il peut déposer un justificatif. */
+    static function monEntreprise(): ?array {
+        $u = Membre::connecte(); $e = Db::ligne("SELECT e.*, r.role, (" . Entreprises::PUBLIEE . ") publiee FROM {rattachements} r JOIN {entreprises} e ON e.id=r.entreprise_id WHERE r.user_id=%d AND r.etat='actif'", $u); if (!$e) { return null; }
+        $ouvert = Db::ligne('SELECT user_id FROM {verifications} WHERE entreprise_id=%d AND etat IN (' . Verifications::OUVERTES . ') LIMIT 1', $e['id']); $badge = Membre::badge($e);
+        return ['id' => (int) $e['id'], 'nom' => $e['nom'], 'siren' => $e['siren'], 'ville' => trim($e['code_postal'] . ' ' . $e['ville']), 'role' => $e['role'], 'publiee' => (bool) $e['publiee'], 'badge' => $badge, 'active' => $e['etat'] === 'active' && $e['source_etat'] !== 'retiree', 'dossier' => $ouvert ? ((int) $ouvert['user_id'] === $u ? 'le_mien' : 'collegue') : ''];
+    }
+    /** Fiches publiques qui répondent à la recherche, avec ce que le membre peut faire de chacune. */
+    static function trouver(string $q): array {
+        $d = Saisie::lire(['q' => $q], Entreprises::RECHERCHE); $r = Entreprises::chercher($d, 1, 8);
+        return ['total' => $r['total'], 'elements' => array_map(static fn($f) => $f + ['etat' => self::revendication((int) $f['id'])], $r['elements'])];
+    }
+    static function secteurs(): array { return array_column(Db::lignes('SELECT id,nom FROM {secteurs} WHERE actif=1 ORDER BY position,nom'), 'nom', 'id'); }
     /** Dossiers du membre connecté, avec leurs pièces (nom et état, jamais le contenu). */
     static function dossiers(): array {
         $u = Membre::connecte(); $l = Db::lignes('SELECT v.id,v.methode,v.etat,v.message,v.motif,v.revendication,v.cree_le,v.decide_le,v.entreprise_id,e.nom,e.badge,e.badge_le,e.badge_fin,e.badge_motif,e.etat ent_etat,e.source_etat FROM {verifications} v JOIN {entreprises} e ON e.id=v.entreprise_id WHERE v.user_id=%d ORDER BY v.id DESC LIMIT 20', $u);
