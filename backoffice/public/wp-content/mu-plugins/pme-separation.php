@@ -45,6 +45,8 @@ final class PME_Separation {
     }
 
     static function entetes(): void {
+        // WordPress enverrait ensuite sa propre politique, réduite à « frame-ancestors », et effacerait la nôtre dans tout wp-admin. La nôtre contient déjà cette règle.
+        add_action('admin_init', static function (): void { remove_action('admin_init', 'send_frame_options_header', 10); }, 1);
         header_remove('X-Powered-By');
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: same-origin');
