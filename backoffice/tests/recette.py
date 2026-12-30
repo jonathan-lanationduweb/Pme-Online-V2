@@ -10,11 +10,10 @@ def verifie(cond, nom, detail=''):
     with verrou:
         if cond: ok += 1
         else: ko.append(f'{nom} {detail}'[:400]); print('ÉCHEC', nom, str(detail)[:300], flush=True)
-# NATIF=1 : les mêmes contrôles, mais chaque écran métier est demandé dans wp-admin au lieu de l'ancienne interface.
-NATIF = os.environ.get('NATIF') == '1'
+# Les essais nomment un écran métier par son adresse courte (/entreprises/5) ; vers_wp donne son adresse dans wp-admin. direct=True demande l'adresse courte elle-même.
 def vers_wp(c):
     p, _, q = c.partition('?'); q = '&' + q.replace('page=', 'paged=') if q else ''; g = '/wp-admin/admin.php?page=pme-'
-    if not NATIF or re.match(r'/(wp-|acces-equipe|oubli|nouveau-mot|connexion|deconnexion|readme|license|index|\.)|.*(\.php|/feed)', p): return c
+    if re.match(r'/(wp-|acces-equipe|oubli|nouveau-mot|connexion|deconnexion|readme|license|index|\.)|.*(\.php|/feed)', p): return c
     if p == '/': return c if q else '/wp-admin/admin.php?page=pme-mon-compte'
     if m := re.fullmatch(r"/([a-z-]+)/([^/a-z]+)(/export)?", p): return f'{g}{m[1]}&id={urllib.parse.quote(m[2])}' + ('&export=1' if m[3] else '') + q
     return g + p[1:].replace('/', '-') + q
@@ -25,8 +24,8 @@ class C(http.client.HTTPSConnection):
 class Nav:
     """Navigateur minimal : cookies par hôte, connexions gardées ouvertes par fil d'exécution."""
     def __init__(s, hote): s.h = hote; s.cookies = {}; s.nonce = None; s.l = threading.local()
-    def __call__(s, m, chemin, corps=None, entetes=None, json_=None, hote=None, origine=True):
-        ancien = chemin; chemin = vers_wp(chemin) if s.h == ADM else chemin
+    def __call__(s, m, chemin, corps=None, entetes=None, json_=None, hote=None, origine=True, direct=False):
+        ancien = chemin; chemin = vers_wp(chemin) if s.h == ADM and not direct else chemin
         e = {'Host': f'{hote or s.h}:{PORT}', 'Cookie': '; '.join(f'{k}={v}' for k, v in s.cookies.items())}
         if m != 'GET' and origine: e['Origin'] = f'https://{s.h}:{PORT}'
         if json_ is not None: corps = json.dumps(json_); e['Content-Type'] = 'application/json'
@@ -41,8 +40,8 @@ class Nav:
                 c.close(); s.l.c = None
                 if essai: raise
         r.brut = b; r.texte = b.decode('utf-8', 'replace'); r.setc = r.headers.get_all('Set-Cookie') or []
-        if chemin != ancien and r.status == 302 and '/acces-equipe/' in (r.headers['Location'] or ''): r.status = 303 # Anonyme : WordPress redirige en 302, l'ancienne interface en 303.
-        if NATIF and s.h == ADM and r.headers['Location']: r.headers.replace_header('Location', de_wp(r.headers['Location']))
+        if chemin != ancien and r.status == 302 and '/acces-equipe/' in (r.headers['Location'] or ''): r.status = 303 # Anonyme : WordPress redirige en 302, la porte d'entrée en 303.
+        if s.h == ADM and not direct and r.headers['Location']: r.headers.replace_header('Location', de_wp(r.headers['Location']))
         for x in r.setc:
             k, v = x.split(';')[0].split('=', 1)
             if v: s.cookies[k] = v
@@ -100,11 +99,11 @@ if PARTIE in ('', 'droits', 'hotes', 'parcours'): # Tentatives ratées : compté
     verifie(membre('a', 'faux-mot-de-passe').reponse.status == 401, 'mauvais mot de passe'); t1 = membre('inconnu@exemple.test', 'x' * 14).reponse; t2 = membre('d', 'x' * 14).reponse; verifie(t1.j.get('message') == t2.j.get('message') and t1.status == t2.status == 401, 'erreur neutre', (t1.texte, t2.texte))
     verifie(membre('chef.un@exemple.test').reponse.status == 401, "équipe refusée côté public"); verifie(equipe(M['a']['email']).reponse.status == 401 and equipe('m-a').reponse.status == 401, 'membre refusé côté admin')
     n = Nav(ADM); n.cookies = dict(MB['a'].cookies); verifie(n('GET', '/mon-compte').status == 303, 'cookie membre sur admin'); n = Nav(WWW); n.cookies = dict(E['administrator'].cookies); verifie(n.api('GET', '/session').j == {'connecte': False}, 'cookie admin sur public')
-    n = equipe('chef.un'); avant = dict(n.cookies); p = n('GET', '/mon-compte').texte; jt = re.search(r'/deconnexion\?_wpnonce=(\w+)' if NATIF else r'value="deconnexion"><input type="hidden" name="_jeton" value="(\w+)"', p)[1]; r = n('GET', '/deconnexion?_wpnonce=' + jt) if NATIF else n('POST', '/', {'_action': 'deconnexion', '_jeton': jt}); n.cookies = avant; verifie(r.status == 303 and n('GET', '/mon-compte').status == 303, 'session inutilisable après déconnexion')
+    n = equipe('chef.un'); avant = dict(n.cookies); p = n('GET', '/mon-compte').texte; jt = re.search(r'/deconnexion\?_wpnonce=(\w+)', p)[1]; r = n('GET', '/deconnexion?_wpnonce=' + jt); n.cookies = avant; verifie(r.status == 303 and n('GET', '/mon-compte').status == 303, 'session inutilisable après déconnexion')
     fx = Nav(ADM); fx.cookies['wordpress_logged_in_' + 'a' * 16] = 'fixe'; verifie(equipe('chef.un').cookies != fx.cookies, 'pas de fixation')
     r = X('POST', '/acces-equipe/', {'_jeton': 'x', 'identifiant': 'chef.un', 'mot_de_passe': MDP}); verifie(r.status == 403, 'connexion sans jeton')
     for u in ['//evil.example', 'https://evil.example', '/\\evil.example', '/%0d%0aX: y']:
-        n = Nav(ADM); p = n('GET', '/acces-equipe/?retour=' + urllib.parse.quote(u)); jt = re.search(r'name="_jeton" value="(\w+)"', p.texte)[1]; r = n('POST', '/acces-equipe/', {'_jeton': jt, 'identifiant': 'audit.un', 'mot_de_passe': MDP, 'retour': u}); verifie(r.headers['Location'] in (f'https://{ADM}:{PORT}/',), 'redirection ouverte ' + u, r.headers['Location'])
+        n = Nav(ADM); p = n('GET', '/acces-equipe/?retour=' + urllib.parse.quote(u)); jt = re.search(r'name="_jeton" value="(\w+)"', p.texte)[1]; r = n('POST', '/acces-equipe/', {'_jeton': jt, 'identifiant': 'audit.un', 'mot_de_passe': MDP, 'retour': u}); verifie(r.headers['Location'] == f'https://{ADM}:{PORT}/wp-admin/', 'redirection ouverte ' + u, r.headers['Location'])
     for i in range(6): r = equipe('compte.vise', 'mauvais-mdp-' + str(i)).reponse
     verifie(r.status == 429, 'limitation des tentatives', r.status)
 
@@ -116,7 +115,7 @@ if PARTIE in ('', 'droits', 'ecrans'):
     PEUT = {'administrator': TOUS, 'pme_verificateur': LIB | EC | VE | PI | SO, 'pme_moderateur': LIB | MO | FO, 'pme_redacteur': LIB | CO, 'pme_support': LIB | ME | EX, 'pme_api': LIB | AP | AG | TE, 'pme_audit': LIB | JO | AP, 'pme_integrateur': LIB | PG, 'editor': LIB}
     def ecran(role, u):
         r = E[role]('GET', u); att = 200 if u in PEUT[role] else (404 if u in PI else 403); verifie(r.status == att, f'écran {role} {u}', f'{r.status} attendu {att}')
-        if r.status == 200 and 'export' not in u and u not in PI: verifie('<h1>' in r.texte and '</html>' in r.texte and not re.search(r'(Warning|Notice|Deprecated|Fatal error):', r.texte), f'page complète {role} {u}'); verifie(not re.search(r'SECRET-(CONV|BESOIN|OFFRE|BROUILLON' + ('' if role == 'pme_moderateur' else '|MSG') + ')', r.texte), f'contenu privé affiché {role} {u}'); verifie(not re.search(r'<[^>]+ (on\w+|style)=|<script(?! src)', r.texte[r.texte.find('class="wrap pme"') if NATIF else 0:r.texte.find('id="wpfooter"') if NATIF else None]), f'script ou style intégré {role} {u}')
+        if r.status == 200 and 'export' not in u and u not in PI: verifie('<h1>' in r.texte and '</html>' in r.texte and not re.search(r'(Warning|Notice|Deprecated|Fatal error):', r.texte), f'page complète {role} {u}'); verifie(not re.search(r'SECRET-(CONV|BESOIN|OFFRE|BROUILLON' + ('' if role == 'pme_moderateur' else '|MSG') + ')', r.texte), f'contenu privé affiché {role} {u}'); verifie(not re.search(r'<[^>]+ (on\w+|style)=|<script(?! src)', r.texte[r.texte.find('class="wrap pme"'):r.texte.find('id="wpfooter"')]), f'script ou style intégré {role} {u}')
     tout(ecran, [(r, u) for r in R for u in TOUS]); anon = Nav(ADM); tout(lambda u: verifie(anon('GET', u).status == 303, 'anonyme ' + u), [(u,) for u in TOUS])
     for u in ['/entreprises/999999', '/membres/999999', '/signalements/999999', '/inexistant', '/entreprises/0', "/entreprises/1'"]: verifie(E['administrator']('GET', u).status == 404, 'absent ' + u)
     verifie(E['pme_support']('GET', '/wp-json/wp/v2/users').status == 403, 'REST admin fermée au support')
@@ -169,12 +168,29 @@ if PARTIE in ('', 'droits', 'natif'):
 if PARTIE in ('', 'droits', 'actions'):
     section('Matrice rôles × actions')
     aE = {'entreprise_modifier', 'entreprise_suspendre', 'entreprise_reactiver', 'rattachement_decider', 'rattachement_retirer', 'secteur'}; aV = {'badge_retirer', 'mandat', 'verif_prendre', 'verif_approuver', 'verif_refuser', 'verif_complement'}; aM = {'membre_suspendre', 'membre_reactiver', 'membre_sessions', 'membre_effacer'}; aO = {'signal_prendre', 'signal_decider', 'masquer'}; aF = {'categorie', 'sujet_reglage'}; aC = {'guide_sauver', 'academie_sauver', 'contenu_etat'}; aA = {'api_sauver', 'api_verify', 'api_enable', 'api_disable', 'api_rollback', 'api_archive'}; aT = {'courriel_relancer', 'tache_lancer'}; aL = {'legal_sauver', 'legal_publier'}; aQ = {'equipe_extensions', 'equipe_creer', 'equipe_role', 'equipe_desactiver', 'equipe_reactiver', 'equipe_sessions', 'equipe_lien'}; aR = {'recours_trancher'}; aX = {'mdp_changer'}; aS = {'source_synchroniser', 'ecart_trancher'}
-    ACT = aE | aV | aM | aO | aF | aC | aA | aT | aL | aQ | aR | aX | aS; verifie(set(JT['administrator']) == ACT | {'deconnexion', 'sessions_fermer'}, 'actions toutes couvertes', set(JT['administrator']) ^ ACT)
+    ACT = aE | aV | aM | aO | aF | aC | aA | aT | aL | aQ | aR | aX | aS; verifie(set(JT['administrator']) == ACT | {'sessions_fermer'}, 'actions toutes couvertes', set(JT['administrator']) ^ ACT)
     FAIT = {'administrator': ACT, 'pme_verificateur': aX | aE | aV | aS, 'pme_moderateur': aX | aO | aF, 'pme_redacteur': aX | aC, 'pme_support': aX | aM, 'pme_api': aX | aA | aT, 'pme_audit': aX, 'pme_integrateur': aX, 'editor': aX}
     def action(role, a): r = E[role]('POST', '/mon-compte', {'_action': a, '_jeton': JT[role][a]}); att = 303 if a in FAIT[role] else 403; verifie(r.status == att, f'action {role} {a}', f'{r.status} attendu {att}')
     tout(action, [(r, a) for r in R for a in ACT])
     for ac in sorted(ACT): verifie(ch('POST', '/', {'_action': ac}).status == 403 and ch('POST', '/', {'_action': ac, '_jeton': jc['secteur' if ac != 'secteur' else 'masquer']}).status == 403, 'CSRF ' + ac)
     verifie(agir(ch, 'administrator', 'membre_sessions', {'id': M['d']['id']}, origine=False).status == 403 and agir(ch, 'administrator', 'membre_sessions', {'id': M['d']['id']}, entetes={'Origin': f'https://{WWW}:{PORT}'}).status == 403, 'origine étrangère refusée'); verifie(agir(ch, 'administrator', 'secteur', {'nom': 'Test', 'code': 'x'}).status == 400, 'champ en trop refusé')
+
+if PARTIE in ('', 'droits', 'actions'):
+    section('Anciennes adresses : aucune action, aucun contenu, aucun droit gagné')
+    # Avec un jeton valide et le bon rôle, une ancienne adresse n'exécute plus rien : ni l'action, ni même son contrôle.
+    trace = lambda: outil('sql', 'SELECT CONCAT(COUNT(*),"/",MAX(id)) FROM {journal}'); t0 = trace()
+    def vieille(role, ac): r = E[role]('POST', '/mon-compte', {'_action': ac, '_jeton': JT[role][ac], 'id': M['d']['id'], 'motif': 'Essai par une ancienne adresse.', '_mdp': MDP}, direct=True); verifie(r.status == 404 and 'introuvable' in r.texte, f'ancienne action {role} {ac}', r.status)
+    tout(vieille, [(r, a) for r in R for a in sorted(ACT)]); verifie(trace() == t0, 'anciennes actions sans effet', (t0, trace()))
+    n = equipe('chef.un'); verifie(n('POST', '/', {'_action': 'sessions_fermer', '_jeton': 'x'}, direct=True).status == 404 and n('POST', '/entreprises', {'a': 1}, direct=True, origine=False).status == 403, 'ancienne adresse : écriture refusée')
+
+if PARTIE in ('', 'droits', 'ecrans'):
+    section('Anciennes adresses : redirection vers wp-admin, droit contrôlé à l\'arrivée')
+    def vieil(role, u):
+        r = E[role]('GET', u, direct=True); l = r.headers['Location'] or ''; verifie(r.status == 303 and l == f'https://{ADM}:{PORT}{vers_wp(u)}' and len(r.brut) == 0, f'ancienne adresse {role} {u}', (r.status, l, len(r.brut)))
+        s = E[role]('GET', l.split(f':{PORT}', 1)[-1], direct=True); att = 200 if u in PEUT[role] else (404 if u in PI else 403); verifie(s.status == att, f'arrivée {role} {u}', f'{s.status} attendu {att}')
+    tout(vieil, [(r, u) for r in R for u in TOUS]); anon = Nav(ADM); tout(lambda u: verifie((r := anon('GET', u, direct=True)).status == 303 and '/acces-equipe/' in r.headers['Location'], 'ancienne adresse anonyme ' + u), [(u,) for u in TOUS])
+    for u, l in [('/entreprises?page=pme-journal', 'page=pme-entreprises&paged=pme-journal'), ('/membres?id=1&export=1&page[]=x', 'page=pme-membres'), ('/journal?q=a%26page%3Dpme-api', 'page=pme-journal&q=a%26page%3Dpme-api')]: r = E['administrator']('GET', u, direct=True); verifie(r.headers['Location'].endswith('?' + l), 'ancienne adresse forgée ' + u, r.headers['Location'])
+    for u in ['/ENTREPRISES', '/entreprises/../journal', '//journal', '/journal/x', '/entreprises/0', '/%6Aournal%00']: r = E['pme_support']('GET', u, direct=True); verifie(r.status in (303, 400, 403, 404) and 'SECRET' not in r.texte and '<table' not in r.texte, 'ancienne adresse déformée ' + u, r.status)
 
 if PARTIE in ('', 'droits', 'hotes'):
     section('API : accès par route')
@@ -183,7 +199,7 @@ if PARTIE in ('', 'droits', 'hotes'):
         u = re.sub(r'\{(\w+)\}', lambda x: str(V[x[1]]), ch_); an = Nav(WWW).api(m.upper(), u); verifie(an.status != 401 if acces == 'public' else an.status == 401, f'anonyme {m} {ch_}', f'{an.status} {acces}')
         if acces == 'verifie': r = MB['g'].api(m.upper(), u); verifie(r.status == 403 and r.j.get('code') == 'badge_requis', f'non vérifié {m} {ch_}', r.texte)
         if acces != 'public' and m != 'get': n = Nav(WWW); n.cookies = dict(MB['g'].cookies); r = n.api(m.upper(), u); verifie(r.status == 401, f'CSRF API {m} {ch_}', r.status)
-    L = [(c, m, d['x-acces']) for c, ms in desc.items() for m, d in ms.items()]; tout(route, L); verifie(len(L) == 77, 'routes décrites', len(L))
+    L = [(c, m, d['x-acces']) for c, ms in desc.items() for m, d in ms.items()]; tout(route, L); verifie(len(L) == 78, 'routes décrites', len(L))
     r = MB['a']('POST', '/wp-json/pme/v1/publications', {'texte': 'formulaire'}); verifie(r.status == 415, 'formulaire HTML refusé', r.status); r = MB['a'].api('POST', '/publications', {'texte': 'x y'}, entetes={'Origin': 'https://evil.example'}); verifie(r.status == 403, 'origine refusée', r.status); r = MB['a'].api('POST', '/publications', {'texte': 'ok ok', 'entreprise_id': 2, 'user_id': 1}); verifie(r.status == 422 and r.j['code'] == 'champ_inconnu', 'affectation de masse', r.texte)
 
 if PARTIE in ('', 'parcours'):

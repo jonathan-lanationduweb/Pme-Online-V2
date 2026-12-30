@@ -1,7 +1,7 @@
 // Chrome piloté pour les tests : certificat validé, aucune dépendance à installer.
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
-// NATIF=1 : l'écran métier est demandé dans wp-admin au lieu de l'ancienne interface (même règle que PME\Natif::url).
-export const vers = c => { if (process.env.NATIF !== '1' || /^\/(wp-|acces-equipe|oubli|nouveau-mot)/.test(c)) return c; let [p, q] = c.split('?'); q = q ? '&' + q : ''; const g = '/wp-admin/admin.php?page=pme-', m = p.match(/^\/([a-z-]+)\/([^/a-z]+)(\/export)?$/); return p === '/' ? '/wp-admin/' + q : m ? g + m[1] + '&id=' + m[2] + (m[3] ? '&export=1' : '') + q : g + p.slice(1).replaceAll('/', '-') + q; };
+// Adresse courte d'un écran métier => son adresse dans wp-admin (même règle que PME\Natif::url).
+export const vers = c => { if (/^\/(wp-|acces-equipe|oubli|nouveau-mot)/.test(c)) return c; let [p, q] = c.split('?'); q = q ? '&' + q : ''; const g = '/wp-admin/admin.php?page=pme-', m = p.match(/^\/([a-z-]+)\/([^/a-z]+)(\/export)?$/); return p === '/' ? '/wp-admin/' + q : m ? g + m[1] + '&id=' + m[2] + (m[3] ? '&export=1' : '') + q : g + p.slice(1).replaceAll('/', '-') + q; };
 export const attendre = ms => new Promise(r => setTimeout(r, ms));
 export async function ouvrir(port = 9333) {
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'pme-')), ch = spawn(process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--lang=fr', '--host-resolver-rules=MAP *.pme-online.local 127.0.0.1', 'about:blank'], { stdio: 'ignore' });

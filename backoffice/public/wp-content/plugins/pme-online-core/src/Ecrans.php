@@ -6,17 +6,9 @@ use PME\Admin as A;
 /** Écrans et actions de l'administration. Chaque ligne porte son droit : le menu ne protège rien à lui seul. */
 final class Ecrans {
     const N = '/([1-9]\d{0,14})';
-    static function menu(): array {
-        return ['' => [['/', 'Tableau de bord', '']],
-            'Entreprises et membres' => [['/entreprises', 'Entreprises', 'pme_entreprises'], ['/verifications', 'Vérifications', 'pme_verifier'], ['/membres', 'Membres', 'pme_membres'], ['/secteurs', 'Secteurs', 'pme_entreprises'], ['/sources', "Sources d'entreprises", 'pme_sources']],
-            'Échanges' => [['/reseau', 'Réseau', 'pme_moderer'], ['/forum', 'Forum', 'pme_forum'], ['/messagerie', 'Messagerie', 'pme_moderer'], ['/devis', 'Devis', 'pme_echanges'], ['/appels', "Appels d'offres", 'pme_echanges']],
-            'Modération' => [['/signalements', 'Signalements', 'pme_moderer'], ['/recours', 'Recours', 'pme_recours']],
-            'Contenus' => [['/guide', 'Guide', 'pme_rediger'], ['/academie', 'Académie', 'pme_rediger'], ['/pages-du-site', 'Pages du site', 'pme_pages'], ['/pages-legales', 'Pages légales', 'pme_legal']],
-            'Plateforme' => [['/api', 'API et services', 'pme_view_apis'], ['/courriels', 'Courriels', 'pme_technique'], ['/taches', 'Tâches planifiées', 'pme_technique'], ['/offres', 'Offres et priorité', 'pme_equipe'], ['/equipe', 'Équipe', 'pme_equipe'], ['/journal', 'Journal', 'pme_journal']]];
-    }
     static function carte(): array {
         $n = self::N;
-        return [['/', '', 'accueil'], ['/recherche', '', 'recherche'], ['/mon-compte', '', 'monCompte'],
+        return [['/recherche', '', 'recherche'], ['/mon-compte', '', 'monCompte'],
             ['/entreprises', 'pme_entreprises', 'entreprises'], ["/entreprises$n", 'pme_entreprises', 'entreprise'], ['/secteurs', 'pme_entreprises', 'secteurs'], ['/sources', 'pme_sources', 'sources'], ['/pages-du-site', 'pme_pages', 'pagesDuSite'], ['/membres', 'pme_membres', 'membres'], ["/membres$n", 'pme_membres', 'membre'], ["/membres$n/export", 'pme_membres', 'exportMembre'],
             ['/verifications', 'pme_verifier', 'verifications'], ["/verifications$n", 'pme_verifier', 'verification'], ["/pieces$n", '', 'piece'],
             ['/reseau', 'pme_moderer', 'reseau'], ['/forum', 'pme_forum', 'forum'], ['/forum/categories', 'pme_forum', 'categories'], ["/forum$n", 'pme_forum', 'sujet'], ['/messagerie', 'pme_moderer', 'messagerie'], ['/devis', 'pme_echanges', 'devis'], ['/appels', 'pme_echanges', 'appels'],
@@ -33,7 +25,6 @@ final class Ecrans {
         $contenu = static function ($g) { return static function ($d) use ($g) { $i = $d['id']; $x = $d['etat_version']; unset($d['id'], $d['etat_version']); $r = Editorial::sauver($g, $i, $d, $x); return ["/$g/$r", 'Contenu enregistré.']; }; };
         $api = static fn($op) => static function ($d) use ($op) { return self::commandeApi($op, $d); };
         return [
-            'deconnexion' => ['', [], static function () { Journal::noter('deconnexion', 'compte', get_current_user_id()); Sessions::fermer(); A::aller('/acces-equipe/'); }],
             'mdp_changer' => ['', ['actuel' => Comptes::MDP, 'mot_de_passe' => Comptes::MDP], static function ($d) { Comptes::changerMdp($d['actuel'], $d['mot_de_passe']); return ['', 'Mot de passe modifié. Vos autres sessions sont fermées.']; }],
             'sessions_fermer' => ['', [], static function () { \WP_Session_Tokens::get_instance(get_current_user_id())->destroy_others(wp_get_session_token()); return ['', 'Vos autres sessions sont fermées.']; }],
             'entreprise_modifier' => ['pme_entreprises', $id + $v + Entreprises::FICHE + array_diff_key(Entreprises::VITRINE, ['services' => 1, 'reseaux' => 1, 'secteur_id' => 1, 'visible' => 1]) + ['visible' => ['type' => 'bool', 'defaut' => 0]], static function ($d) { $i = $d['id']; $x = $d['version']; unset($d['id'], $d['version']); Entreprises::modifier($i, $x, $d); }],
@@ -87,7 +78,6 @@ final class Ecrans {
         if (current_user_can('pme_view_apis') && class_exists('PME_API_Manager')) { $o['/api'] = Db::n('SELECT COUNT(*) FROM ' . \PME_API_Manager::table() . ' WHERE archived=0 AND incident=1') + \PME_API_Manager::alertsStuck(); }
         return self::$cpt = $o;
     }
-    static function accueil(): string { A::$titre = 'Tableau de bord'; $h = ''; foreach (self::encarts() as [$t, $x]) { $h .= A::bloc($t, $x); } return $h . '<p class="fraicheur">Chiffres lus en base le ' . esc_html(Temps::fr(Temps::sql(), 'd/m/Y à H:i:s')) . '.</p>'; }
     /** Encarts du tableau de bord, selon les droits : clé => [titre, contenu]. */
     static function encarts(): array {
         $c = self::compteurs(); $h = [];
@@ -103,7 +93,7 @@ final class Ecrans {
         return $h;
     }
     static function recherche(): string {
-        A::$titre = 'Rechercher'; $q = A::get('q'); $f = Natif::$actif ? A::filtres(['q' => ['Entreprise, membre ou sujet', null]]) : ''; if (mb_strlen($q) < 2) { return $f . '<p class="vide">Saisissez au moins deux caractères.</p>'; } $k = Liste::comme($q); $h = '';
+        A::$titre = 'Rechercher'; $q = A::get('q'); $f = A::filtres(['q' => ['Entreprise, membre ou sujet', null]]); if (mb_strlen($q) < 2) { return $f . '<p class="vide">Saisissez au moins deux caractères.</p>'; } $k = Liste::comme($q); $h = '';
         if (current_user_can('pme_entreprises')) { $h .= A::bloc('Entreprises', A::table(['Nom', 'SIREN', 'Ville'], array_map(static fn($e) => [A::lien('/entreprises/' . $e['id'], $e['nom']), esc_html($e['siren']), esc_html($e['ville'])], Db::lignes('SELECT * FROM {entreprises} WHERE nom LIKE %s OR siren=%s ORDER BY nom LIMIT 10', $k, preg_replace('/\D/', '', $q))), 'Aucune entreprise.')); }
         if (current_user_can('pme_membres')) { $h .= A::bloc('Membres', A::table(['Nom', 'E-mail'], array_map(static fn($u) => [A::lien('/membres/' . $u['ID'], $u['display_name']), esc_html($u['user_email'])], Db::lignes('SELECT u.* FROM {users} u JOIN {membres} m ON m.user_id=u.ID WHERE u.display_name LIKE %s OR u.user_email LIKE %s ORDER BY u.display_name LIMIT 10', $k, $k)), 'Aucun membre.')); }
         if (current_user_can('pme_forum')) { $h .= A::bloc('Sujets du forum', A::table(['Titre', 'Date'], array_map(static fn($s) => [A::lien('/forum/' . $s['id'], $s['titre']), esc_html(Temps::fr($s['cree_le'], 'd/m/Y'))], Db::lignes('SELECT * FROM {sujets} WHERE titre LIKE %s ORDER BY id DESC LIMIT 10', $k)), 'Aucun sujet.')); }
