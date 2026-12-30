@@ -68,13 +68,13 @@ final class Reseau {
                 if ((int) $r['demandeur_id'] === $uid && $fin > time()) { throw new Refus('invitation_delai', "Votre invitation n'a pas été acceptée. Vous pourrez en envoyer une nouvelle à partir du " . wp_date('d/m/Y', $fin + 86399) . '.', 409); }
                 Db::modifier('relations', ['etat' => 'invitee', 'demandeur_id' => $uid, 'cree_le' => $n, 'repondu_le' => null], ['id' => $r['id']]);
             }
-            Avis::envoyer($autre, 'reseau', 'Vous avez reçu une invitation.', '/notifications/', "inv|$uid|$autre|$n");
+            Avis::envoyer($autre, 'reseau', 'Vous avez reçu une invitation.', '/notifications/', "inv|$uid|$autre|" . microtime());
         });
     }
     static function repondre(int $autre, bool $oui): void {
         $uid = Membre::actif();
         if (Db::exec("UPDATE {relations} SET etat=%s, repondu_le=%s WHERE petit_id=%d AND grand_id=%d AND demandeur_id=%d AND etat='invitee'", $oui ? 'acceptee' : 'refusee', Temps::sql(), min($uid, $autre), max($uid, $autre), $autre) !== 1) { throw Refus::absent('Invitation introuvable.'); }
-        if ($oui) { Avis::envoyer($autre, 'reseau', 'Votre invitation est acceptée.', '/notifications/', "invok|$uid|$autre|" . time()); }
+        if ($oui) { Avis::envoyer($autre, 'reseau', 'Votre invitation est acceptée.', '/notifications/', "invok|$uid|$autre|" . microtime()); }
     }
     static function relations(): array {
         $uid = Membre::actif(); $l = Db::lignes("SELECT * FROM {relations} WHERE (petit_id=%d OR grand_id=%d) AND etat<>'refusee' ORDER BY id DESC LIMIT 200", $uid, $uid);

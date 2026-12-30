@@ -124,11 +124,11 @@ final class Comptes {
         if (Roles::equipe($uid)) { throw Refus::interdit("Un compte d'équipe se gère dans Équipe."); }
         if (Db::exec("UPDATE {membres} SET etat='suspendu', suspendu_motif=%s WHERE user_id=%d AND etat IN ('actif','a_confirmer')", $motif, $uid) !== 1) { throw Refus::conflit(); }
         Journal::noter('compte_suspendu', 'compte', $uid, $motif);
-        Avis::envoyer($uid, 'compte', 'Votre compte est suspendu. Vous pouvez lire la décision et déposer un recours.', '/notifications/', 'susp|' . $uid . '|' . time(), true);
+        Avis::envoyer($uid, 'compte', 'Votre compte est suspendu. Vous pouvez lire la décision et déposer un recours.', '/notifications/', 'susp|' . $uid . '|' . microtime(), true);
     }
     static function reactiver(int $uid, string $motif): void {
         if (Db::exec("UPDATE {membres} SET etat='actif', suspendu_motif='' WHERE user_id=%d AND etat='suspendu'", $uid) !== 1) { throw Refus::conflit(); }
-        Journal::noter('compte_reactive', 'compte', $uid, $motif); Avis::envoyer($uid, 'compte', 'Votre compte est de nouveau actif.', '/notifications/', 'react|' . $uid . '|' . time(), true);
+        Journal::noter('compte_reactive', 'compte', $uid, $motif); Avis::envoyer($uid, 'compte', 'Votre compte est de nouveau actif.', '/notifications/', 'react|' . $uid . '|' . microtime(), true);
     }
     /** Effacement demandé par la personne : identité retirée, contributions gardées sous « ancien membre ». */
     static function effacer(int $uid): void {

@@ -37,7 +37,7 @@ final class Entreprises {
         if (Db::n('SELECT COUNT(*) FROM {verifications} WHERE revendication=1 AND entreprise_id=%d AND user_id=%d AND etat IN (' . Verifications::OUVERTES . ')', $entreprise, $uid)) { throw Refus::conflit('Cette personne a revendiqué la fiche : la décision se prend dans son dossier de vérification.'); }
         if (Db::exec("UPDATE {rattachements} SET etat=%s, decide_par=%d WHERE entreprise_id=%d AND user_id=%d AND etat='demande'", $oui ? 'actif' : 'refuse', get_current_user_id(), $entreprise, $uid) !== 1) { throw Refus::conflit(); }
         Journal::noter($oui ? 'rattachement_accepte' : 'rattachement_refuse', 'entreprise', $entreprise, '', ['membre' => $uid]);
-        Avis::envoyer($uid, 'entreprise', $oui ? "Votre rattachement à l'entreprise est accepté." : "Votre rattachement à l'entreprise est refusé.", '/mon-dossier/', "ratd|$entreprise|$uid|" . time());
+        Avis::envoyer($uid, 'entreprise', $oui ? "Votre rattachement à l'entreprise est accepté." : "Votre rattachement à l'entreprise est refusé.", '/mon-dossier/', "ratd|$entreprise|$uid|" . microtime());
     }
     static function retirer(int $entreprise, int $uid, string $motif = ''): void {
         Db::tx(static function () use ($entreprise, $uid, $motif) {
@@ -46,7 +46,7 @@ final class Entreprises {
             if ($r['role'] === 'proprietaire') { self::departProprietaire($entreprise, $uid); }
             Journal::noter('membre_retire', 'entreprise', $entreprise, $motif, ['membre' => $uid]);
         });
-        Avis::envoyer($uid, 'entreprise', "Vous n'êtes plus rattaché à l'entreprise.", '/mon-dossier/', "ret|$entreprise|$uid|" . time());
+        Avis::envoyer($uid, 'entreprise', "Vous n'êtes plus rattaché à l'entreprise.", '/mon-dossier/', "ret|$entreprise|$uid|" . microtime());
     }
     /** Règle B-07 : sans administrateur, le badge est retiré. */
     static function departProprietaire(int $entreprise, int $uid): void {
@@ -75,12 +75,12 @@ final class Entreprises {
     static function changerEtat(int $id, string $etat, string $motif): void {
         if (Db::exec('UPDATE {entreprises} SET etat=%s, version=version+1, modifie_le=%s WHERE id=%d AND etat<>%s', $etat, Temps::sql(), $id, $etat) !== 1) { throw Refus::conflit(); }
         Journal::noter($etat === 'suspendue' ? 'entreprise_suspendue' : 'entreprise_reactivee', 'entreprise', $id, $motif);
-        foreach (self::membres($id) as $u) { Avis::envoyer($u, 'entreprise', $etat === 'suspendue' ? 'La fiche de votre entreprise est suspendue.' : 'La fiche de votre entreprise est de nouveau active.', '/mon-dossier/', "ent|$id|$etat|" . time(), true); }
+        foreach (self::membres($id) as $u) { Avis::envoyer($u, 'entreprise', $etat === 'suspendue' ? 'La fiche de votre entreprise est suspendue.' : 'La fiche de votre entreprise est de nouveau active.', '/mon-dossier/', "ent|$id|$etat|" . microtime(), true); }
     }
     static function retirerBadge(int $id, string $motif): void {
         if (Db::exec("UPDATE {entreprises} SET badge='retire', badge_motif=%s, badge_fin=NULL, version=version+1, modifie_le=%s WHERE id=%d AND badge IN ('verifie','a_renouveler')", $motif, Temps::sql(), $id) !== 1) { throw Refus::conflit("Cette entreprise n'a pas de badge à retirer."); }
         Journal::noter('badge_retire', 'entreprise', $id, $motif);
-        foreach (self::membres($id) as $u) { Avis::envoyer($u, 'verification', 'Le badge de votre entreprise a été retiré.', '/mon-dossier/', "badge|$id|" . time(), true); }
+        foreach (self::membres($id) as $u) { Avis::envoyer($u, 'verification', 'Le badge de votre entreprise a été retiré.', '/mon-dossier/', "badge|$id|" . microtime(), true); }
     }
     private static function provenance(int $id): string { return (string) Db::val('SELECT provenance FROM {entreprises} WHERE id=%d', $id); }
     static function publique(array $e): array {
