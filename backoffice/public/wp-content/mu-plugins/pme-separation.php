@@ -142,7 +142,7 @@ add_filter('attach_session_information', static function (array $s): array { $s[
 add_filter('request', static function (array $q): array {
     if (PHP_SAPI === 'cli' || PME_CONTEXTE !== 'public' || is_admin()) { return $q; }
     if (str_starts_with(strtolower(PME_Separation::chemin()), '/wp-json/')) { return $q; } // Route REST : déjà limitée à pme/v1 par filtrer().
-    return array_diff_key($q, array_flip(['pagename', 'name', 'page', 'pme_fiche', 'pme_legale', 'error', 'robots'])) ? ['error' => '404'] : $q;
+    return array_diff_key($q, array_flip(['pagename', 'name', 'page', 'pme_fiche', 'pme_legale', 'pme_avis', 'error', 'robots'])) ? ['error' => '404'] : $q;
 });
 foreach (['wp_script_attributes', 'wp_inline_script_attributes'] as $f) { add_filter($f, static function (array $a): array { if (PME_CONTEXTE === 'public') { $a['nonce'] = PME_Separation::jeton(); } return $a; }); }
 foreach (['rsd_link', 'wlwmanifest_link', 'wp_generator', 'wp_shortlink_wp_head', 'rest_output_link_wp_head', 'wp_oembed_add_discovery_links', 'feed_links', 'feed_links_extra'] as $f) { foreach ([1, 2, 3, 10] as $p) { remove_action('wp_head', $f, $p); } }

@@ -28,7 +28,7 @@ final class Entreprises {
             }
             $id = (int) $e['id']; if (self::provenance($id) === Sources::AFG && !self::membres($id)) { throw new Refus('fiche_a_revendiquer', "Cette entreprise est déjà dans l'annuaire : ouvrez sa fiche et revendiquez-la.", 409); }
             Db::exec("INSERT INTO {rattachements} (entreprise_id,user_id,etat,cree_le) VALUES (%d,%d,'demande',%s) ON DUPLICATE KEY UPDATE etat='demande', role='membre', cree_le=VALUES(cree_le), decide_par=0", $id, $uid, Temps::sql());
-            foreach (self::membres($id, 'proprietaire') as $p) { Avis::envoyer($p, 'entreprise', 'Une personne demande à rejoindre votre entreprise.', '/pages/profil.html', "rat|$id|$uid|" . gmdate('Ymd')); }
+            foreach (self::membres($id, 'proprietaire') as $p) { Avis::envoyer($p, 'entreprise', 'Une personne demande à rejoindre votre entreprise.', '/notifications/', "rat|$id|$uid|" . gmdate('Ymd')); }
             Journal::noter('rattachement_demande', 'entreprise', $id, '', ['membre' => $uid]); return ['entreprise_id' => $id, 'etat' => 'demande'];
         });
     }
@@ -37,7 +37,7 @@ final class Entreprises {
         if (Db::n('SELECT COUNT(*) FROM {verifications} WHERE revendication=1 AND entreprise_id=%d AND user_id=%d AND etat IN (' . Verifications::OUVERTES . ')', $entreprise, $uid)) { throw Refus::conflit('Cette personne a revendiqué la fiche : la décision se prend dans son dossier de vérification.'); }
         if (Db::exec("UPDATE {rattachements} SET etat=%s, decide_par=%d WHERE entreprise_id=%d AND user_id=%d AND etat='demande'", $oui ? 'actif' : 'refuse', get_current_user_id(), $entreprise, $uid) !== 1) { throw Refus::conflit(); }
         Journal::noter($oui ? 'rattachement_accepte' : 'rattachement_refuse', 'entreprise', $entreprise, '', ['membre' => $uid]);
-        Avis::envoyer($uid, 'entreprise', $oui ? "Votre rattachement à l'entreprise est accepté." : "Votre rattachement à l'entreprise est refusé.", '/pages/profil.html', "ratd|$entreprise|$uid|" . time());
+        Avis::envoyer($uid, 'entreprise', $oui ? "Votre rattachement à l'entreprise est accepté." : "Votre rattachement à l'entreprise est refusé.", '/mon-dossier/', "ratd|$entreprise|$uid|" . time());
     }
     static function retirer(int $entreprise, int $uid, string $motif = ''): void {
         Db::tx(static function () use ($entreprise, $uid, $motif) {
@@ -46,7 +46,7 @@ final class Entreprises {
             if ($r['role'] === 'proprietaire') { self::departProprietaire($entreprise, $uid); }
             Journal::noter('membre_retire', 'entreprise', $entreprise, $motif, ['membre' => $uid]);
         });
-        Avis::envoyer($uid, 'entreprise', "Vous n'êtes plus rattaché à l'entreprise.", '/pages/profil.html', "ret|$entreprise|$uid|" . time());
+        Avis::envoyer($uid, 'entreprise', "Vous n'êtes plus rattaché à l'entreprise.", '/mon-dossier/', "ret|$entreprise|$uid|" . time());
     }
     /** Règle B-07 : sans administrateur, le badge est retiré. */
     static function departProprietaire(int $entreprise, int $uid): void {
@@ -75,7 +75,7 @@ final class Entreprises {
     static function changerEtat(int $id, string $etat, string $motif): void {
         if (Db::exec('UPDATE {entreprises} SET etat=%s, version=version+1, modifie_le=%s WHERE id=%d AND etat<>%s', $etat, Temps::sql(), $id, $etat) !== 1) { throw Refus::conflit(); }
         Journal::noter($etat === 'suspendue' ? 'entreprise_suspendue' : 'entreprise_reactivee', 'entreprise', $id, $motif);
-        foreach (self::membres($id) as $u) { Avis::envoyer($u, 'entreprise', $etat === 'suspendue' ? 'La fiche de votre entreprise est suspendue.' : 'La fiche de votre entreprise est de nouveau active.', '/pages/profil.html', "ent|$id|$etat|" . time(), true); }
+        foreach (self::membres($id) as $u) { Avis::envoyer($u, 'entreprise', $etat === 'suspendue' ? 'La fiche de votre entreprise est suspendue.' : 'La fiche de votre entreprise est de nouveau active.', '/mon-dossier/', "ent|$id|$etat|" . time(), true); }
     }
     static function retirerBadge(int $id, string $motif): void {
         if (Db::exec("UPDATE {entreprises} SET badge='retire', badge_motif=%s, badge_fin=NULL, version=version+1, modifie_le=%s WHERE id=%d AND badge IN ('verifie','a_renouveler')", $motif, Temps::sql(), $id) !== 1) { throw Refus::conflit("Cette entreprise n'a pas de badge à retirer."); }

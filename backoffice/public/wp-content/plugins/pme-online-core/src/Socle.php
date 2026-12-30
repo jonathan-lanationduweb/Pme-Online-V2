@@ -57,7 +57,8 @@ final class Saisie {
             $present = array_key_exists($nom, $source) && $source[$nom] !== null && $source[$nom] !== '';
             if (!$present) {
                 if (!empty($r['requis'])) { throw new Refus('champ_requis', 'Champ obligatoire : ' . ($r['nom'] ?? $nom) . '.'); }
-                if (array_key_exists('defaut', $r)) { $o[$nom] = $r['defaut']; }
+                if (!empty($r['vide']) && ($source[$nom] ?? null) === '') { $o[$nom] = ''; } // Vidé volontairement : à distinguer d'un champ absent.
+                elseif (array_key_exists('defaut', $r)) { $o[$nom] = $r['defaut']; }
                 continue;
             }
             $o[$nom] = self::un($source[$nom], $r, $r['nom'] ?? $nom);

@@ -15,9 +15,9 @@ final class Avis {
     private static function sceller(string $t): string { $n = random_bytes(24); return base64_encode($n . sodium_crypto_secretbox($t, $n, base64_decode(PME_CLE_FICHIERS, true))); }
     private static function ouvrir(string $t): string { $b = (string) base64_decode($t, true); $o = strlen($b) > 24 ? sodium_crypto_secretbox_open(substr($b, 24), substr($b, 0, 24), base64_decode(PME_CLE_FICHIERS, true)) : false; if ($o === false) { throw new \RuntimeException('courriel_illisible'); } return $o; }
 
-    static function envoyer(int $uid, string $genre, string $titre, string $lien, string $cle, bool $important = false): void {
+    static function envoyer(int $uid, string $genre, string $titre, string $lien, string $cle, bool $important = false, bool $courriel = true): void {
         $m = Membre::charger($uid); if (!$m || $m['etat'] === 'supprime') { return; }
-        if (Db::exec('INSERT IGNORE INTO {notifications} (user_id,genre,titre,lien,cle,cree_le) VALUES (%d,%s,%s,%s,%s,%s)', $uid, $genre, $titre, $lien, sha1($cle), Temps::sql()) !== 1) { return; }
+        if (Db::exec('INSERT IGNORE INTO {notifications} (user_id,genre,titre,lien,cle,cree_le) VALUES (%d,%s,%s,%s,%s,%s)', $uid, $genre, $titre, $lien, sha1($cle), Temps::sql()) !== 1 || !$courriel) { return; }
         $p = json_decode($m['preferences'] ?: '{}', true); if (!$important && ($p['email'][$genre] ?? true) === false) { return; }
         self::courriel((string) get_userdata($uid)->user_email, $titre, "Bonjour,\n\n$titre\n\nConnectez-vous pour le consulter :\n" . PME_URL_PUBLIC . $lien, "avis|$uid|$cle");
     }

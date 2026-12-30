@@ -11,6 +11,7 @@ function pme_icone(string $n, string $classe = ''): string {
 function pme_actif(): bool { return class_exists('PME\Site'); }
 function pme_lien(string $page): string { return pme_actif() ? PME\Site::url($page) : home_url('/'); }
 function pme_visiteur(): array { return pme_actif() ? PME\Site::visiteur() : ['connecte' => false, 'nom' => '']; }
+function pme_notifications(): ?array { return pme_actif() ? PME\Site::notifications() : null; }
 function pme_legale(): ?array { return pme_actif() ? PME\Site::legaleCourante() : null; }
 /** Page faite avec Elementor. Si Elementor est coupé, l'extension de widgets fournit un rendu simple ; sinon, le contenu WordPress. */
 function pme_contenu(): string {

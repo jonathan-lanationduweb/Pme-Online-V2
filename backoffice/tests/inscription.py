@@ -1,15 +1,7 @@
 """Inscription : l'adresse d'abord, le mot de passe ensuite, par le seul propriétaire de l'adresse. Instance de test, port 9443."""
-import json, os, subprocess, sys, time, hashlib, secrets
-sys.argv = [sys.argv[0], 'aucune']; ICI = os.path.dirname(os.path.abspath(__file__))
-exec(open(os.path.join(ICI, 'recette.py'), encoding='utf-8').read().split("if PARTIE in ('', 'droits', 'hotes'):")[0])
+import hashlib, os
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'serie.py'), encoding='utf-8').read())
 R = str(int(time.time())); adr = lambda x: f'{x}.{R}@exemple.test'; VIC = 'Voleur-' + secrets.token_hex(8); BON = 'Legitime-' + secrets.token_hex(8)
-AIDE = subprocess.Popen([PHP, '-d', 'xdebug.mode=off', os.path.join(ICI, 'aide.php'), 'serie'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding='utf-8', env=ENV)
-def outil(c, a=''):
-    AIDE.stdin.write(json.dumps([c, str(a)]) + '\n'); AIDE.stdin.flush(); e, t = json.loads(AIDE.stdout.readline())
-    if e != 'ok': raise RuntimeError(t)
-    return t.strip()
-sql = lambda q: outil('sql', q)
-def libre(): outil('liberer', '')
 def lien(m): return outil('courriel', m).split('#confirmer=')[1].split()[0]
 def fin(j, mdp=BON, **k): return A.api('POST', '/inscription/fin', {'jeton': j, 'prenom': 'Léa', 'nom': 'Vraie', 'mot_de_passe': mdp, 'conditions': True, **k})
 def demande(m, **k): return A.api('POST', '/inscription', {'email': m, **k})
@@ -42,4 +34,4 @@ libre(); k0 = int(sql(f"SELECT COUNT(*) FROM {{inscriptions}}")); r1, r2, r3 = d
 m = adr('ancien'); outil('compte_a_confirmer', f'{m}|{VIC}'); verifie(membre(m, VIC).reponse.status == 401, 'ancien compte non confirmé : connexion refusée'); r = A.api('POST', '/mot-de-passe/oubli', {'email': m}); verifie(r.status == 200 and '#confirmer=' in outil('courriel', m) and '#cle=' not in outil('courriel', m), 'mot de passe oublié : reprend l\'inscription')
 verifie(sql(f"SELECT m.etat FROM {{membres}} m JOIN {{users}} u ON u.ID=m.user_id WHERE u.user_email='{m}'") == 'a_confirmer', 'toujours non confirmé'); verifie(fin(lien(m)).status == 200 and membre(m, VIC).reponse.status == 401 and membre(m, BON).reponse.j.get('nom') == 'Léa Vraie', 'reprise : identité et mot de passe remplacés')
 verifie(sql("SELECT COUNT(*) FROM {journal} WHERE detail LIKE '%exemple.test%' AND action='inscription'") == '0', 'journal sans adresse'); libre(); verifie([demande(adr(f'lot{i}')).status for i in range(11)] == [200] * 10 + [429], 'dix demandes par heure et par poste')
-libre(); print(f'\n[inscription] {ok} vérifications réussies, {len(ko)} échec(s)'); [print(' -', x) for x in ko]; sys.exit(bool(ko))
+libre(); fin_serie('inscription')

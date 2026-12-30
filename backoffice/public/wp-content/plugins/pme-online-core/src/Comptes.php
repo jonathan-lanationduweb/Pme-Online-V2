@@ -124,11 +124,11 @@ final class Comptes {
         if (Roles::equipe($uid)) { throw Refus::interdit("Un compte d'équipe se gère dans Équipe."); }
         if (Db::exec("UPDATE {membres} SET etat='suspendu', suspendu_motif=%s WHERE user_id=%d AND etat IN ('actif','a_confirmer')", $motif, $uid) !== 1) { throw Refus::conflit(); }
         Journal::noter('compte_suspendu', 'compte', $uid, $motif);
-        Avis::envoyer($uid, 'compte', 'Votre compte est suspendu. Vous pouvez lire la décision et déposer un recours.', '/pages/parametres.html', 'susp|' . $uid . '|' . time(), true);
+        Avis::envoyer($uid, 'compte', 'Votre compte est suspendu. Vous pouvez lire la décision et déposer un recours.', '/notifications/', 'susp|' . $uid . '|' . time(), true);
     }
     static function reactiver(int $uid, string $motif): void {
         if (Db::exec("UPDATE {membres} SET etat='actif', suspendu_motif='' WHERE user_id=%d AND etat='suspendu'", $uid) !== 1) { throw Refus::conflit(); }
-        Journal::noter('compte_reactive', 'compte', $uid, $motif); Avis::envoyer($uid, 'compte', 'Votre compte est de nouveau actif.', '/pages/parametres.html', 'react|' . $uid . '|' . time(), true);
+        Journal::noter('compte_reactive', 'compte', $uid, $motif); Avis::envoyer($uid, 'compte', 'Votre compte est de nouveau actif.', '/notifications/', 'react|' . $uid . '|' . time(), true);
     }
     /** Effacement demandé par la personne : identité retirée, contributions gardées sous « ancien membre ». */
     static function effacer(int $uid): void {
@@ -166,9 +166,11 @@ final class Membre {
     /** Entreprise vérifiée du membre, ou refus. */
     static function verifiee(): array { $e = self::entreprise(self::actif()); if (!self::badge($e)) { throw new Refus('badge_requis', 'Réservé aux entreprises vérifiées. Faites vérifier votre entreprise pour continuer.', 403); } return $e; }
     static function proprietaire(int $entreprise): array { $e = self::entreprise(self::actif()); if (!$e || (int) $e['id'] !== $entreprise || $e['role'] !== 'proprietaire') { throw Refus::interdit("Réservé à l'administrateur de l'entreprise."); } return $e; }
+    /** Genres d'avis que le membre ne veut pas recevoir par e-mail. */
+    static function sansEmail(array $m): array { return array_keys(array_filter((array) (json_decode($m['preferences'] ?: '{}', true)['email'] ?? []), static fn($x) => $x === false)); }
     static function profil(int $uid): array {
         $u = get_userdata($uid); $m = self::charger($uid); $e = self::entreprise($uid);
-        return ['id' => $uid, 'nom' => $u->display_name, 'email' => $u->user_email, 'etat' => $m['etat'], 'suspension' => $m['etat'] === 'suspendu' ? $m['suspendu_motif'] : null, 'fonction' => $m['fonction'], 'nom_complet_public' => (bool) $m['nom_complet_public'],
+        return ['id' => $uid, 'nom' => $u->display_name, 'email' => $u->user_email, 'etat' => $m['etat'], 'suspension' => $m['etat'] === 'suspendu' ? $m['suspendu_motif'] : null, 'fonction' => $m['fonction'], 'nom_complet_public' => (bool) $m['nom_complet_public'], 'sans_email' => self::sansEmail($m),
             'entreprise' => $e ? ['id' => (int) $e['id'], 'nom' => $e['nom'], 'role' => $e['role'], 'badge' => $e['badge']] : null, 'verifie' => self::badge($e)];
     }
     /** Nom affiché : abrégé pour les visiteurs, sauf choix contraire. */

@@ -19,7 +19,7 @@ final class Api {
         ['POST', '/mot-de-passe/oubli', 'public', ['email' => ['type' => 'email', 'requis' => true]], $ok(static fn($d) => Comptes::oubli($d['email'])), 'Demande de nouveau mot de passe'],
         ['POST', '/mot-de-passe', 'public', ['cle' => ['type' => 'secret', 'requis' => true, 'nom' => 'clé'], 'mot_de_passe' => Comptes::MDP], $ok(static fn($d) => Comptes::reinitialiser($d['cle'], $d['mot_de_passe'])), 'Nouveau mot de passe'],
         ['PUT', '/moi/mot-de-passe', 'membre', ['actuel' => Comptes::MDP, 'mot_de_passe' => Comptes::MDP], $ok(static fn($d) => Comptes::changerMdp($d['actuel'], $d['mot_de_passe'])), 'Changement de mot de passe'],
-        ['PUT', '/moi', 'membre', ['prenom' => ['requis' => true, 'max' => 60, 'nom' => 'prénom'], 'nom' => ['requis' => true, 'max' => 60], 'fonction' => ['max' => 120, 'defaut' => ''], 'nom_complet_public' => ['type' => 'bool', 'defaut' => 0], 'sans_email' => ['type' => 'liste', 'max' => 9, 'de' => ['type' => 'choix', 'parmi' => array_keys(Avis::GENRES)], 'defaut' => []]], static fn($d) => self::moi($d), 'Profil et préférences'],
+        ['PUT', '/moi', 'membre', ['prenom' => ['min' => 1, 'max' => 60, 'nom' => 'prénom'], 'nom' => ['min' => 1, 'max' => 60], 'fonction' => ['max' => 120, 'vide' => true], 'nom_complet_public' => ['type' => 'bool'], 'sans_email' => ['type' => 'liste', 'max' => 9, 'de' => ['type' => 'choix', 'parmi' => array_keys(Avis::GENRES)]]], static fn($d) => self::moi($d), 'Profil et préférences : un champ absent reste inchangé'],
         ['GET', '/moi/export', 'membre', [], static fn() => Donnees::exporter(Membre::connecte()), 'Copie de mes données'],
         ['DELETE', '/moi', 'membre', ['mot_de_passe' => Comptes::MDP], $ok(static function ($d) { $u = Membre::connecte(); Comptes::reauth($d['mot_de_passe']); Comptes::effacer($u); }), 'Suppression de mon compte'],
         ['GET', '/moi/decisions', 'membre', [], static fn() => ['elements' => Moderation::decisions()], 'Décisions de modération me concernant'],
@@ -135,8 +135,11 @@ final class Api {
         wp_set_current_user($uid); return ['connecte' => true, 'nonce' => wp_create_nonce('wp_rest')] + Membre::profil($uid);
     }
     private static function moi(array $d): array {
-        $uid = Membre::connecte(); $r = wp_update_user(['ID' => $uid, 'first_name' => $d['prenom'], 'last_name' => $d['nom'], 'display_name' => $d['prenom'] . ' ' . $d['nom']]); if (is_wp_error($r)) { throw new \RuntimeException($r->get_error_code()); }
-        Db::modifier('membres', ['fonction' => $d['fonction'], 'nom_complet_public' => $d['nom_complet_public'], 'preferences' => wp_json_encode(['email' => (object) array_fill_keys($d['sans_email'], false)])], ['user_id' => $uid]); return Membre::profil($uid);
+        $uid = Membre::connecte(); $u = get_userdata($uid); $m = [];
+        if (isset($d['prenom']) || isset($d['nom'])) { $p = $d['prenom'] ?? $u->first_name; $n = $d['nom'] ?? $u->last_name; $r = wp_update_user(['ID' => $uid, 'first_name' => $p, 'last_name' => $n, 'display_name' => trim("$p $n")]); if (is_wp_error($r)) { throw new \RuntimeException($r->get_error_code()); } }
+        foreach (['fonction', 'nom_complet_public'] as $k) { if (array_key_exists($k, $d)) { $m[$k] = $d[$k]; } }
+        if (array_key_exists('sans_email', $d)) { $m['preferences'] = wp_json_encode(['email' => (object) array_fill_keys($d['sans_email'], false)]); }
+        if ($m) { Db::modifier('membres', $m, ['user_id' => $uid]); } return Membre::profil($uid);
     }
     static function openapi(): array {
         $p = []; $j = static function (array $c) use (&$j): array { return match ($c['type'] ?? 'texte') { 'entier' => ['type' => 'integer'], 'bool' => ['type' => 'boolean'], 'liste' => ['type' => 'array', 'maxItems' => $c['max'] ?? 20, 'items' => $j($c['de'])], 'choix' => ['type' => 'string', 'enum' => $c['parmi']], 'date' => ['type' => 'string', 'format' => 'date'], 'email' => ['type' => 'string', 'format' => 'email'], 'url' => ['type' => 'string', 'format' => 'uri'], 'secret' => ['type' => 'string', 'writeOnly' => true], 'montant' => ['type' => 'string', 'description' => 'Euros, par exemple 1250,50'], 'siren' => ['type' => 'string', 'pattern' => '^[0-9]{9}$'], default => ['type' => 'string', 'maxLength' => $c['max'] ?? 160] }; };

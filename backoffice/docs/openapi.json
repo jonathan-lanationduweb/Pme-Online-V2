@@ -342,7 +342,7 @@
         },
         "/moi": {
             "put": {
-                "summary": "Profil et préférences",
+                "summary": "Profil et préférences : un champ absent reste inchangé",
                 "x-acces": "membre",
                 "security": [
                     {
@@ -405,11 +405,7 @@
                                             ]
                                         }
                                     }
-                                },
-                                "required": [
-                                    "prenom",
-                                    "nom"
-                                ]
+                                }
                             }
                         }
                     }
