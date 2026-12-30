@@ -45,7 +45,7 @@ main > p { max-width: 72ch; margin-bottom: 16px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th { text-align: left; font-size: 13px; font-weight: 600; color: var(--gris); padding: 10px 16px; white-space: nowrap; border-bottom: 1px solid var(--trait); } td { padding: 12px 16px; vertical-align: top; border-bottom: 1px solid #ECEBF3; overflow-wrap: break-word; } tr:last-child td { border-bottom: 0; } tbody tr:hover { background: #FAFBFE; } .bloc th:first-child, .bloc td:first-child { padding-left: 0; }
 .etat { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1.4; padding: 2px 9px; border-radius: 4px; background: #ECEEF4; color: var(--encre); white-space: nowrap; }
 .e-active, .e-actif, .e-verifie, .e-approuvee, .e-publie, .e-publish, .e-publiee, .e-sain, .e-healthy, .e-envoye, .e-accepte, .e-attribue, .e-choisie { background: #DDF0FB; color: #0A4F82; }
-.e-suspendue, .e-suspendu, .e-retire, .e-refusee, .e-masque, .e-rejete, .e-panne, .e-echec, .e-auth_error, .e-http_error, .e-check_failed, .e-schema_error { background: #F9E3EB; color: #7A0336; }
+.e-suspendue, .e-suspendu, .e-retire, .e-refusee, .e-masque, .e-rejete, .e-panne, .e-echec, .e-auth_error, .e-http_error, .e-check_failed, .e-schema_error, .e-key_expired { background: #F9E3EB; color: #7A0336; }
 .e-deposee, .e-nouveau, .e-depose, .e-a_renouveler, .e-complement, .e-pending, .e-degrade, .e-perime, .e-quarantaine, .e-demande, .e-rate_limited { background: #E6E8F6; color: #2C3A80; }
 .pages { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; color: var(--gris); } .pages nav { display: flex; gap: 16px; align-items: center; }
 

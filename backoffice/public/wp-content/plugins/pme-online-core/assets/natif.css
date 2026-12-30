@@ -24,7 +24,7 @@
 .pme .tableau th { font-weight: 600; white-space: nowrap; } .pme .tableau td { overflow-wrap: break-word; }
 .pme .etat { display: inline-block; font-size: 12px; line-height: 1.5; padding: 1px 8px; border-radius: 3px; background: #f0f0f1; color: #2c3338; white-space: nowrap; }
 .pme :is(.e-active, .e-actif, .e-verifie, .e-approuvee, .e-publie, .e-publish, .e-publiee, .e-sain, .e-healthy, .e-envoye, .e-accepte, .e-attribue, .e-choisie) { background: #d5f0dc; color: #00450c; }
-.pme :is(.e-suspendue, .e-suspendu, .e-retire, .e-refusee, .e-masque, .e-rejete, .e-panne, .e-echec, .e-auth_error, .e-http_error, .e-check_failed, .e-schema_error) { background: #facfd2; color: #691c1c; }
+.pme :is(.e-suspendue, .e-suspendu, .e-retire, .e-refusee, .e-masque, .e-rejete, .e-panne, .e-echec, .e-auth_error, .e-http_error, .e-check_failed, .e-schema_error, .e-key_expired) { background: #facfd2; color: #691c1c; }
 .pme :is(.e-deposee, .e-nouveau, .e-depose, .e-a_renouveler, .e-complement, .e-pending, .e-degrade, .e-perime, .e-quarantaine, .e-demande, .e-rate_limited) { background: #f5e6ab; color: #4a3500; }
 .pme .pages { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; } .pme .pages nav { display: flex; gap: 12px; align-items: center; } .pme .pages a { padding: 6px 0; }
 

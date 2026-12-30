@@ -1,4 +1,4 @@
-# PME-Online API Manager 0.2.0
+# PME-Online API Manager 0.2.0 (voir MODIFICATIONS-0.3.1.md)
 
 Plugin WordPress indépendant (PHP 8.2+, cURL, sodium, base InnoDB). Candidat à intégrer sur la branche backoffice, pas une autorisation de mise en production.
 

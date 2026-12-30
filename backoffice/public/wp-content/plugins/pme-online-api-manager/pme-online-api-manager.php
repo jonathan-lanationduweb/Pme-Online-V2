@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PME-Online — Gestionnaire API
  * Description: Registre privé, supervision, incidents et synchronisation JSON contrôlée.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Requires PHP: 8.2
  * Author: PME-Online
  */

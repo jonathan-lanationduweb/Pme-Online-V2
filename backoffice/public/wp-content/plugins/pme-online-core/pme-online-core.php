@@ -16,7 +16,5 @@ add_action('rest_api_init', [Api::class, 'brancher']);
 add_action('init', [Admin::class, 'servir'], 20);
 add_filter('pre_wp_mail', [Avis::class, 'natif'], 10, 2);
 // Alertes du registre API : par la file de courriels, aux personnes qui le gèrent.
-add_filter('pme_api_send_alert', static function ($r, string $genre, int $id): bool {
-    foreach (get_users(['capability' => 'pme_manage_apis']) as $u) { if (!get_user_meta($u->ID, 'pme_desactive', true)) { Avis::courriel($u->user_email, "$genre sur une API", "Un changement d'état concerne l'API numéro $id.\n\nConsultez sa fiche : " . PME_URL_ADMIN . Natif::url("/api/$id"), "api|$id|$genre|" . $u->ID . '|' . gmdate('YmdH')); } }
-    return true;
-}, 10, 3);
+add_filter('pme_api_send_alert', static fn($r, array $a) => Avis::alerteApi($a), 10, 2);
+add_filter('pme_api_alert_delivery', static fn($r, array $refs, bool $relancer) => Avis::suiviAlerte($refs, $relancer), 10, 3);

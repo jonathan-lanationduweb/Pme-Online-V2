@@ -22,9 +22,26 @@ final class Avis {
         self::courriel((string) get_userdata($uid)->user_email, $titre, "Bonjour,\n\n$titre\n\nConnectez-vous pour le consulter :\n" . PME_URL_PUBLIC . $lien, "avis|$uid|$cle");
     }
     /** Le texte est chiffré en base puis effacé après l'envoi : il peut contenir un lien personnel. */
-    static function courriel(string $a, string $sujet, string $texte, string $cle): void {
-        if (!is_email($a)) { return; }
+    static function courriel(string $a, string $sujet, string $texte, string $cle): int {
+        if (!is_email($a)) { return 0; }
         Db::exec('INSERT IGNORE INTO {courriels} (cle,destinataire,sujet,texte,cree_le) VALUES (%s,%s,%s,%s,%s)', sha1($cle), $a, $sujet, self::sceller($texte . "\n\nPME-Online"), Temps::sql());
+        return Db::n('SELECT id FROM {courriels} WHERE cle=%s', sha1($cle));
+    }
+    /** Alertes du registre API. Une référence n'est rendue que si le courriel est relu en base : la mise en file est donc confirmée. */
+    static function alerteApi(array $a): array {
+        $t = strtr(\PME_API_Manager::label($a['kind']), ['’' => "'"]) . ' : ' . mb_substr($a['name'], 0, 80); $n = 0; $refs = [];
+        foreach (get_users(['capability' => 'pme_manage_apis']) as $u) {
+            if (get_user_meta($u->ID, 'pme_desactive', true) || !is_email($u->user_email)) { continue; }
+            $n++; $refs[] = self::courriel($u->user_email, $t, "$t.\n\nSignalé le " . Temps::fr(gmdate('Y-m-d H:i:s', (int) $a['created_at']), 'd/m/Y à H:i') . ".\n\nConsultez sa fiche : " . PME_URL_ADMIN . Natif::url('/api/' . $a['api_id']), "api|{$a['uid']}|{$u->ID}");
+        }
+        return ['recipients' => $n, 'refs' => array_filter($refs)];
+    }
+    /** Ce que sont devenus les courriels d'une alerte. Un courriel en échec peut repartir. */
+    static function suiviAlerte(array $refs, bool $relancer): array {
+        $o = ['sent' => 0, 'waiting' => 0, 'failed' => 0]; if (!$refs) { return $o; } $in = implode(',', array_map('intval', $refs));
+        if ($relancer) { Db::exec("UPDATE {courriels} SET etat='a_envoyer', essais=0, prochain=0 WHERE etat='echec' AND id IN ($in)"); }
+        foreach (Db::lignes("SELECT etat, COUNT(*) n FROM {courriels} WHERE id IN ($in) GROUP BY etat") as $l) { $o[['envoye' => 'sent', 'a_envoyer' => 'waiting', 'echec' => 'failed'][$l['etat']]] = (int) $l['n']; }
+        $o['failed'] += count($refs) - array_sum($o); return $o;
     }
     static function expedier(int $max = 20): string {
         if (PME_SMTP === '') { return 'Aucun serveur de messagerie configuré : les courriels attendent.'; }
