@@ -145,7 +145,7 @@ final class Taches {
     }
     /** Données purement techniques seulement. Aucune durée de conservation métier n'est appliquée tant qu'elle n'est pas validée. */
     static function menage(): string {
-        $n = Db::exec('DELETE FROM {freins} WHERE fin<%d', time() - 86400) + Db::exec('DELETE FROM {sessions} WHERE expire<%d', time()) + Db::exec('DELETE FROM {idempotence} WHERE cree_le<%d', time() - 86400) + Db::exec('DELETE FROM {jetons} WHERE expire_le<%s', Temps::sql(-7 * 86400));
+        $n = Db::exec('DELETE FROM {freins} WHERE fin<%d', time() - 86400) + Db::exec('DELETE FROM {sessions} WHERE expire<%d', time()) + Db::exec('DELETE FROM {idempotence} WHERE cree_le<%d', time() - 86400) + Db::exec('DELETE FROM {jetons} WHERE expire_le<%s', Temps::sql(-7 * 86400)) + Db::exec('DELETE FROM {inscriptions} WHERE expire_le<%s', Temps::sql());
         foreach (Db::lignes("SELECT id FROM {fichiers} WHERE usage_id=0 AND etat<>'efface' AND cree_le<%s LIMIT 100", Temps::sql(-86400)) as $f) { Fichiers::effacer((int) $f['id']); $n++; } return "$n élément(s)";
     }
     /** Un verrou MySQL par tâche : un passage trop long n'est jamais doublé. */

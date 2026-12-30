@@ -19,7 +19,8 @@
 
   const ACTIONS = {
     connexion: async (f, d) => { await envoyer('POST', '/session', { email: d.get('email'), mot_de_passe: d.get('mot_de_passe') }); location.assign(interne(new URLSearchParams(location.search).get('retour'), f.dataset.suite)); },
-    inscription: async (f, d) => { await envoyer('POST', '/inscription', { prenom: d.get('prenom'), nom: d.get('nom'), email: d.get('email'), mot_de_passe: d.get('mot_de_passe'), conditions: d.get('conditions') ? 1 : 0 }); succes(f, 'Un e-mail vient de partir. Ouvrez le lien qu\'il contient pour confirmer votre adresse, puis connectez-vous.'); },
+    inscription: async (f, d) => { await envoyer('POST', '/inscription', { email: d.get('email') }); succes(f, 'Un e-mail vient de partir. Ouvrez le lien qu\'il contient pour confirmer votre adresse et choisir votre mot de passe. Il est valable 24 heures.'); },
+    terminer: async (f, d) => { if (d.get('mot_de_passe') !== d.get('confirmation')) throw new Error('Les deux mots de passe sont différents.'); await envoyer('POST', '/inscription/fin', { jeton: f.pmeJeton, prenom: d.get('prenom'), nom: d.get('nom'), mot_de_passe: d.get('mot_de_passe'), conditions: d.get('conditions') ? 1 : 0 }); f.pmeJeton = ''; f.closest('[data-pme-terminer]').hidden = true; succes(f, 'Votre adresse est confirmée et votre compte est créé. Vous pouvez vous connecter.'); },
     oubli: async (f, d) => { await envoyer('POST', '/mot-de-passe/oubli', { email: d.get('email') }); succes(f, 'Si un compte correspond à cette adresse, un lien vient de lui être envoyé. Il est valable 30 minutes.'); },
     nouveau: async (f, d) => { if (d.get('mot_de_passe') !== d.get('confirmation')) throw new Error('Les deux mots de passe sont différents.'); await envoyer('POST', '/mot-de-passe', { cle: f.dataset.cle, mot_de_passe: d.get('mot_de_passe') }); succes(f.closest('[data-pme-nouveau]').firstElementChild, 'Votre mot de passe est enregistré. Vous pouvez vous connecter.'); },
     revendiquer: async (f, d) => {
@@ -56,6 +57,9 @@
   });
   // Liens reçus par e-mail : la clé est après le #, elle ne part jamais au serveur dans l'adresse.
   const h = location.hash, ins = document.querySelector('[data-pme="inscription"]'), mdp = document.querySelector('[data-pme="nouveau"]');
-  if (h.startsWith('#confirmer=') && ins) { history.replaceState(null, '', location.pathname); envoyer('POST', '/confirmation', { jeton: h.slice(11) }).then(() => succes(ins, 'Votre adresse est confirmée. Vous pouvez vous connecter.')).catch((x) => dire(ins.querySelector('.pme-avis-erreur'), x.message)); }
+  if (h.startsWith('#confirmer=') && ins) {
+    history.replaceState(null, '', location.pathname); const z = document.querySelector('[data-pme-terminer]'), f = z.querySelector('form'), j = h.slice(11);
+    envoyer('POST', '/confirmation', { jeton: j }).then((r) => { f.pmeJeton = j; ins.hidden = true; z.hidden = false; const p = z.querySelector('.pme-adresse'); p.textContent = `Adresse confirmée : ${r.email}. Choisissez votre mot de passe pour créer le compte.`; p.focus(); }).catch((x) => dire(ins.querySelector('.pme-avis-erreur'), x.message));
+  }
   if (h.startsWith('#cle=') && mdp) { history.replaceState(null, '', location.pathname); mdp.dataset.cle = decodeURIComponent(h.slice(5)); document.querySelector('[data-pme="oubli"]').hidden = true; mdp.closest('[data-pme-nouveau]').hidden = false; mdp.querySelector('input').focus(); }
 })();

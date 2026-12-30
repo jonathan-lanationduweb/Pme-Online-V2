@@ -104,8 +104,9 @@ final class Frein {
     /** Compte un essai et refuse au-delà de $max par fenêtre. Atomique. */
     static function compter(string $sujet, int $max, int $fenetre): void {
         $k = self::cle($sujet); $t = time();
-        Db::exec('INSERT INTO {freins} (cle,n,fin) VALUES (%s,1,%d) ON DUPLICATE KEY UPDATE n=IF(fin<=%d,1,n+1), fin=IF(fin<=%d,%d,fin)', $k, $t + $fenetre, $t, $t, $t + $fenetre);
-        if (Db::n('SELECT n FROM {freins} WHERE cle=%s', $k) > $max) { throw new Refus('trop_de_demandes', 'Trop de demandes. Réessayez plus tard.', 429); }
+        // LAST_INSERT_ID garde le rang de cette demande : relire le compteur refuserait aussi les premières quand plusieurs arrivent ensemble.
+        $x = Db::exec('INSERT INTO {freins} (cle,n,fin) VALUES (%s,1,%d) ON DUPLICATE KEY UPDATE n=LAST_INSERT_ID(IF(fin<=%d,1,n+1)), fin=IF(fin<=%d,%d,fin)', $k, $t + $fenetre, $t, $t, $t + $fenetre);
+        if (($x === 1 ? 1 : Db::n('SELECT LAST_INSERT_ID()')) > $max) { throw new Refus('trop_de_demandes', 'Trop de demandes. Réessayez plus tard.', 429); }
     }
     static function bloque(string $sujet, int $max): bool { return Db::n('SELECT n FROM {freins} WHERE cle=%s AND fin>%d', self::cle($sujet), time()) >= $max; }
     static function oublier(string $sujet): void { Db::exec('DELETE FROM {freins} WHERE cle=%s', self::cle($sujet)); }

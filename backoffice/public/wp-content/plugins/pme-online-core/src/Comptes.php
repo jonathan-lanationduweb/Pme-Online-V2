@@ -34,47 +34,53 @@ final class Comptes {
 
     static function connecterMembre(string $email, string $mdp): array {
         $u = self::authentifier($email, $mdp); $m = Membre::charger($u->ID);
-        if (!$m || $m['etat'] === 'supprime') { throw new Refus('identifiants', 'Identifiant ou mot de passe incorrect.', 401); }
-        if ($m['etat'] === 'a_confirmer') { self::envoyerConfirmation($u); throw new Refus('email_a_confirmer', "Confirmez d'abord votre adresse e-mail. Un nouveau lien vient d'être envoyé.", 403); }
+        if (!$m || !in_array($m['etat'], ['actif', 'suspendu'], true)) { throw new Refus('identifiants', 'Identifiant ou mot de passe incorrect.', 401); }
         Sessions::ouvrir($u); Db::modifier('membres', ['vu_le' => Temps::sql()], ['user_id' => $u->ID]);
         return Membre::profil($u->ID) + ['nonce' => wp_create_nonce('wp_rest')];
     }
 
-    static function inscrire(array $d): void {
-        self::mdpValide($d['mot_de_passe'], $d['email']);
-        if (empty($d['conditions'])) { throw new Refus('conditions', "Acceptez les conditions d'utilisation pour créer un compte."); }
-        Frein::compter('inscription|' . Frein::ip(), 10, 3600);
-        if ($u = get_user_by('email', $d['email'])) {
-            wp_hash_password($d['mot_de_passe']);
-            if (!Roles::equipe($u->ID)) { Avis::courriel($u->user_email, 'Vous avez déjà un compte PME-Online', "Une inscription vient d'être demandée avec votre adresse, qui a déjà un compte.\n\nSi c'était vous, connectez-vous ou demandez un nouveau mot de passe. Sinon, ignorez ce message.", 'deja|' . $u->ID . '|' . gmdate('YmdH')); }
-            return;
+    /** Étape 1 : l'adresse seule. Aucun compte et aucun mot de passe n'existent avant que son propriétaire ouvre le lien. Réponse toujours identique. */
+    static function inscrire(string $email): void {
+        Frein::compter('inscription|' . Frein::ip(), 10, 3600); $email = strtolower(trim($email));
+        $u = get_user_by('email', $email); $m = $u ? Membre::charger($u->ID) : null;
+        if ($u && Roles::equipe($u->ID)) { return; }
+        if ($u && ($m['etat'] ?? '') !== 'a_confirmer') {
+            Avis::courriel($u->user_email, 'Vous avez déjà un compte PME-Online', "Une inscription vient d'être demandée avec votre adresse, qui a déjà un compte.\n\nSi c'était vous, connectez-vous ou demandez un nouveau mot de passe. Sinon, ignorez ce message.", 'deja|' . $u->ID . '|' . gmdate('YmdH')); return;
         }
-        $u = Db::tx(static function () use ($d) {
-            $uid = wp_insert_user(['user_login' => 'm-' . bin2hex(random_bytes(8)), 'user_email' => $d['email'], 'user_pass' => $d['mot_de_passe'], 'first_name' => $d['prenom'], 'last_name' => $d['nom'],
-                'display_name' => $d['prenom'] . ' ' . $d['nom'], 'user_nicename' => bin2hex(random_bytes(8)), 'role' => 'pme_membre']);
-            if (is_wp_error($uid)) { throw new \RuntimeException($uid->get_error_code()); }
-            Db::inserer('membres', ['user_id' => $uid, 'fonction' => $d['fonction'] ?? '', 'cree_le' => Temps::sql()]);
+        self::envoyerInscription($email);
+    }
+    /** Un nouveau lien remplace le précédent. Au-delà de 3 par heure, rien ne part et le dernier lien reste valable. */
+    private static function envoyerInscription(string $email): void {
+        try { Frein::compter('inscription|c|' . $email, 3, 3600); } catch (Refus) { return; }
+        $j = bin2hex(random_bytes(32)); $h = hash('sha256', $j);
+        Db::tx(static function () use ($email, $j, $h): void {
+            Db::exec('INSERT INTO {inscriptions} (email,empreinte,expire_le,cree_le) VALUES (%s,%s,%s,%s) ON DUPLICATE KEY UPDATE empreinte=VALUES(empreinte), expire_le=VALUES(expire_le), cree_le=VALUES(cree_le)', $email, $h, Temps::sql(86400), Temps::sql());
+            Avis::courriel($email, 'Confirmez votre adresse e-mail', "Bonjour,\n\nUne inscription à PME-Online a été demandée avec votre adresse. Pour la confirmer et choisir votre mot de passe :\n" . PME_URL_PUBLIC . "/inscription/#confirmer=$j\n\nCe lien est valable 24 heures et ne sert qu'une fois. Un lien plus récent le remplace.\n\nSi vous n'avez rien demandé, ignorez ce message : aucun compte n'est créé.", 'insc|' . $h);
+        });
+    }
+    private static function lienInscription(string $j, bool $verrou = false): array {
+        return (preg_match('/^[a-f0-9]{64}$/D', $j) ? Db::ligne('SELECT id,email FROM {inscriptions} WHERE empreinte=%s AND expire_le>%s' . ($verrou ? ' FOR UPDATE' : ''), hash('sha256', $j), Temps::sql()) : null) ?? throw new Refus('lien_invalide', "Ce lien n'est plus valable. Demandez-en un nouveau.");
+    }
+    /** Ouverture du lien : dit quelle adresse est confirmée. Ne consomme pas le lien et ne crée rien. */
+    static function ouvrirInscription(string $j): array { Frein::compter('confirmer|' . Frein::ip(), 30, 3600); return ['email' => self::lienInscription($j)['email']]; }
+    /** Étape 2 : le propriétaire de l'adresse choisit son identité et son mot de passe. Le lien est consommé avec la création, ou pas du tout. */
+    static function terminerInscription(array $d): void {
+        Frein::compter('confirmer|' . Frein::ip(), 30, 3600);
+        if (empty($d['conditions'])) { throw new Refus('conditions', "Acceptez les conditions d'utilisation pour créer un compte."); }
+        Db::tx(static function () use ($d): void {
+            $l = self::lienInscription($d['jeton'], true); $email = $l['email']; self::mdpValide($d['mot_de_passe'], $email);
+            if (Db::exec('DELETE FROM {inscriptions} WHERE id=%d', $l['id']) !== 1) { throw Refus::conflit(); }
+            $qui = ['user_pass' => $d['mot_de_passe'], 'first_name' => $d['prenom'], 'last_name' => $d['nom'], 'display_name' => $d['prenom'] . ' ' . $d['nom']]; $avant = get_user_by('email', $email);
+            if ($avant) { // Reste de l'ancien parcours, jamais confirmé : tout ce qui avait été saisi est remplacé.
+                $uid = $avant->ID; if (Roles::equipe($uid) || Db::exec("UPDATE {membres} SET etat='actif', fonction=%s, preferences=NULL WHERE user_id=%d AND etat='a_confirmer'", $d['fonction'], $uid) !== 1) { throw new Refus('lien_invalide', "Ce lien n'est plus valable. Demandez-en un nouveau."); }
+                $r = wp_update_user(['ID' => $uid] + $qui); if (is_wp_error($r)) { throw new \RuntimeException($r->get_error_code()); } Sessions::revoquer($uid); Db::exec('DELETE FROM {consentements} WHERE user_id=%d', $uid);
+            } else {
+                $uid = wp_insert_user($qui + ['user_login' => 'm-' . bin2hex(random_bytes(8)), 'user_email' => $email, 'user_nicename' => bin2hex(random_bytes(8)), 'role' => 'pme_membre']);
+                if (is_wp_error($uid)) { throw new \RuntimeException($uid->get_error_code()); }
+                Db::inserer('membres', ['user_id' => $uid, 'etat' => 'actif', 'fonction' => $d['fonction'], 'cree_le' => Temps::sql()]);
+            }
             foreach (Db::lignes("SELECT id FROM {pages} WHERE etat='publiee' AND code IN ('conditions','confidentialite')") as $p) { Db::inserer('consentements', ['user_id' => $uid, 'page_id' => $p['id'], 'cree_le' => Temps::sql()]); }
             Journal::noter('inscription', 'compte', $uid, '', [], $uid);
-            return get_userdata($uid);
-        });
-        self::envoyerConfirmation($u);
-    }
-
-    static function envoyerConfirmation(\WP_User $u): void {
-        try { Frein::compter('confirmation|' . $u->ID, 5, 3600); } catch (Refus) { return; }
-        $j = bin2hex(random_bytes(32));
-        Db::inserer('jetons', ['user_id' => $u->ID, 'genre' => 'confirmation', 'empreinte' => hash('sha256', $j), 'expire_le' => Temps::sql(86400)]);
-        Avis::courriel($u->user_email, 'Confirmez votre adresse e-mail', "Bonjour,\n\nConfirmez votre adresse pour ouvrir votre compte PME-Online :\n" . PME_URL_PUBLIC . "/inscription/#confirmer=$j\n\nCe lien est valable 24 heures et ne sert qu'une fois.", 'conf|' . hash('sha256', $j));
-    }
-
-    static function confirmer(string $j): void {
-        Frein::compter('confirmer|' . Frein::ip(), 30, 3600);
-        Db::tx(static function () use ($j) {
-            $l = Db::ligne("SELECT id,user_id FROM {jetons} WHERE empreinte=%s AND genre='confirmation' FOR UPDATE", hash('sha256', $j));
-            if (!$l || Db::exec('UPDATE {jetons} SET utilise_le=%s WHERE id=%d AND utilise_le IS NULL AND expire_le>%s', Temps::sql(), $l['id'], Temps::sql()) !== 1) { throw new Refus('lien_invalide', "Ce lien n'est plus valable. Demandez-en un nouveau."); }
-            Db::exec("UPDATE {membres} SET etat='actif' WHERE user_id=%d AND etat='a_confirmer'", $l['user_id']);
-            Journal::noter('email_confirme', 'compte', (int) $l['user_id'], '', [], (int) $l['user_id']);
         });
     }
 
@@ -83,6 +89,7 @@ final class Comptes {
         Frein::compter('oubli|' . Frein::ip(), 10, 3600);
         $u = get_user_by('email', strtolower(trim($email)));
         if (!$u || Roles::equipe($u->ID) !== (PME_CONTEXTE === 'admin') || get_user_meta($u->ID, 'pme_desactive', true)) { return; }
+        if ((Membre::charger($u->ID)['etat'] ?? '') === 'a_confirmer') { self::envoyerInscription($u->user_email); return; } // Jamais confirmé : il reprend l'inscription.
         try { Frein::compter('oubli|c|' . $u->ID, 3, 3600); } catch (Refus) { return; }
         Avis::courriel($u->user_email, 'Choisir un nouveau mot de passe', "Bonjour,\n\nOuvrez ce lien pour choisir un nouveau mot de passe :\n" . self::lienMdp($u) . "\n\nIl est valable 30 minutes et ne sert qu'une fois. Si vous n'avez rien demandé, ignorez ce message.", 'oubli|' . $u->ID . '|' . microtime());
     }
@@ -95,10 +102,9 @@ final class Comptes {
         Frein::compter('reinit|' . Frein::ip(), 20, 3600);
         [$uid, $k] = array_pad(explode('.', $cle, 2), 2, ''); $u = ctype_digit($uid) ? get_userdata((int) $uid) : false;
         $non = new Refus('lien_invalide', "Ce lien n'est plus valable. Demandez-en un nouveau.");
-        if (!$u || Roles::equipe($u->ID) !== (PME_CONTEXTE === 'admin') || is_wp_error(check_password_reset_key($k, $u->user_login))) { throw $non; }
+        if (!$u || Roles::equipe($u->ID) !== (PME_CONTEXTE === 'admin') || (Membre::charger($u->ID)['etat'] ?? '') === 'a_confirmer' || is_wp_error(check_password_reset_key($k, $u->user_login))) { throw $non; }
         self::mdpValide($mdp, $u->user_email);
         reset_password($u, $mdp); Sessions::revoquer($u->ID);
-        Db::exec("UPDATE {membres} SET etat='actif' WHERE user_id=%d AND etat='a_confirmer'", $u->ID);
         Journal::noter('mot_de_passe_change', 'compte', $u->ID, '', [], $u->ID);
         Avis::courriel($u->user_email, 'Votre mot de passe a changé', "Le mot de passe de votre compte vient d'être modifié et tous vos appareils ont été déconnectés.\n\nSi ce n'était pas vous, demandez tout de suite un nouveau mot de passe.", 'mdp|' . $u->ID . '|' . microtime());
     }

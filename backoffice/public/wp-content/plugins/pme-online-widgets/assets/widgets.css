@@ -181,6 +181,7 @@
 /* Compte */
 .gco-carte { width: min(460px, 100%); margin-inline: auto; padding: 40px; display: grid; gap: 16px; background: var(--neige); color: var(--nuit); border: 1px solid var(--filet); border-radius: var(--r-panneau); box-shadow: var(--ombre); }
 .gco-carte h1 { font-size: 38px; } .gco-carte .pme-form > .btn { justify-self: stretch; } .gco-creer { padding-top: 16px; border-top: 1px solid var(--filet); font-size: 15px; } .gco-lien { font-size: 15px; }
+[data-pme-terminer]:not([hidden]) { display: grid; gap: 20px; } .pme-adresse { overflow-wrap: anywhere; }
 .gco-carte .lien { display: inline-block; padding: 4px 0; }
 .pme-succes { padding: 16px; border-radius: var(--r-controle); background: var(--glace-voile); } .pme-succes:focus { outline: none; }
 

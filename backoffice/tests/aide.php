@@ -2,6 +2,7 @@
 /** Aide de la recette : lecture de la base de test. */
 declare(strict_types=1);
 require dirname(__DIR__) . '/outils/commun.php'; if (pme_env() !== 'test') { exit(1); } pme_wordpress(); [, $c, $a] = $argv + [2 => ''];
+$faire = static function (string $c, string $a): void {
 if ($c === 'sql') { echo PME\Db::val($a); }
 elseif ($c === 'courriel') { $f = new ReflectionMethod(PME\Avis::class, 'ouvrir'); echo $f->invoke(null, (string) PME\Db::val("SELECT texte FROM {courriels} WHERE destinataire=%s ORDER BY id DESC LIMIT 1", $a)); }
 elseif ($c === 'dernier') { wp_set_current_user((int) $a); echo PME\Roles::dernierResponsable((int) $a) && !current_user_can('delete_user', (int) $a) && !current_user_can('promote_user', (int) $a) ? 'dernier protégé' : 'non protégé'; }
@@ -16,3 +17,9 @@ elseif ($c === 'source') { // panne | retour | retrait REF : la source fictive r
 elseif ($c === 'elementor') { require_once ABSPATH . 'wp-admin/includes/plugin.php'; $a === 'non' ? deactivate_plugins('elementor/elementor.php', true) : activate_plugin('elementor/elementor.php', '', false, true); echo is_plugin_active('elementor/elementor.php') ? 'actif' : 'coupé'; }
 elseif ($c === 'role') { echo implode(',', get_userdata((int) $a)->roles ?? []); }
 elseif ($c === 'liberer') { PME\Db::exec('DELETE FROM {freins}'); }
+elseif ($c === 'inscription_expiree') { PME\Db::exec('UPDATE {inscriptions} SET expire_le=%s WHERE email=%s', PME\Temps::sql(-1), $a); }
+elseif ($c === 'compte_a_confirmer') { [$m, $p] = explode('|', $a); $u = wp_insert_user(['user_login' => 'm-' . bin2hex(random_bytes(6)), 'user_pass' => $p, 'user_email' => $m, 'display_name' => 'Faux Nom', 'role' => 'pme_membre']); PME\Db::inserer('membres', ['user_id' => $u, 'etat' => 'a_confirmer', 'cree_le' => PME\Temps::sql()]); }
+};
+// « serie » : un seul processus pour toute une série, une demande JSON par ligne.
+if ($c !== 'serie') { $faire($c, $a); exit; }
+while (($l = fgets(STDIN)) !== false) { [$x, $y] = json_decode($l, true); wp_cache_flush(); ob_start(); try { $faire($x, $y); $r = ['ok', ob_get_clean()]; } catch (Throwable $e) { ob_end_clean(); $r = ['ko', $e->getMessage()]; } echo json_encode($r), "\n"; flush(); }

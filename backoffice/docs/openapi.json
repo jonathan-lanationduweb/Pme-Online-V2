@@ -89,7 +89,7 @@
         },
         "/inscription": {
             "post": {
-                "summary": "Création de compte",
+                "summary": "Demande d'inscription : envoie un lien, ne crée aucun compte",
                 "x-acces": "public",
                 "security": [],
                 "responses": {
@@ -111,32 +111,10 @@
                                     "email": {
                                         "type": "string",
                                         "format": "email"
-                                    },
-                                    "mot_de_passe": {
-                                        "type": "string",
-                                        "writeOnly": true
-                                    },
-                                    "prenom": {
-                                        "type": "string",
-                                        "maxLength": 60
-                                    },
-                                    "nom": {
-                                        "type": "string",
-                                        "maxLength": 60
-                                    },
-                                    "fonction": {
-                                        "type": "string",
-                                        "maxLength": 120
-                                    },
-                                    "conditions": {
-                                        "type": "boolean"
                                     }
                                 },
                                 "required": [
-                                    "email",
-                                    "mot_de_passe",
-                                    "prenom",
-                                    "nom"
+                                    "email"
                                 ]
                             }
                         }
@@ -146,7 +124,7 @@
         },
         "/confirmation": {
             "post": {
-                "summary": "Confirmation de l'adresse",
+                "summary": "Ouverture du lien reçu : adresse concernée",
                 "x-acces": "public",
                 "security": [],
                 "responses": {
@@ -172,6 +150,63 @@
                                 },
                                 "required": [
                                     "jeton"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/inscription/fin": {
+            "post": {
+                "summary": "Création du compte par le propriétaire de l'adresse",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "jeton": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    },
+                                    "prenom": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "nom": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "fonction": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    },
+                                    "mot_de_passe": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    },
+                                    "conditions": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "jeton",
+                                    "prenom",
+                                    "nom",
+                                    "mot_de_passe"
                                 ]
                             }
                         }
