@@ -104,6 +104,12 @@ final class Site {
         $d = Saisie::lire(['q' => $q], Entreprises::RECHERCHE); $r = Entreprises::chercher($d, 1, 8);
         return ['total' => $r['total'], 'elements' => array_map(static fn($f) => $f + ['etat' => self::revendication((int) $f['id'])], $r['elements'])];
     }
+    /** Nombres affichés aux visiteurs : toujours comptés dans la base, jamais écrits à la main. */
+    static function chiffres(): array {
+        static $c = null; if ($c !== null) { return $c; } $p = "FROM {sujets} s JOIN {categories} c ON c.id=s.categorie_id WHERE s.etat='publie' AND c.actif=1"; $n = static fn(string $t): int => (int) (wp_count_posts($t)->publish ?? 0);
+        return $c = ['entreprises' => Db::n('SELECT COUNT(*) FROM {entreprises} e WHERE ' . Entreprises::PUBLIEE), 'verifiees' => Db::n('SELECT COUNT(*) FROM {entreprises} e WHERE ' . Entreprises::VERIFIEE), 'sujets' => Db::n("SELECT COUNT(*) $p"), 'resolus' => Db::n("SELECT COUNT(*) $p AND s.solution_id>0"), 'sans_reponse' => Db::n("SELECT COUNT(*) $p AND s.reponses=0"),
+            'reponses' => Db::n("SELECT COALESCE(SUM(s.reponses),0) $p"), 'appels' => Db::n("SELECT COUNT(*) FROM {appels} a JOIN {entreprises} e ON e.id=a.entreprise_id WHERE a.etat='publie' AND a.masque=0 AND a.limite_le>%s AND e.etat='active'", Temps::sql()), 'fiches' => $n(Editorial::TYPES['guide']), 'cours' => $n(Editorial::TYPES['academie']), 'articles' => $n('post')];
+    }
     static function secteurs(): array { return array_column(Db::lignes('SELECT id,nom FROM {secteurs} WHERE actif=1 ORDER BY position,nom'), 'nom', 'id'); }
     /** Dossiers du membre connecté, avec leurs pièces (nom et état, jamais le contenu). */
     static function dossiers(): array {

@@ -62,15 +62,20 @@ final class Avis {
     static function lues(int $id): void { Db::exec('UPDATE {notifications} SET lu_le=%s WHERE user_id=%d AND lu_le IS NULL' . ($id ? ' AND id=' . $id : ''), Temps::sql(), Membre::connecte()); }
 }
 
-/** Mise en forme volontairement réduite : titres « ## », listes « - », paragraphes. Aucun HTML accepté. */
+/** Mise en forme volontairement réduite : titres « ## », listes « - » ou « 1. », paragraphes. Aucun HTML accepté. */
 final class Texte {
     static function html(string $t): string {
         $o = '';
         foreach (preg_split('/\n\s*\n/', str_replace("\r", '', trim($t))) as $b) {
             $l = array_values(array_filter(array_map('trim', explode("\n", $b)), static fn($x) => $x !== '')); if (!$l) { continue; }
             if (str_starts_with($l[0], '## ')) { $o .= '<h2>' . esc_html(substr(array_shift($l), 3)) . '</h2>'; if (!$l) { continue; } }
+            if (!array_filter($l, static fn($x) => !preg_match('/^\d{1,2}\. /', $x))) { $o .= '<ol>' . implode('', array_map(static fn($x) => '<li>' . esc_html(preg_replace('/^\d{1,2}\. /', '', $x)) . '</li>', $l)) . '</ol>'; continue; }
             $o .= !array_filter($l, static fn($x) => !str_starts_with($x, '- ')) ? '<ul>' . implode('', array_map(static fn($x) => '<li>' . esc_html(substr($x, 2)) . '</li>', $l)) . '</ul>' : '<p>' . implode('<br>', array_map('esc_html', $l)) . '</p>';
         } return $o;
+    }
+    /** Ancre chaque titre et renvoie le sommaire : [texte, [ancre => titre]]. $article : numéroter « Article 1 ». */
+    static function plan(string $h, bool $article = false): array {
+        $t = []; $h = (string) preg_replace_callback('~<h2\b([^>]*)>(.*?)</h2>~s', static function (array $m) use (&$t, $article): string { $n = count($t) + 1; $id = preg_match('/\bid="([\w-]+)"/', $m[1], $x) ? $x[1] : "s$n"; $t[$id] = trim(wp_strip_all_tags($m[2])); return '<h2' . ($x ? $m[1] : ' id="' . $id . '"' . $m[1]) . '>' . ($article ? '<span class="gj-num">Article ' . $n . '</span>' : '') . $m[2] . '</h2>'; }, $h); return [$h, $t];
     }
 }
 
@@ -103,12 +108,14 @@ final class Editorial {
     static function vue(\WP_Post $p, bool $complet): array {
         $g = array_search($p->post_type, self::TYPES, true); $m = static fn($k) => (string) get_post_meta($p->ID, '_pme_' . $k, true);
         $o = ['id' => $p->ID, 'titre' => $p->post_title, 'resume' => $p->post_excerpt, 'theme' => $m('theme'), 'modifie_le' => Temps::iso($p->post_modified_gmt)];
-        $o += $g === 'guide' ? ['verifie_le' => $m('verifie_le')] : ['niveau' => $m('niveau'), 'duree' => (int) $m('duree'), 'modules' => array_map(static fn($x) => $complet ? ['code' => $x['code'], 'titre' => $x['titre'], 'html' => Texte::html($x['texte'])] : ['code' => $x['code'], 'titre' => $x['titre']], self::modules($m('modules')))];
+        $o += $g === 'guide' ? ['verifie_le' => $m('verifie_le'), 'minutes' => max(1, (int) ceil(count(preg_split('/\s+/', trim($p->post_content))) / 180))] : ['niveau' => $m('niveau'), 'duree' => (int) $m('duree'), 'modules' => array_map(static fn($x) => $complet ? ['code' => $x['code'], 'titre' => $x['titre'], 'html' => Texte::html($x['texte'])] : ['code' => $x['code'], 'titre' => $x['titre']], self::modules($m('modules')))];
         return $complet ? $o + ['html' => Texte::html($p->post_content)] + ($g === 'guide' ? ['sources' => array_values(array_filter(array_map('trim', explode("\n", $m('sources')))))] : []) : $o;
     }
     /** Cours : modules déjà terminés par le membre connecté. */
     static function faits(int $cours): array { $u = get_current_user_id(); return $u ? array_column(Db::lignes('SELECT module FROM {progressions} WHERE user_id=%d AND cours_id=%d', $u, $cours), 'module') : []; }
-    static function publies(string $genre, int $page, string $q): array { $w = new \WP_Query(['post_type' => self::TYPES[$genre], 'post_status' => 'publish', 'posts_per_page' => 20, 'paged' => $page, 's' => $q, 'orderby' => 'title', 'order' => 'ASC']); return ['elements' => array_map(static fn($p) => self::vue($p, false), $w->posts), 'total' => $w->found_posts, 'page' => $page, 'pages' => max(1, $w->max_num_pages)]; }
+    static function publies(string $genre, int $page, string $q, string $theme = '', int $par = 20): array { $w = new \WP_Query(['post_type' => self::TYPES[$genre], 'post_status' => 'publish', 'posts_per_page' => $par, 'paged' => $page, 's' => $q, 'orderby' => ['date' => 'DESC', 'ID' => 'DESC']] + ($theme === '' ? [] : ['meta_key' => '_pme_theme', 'meta_value' => $theme])); return ['elements' => array_map(static fn($p) => self::vue($p, false), $w->posts), 'total' => $w->found_posts, 'page' => $page, 'pages' => max(1, $w->max_num_pages)]; }
+    /** Thèmes des contenus publiés, avec leur nombre. */
+    static function themes(string $genre): array { static $o = []; if (isset($o[$genre])) { return $o[$genre]; } global $wpdb; $t = []; foreach ($wpdb->get_results($wpdb->prepare("SELECT m.meta_value t, COUNT(*) n FROM $wpdb->postmeta m JOIN $wpdb->posts p ON p.ID=m.post_id WHERE m.meta_key='_pme_theme' AND m.meta_value<>'' AND p.post_type=%s AND p.post_status='publish' GROUP BY m.meta_value ORDER BY MIN(p.ID)", self::TYPES[$genre])) as $x) { $t[$x->t] = (int) $x->n; } return $o[$genre] = $t; }
     static function publie(string $genre, int $id): array { $p = self::charger($genre, $id); if ($p->post_status !== 'publish') { throw Refus::absent(); } return self::vue($p, true); }
     static function progresser(int $cours, string $module, bool $fait): array {
         $uid = Membre::actif(); $c = self::publie('academie', $cours); if (!in_array($module, array_column($c['modules'], 'code'), true)) { throw Refus::absent('Module introuvable.'); }

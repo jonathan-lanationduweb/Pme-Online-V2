@@ -1,0 +1,19 @@
+<!-- Ressources : calcul du taux horaire | eicon-number-field | Ressources |  -->
+<section class="grs-outil-bloc" aria-labelledby="grs-t-outil">
+<div class="conteneur grs-outil">
+<div>
+<p class="surtitre grs-surtitre">{{t1|Texte|Outil gratuit}}</p>
+<h2 class="titre grs-outil-titre" id="grs-t-outil">{{t2|Titre|Calculer votre taux horaire}}</h2>
+<p>{{t3|Texte 2|Ce que vous devez facturer par heure pour couvrir vos charges et vous verser le salaire visé. Rien n'est enregistré.}}</p>
+<a class="lien" href="[[url|guide|?q=prix]]">{{t4|Lien|Comment fixer ses prix, la fiche complète}}</a>
+</div>
+<form class="grs-calc" data-pme-calcul>
+<label><b>{{t5|Libellé du champ|Charges fixes mensuelles (loyer, assurances, véhicule…)}}</b><span><input class="saisie" type="number" id="c-fix" value="1400" min="0" step="100"> {{t6|Texte 3|€}}</span></label>
+<label><b>{{t7|Libellé du champ 2|Salaire net mensuel visé}}</b><span><input class="saisie" type="number" id="c-sal" value="2800" min="0" step="100"> {{t8|Texte 4|€}}</span></label>
+<label><b>{{t9|Libellé du champ 3|Heures facturables par semaine}}</b><span><input class="saisie" type="number" id="c-h" value="28" min="1" max="70"> {{t10|Texte 5|h}}</span></label>
+<label><b>{{t11|Libellé du champ 4|Semaines travaillées par an}}</b><span><input class="saisie" type="number" id="c-s" value="45" min="1" max="52"> {{t12|Texte 6|sem.}}</span></label>
+<output class="grs-calc-res" id="c-res" for="c-sal c-fix c-h c-s"></output>
+<p class="grs-meta">{{t13|Texte 7|Estimation simplifiée : cotisations sociales prises à 45 % du net. Votre expert-comptable affinera.}}</p>
+</form>
+</div>
+</section>

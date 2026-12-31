@@ -135,6 +135,8 @@ final class Entreprises {
         $r = Liste::page('e.*, s.nom secteur', "FROM {entreprises} e LEFT JOIN {secteurs} s ON s.id=e.secteur_id WHERE $ou", $a, $page, $par, ['nom' => 'e.nom, e.id', 'recentes' => 'e.creation DESC, e.id DESC', 'verifiees' => "e.badge IN ('verifie','a_renouveler') DESC, e.nom, e.id"][$d['tri']]);
         $r['elements'] = array_map([self::class, 'publique'], $r['elements']); return $r;
     }
+    /** Villes les plus présentes dans l'annuaire public. */
+    static function villes(int $n): array { return array_column(Db::lignes('SELECT e.ville FROM {entreprises} e WHERE ' . self::PUBLIEE . " AND e.ville<>'' GROUP BY e.ville ORDER BY COUNT(*) DESC, e.ville LIMIT %d", $n), 'ville'); }
     static function fiche(int $id): array {
         $f = self::publique(Db::ligne('SELECT e.*, s.nom secteur FROM {entreprises} e LEFT JOIN {secteurs} s ON s.id=e.secteur_id WHERE e.id=%d AND ' . self::PUBLIEE, $id) ?? throw Refus::absent('Entreprise introuvable.'));
         $f['etablissements'] = array_map(static fn($b) => ['siege' => (bool) $b['siege']] + $b, Db::lignes("SELECT siret,siege,nom,adresse,code_postal,ville FROM {etablissements} WHERE entreprise_id=%d AND etat='ouvert' ORDER BY siege DESC, siret LIMIT 50", $id)); return $f;

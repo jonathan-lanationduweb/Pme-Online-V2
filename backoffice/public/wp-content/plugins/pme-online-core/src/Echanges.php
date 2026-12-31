@@ -168,6 +168,12 @@ final class Messagerie {
 final class Forum {
     static function titre(int $id): string { return (string) (Db::val("SELECT titre FROM {sujets} WHERE id=%d AND etat='publie'", $id) ?? throw Refus::absent('Sujet introuvable.')); }
     static function categories(): array { return Db::lignes("SELECT c.id,c.code,c.nom,c.description,(SELECT COUNT(*) FROM {sujets} s WHERE s.categorie_id=c.id AND s.etat='publie') sujets FROM {categories} c WHERE c.actif=1 ORDER BY c.position,c.nom"); }
+    /** Catégories avec leurs réponses et leur dernier sujet actif, pour l'accueil du forum. */
+    static function index(): array {
+        $d = []; foreach (Db::lignes("SELECT s.categorie_id c, COUNT(*) n, SUM(s.reponses) r, CAST(SUBSTRING_INDEX(GROUP_CONCAT(s.id ORDER BY s.actif_le DESC, s.id DESC),',',1) AS UNSIGNED) der FROM {sujets} s WHERE s.etat='publie' GROUP BY s.categorie_id") as $x) { $d[(int) $x['c']] = $x; }
+        $t = []; if ($d) { foreach (Db::lignes('SELECT id,titre,actif_le FROM {sujets} WHERE id IN (' . implode(',', array_map('intval', array_column($d, 'der'))) . ')') as $x) { $t[(int) $x['id']] = ['id' => (int) $x['id'], 'titre' => $x['titre'], 'actif_le' => Temps::iso($x['actif_le'])]; } }
+        return array_map(static fn($c) => $c + ['reponses' => (int) ($d[(int) $c['id']]['r'] ?? 0), 'dernier' => $t[(int) ($d[(int) $c['id']]['der'] ?? 0)] ?? null], self::categories());
+    }
     static function creer(int $categorie, string $titre, string $texte): int {
         Membre::verifiee(); $uid = get_current_user_id(); Frein::compter("sujet|$uid", 10, 3600);
         if (!Db::n('SELECT COUNT(*) FROM {categories} WHERE id=%d AND actif=1', $categorie)) { throw new Refus('categorie', 'Catégorie non reconnue.'); }
@@ -338,6 +344,11 @@ final class Appels {
         $e = Membre::entreprise(Membre::actif()); $ou = "a.etat='publie' AND a.masque=0 AND a.limite_le>%s AND e.etat='active'"; $p = [Temps::sql()];
         if (!Membre::badge($e)) { $ou .= " AND a.visibilite='membres'"; } if ($secteur) { $ou .= ' AND a.secteur_id=%d'; $p[] = $secteur; } if ($q !== '') { $ou .= ' AND (a.titre LIKE %s OR a.texte LIKE %s)'; array_push($p, Liste::comme($q), Liste::comme($q)); }
         return Liste::page('a.id,a.titre,a.zone,a.budget_min,a.budget_max,a.limite_le,a.entreprise_id,e.nom entreprise', "FROM {appels} a JOIN {entreprises} e ON e.id=a.entreprise_id WHERE $ou", $p, $page, 20, 'a.id DESC');
+    }
+    /** Ce qu'un visiteur peut lire : le résumé, jamais le nom de l'acheteur ni le dossier. Un appel réservé aux entreprises vérifiées n'y figure pas. */
+    static function resumes(int $page, int $secteur = 0, string $q = '', int $par = 20): array {
+        $ou = "a.etat='publie' AND a.masque=0 AND a.limite_le>%s AND a.visibilite='membres' AND e.etat='active'"; $p = [Temps::sql()]; if ($secteur) { $ou .= ' AND a.secteur_id=%d'; $p[] = $secteur; } if ($q !== '') { $ou .= ' AND a.titre LIKE %s'; $p[] = Liste::comme($q); }
+        return Liste::page('a.id,a.titre,a.zone,a.secteur_id,a.budget_min,a.budget_max,a.limite_le,a.publie_le', "FROM {appels} a JOIN {entreprises} e ON e.id=a.entreprise_id WHERE $ou", $p, $page, $par, 'a.limite_le, a.id');
     }
     static function miens(int $page): array { $e = Membre::verifiee(); return Liste::page("a.id,a.titre,a.etat,a.masque,a.version,a.limite_le,(SELECT COUNT(*) FROM {offres} o WHERE o.appel_id=a.id AND o.etat NOT IN ('brouillon','retiree')) reponses", 'FROM {appels} a WHERE a.entreprise_id=%d', [$e['id']], $page); }
     static function lire(int $id): array {

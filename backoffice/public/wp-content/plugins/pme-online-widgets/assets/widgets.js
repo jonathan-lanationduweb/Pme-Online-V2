@@ -31,6 +31,7 @@
       if (x.type === 'file') { if (x.files.length) o[x.name] = (f.pmeFichiers ??= await deposer(x))[0]; }
       else if (x.dataset.type === 'absents') { o[x.name] ??= []; if (!x.checked) o[x.name].push(x.value); }
       else if (x.type === 'checkbox') o[x.name] = x.checked;
+      else if (x.type === 'radio') { if (x.checked) o[x.name] = x.value; }
       else o[x.name] = x.dataset.type === 'lignes' ? x.value.split('\n').map((l) => l.trim()).filter(Boolean) : x.value;
     }
     return o;
@@ -55,7 +56,7 @@
     },
     demande: async (f, d, brouillon) => {
       const e = [...f.querySelectorAll('.px-choisies input')].map((x) => Number(x.value)); if (!brouillon && !e.length) { f.querySelector('#pme-dest').focus(); throw new Error('Choisissez au moins une entreprise.'); }
-      const id = await enregistrer(f, '/devis'); if (!brouillon) await envoyer('POST', `/devis/${id}/envoi`, { entreprises: e }); aller(f.dataset.suite.replace('{id}', id));
+      const id = await enregistrer(f, '/devis'); if (!brouillon) await envoyer('POST', `/devis/${id}/envoi`, { entreprises: e }); if (f.dataset.brouillon) try { localStorage.removeItem(memoire(f)); } catch { /* stockage coupé */ } aller(f.dataset.suite.replace('{id}', id));
     },
     appel: async (f, d, brouillon) => { const id = await enregistrer(f, '/appels'); if (!brouillon) await envoyer('POST', `/appels/${id}/etat`, { etat: 'publie' }); aller(f.dataset.suite.replace('{id}', id)); },
     offre: async (f, d, brouillon) => { await envoyer('PUT', f.dataset.chemin, { ...(await corps(f)), envoyer: !brouillon }); aller(); },
@@ -107,6 +108,7 @@
 
   // --- Espace membre --------------------------------------------------------
   const el = (nom, texte, classe) => { const x = document.createElement(nom); if (texte) x.textContent = texte; if (classe) x.className = classe; return x; };
+  const choisie = (id, nom, ville) => { const li = el('li'), i = el('input'), s = el('span'), o = el('button', 'Retirer', 'btn px-discret btn-petit'); i.type = 'hidden'; i.name = 'entreprises'; i.value = id; i.dataset.hors = ''; s.append(el('strong', nom), ' ', el('span', ville, 'muet')); o.type = 'button'; o.dataset.pmeOter = ''; o.append(el('span', ' : ' + nom, 'sr')); li.append(i, s, o); return li; };
   const zoneErreur = (b) => { for (let p = b.parentElement; p; p = p.parentElement) { const z = p.querySelector(':scope > [data-pme-erreur]'); if (z) return z; if (p.matches('.pmew')) break; } const z = el('p', '', 'pme-avis pme-avis-erreur'); z.setAttribute('role', 'alert'); z.dataset.pmeErreur = ''; b.closest('.pmew').append(z); return z; };
   const telecharger = (blob, nom) => { const a = el('a'), u = URL.createObjectURL(blob); a.href = u; a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
   const occuper = async (b, f) => { const z = zoneErreur(b); dire(z, ''); b.disabled = true; try { await f(); } catch (x) { dire(z, x.message); } finally { b.disabled = false; } };
@@ -128,9 +130,9 @@
     'data-pme-ajouter': (b) => {
       const f = b.closest('[data-pme-destinataires]'), l = f.querySelector('.px-choisies'), z = zoneErreur(b); dire(z, '');
       if ([...l.querySelectorAll('input')].some((x) => x.value === b.dataset.pmeAjouter)) return dire(z, 'Cette entreprise est déjà choisie.'); if (l.children.length >= Number(f.dataset.max)) return dire(z, f.dataset.max + ' entreprises au plus.');
-      const li = el('li'), i = el('input'), s = el('span'), o = el('button', 'Retirer', 'btn px-discret btn-petit'); i.type = 'hidden'; i.name = 'entreprises'; i.value = b.dataset.pmeAjouter; i.dataset.hors = ''; s.append(el('strong', b.dataset.nom), ' ', el('span', b.dataset.ville, 'muet')); o.type = 'button'; o.dataset.pmeOter = ''; o.append(el('span', ' : ' + b.dataset.nom, 'sr')); li.append(i, s, o); l.append(li); b.closest('li').remove(); f.querySelector('#pme-dest').focus();
+      l.append(choisie(b.dataset.pmeAjouter, b.dataset.nom, b.dataset.ville)); b.closest('li').remove(); f.querySelector('#pme-dest').focus(); f.dispatchEvent(new Event('input', { bubbles: true }));
     },
-    'data-pme-oter': (b) => { const f = b.closest('[data-pme-destinataires]'); b.closest('li').remove(); f.querySelector('#pme-dest').focus(); },
+    'data-pme-oter': (b) => { const f = b.closest('[data-pme-destinataires]'); b.closest('li').remove(); f.querySelector('#pme-dest').focus(); f.dispatchEvent(new Event('input', { bubbles: true })); },
     'data-pme-anciens': (b) => occuper(b, async () => { const r = await envoyer('GET', `/conversations/${fil.dataset.pmeDiscussion}?avant=${fil.dataset.premier}`), h = fil.scrollHeight; fil.prepend(...r.messages.map(bulle)); if (r.messages.length) fil.dataset.premier = r.messages[0].id; fil.scrollTop += fil.scrollHeight - h; if (!r.plus) b.hidden = true; }),
   };
   document.addEventListener('click', (e) => {
@@ -147,10 +149,11 @@
   const suivre = () => encours ??= (async () => { const r = await envoyer('GET', `/conversations/${fil.dataset.pmeDiscussion}?apres=${fil.dataset.dernier}`), l = r.messages.filter((m) => m.id > Number(fil.dataset.dernier)); if (l.length) { fil.append(...l.map(bulle)); fil.dataset.dernier = l.at(-1).id; fil.scrollTop = fil.scrollHeight; } })().finally(() => { encours = null; });
   if (fil && !fil.closest('[data-apercu]')) { fil.scrollTop = fil.scrollHeight; setInterval(() => { if (!document.hidden) suivre().catch(() => {}); }, 15000); }
 
-  // Brouillon du forum : dans ce navigateur seulement.
+  // Brouillon du forum et de la demande de devis : dans ce navigateur seulement.
   document.querySelectorAll('form[data-brouillon]').forEach((f) => {
-    if (f.closest('[data-apercu]')) return; try { const b = JSON.parse(localStorage.getItem(memoire(f)) || '{}'); for (const [k, v] of Object.entries(b)) if (f.elements[k] && !f.elements[k].value) f.elements[k].value = v; } catch { /* brouillon illisible */ }
-    f.addEventListener('input', () => { try { localStorage.setItem(memoire(f), JSON.stringify(Object.fromEntries(new FormData(f)))); } catch { /* stockage coupé */ } });
+    if (f.closest('[data-apercu]')) return; const l = f.querySelector('.px-choisies');
+    try { const b = JSON.parse(localStorage.getItem(memoire(f)) || '{}'); for (const [k, v] of Object.entries(b)) if (typeof v === 'string' && f.elements[k] && !f.elements[k].value) f.elements[k].value = v; if (l && Array.isArray(b.choisies)) for (const [id, nom, ville] of b.choisies.slice(0, Number(l.parentElement.dataset.max))) if (/^\d+$/.test(id) && ![...l.querySelectorAll('input')].some((x) => x.value === id)) l.append(choisie(id, String(nom), String(ville))); } catch { /* brouillon illisible */ }
+    f.addEventListener('input', () => { try { const o = Object.fromEntries([...new FormData(f)].filter(([k, v]) => k !== 'entreprises' && typeof v === 'string')); if (l) o.choisies = [...l.children].map((x) => [x.querySelector('input').value, x.querySelector('strong').textContent, x.querySelector('.muet')?.textContent || '']); localStorage.setItem(memoire(f), JSON.stringify(o)); } catch { /* stockage coupé */ } });
   });
 
   // Liens reçus par e-mail : la clé est après le #, elle ne part jamais au serveur dans l'adresse.
@@ -162,4 +165,43 @@
   const adr = document.querySelector('[data-pme-adresse]');
   if (h.startsWith('#adresse=') && adr) { history.replaceState(null, '', location.pathname); const dit = (t, faux) => { adr.classList.toggle('pme-avis-erreur', !!faux); dire(adr, t); adr.focus(); }; envoyer('POST', '/adresse/confirmation', { jeton: h.slice(9) }).then(() => { document.querySelectorAll('[data-pme-ancienne]').forEach((x) => { x.hidden = true; }); dit('Votre nouvelle adresse est confirmée. Utilisez-la pour vous connecter.'); }).catch((x) => dit(x.message, true)); }
   if (h.startsWith('#cle=') && mdp) { history.replaceState(null, '', location.pathname); mdp.dataset.cle = decodeURIComponent(h.slice(5)); document.querySelector('[data-pme="oubli"]').hidden = true; mdp.closest('[data-pme-nouveau]').hidden = false; mdp.querySelector('input').focus(); }
+
+  // Calcul du taux horaire : tout reste dans la page.
+  document.querySelectorAll('[data-pme-calcul]').forEach((f) => {
+    const v = (i) => Math.max(0, Number(f.querySelector('#' + i).value) || 0), gras = (t) => el('strong', t, 'mono');
+    const calculer = () => { const h = Math.max(1, v('c-h') * v('c-s')), t = Math.ceil(((v('c-sal') * 1.45 + v('c-fix')) * 12) / h); f.querySelector('output').replaceChildren(el('span', 'Taux horaire minimum'), gras(`${t} € HT`), el('span', `soit ${t * 7} € la journée de 7 h · ${Math.round(h)} heures facturables par an`)); };
+    f.addEventListener('input', calculer); f.addEventListener('submit', (e) => e.preventDefault()); calculer();
+  });
+  // Questions fréquentes : la recherche ouvre les réponses trouvées et met à jour les nombres.
+  document.querySelectorAll('[data-pme-questions]').forEach((z) => {
+    const c = z.querySelector('input'), themes = [...document.querySelectorAll('.gf-theme')], sans = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    c.addEventListener('input', () => { const q = sans(c.value.trim()); let total = 0; for (const t of themes) { let n = 0; for (const d of t.querySelectorAll('details')) { const ok = !q || sans(d.textContent).includes(q); d.hidden = !ok; d.open = !!q && ok; if (ok) n++; } t.hidden = !n; const x = document.querySelector(`[data-n="${t.id}"]`); if (x) { x.textContent = n; x.closest('li').classList.toggle('gf-zero', !n); } total += n; } document.getElementById('gf-etat').textContent = total + (total > 1 ? ' questions' : ' question'); document.getElementById('gf-vide').hidden = total > 0; });
+    const cible = h && document.getElementById(h.slice(1))?.querySelector('details'); if (cible) cible.open = true;
+  });
+
+  // Demande de devis en étapes. Sans script, toutes les questions restent affichées à la suite.
+  document.querySelectorAll('[data-pme-etapes]').forEach((scene) => {
+    const f = scene.querySelector('form'); if (!f || scene.closest('[data-apercu]')) return;
+    const ecrans = [...f.querySelectorAll('.gd-ecran')], nav = f.querySelector('[data-pme-progres]'), liste = nav.querySelector('ol'), pied = f.querySelector('[data-pme-pied]'), avant = pied.querySelector('[data-pme-avant]'), apres = pied.querySelector('[data-pme-apres]'), envoi = f.querySelector('[data-pme-envoi]') || f.querySelector('button[type="submit"]:not([name])').parentElement, bandeau = document.querySelector('[data-pme-question]'), aide = document.querySelector('[data-pme-aide]'), zone = f.querySelector('.pme-avis-erreur'); let ici = 0, vu = 0;
+    const valeur = (e) => { if (e.matches('[data-pme-choix]')) return [...e.querySelectorAll('.px-choisies strong')].map((x) => x.textContent).join(', '); return [...e.querySelectorAll('input,textarea,select')].filter((x) => x.name && (x.type !== 'radio' || x.checked)).map((x) => (x.type === 'radio' ? x.parentElement.querySelector('.gd-carte-titre').textContent : x.type === 'file' ? x.files[0]?.name || '' : x.type === 'date' && x.value ? x.value.split('-').reverse().join('/') : x.value.trim())).filter(Boolean).join(' · '); };
+    const manque = (e) => { const x = [...e.querySelectorAll('input,textarea,select')].find((c) => c.willValidate && !c.checkValidity()); if (x) { dire(zone, `${f.querySelector(`label[for="${x.id}"]`)?.textContent || 'Ce champ'} : ${x.validity.valueMissing ? 'à renseigner.' : x.validationMessage}`); x.setAttribute('aria-invalid', 'true'); x.focus(); return true; } if (e.matches('[data-pme-choix]') && !e.querySelector('.px-choisies input')) { dire(zone, 'Choisissez au moins une entreprise.'); e.querySelector('#pme-dest').focus(); return true; } return false; };
+    const montrer = (n, bouger = true) => {
+      ici = n; vu = Math.max(vu, n); dire(zone, ''); f.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); ecrans.forEach((e, i) => { e.hidden = i !== n; }); const e = ecrans[n], fin = n === ecrans.length - 1;
+      nav.querySelector('[data-pme-compteur]').textContent = `Étape ${n + 1} sur ${ecrans.length}`; nav.querySelector('[data-pme-nom]').textContent = e.dataset.nom; [...liste.children].forEach((l, i) => { const b = l.firstChild; b.disabled = i > vu; l.className = i === n ? 'actif' : i <= vu ? 'fait' : ''; if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      if (bandeau) { bandeau.textContent = e.dataset.question; aide.textContent = e.dataset.aide; } avant.hidden = !n; apres.hidden = fin; envoi.hidden = !fin;
+      if (fin) e.querySelector('dl').replaceChildren(...ecrans.slice(0, -1).map((x, i) => { const d = el('div'), b = el('button', 'Modifier', 'gd-modif'); b.type = 'button'; b.append(el('span', ' : ' + x.dataset.nom, 'sr')); b.addEventListener('click', () => montrer(i)); d.append(el('dt', x.dataset.nom), el('dd', valeur(x) || 'Non précisé'), b); return d; }));
+      if (bouger) { (bandeau || nav).scrollIntoView({ block: 'center' }); bandeau?.focus({ preventScroll: true }); }
+    };
+    ecrans.forEach((e, i) => { const l = el('li'), b = el('button'); b.type = 'button'; b.append(el('span', String(i + 1), 'gd-num'), el('span', e.dataset.nom, 'gd-lib')); b.addEventListener('click', () => { if (i < ici || !manque(ecrans[ici])) montrer(i); }); l.append(b); liste.append(l); });
+    avant.addEventListener('click', () => montrer(ici - 1)); apres.addEventListener('click', () => { if (!manque(ecrans[ici])) montrer(ici + 1); });
+    f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input') && e.target.id !== 'pme-dest' && ici < ecrans.length - 1) { e.preventDefault(); apres.click(); } });
+    scene.classList.add('gd-pret'); nav.hidden = pied.hidden = false; montrer(0, false);
+  });
+
+  // Appels d'offres : tri des lignes affichées, par colonne.
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pme-tri]'); if (!b) return; const th = b.closest('th'), n = [...th.parentElement.children].indexOf(th), t = b.closest('table').tBodies[0], sens = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1, cle = (l) => l.cells[n].dataset.tri ?? l.cells[n].textContent.trim();
+    for (const x of th.parentElement.children) x.setAttribute('aria-sort', 'none'); th.setAttribute('aria-sort', sens > 0 ? 'ascending' : 'descending');
+    t.append(...[...t.rows].sort((x, y) => sens * (cle(x).localeCompare(cle(y), 'fr', { numeric: true }))));
+  });
 })();

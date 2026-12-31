@@ -5,16 +5,12 @@ use PME\{Entreprises, Fichiers, Refus, Saisie, Site, Sources, Temps, Verificatio
 
 /** HTML des blocs, sans Elementor ni SQL. Tout texte passe par e() ou esc_url(). Les droits sont ceux des services appelés. */
 final class Rendu {
-    private const ICONES = ['sceau' => ['0 0 16 16', '<circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" fill="none" stroke="var(--coche,#FEF9FD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'], 'loupe' => ['0 0 16 16', '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></g>'],
-        'lieu' => ['0 0 16 16', '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g>'], 'fleche' => ['0 0 16 16', '<path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'],
-        'coche' => ['0 0 16 16', '<path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'], 'cadenas' => ['0 0 16 16', '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g>'],
-        'reglages' => ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></g>']];
     static bool $editeur = false;
 
     static function bloc(string $bloc, array $s, bool $editeur = false): string {
         if (!isset(Catalogue::blocs()[$bloc])) { return ''; }
         self::$editeur = $editeur; $s = array_replace(Catalogue::defauts($bloc), array_filter($s, static fn($v) => $v !== null)); $f = lcfirst(str_replace(' ', '', ucwords(str_replace('-', ' ', $bloc))));
-        try { $h = is_callable([Espace::class, $f]) ? Espace::$f($s) : (is_callable([Affaires::class, $f]) ? Affaires::$f($s) : self::$f($s)); }
+        try { $h = Sections::existe($bloc) ? Sections::rendre($bloc, $s) : (is_callable([Espace::class, $f]) ? Espace::$f($s) : (is_callable([Affaires::class, $f]) ? Affaires::$f($s) : self::$f($s))); }
         catch (Refus $x) { $h = self::avis($x->getMessage(), 'erreur'); }
         catch (\Throwable $x) { $n = bin2hex(random_bytes(4)); error_log("PME bloc $n $bloc : " . $x->getMessage() . ' @ ' . basename($x->getFile()) . ':' . $x->getLine()); $h = self::avis("Cette partie de la page n'a pas pu être chargée. Rechargez la page dans un instant. Référence : $n.", 'erreur'); }
         return $h === '' ? '' : '<div class="pmew pmew-' . $bloc . '"' . ($editeur ? ' data-apercu' : '') . '>' . $h . '</div>';
@@ -37,7 +33,7 @@ final class Rendu {
 
     // --- Briques -----------------------------------------------------------
     private static function e(mixed $v): string { return esc_html((string) $v); }
-    private static function ic(string $n, string $c = ''): string { [$b, $p] = self::ICONES[$n]; return '<svg' . ($c ? " class=\"$c\"" : '') . " viewBox=\"$b\" aria-hidden=\"true\" focusable=\"false\">$p</svg>"; }
+    static function ic(string $n, string $c = ''): string { static $l = null; $l ??= require dirname(__DIR__) . '/modeles/icones.php'; [$b, $p] = $l[$n]; return '<svg' . ($c ? " class=\"$c\"" : '') . " viewBox=\"$b\" aria-hidden=\"true\" focusable=\"false\">$p</svg>"; }
     static function oui(array $s, string $k): bool { return ($s[$k] ?? '') === 'yes'; }
     static function avis(string $t, string $genre = 'info'): string { return '<p class="pme-avis pme-avis-' . $genre . '" role="' . ($genre === 'erreur' ? 'alert' : 'status') . '">' . self::e($t) . '</p>'; }
     /** Adresse choisie par la mise en page : page du site ou https seulement. */
@@ -98,7 +94,7 @@ final class Rendu {
                 . (($a = $f['activite'] ?: $f['secteur']) ? '<p class="ga-res-act">' . self::e($a) . '</p>' : '');
             if (self::oui($s, 'meta')) { $h .= '<p class="ga-res-meta">' . ($f['ville'] ? '<span>' . self::ic('lieu') . self::e($f['ville']) . ($f['code_postal'] ? ' (' . self::e(substr($f['code_postal'], 0, 2)) . ')' : '') . '</span>' : '') . ($f['effectif'] ? '<span>' . self::e($f['effectif']) . '</span>' : '') . ($f['creation'] ? '<span class="mono">depuis ' . self::e(substr($f['creation'], 0, 4)) . '</span>' : '') . '</p>'; }
             if (self::oui($s, 'services') && $f['services']) { $h .= '<ul class="ga-services" aria-label="Services">'; foreach (array_slice($f['services'], 0, 4) as $x) { $h .= '<li>' . self::e($x) . '</li>'; } $h .= '</ul>'; }
-            $h .= '</div><span class="ga-res-actions" aria-hidden="true"><span class="btn btn-contour btn-petit">' . self::e($s['bouton']) . '</span></span></article></li>';
+            $h .= '</div><div class="ga-res-actions">' . ($f['verifiee'] ? '<a class="btn btn-contour btn-petit" href="' . esc_url(Site::url('messages') . '?entreprise=' . $f['id']) . '">' . self::ic('bulle') . 'Message<span class="sr"> à ' . self::e($f['nom']) . '</span></a><a class="btn btn-clair btn-petit" href="' . esc_url(Site::url('devis') . '?entreprise=' . $f['id']) . '">Demander un devis<span class="sr"> à ' . self::e($f['nom']) . '</span></a>' : '<span class="btn btn-contour btn-petit" aria-hidden="true">' . self::e($s['bouton']) . '</span>') . '</div></article></li>';
         }
         $h .= '</ol>'; if ($r['pages'] > 1) {
             $h .= '<nav class="ga-pages" aria-label="Pages de résultats">'; $av = 0;
@@ -254,7 +250,7 @@ final class Rendu {
     }
 
     // --- Compte ------------------------------------------------------------
-    private static function carte(array $s, string $dedans): string { return '<div class="gco-carte"><h1 class="titre">' . self::e($s['titre']) . '</h1>' . ($s['texte'] !== '' ? '<p class="muet">' . self::e($s['texte']) . '</p>' : '') . $dedans . '</div>'; }
+    private static function carte(array $s, string $dedans): string { return '<div class="gco-carte"><a class="gco-marque" href="' . esc_url(Site::url('accueil')) . '">' . self::ic('sceau', 'sceau') . 'PME-Online</a><h1 class="titre">' . self::e($s['titre']) . '</h1>' . ($s['texte'] !== '' ? '<p class="muet">' . self::e($s['texte']) . '</p>' : '') . $dedans . '</div>'; }
     /** Les trois temps de l'inscription. */
     private static function etapes(int $n): string { $h = '<ol class="pme-etapes" aria-label="Étapes de l\'inscription">'; foreach (['Adresse', 'Compte', 'Entreprise'] as $i => $t) { $h .= '<li' . ($i + 1 === $n ? ' aria-current="step"' : '') . '><span class="mono" aria-hidden="true">' . ($i + 1) . '</span>' . $t . '</li>'; } return $h . '</ol>'; }
     private static function dejaConnecte(): string { $v = Site::visiteur(); return $v['connecte'] && !self::$editeur ? '<div class="gco-carte"><h1 class="titre">Vous êtes connecté</h1><p>Compte : ' . self::e($v['nom']) . '</p><a class="btn btn-action" href="' . esc_url(Site::url($v['entreprise'] || $v['demande'] ? 'dossier' : 'mon-entreprise')) . '">' . ($v['entreprise'] || $v['demande'] ? 'Ouvrir mon dossier' : 'Rattacher mon entreprise') . '</a><button class="btn btn-contour" type="button" data-pme-deconnexion>Se déconnecter</button></div>' : ''; }
