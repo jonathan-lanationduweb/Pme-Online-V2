@@ -1,0 +1,92 @@
+/* Réglages mobiles des pages, écrits dans le socle du front V2. À charger après les styles de chaque page. */
+@media (max-width: 720px) {
+  :root .gaod-onglets { gap: 4px 20px; }
+  :root .gfm-onglets a, :root .gaol-onglets a, :root .gr-onglets button, :root .gr-fil-onglets button { padding: 10px 10px 8px; font-size: 14px; }
+}
+@media (max-width: 720px) {
+  :root body .gs-repondre { bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+:root .gi-pub { padding-top: 8px; padding-bottom: 8px; }
+:root .gi-pub .espace-pub { min-height: 200px; }
+@media (hover: hover) {
+  :root .gr-rel-grille li:hover { background: var(--glace-voile); }
+}
+:root .gr-petite-liste strong a, :root .gr-qui strong a, :root .gr-r-qui strong a { text-decoration: none; }
+:root .gr-petite-liste strong a:hover, :root .gr-qui strong a:hover, :root .gr-r-qui strong a:hover { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 3px; }
+@media (max-width: 720px) {
+  :root .gr-post .gr-plus summary { width: 44px; height: 44px; }
+  :root body :is(.gaod-som, .gar-som, .gj-som, .gf-index) a { display: flex; }
+  :root body :is(.gs-preuves summary) { padding-block: 11px; }
+  :root .gs-motifs label { min-height: 44px; }
+  :root .grs-filtres label, :root .gaol-bientot { display: flex; align-items: center; min-height: 44px; }
+  :root .gi-cherche-champ input { min-height: 44px; }
+  :root .gr-genres span { display: inline-flex; align-items: center; min-height: 44px; }
+  :root .gr-plus summary { width: 44px; height: 44px; }
+  :root .gr-plus-menu > * { min-height: 48px; }
+  :root .gr-icone { width: 44px; height: 44px; }
+  :root .gr-tags { gap: 0 14px; }
+  :root .gr-tags button { min-height: 44px; }
+  :root .gd-ent input { width: 22px; height: 22px; }
+}
+@media (max-width: 720px) {
+  :root .grs-parcours li a { display: flex; align-items: center; min-height: 44px; }
+}
+:root .choix-mobile, :root .ouvre-filtres, :root .ga-voir, :root .ga-raz, :root .grs-voir { display: none; }
+@media (max-width: 720px) {
+  :root body .cache-mobile, :root body .gf-index.a-menu > ol, :root body .gf-index.a-menu > p, :root body .a-menu .gaol-filtres-lib { display: none !important; }
+  :root .choix-mobile select, :root .gac-niveau select { min-height: 48px; font-size: 16px; font-weight: 500; color: var(--nuit); appearance: none; padding-right: 40px; background: var(--neige) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%231C3041' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; }
+  :root body .gfm-onglets.a-menu { padding-block: 16px 0; }
+  :root body .gaol-filtres.a-menu { margin: 20px 0 12px; }
+  :root body :is(.gof-outils, .gbl-outils, .gac-filtres) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  :root body .gac-niveau { display: grid; gap: 6px; }
+  :root body .gac-niveau label { font-size: 14px; font-weight: 600; color: var(--nuit); }
+  :root body .gac-niveau select { width: 100%; }
+  :root.js body .grs-filtres:not([data-ouvert]) { display: none; }
+  :root body .grs-filtres { display: grid; gap: 0; }
+  :root body .grs-filtres label { min-height: 48px; font-size: 16px; }
+  :root body .grs-voir { display: flex; justify-content: center; width: 100%; min-height: 48px; }
+  :root body .gaol-tete { padding-bottom: 0; }
+  :root body .gaol-onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-bottom: 0; }
+  :root body .gaol-onglets a { flex-direction: column; justify-content: center; gap: 2px; min-height: 60px; padding: 8px 4px; text-align: center; line-height: 1.25; font-size: 14px; border-bottom-width: 3px; }
+  :root body .gaol-corps { margin-top: 16px; }
+  :root body .gaol-barre { display: grid; gap: 14px; padding: 14px; box-shadow: none; border: 1px solid var(--filet); }
+  :root body .gaol-vues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2); }
+  :root body .gaol-vues .puce { justify-content: center; align-items: center; min-height: 52px; padding: 6px 4px; text-align: center; line-height: 1.2; background: none; color: var(--nuit); border-radius: 9px; }
+  :root body .gaol-vues .puce[aria-pressed="true"] { background: var(--nuit); color: var(--neige); }
+  :root body .gaol-actions { display: grid; gap: 10px; }
+  :root .gaol-actions .btn-action { order: -1; }
+  :root body .gg-parcours-int > div { justify-items: stretch; text-align: center; }
+  :root body .gi-heros-actions { display: grid; gap: 6px; justify-items: center; }
+  :root body div.gr-fil-onglets { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  :root body .gr-fil-onglets button { flex: 1 1 auto; padding-inline: 2px; white-space: nowrap; font-size: clamp(12px, 3.7vw, 15px); }
+  html:not([data-compte="visiteur"]) body .gr-fil-onglets button { font-size: clamp(11.5px, 3.3vw, 15px); letter-spacing: -.01em; }
+  :root body .gs-partage { position: static; gap: 8px; }
+  :root body .gs-partage-btn { justify-content: center; }
+}
+:root body .grs-parcours article { display: flex; flex-direction: column; }
+:root body .grs-parcours article > ol { margin-bottom: 20px; }
+:root body .grs-parcours article > .btn { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; margin-top: auto; text-align: center; }
+@media (max-width: 720px) {
+  :root body .grs-filtres fieldset { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  :root body .grs-filtres-titre { display: none; }
+  :root body .grs-filtres legend { font-size: 15px; color: var(--nuit); margin-bottom: 2px; }
+  :root body .grs-filtres input { width: 22px; height: 22px; }
+  :root body .gr-genres span { display: inline-flex; align-items: center; justify-content: center; }
+  :root body .gaol-chiffres div { display: flex; flex-direction: column; justify-content: space-between; }
+  :root body .gaod-onglets button { flex-wrap: wrap; gap: 0 6px; }
+}
+@media (max-width: 720px) {
+  :root body .grs-parcours li { align-items: center; }
+  :root body .gfm-regle { display: block; }
+  :root body .gfm-regle .sceau { display: inline-block; vertical-align: -3px; margin-right: 6px; }
+  :root body .gfm-regle a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 720px) {
+  :root body .gfm-onglets.a-menu { flex: 1 1 100%; min-width: 0; padding: 16px 0 20px; }
+  :root body .gfm-onglets.a-menu .choix-mobile { width: 100%; max-width: none; margin: 0; }
+}
+@media (max-width: 720px) {
+  :root body .a-menu, :root body .gfm-barre, :root body .gg-barre { position: static; }
+}
+html[data-sans-badge] .gs-repondre { position: static; }
+:root .gs-repondre > .badge-requis { width: min(760px, 100% - 32px); margin-inline: auto; }

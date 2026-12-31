@@ -1,0 +1,227 @@
+/* Styles repris du front V2 : pages/appels-d-offres.css, pages/appel-d-offres.css. « :root » les place au-dessus des styles génériques d'Elementor. */
+:root .gaol-tete { background: var(--nuit); color: var(--c2); padding: 48px 0 56px; }
+:root .gaol-tete-int { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; }
+:root .gaol-sur { font-size: 13px; font-weight: 600; color: var(--glace); }
+:root .gaol-titre { font-size: clamp(40px, 5vw, 60px); color: var(--c1); margin: 4px 0 12px; }
+:root .gaol-intro { max-width: 52ch; }
+:root .gaol-chiffres { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--filet-clair); }
+:root .gaol-chiffres div { padding: 16px 16px 0 0; }
+:root .gaol-chiffres dt { font-size: 13px; color: var(--c3); }
+:root .gaol-chiffres dd { font-size: 32px; color: var(--c1); line-height: 1.2; }
+:root .gaol-corps { margin-top: -24px; }
+:root .gaol-barre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-carte); background: var(--neige); box-shadow: var(--ombre); }
+:root .gaol-vues, :root .gaol-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+:root .gaol-vues .puce { min-height: 36px; padding-inline: 14px; border: 0; cursor: pointer; font-size: 14px; }
+:root .gaol-alerte-ok { margin-top: 12px; padding: 12px 16px; border-radius: var(--r-controle); background: var(--glace-voile); font-size: 15px; }
+:root .gaol-alerte-ok[hidden] { display: none; }
+:root .gaol-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0 16px; }
+:root .gaol-filtres-lib { font-size: 13px; font-weight: 600; color: var(--t2); margin-right: 4px; }
+:root .gaol-filtres .puce { border: 1px solid transparent; cursor: pointer; }
+:root .gaol-filtres .puce[aria-pressed="false"] { background: transparent; border-color: var(--filet-fort); }
+:root .gaol-filtres .puce[aria-pressed="false"]:hover { border-color: var(--nuit); }
+:root .gaol-bientot { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 14px; font-weight: 500; cursor: pointer; }
+:root .gaol-bientot input { width: 18px; height: 18px; accent-color: var(--amarante); }
+:root .gaol-cadre { border: 1px solid var(--filet); border-radius: var(--r-carte); overflow: hidden; }
+:root .gaol-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+:root .gaol-table thead th { background: var(--surface-2); text-align: left; padding: 0; }
+:root .gaol-table thead button { display: inline-flex; align-items: center; gap: 6px; width: 100%; padding: 12px 16px; border: 0; background: none; font-size: 13px; font-weight: 600; color: var(--nuit); cursor: pointer; }
+:root .gaol-table thead button svg { width: 12px; height: 12px; opacity: .35; transition: transform .2s var(--courbe), opacity .2s; }
+:root .gaol-table th[aria-sort="ascending"] svg { opacity: 1; color: var(--bleu); transform: rotate(180deg); }
+:root .gaol-table th[aria-sort="descending"] svg { opacity: 1; color: var(--bleu); }
+:root .gaol-table thead .gaol-num button { justify-content: flex-end; }
+:root .gaol-table td { padding: 16px; border-top: 1px solid var(--filet); vertical-align: top; }
+:root .gaol-table tbody tr { transition: background-color .15s; }
+:root .gaol-table tbody tr:hover { background: var(--surface); }
+:root .gaol-num { text-align: right; white-space: nowrap; }
+:root .gaol-objet { display: block; font-weight: 600; color: var(--nuit); text-decoration: none; }
+:root .gaol-objet:hover { text-decoration: underline; text-decoration-color: var(--bleu); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:root .gaol-sous { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; }
+:root .gaol-ach { display: inline-flex; align-items: center; gap: 6px; }
+:root .gaol-reb { display: block; font-size: 14px; }
+:root .gaol-reb-proche { color: var(--amarante); font-weight: 400; }
+:root .gaol-date { display: block; font-size: 12px; color: var(--t2); }
+:root .gaol-vide { padding: 48px 24px; text-align: center; }
+:root .gaol-vide[hidden] { display: none; }
+:root .gaol-vide-titre { font-family: var(--titre); letter-spacing: -.02em; font-size: 26px; }
+:root .gaol-pied-table { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; }
+:root .gaol-rappel { display: flex; gap: 10px; align-items: flex-start; margin-top: 32px; padding: 16px 20px; border-radius: var(--r-carte); background: var(--glace-voile); font-size: 15px; }
+:root .gaol-rappel svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--nuit); }
+@media (max-width: 960px) {
+  :root .gaol-tete-int { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 760px) {
+  :root .gaol-tete { padding: 32px 0 48px; }
+  :root .gaol-chiffres dd { font-size: 26px; }
+  :root .gaol-bientot { margin-left: 0; }
+  :root .gaol-cadre { border: 0; overflow: visible; }
+  :root .gaol-table thead { display: none; }
+  :root .gaol-table, :root .gaol-table tbody { display: block; }
+  :root .gaol-table tbody { display: grid; gap: 12px; }
+  :root .gaol-table tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 16px; border: 1px solid var(--filet); border-radius: var(--r-carte); }
+  :root .gaol-table tbody tr[hidden] { display: none; }
+  :root .gaol-table td { display: block; padding: 0; border: 0; text-align: left; }
+  :root .gaol-table td[data-l="Objet"] { grid-column: 1 / -1; }
+  :root .gaol-table td[data-l="Clôture"] { grid-column: 2; grid-row: 2 / span 2; text-align: right; }
+  :root .gaol-table td[data-l="Lieu"]::before, :root .gaol-table td[data-l="Budget HT"]::before { content: attr(data-l) " · "; font-family: var(--interface); color: var(--t2); font-size: 13px; }
+}
+:root .gaol-lndw { padding-bottom: 64px; }
+:root .gaol-note-visiteur { margin: 0 0 14px; padding: 12px 16px; border-radius: 10px; background: var(--glace-voile); font-size: 14px; }
+:root .gaol-onglets { display: flex; gap: 4px; margin-top: 28px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--filet-clair); }
+:root .gaol-onglets a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 12px 12px 10px; border-bottom: 2px solid transparent; font-size: 15px; font-weight: 500; color: var(--c2); text-decoration: none; }
+:root .gaol-onglets a:hover { color: var(--neige); }
+:root .gaol-onglets [aria-current="page"] { color: var(--neige); font-weight: 600; border-bottom-color: var(--glace); }
+:root .gaol-onglets .mono { font-size: 12px; padding: 1px 6px; border-radius: 6px; background: rgb(254 249 253 / .1); color: var(--glace); }
+:root .gaol-vue[hidden] { display: none !important; }
+:root .gof-outils { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+:root .gof-puces { display: flex; gap: 6px; flex-wrap: wrap; }
+:root .gof-puces .puce { border: 0; cursor: pointer; font: inherit; font-size: 14px; }
+:root .gof-puces .puce[aria-pressed="true"] { background: var(--nuit); color: var(--neige); }
+:root .gof-meta { font-size: 14px; color: var(--t2); }
+:root .gof-meta strong { color: var(--nuit); font-weight: 600; }
+:root .gof-meta .sceau, :root .gof-promos .sceau { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; color: var(--bleu); --coche: var(--nuit); }
+:root .gof-travail { display: grid; gap: 10px; }
+:root .gof-travail li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px; align-items: center; padding: 18px 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); }
+:root .gof-travail li[hidden] { display: none; }
+:root .gof-travail li:hover { border-color: var(--filet-fort); }
+:root .gof-type { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--glace); color: var(--nuit); font-size: 12px; font-weight: 600; }
+:root .gof-type-emploi { background: var(--nuit); color: var(--glace); }
+:root .gof-type-st { background: none; box-shadow: inset 0 0 0 1px var(--filet-fort); }
+:root .gof-travail h2 { margin: 6px 0 2px; font-size: 18px; font-weight: 600; line-height: 1.3; }
+:root .gof-travail h2 a { color: var(--nuit); text-decoration: none; }
+:root .gof-travail h2 a:hover { text-decoration: underline; text-decoration-color: var(--bleu); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:root .gof-travail dl { display: flex; gap: 28px; }
+:root .gof-travail dt { font-size: 12px; color: var(--t2); }
+:root .gof-travail dd { font-size: 15px; font-weight: 600; white-space: nowrap; }
+:root .gof-intro { color: var(--t2); margin-bottom: 16px; }
+:root .gof-promos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+:root .gof-promos li { display: grid; align-content: start; gap: 8px; padding: 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); font-size: 14px; color: var(--t2); }
+:root .gof-remise { justify-self: start; padding: 4px 10px; border-radius: 8px; background: var(--amarante); color: var(--neige); font-size: 18px; font-weight: 600; }
+:root .gof-promos h2 { font-size: 18px; font-weight: 600; color: var(--nuit); line-height: 1.3; }
+:root .gof-fin { font-size: 13px; font-weight: 600; color: var(--nuit); }
+:root .gof-promos .lien { justify-self: start; margin-top: 4px; }
+@media (max-width: 1080px) {
+  :root .gof-promos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  :root .gof-travail li { grid-template-columns: 1fr; gap: 12px; }
+  :root .gof-travail .btn { justify-content: center; }
+  :root .gof-promos { grid-template-columns: 1fr; }
+}
+:root .gaod { padding-top: 24px; }
+:root .gaod-fil { font-size: 14px; color: var(--t2); display: flex; gap: 8px; align-items: center; }
+:root .gaod-fil a { color: var(--nuit); text-underline-offset: 3px; }
+:root .gaod-tete { padding: 24px 0 32px; display: grid; gap: 12px; }
+:root .gaod-ref { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+:root .gaod-ref .mono { color: var(--t2); }
+:root .gaod-titre { font-size: clamp(36px, 4.6vw, 56px); max-width: 20ch; }
+:root .gaod-acheteur { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; justify-self: start; }
+:root .gaod-acheteur > span:last-child { display: grid; }
+:root .gaod-acheteur:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+:root .gaod-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 14px; font-weight: 700; flex: none; }
+:root .gaod-logo svg { width: 20px; height: 20px; }
+:root .gaod-logo-a { background: var(--amarante); }
+:root .gaod-onglets { display: flex; gap: 24px; border-bottom: 1px solid var(--filet); overflow-x: auto; }
+:root .gaod-onglets button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 0; border: 0; background: none; font-weight: 600; color: var(--t2); cursor: pointer; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; }
+:root .gaod-onglets button[aria-selected="true"] { color: var(--nuit); box-shadow: inset 0 -3px 0 var(--amarante); }
+:root .gaod-auteur { font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: var(--glace-voile); color: var(--nuit); }
+:root .gaod-plan { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; margin-top: 32px; }
+:root .gaod-doc, :root .gaod-reponses { grid-column: 1; grid-row: 1; }
+:root .gaod-doc[hidden], :root .gaod-reponses[hidden] { display: none; }
+:root .gaod-panneau { grid-column: 2; grid-row: 1; position: sticky; top: 92px; display: grid; gap: 16px; padding: 24px; border: 1px solid var(--filet); border-radius: var(--r-panneau); background: var(--neige); box-shadow: var(--ombre); }
+:root .gaod-som { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 12px 16px; margin-bottom: 8px; border-radius: var(--r-controle); background: var(--surface); font-size: 14px; }
+:root .gaod-som a { color: var(--nuit); text-decoration: none; }
+:root .gaod-som a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--bleu); }
+:root .gaod-sec { padding: 32px 0; border-bottom: 1px solid var(--filet); display: grid; gap: 12px; scroll-margin-top: 88px; max-width: 72ch; }
+:root .gaod-sec h2 { display: flex; align-items: baseline; gap: 14px; font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 28px; line-height: 1.2; }
+:root .gaod-sec h2 > .mono:first-child { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--nuit); color: var(--neige); font-size: 14px; flex: none; transform: translateY(-4px); }
+:root .gaod-compte { font-size: 14px; color: var(--t2); }
+:root .gaod-note { font-size: 14px; color: var(--t2); }
+:root .gaod-lots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+:root .gaod-lot { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: var(--r-carte); background: var(--glace-voile); }
+:root .gaod-lot > .mono { color: var(--t2); }
+:root .gaod-lot h3 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+:root .gaod-lot ul { display: grid; gap: 4px; font-size: 15px; }
+:root .gaod-lot li { padding-left: 16px; position: relative; }
+:root .gaod-lot li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 2px; background: var(--bleu); }
+:root .gaod-lot-budget { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--filet-fort); font-size: 14px; }
+:root .gaod-criteres { display: grid; gap: 12px; }
+:root .gaod-criteres li { display: grid; grid-template-columns: 220px 1fr 48px; align-items: center; gap: 16px; }
+:root .gaod-criteres .mono { text-align: right; font-size: 15px; }
+:root .gaod-jauge { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+:root .gaod-jauge span { display: block; height: 100%; background: var(--bleu); border-radius: 5px; }
+:root .gaod-pieces { display: grid; gap: 8px; }
+:root .gaod-pieces li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 12px 12px 12px 16px; border: 1px solid var(--filet); border-radius: var(--r-controle); }
+:root .gaod-pieces svg { width: 20px; height: 20px; color: var(--bleu); }
+:root .gaod-pieces span { display: grid; font-weight: 500; }
+:root .gaod-pieces small { font-size: 12px; color: var(--t2); overflow-wrap: anywhere; }
+:root .gaod-qr { display: grid; gap: 8px; padding: 16px 0; border-top: 1px solid var(--filet); }
+:root .gaod-q { font-weight: 600; }
+:root .gaod-r { padding-left: 16px; border-left: 2px solid var(--bleu); }
+:root .gaod-qui { display: block; font-size: 13px; font-weight: 500; color: var(--t2); }
+:root .gaod-poser { display: flex; gap: 8px; }
+:root .gaod-poser .saisie { flex: 1; }
+:root .gaod-sec-reponse { border-bottom: 0; }
+:root .gaod-depli { border-radius: var(--r-panneau); background: var(--nuit); color: var(--c1); overflow: hidden; }
+:root .gaod-depli summary { display: flex; align-items: center; gap: 14px; padding: 20px 24px; cursor: pointer; list-style: none; font-family: var(--titre); letter-spacing: -.02em; font-size: 26px; }
+:root .gaod-depli summary::-webkit-details-marker { display: none; }
+:root .gaod-depli summary .mono { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--glace); color: var(--nuit); font-size: 14px; flex: none; }
+:root .gaod-depli summary svg { width: 20px; height: 20px; margin-left: auto; transition: transform .25s var(--courbe); }
+:root .gaod-depli[open] summary svg { transform: rotate(180deg); }
+:root .gaod-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px; background: var(--neige); color: var(--nuit); border: 1px solid var(--nuit); border-radius: 0 0 var(--r-panneau) var(--r-panneau); }
+:root .gaod-large { grid-column: 1 / -1; }
+:root .gaod-lots-choix { grid-column: 1 / -1; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+:root .gaod-lots-choix legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+:root .gaod-form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+:root .gaod-envoye { display: flex; gap: 10px; align-items: center; padding: 16px 20px; border-radius: var(--r-carte); background: var(--glace-voile); }
+:root .gaod-envoye[hidden], :root .gaod-depli[hidden] { display: none; }
+:root .gaod-envoye svg { width: 20px; height: 20px; color: var(--bleu); flex: none; }
+:root .gaod-echeance { padding: 20px; border-radius: var(--r-carte); background: var(--glace); box-shadow: inset 0 4px 0 var(--bleu); }
+:root .gaod-ech-lib { font-size: 14px; font-weight: 600; }
+:root .gaod-ech-reb { font-size: 40px; line-height: 1.15; color: var(--nuit); }
+:root .gaod-ech-date { font-size: 13px; }
+:root .gaod-faits { display: grid; }
+:root .gaod-faits div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--filet); font-size: 15px; }
+:root .gaod-faits dt { color: var(--t2); }
+:root .gaod-faits dd { text-align: right; }
+:root .gaod-repondre { width: 100%; }
+:root .gaod-sec-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+:root .gaod-sec-actions .btn { padding-inline: 8px; font-size: 13px; }
+:root .gaod-partage { display: flex; gap: 16px; }
+:root .gaod-lien-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; font-size: 14px; font-weight: 500; color: var(--nuit); text-decoration: none; cursor: pointer; }
+:root .gaod-lien-btn svg { width: 16px; height: 16px; color: var(--bleu); }
+:root .gaod-lien-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root .gaod-cadre-txt { font-size: 13px; color: var(--t2); padding-top: 12px; border-top: 1px solid var(--filet); }
+:root .gaod-reponses { display: grid; gap: 16px; }
+:root .gaod-tri { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+:root .gaod-tri .saisie { width: auto; }
+:root .gaod-liste { display: grid; border-top: 1px solid var(--filet); }
+:root .gaod-liste li { display: grid; grid-template-columns: auto minmax(0, 1fr) 90px 60px 130px auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--filet); }
+:root .gaod-l-nom { display: grid; }
+:root .gaod-l-nom a { font-weight: 600; color: var(--nuit); text-underline-offset: 3px; }
+:root .gaod-l-nom small { font-size: 13px; color: var(--t2); }
+:root .gaod-statut { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); justify-self: start; }
+:root .gaod-statut-pre { background: var(--glace); }
+:root .gaod-l-act { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+:root .gaod-non { border: 0; background: none; font-size: 14px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:root .gaod-ecarte { opacity: .6; }
+:root .gaod-auteur-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1080px) {
+  :root .gaod-plan { grid-template-columns: 1fr; gap: 32px; }
+  :root .gaod-panneau { grid-column: 1; grid-row: 1; position: static; }
+  :root .gaod-doc, :root .gaod-reponses { grid-row: 2; }
+}
+@media (max-width: 720px) {
+  :root .gaod-lots, :root .gaod-form { grid-template-columns: 1fr; }
+  :root .gaod-criteres li { grid-template-columns: 1fr 48px; gap: 6px 12px; }
+  :root .gaod-criteres li > span:first-child { grid-column: 1 / -1; }
+  :root .gaod-pieces li { grid-template-columns: auto 1fr; }
+  :root .gaod-pieces .btn { grid-column: 2; justify-self: start; }
+  :root .gaod-poser { flex-direction: column; }
+  :root .gaod-depli summary { font-size: 21px; padding: 16px; }
+  :root .gaod-form { padding: 16px; }
+  :root .gaod-liste li { grid-template-columns: auto 1fr auto; gap: 8px 12px; }
+  :root .gaod-l-nom { grid-column: 2 / -1; }
+  :root .gaod-liste li > .mono:nth-of-type(1) { grid-column: 2; }
+  :root .gaod-statut, :root .gaod-l-act { grid-column: 1 / -1; }
+  :root .gaod-l-act { justify-content: flex-start; }
+}

@@ -1,0 +1,146 @@
+/* Styles repris du front V2 : pages/ressources.css. « :root » les place au-dessus des styles génériques d'Elementor. */
+:root .grs-tete { background: var(--glace); padding: 32px 0 48px; }
+:root .grs-tete-grille { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: end; }
+:root .grs-ariane ol { display: flex; gap: 6px; font-size: 13px; color: var(--t2); }
+:root .grs-ariane li + li::before { content: "›"; margin-right: 6px; }
+:root .grs-ariane a { color: var(--nuit); }
+:root .grs-h1 { font-size: clamp(36px, 5vw, 60px); margin-top: 16px; max-width: 16ch; }
+:root .grs-sous { margin-top: 12px; font-size: 17px; max-width: 58ch; color: var(--t1); }
+:root .grs-cherche { position: relative; display: flex; gap: 8px; margin-top: 24px; max-width: 720px; padding: 6px; border-radius: 14px; background: var(--neige); box-shadow: var(--ombre); }
+:root .grs-cherche > svg { position: absolute; left: 20px; top: 50%; width: 18px; height: 18px; translate: 0 -50%; color: var(--t2); pointer-events: none; }
+:root .grs-cherche input { flex: 1; min-width: 0; min-height: 52px; padding: 0 12px 0 44px; border: 0; background: none; font: inherit; font-size: 16px; }
+:root .grs-cherche input:focus-visible { outline: 2px solid var(--bleu); outline-offset: 0; border-radius: 10px; }
+:root .grs-populaires { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 14px; font-size: 14px; color: var(--t2); }
+:root .grs-populaires a { padding: 4px 10px; border: 1px solid var(--filet-fort); border-radius: 8px; background: rgb(254 249 253 / .5); font: inherit; font-size: 13px; font-weight: 500; color: var(--nuit); cursor: pointer; }
+:root .grs-populaires a:hover { background: var(--neige); border-color: var(--nuit); }
+:root .grs-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+:root .grs-chiffres > div { padding: 14px 16px; border-radius: 12px; background: rgb(254 249 253 / .6); }
+:root .grs-chiffres dt { font-size: 13px; color: var(--t2); }
+:root .grs-chiffres dd { font-size: 26px; color: var(--nuit); }
+:root .grs-section { padding-top: 56px; }
+:root .grs-portes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -28px; position: relative; }
+:root .grs-porte { display: grid; grid-template-rows: 150px 1fr; overflow: hidden; border-radius: var(--r-panneau); background: var(--neige); border: 1px solid var(--filet); box-shadow: var(--ombre); color: var(--nuit); text-decoration: none; transition: transform .25s var(--courbe), border-color .25s var(--courbe); }
+:root .grs-porte:hover { transform: translateY(-3px); border-color: var(--filet-fort); }
+:root .grs-porte img { width: 100%; height: 100%; object-fit: cover; }
+:root .grs-porte-txt { display: grid; align-content: start; gap: 6px; padding: 18px 20px 20px; font-size: 14px; color: var(--t2); }
+:root .grs-porte-sur { font-size: 13px; font-weight: 600; color: var(--amarante); }
+:root .grs-porte strong { font-size: 30px; color: var(--nuit); }
+:root .grs-porte-lien { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 600; color: var(--nuit); }
+:root .grs-porte-lien svg { width: 16px; height: 16px; transition: translate .25s var(--courbe); }
+:root .grs-porte:hover .grs-porte-lien svg { translate: 4px 0; }
+:root .grs-h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 30px; line-height: 1.15; }
+:root .grs-sec-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+:root .grs-meta { font-size: 14px; color: var(--t2); }
+:root .grs-themes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 20px; }
+:root .grs-themes a { display: grid; width: 100%; padding: 0; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); overflow: hidden; text-align: left; font: inherit; color: var(--nuit); cursor: pointer; transition: border-color .2s var(--courbe), transform .2s var(--courbe), box-shadow .2s var(--courbe); }
+:root .grs-themes a:hover { transform: translateY(-2px); box-shadow: var(--ombre); }
+:root .grs-themes a[aria-current="true"] { border-color: var(--nuit); box-shadow: inset 0 0 0 1px var(--nuit); }
+:root .grs-themes img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+:root .grs-themes span { display: grid; gap: 2px; padding: 12px 14px 14px; }
+:root .grs-themes strong { font-size: 15px; font-weight: 600; line-height: 1.25; }
+:root .grs-themes small { color: var(--t2); font-size: 12px; }
+:root .grs-parcours-bloc { margin-top: 64px; padding: 56px 0; background: var(--nuit); color: var(--c1); }
+:root .grs-parcours-bloc .grs-h2 { color: var(--neige); }
+:root .grs-parcours-bloc .grs-meta { color: var(--c2); }
+:root .grs-parcours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+:root .grs-parcours article { display: grid; align-content: start; gap: 12px; padding: 22px; border-radius: var(--r-carte); background: rgb(254 249 253 / .06); box-shadow: inset 0 0 0 1px var(--filet-clair); }
+:root .grs-p-num { color: var(--glace); font-size: 12px; }
+:root .grs-parcours h3 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 24px; color: var(--neige); }
+:root .grs-parcours ol { counter-reset: e; display: grid; gap: 8px; margin-bottom: 6px; }
+:root .grs-parcours li { counter-increment: e; display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 14px; line-height: 1.4; }
+:root .grs-parcours li::before { content: counter(e); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bleu); color: var(--nuit); font-size: 12px; font-weight: 700; }
+:root .grs-parcours a { color: var(--c1); text-decoration: none; }
+:root .grs-parcours li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root .grs-parcours li > span { color: var(--c2); }
+:root .grs-prep { font-size: 12px; white-space: nowrap; }
+:root .grs-prep::before { content: "· "; }
+:root .grs-parcours .btn { justify-self: start; color: var(--neige); border-color: var(--filet-clair); }
+:root .grs-parcours .btn:hover { border-color: var(--glace); background: rgb(254 249 253 / .06); }
+:root .grs-biblio { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+:root .grs-filtres { position: sticky; top: 92px; }
+:root .grs-filtres-titre { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+:root .grs-filtres fieldset { border: 0; border-top: 1px solid var(--filet); padding: 14px 0 10px; margin: 0; display: grid; gap: 8px; }
+:root .grs-filtres legend { float: left; width: 100%; font-size: 13px; font-weight: 600; color: var(--t2); margin-bottom: 8px; padding: 0; }
+:root .grs-filtres label { clear: both; display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+:root .grs-filtres label .mono { margin-left: auto; font-size: 12px; color: var(--t2); }
+:root .grs-filtres input { width: 18px; height: 18px; accent-color: var(--nuit); flex: none; }
+:root .grs-theme-actif { font-family: var(--corps, inherit); font-size: 18px; color: var(--amarante); }
+:root .grs-theme-actif button { border: 0; background: var(--surface-2); border-radius: 6px; width: 24px; height: 24px; cursor: pointer; font-size: 16px; line-height: 1; color: var(--nuit); vertical-align: 3px; }
+:root .grs-tri { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--t2); }
+:root .grs-tri select { width: auto; min-height: 40px; padding: 6px 12px; font: inherit; font-size: 14px; }
+:root .grs-compte { font-size: 14px; color: var(--t2); margin: -8px 0 14px; }
+:root .grs-compte strong { color: var(--nuit); }
+:root .grs-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+:root .grs-r a, :root .grs-r > div { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; height: 100%; padding: 18px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); color: var(--nuit); text-decoration: none; transition: border-color .2s var(--courbe), box-shadow .2s var(--courbe), transform .2s var(--courbe); }
+:root .grs-r a:hover { border-color: var(--filet-fort); box-shadow: var(--ombre); transform: translateY(-2px); }
+:root .grs-r > div { border-style: dashed; background: none; }
+:root .grs-r-haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+:root .grs-fmt { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); font-size: 12px; font-weight: 600; }
+:root .grs-fmt svg { width: 13px; height: 13px; }
+:root .grs-r-fiche .grs-fmt { background: var(--glace); }
+:root .grs-r-formation .grs-fmt { background: var(--nuit); color: var(--glace); }
+:root .grs-r-modele .grs-fmt { box-shadow: inset 0 0 0 1px var(--nuit); background: none; }
+:root .grs-r-forum .grs-fmt { background: var(--glace-voile); }
+:root .grs-r-outil .grs-fmt { background: var(--amarante); color: var(--neige); }
+:root .grs-r-th { font-size: 12px; color: var(--t2); text-align: right; }
+:root .grs-r strong { font-size: 17px; font-weight: 600; line-height: 1.3; }
+:root .grs-r-d { font-size: 14px; color: var(--t2); }
+:root .grs-r-bas { display: flex; gap: 12px; padding-top: 10px; border-top: 1px solid var(--filet); font-size: 12px; color: var(--t2); }
+:root .grs-r-bas .mono { font-size: 12px; }
+:root .grs-vide { padding: 32px; text-align: center; color: var(--t2); border: 1px dashed var(--filet-fort); border-radius: var(--r-carte); }
+:root .grs-plus { display: flex; margin: 20px auto 0; }
+:root .grs-plus[hidden] { display: none; }
+:root .grs-outil-bloc { margin-top: 72px; padding: 56px 0; background: var(--glace-voile); }
+:root .grs-outil { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+:root .grs-outil-titre { font-size: clamp(30px, 3.4vw, 42px); margin: 6px 0 12px; }
+:root .grs-outil > div p { max-width: 46ch; margin-bottom: 14px; }
+:root .grs-calc { display: grid; gap: 14px; padding: 24px; border-radius: var(--r-panneau); background: var(--neige); box-shadow: var(--ombre); }
+:root .grs-calc label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+:root .grs-calc label > span { display: flex; align-items: center; gap: 8px; color: var(--t2); }
+:root .grs-calc input { max-width: 160px; font: inherit; font-size: 16px; }
+:root .grs-calc-res { display: grid; gap: 2px; padding: 16px 18px; border-radius: 12px; background: var(--nuit); color: var(--c2); font-size: 14px; }
+:root .grs-calc-res strong { font-size: 34px; color: var(--neige); font-weight: 500; }
+:root .grs-calc-res .mono { color: var(--glace); }
+:root .grs-fictif { margin: 24px 0 56px; }
+@media (max-width: 1180px) {
+  :root .grs-themes { grid-template-columns: repeat(3, 1fr); }
+  :root .grs-grille { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  :root .grs-portes { grid-template-columns: 1fr; }
+  :root .grs-porte { grid-template-rows: 120px 1fr; }
+  :root .grs-tete-grille, :root .grs-outil { grid-template-columns: 1fr; gap: 28px; }
+  :root .grs-chiffres { grid-template-columns: repeat(4, 1fr); }
+  :root .grs-parcours { grid-template-columns: 1fr; }
+  :root .grs-biblio { grid-template-columns: 1fr; }
+  :root .grs-filtres { position: static; display: flex; flex-wrap: wrap; gap: 0 24px; }
+  :root .grs-filtres-titre { width: 100%; }
+  :root .grs-filtres fieldset { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 0 8px; }
+  :root .grs-filtres legend { margin-bottom: 0; }
+  :root .grs-filtres label { clear: none; }
+  :root .grs-filtres label .mono { margin-left: 0; }
+}
+@media (max-width: 620px) {
+  :root .grs-themes { grid-template-columns: 1fr 1fr; }
+  :root .grs-grille { grid-template-columns: 1fr; }
+  :root .grs-chiffres { grid-template-columns: 1fr 1fr; }
+  :root .grs-cherche { flex-wrap: wrap; }
+  :root .grs-cherche .btn { width: 100%; justify-content: center; }
+  :root .grs-cherche > svg { top: 32px; }
+}
+:root .grs-lndw { padding-top: 32px; }
+:root .grs-calc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+:root .grs-calc label { grid-template-rows: 1fr auto; }
+:root .grs-calc label b { font-weight: 500; line-height: 1.35; }
+:root .grs-calc input { width: 100%; max-width: none; min-width: 0; min-height: 48px; }
+:root .grs-calc-res, :root .grs-calc .grs-meta { grid-column: 1 / -1; }
+@media (max-width: 720px) {
+  :root .grs-calc { padding: 18px 14px; gap: 16px 12px; }
+  :root .grs-calc input { padding-inline: 10px; }
+}
+@media (min-width: 961px) {
+  :root .grs-tete { padding: 32px 0 72px; }
+  :root .grs-tete-grille { grid-template-columns: minmax(0, 1fr) 340px; align-items: center; }
+  :root .grs-h1 { max-width: 22ch; font-size: clamp(36px, 4.2vw, 54px); text-wrap: balance; }
+  :root .grs-chiffres > div { padding: 18px 20px; background: var(--neige); box-shadow: var(--ombre); }
+}

@@ -3,11 +3,12 @@ declare(strict_types=1);
 if (!defined('ABSPATH')) { exit; }
 require __DIR__ . '/inc/vite.php';
 require __DIR__ . '/inc/affichage.php';
+require __DIR__ . '/inc/menus.php';
 
 add_action('after_setup_theme', static function (): void {
     add_theme_support('title-tag'); add_theme_support('post-thumbnails'); add_theme_support('responsive-embeds');
     add_theme_support('html5', ['search-form', 'gallery', 'caption', 'style', 'script']);
-    register_nav_menus(['principal' => 'Menu principal', 'pied' => 'Pied de page']);
+    register_nav_menus(['principal' => 'Menu principal', 'pied' => 'Pied de page : plateforme', 'pied-ressources' => 'Pied de page : ressources']);
     add_theme_support('elementor');
 });
 add_filter('document_title_separator', static fn(): string => '·');

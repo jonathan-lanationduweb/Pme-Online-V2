@@ -1,0 +1,102 @@
+/* Styles repris du front V2 : pages/guide.css. « :root » les place au-dessus des styles génériques d'Elementor. */
+:root .gg-masthead { padding: 56px 0 32px; text-align: center; border-bottom: 3px double var(--filet-fort); }
+:root .gg-edition { color: var(--t2); }
+:root .gg-titre { font-size: clamp(56px, 9vw, 120px); line-height: 1; margin: 8px 0 16px; }
+:root .gg-chapo { max-width: 62ch; margin-inline: auto; font-size: 18px; color: var(--t2); }
+:root .gg-outils { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--filet); }
+:root .gg-rubriques { display: flex; flex-wrap: wrap; gap: 4px; }
+:root .gg-rub { padding: 8px 14px; border: 0; border-radius: 8px; background: none; font-weight: 600; font-size: 15px; color: var(--t2); cursor: pointer; }
+:root .gg-rub:hover { color: var(--nuit); background: var(--surface); }
+:root .gg-rub[aria-current="true"] { color: var(--nuit); box-shadow: inset 0 -2px 0 var(--amarante); border-radius: 8px 8px 0 0; }
+:root .gg-cherche { position: relative; width: min(320px, 100%); }
+:root .gg-cherche svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--t2); }
+:root .gg-cherche .saisie { padding-left: 36px; }
+:root .gg-rub-etiq { font-size: 13px; font-weight: 600; color: var(--amarante); }
+:root .gg-une { margin-top: 40px; }
+:root .gg-une-lien { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; text-decoration: none; }
+:root .gg-une-lien img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-panneau); }
+:root .gg-une-texte { display: grid; gap: 16px; }
+:root .gg-une-texte .titre { font-size: clamp(32px, 3.6vw, 48px); }
+:root .gg-une-lien:hover .titre { text-decoration: underline; text-decoration-color: var(--bleu); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+:root .gg-une-texte > p:not(.gg-rub-etiq):not(.gg-meta) { font-size: 18px; color: var(--t2); }
+:root .gg-meta { font-size: 14px; color: var(--t2); }
+:root .gg-grille-zone { margin-top: 72px; }
+:root .gg-section-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--nuit); }
+:root .gg-h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 30px; line-height: 1.2; }
+:root .gg-grille { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(180px, auto); grid-auto-flow: dense; gap: 20px; }
+:root .gg-f { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--r-carte); border: 1px solid var(--filet); text-decoration: none; transition: border-color .2s var(--courbe), transform .2s var(--courbe); }
+:root .gg-f[hidden] { display: none; }
+:root .gg-f:hover { border-color: var(--nuit); transform: translateY(-2px); }
+:root .gg-f-titre { font-size: 19px; font-weight: 600; line-height: 1.3; }
+:root .gg-f-meta { margin-top: auto; font-size: 13px; color: var(--t2); }
+:root .gg-f img { width: calc(100% + 40px); margin: -20px -20px 4px; max-width: none; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-carte) var(--r-carte) 0 0; }
+:root .gg-f-haute { grid-row: span 2; }
+:root .gg-f-haute img { aspect-ratio: 4 / 5; }
+:root .gg-f-large { grid-column: span 2; }
+:root .gg-f-nuit { background: var(--nuit); border-color: var(--nuit); color: var(--c1); justify-content: flex-end; }
+:root .gg-f-nuit .gg-rub-etiq { color: var(--glace); }
+:root .gg-f-nuit .gg-f-titre { font-size: 32px; font-weight: 400; }
+:root .gg-f-nuit .gg-f-meta { color: var(--c3); margin-top: 0; }
+:root .gg-f-glace { background: var(--glace); border-color: var(--glace); }
+:root .gg-f-glace .gg-f-meta { color: var(--nuit); }
+:root .gg-filtree { grid-auto-rows: auto; }
+:root .gg-filtree .gg-f-haute { grid-row: auto; }
+:root .gg-vide { padding: 40px 0; text-align: center; font-family: var(--titre); letter-spacing: -.02em; font-size: 24px; }
+:root .gg-vide[hidden] { display: none; }
+:root .gg-parcours { margin-top: 88px; padding: 64px 0; background: var(--nuit); color: var(--c2); }
+:root .gg-parcours-int { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
+:root .gg-parcours-int > div { display: grid; gap: 16px; justify-items: start; }
+:root .gg-sur-clair { font-size: 13px; font-weight: 600; color: var(--glace); }
+:root .gg-parcours-titre { font-size: clamp(34px, 4vw, 48px); color: var(--c1); }
+:root .gg-etapes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; counter-reset: e; }
+:root .gg-etapes li { display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--filet-clair); color: var(--c1); font-weight: 500; }
+:root .gg-etapes .mono { color: var(--glace); }
+:root .gg-bas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; margin-top: 80px; }
+:root .gg-forum { display: grid; gap: 16px; align-content: start; justify-items: start; }
+:root .gg-forum .gg-section-tete { width: 100%; margin-bottom: 0; }
+:root .gg-forum-liste { display: grid; width: 100%; }
+:root .gg-forum-liste a { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--filet); text-decoration: none; }
+:root .gg-forum-q { font-family: var(--titre); letter-spacing: -.02em; font-size: 22px; line-height: 1.3; }
+:root .gg-forum-liste a:hover .gg-forum-q { text-decoration: underline; text-decoration-color: var(--bleu); text-underline-offset: 4px; }
+:root .gg-forum-m { font-size: 14px; color: var(--t2); }
+:root .gg-experts { display: grid; gap: 16px; align-content: start; padding: 28px; border-radius: var(--r-panneau); background: var(--glace-voile); }
+:root .gg-exp { display: grid; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--filet-fort); }
+:root .gg-exp blockquote { font-family: var(--titre); letter-spacing: -.02em; font-size: 20px; line-height: 1.4; }
+:root .gg-exp figcaption { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+:root .gg-exp figcaption > span:last-child { display: grid; }
+:root .gg-exp small { font-size: 13px; font-weight: 400; color: var(--t2); }
+:root .gg-exp .avatar { background: var(--nuit); color: var(--neige); }
+:root .gg-hypo { font-size: 13px; color: var(--t2); }
+@media (max-width: 1000px) {
+  :root .gg-grille { grid-template-columns: repeat(2, 1fr); }
+  :root .gg-une-lien, :root .gg-parcours-int, :root .gg-bas { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 720px) {
+  :root .gg-masthead { padding-top: 32px; text-align: left; }
+  :root .gg-chapo { font-size: 16px; }
+  :root .gg-outils { flex-direction: column; align-items: stretch; }
+  :root .gg-rub { padding: 6px 10px; }
+  :root .gg-cherche { width: 100%; }
+  :root .gg-grille { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  :root .gg-f-haute { grid-row: auto; }
+  :root .gg-f-large { grid-column: auto; }
+  :root .gg-f-haute img { aspect-ratio: 3 / 2; }
+  :root .gg-f-nuit .gg-f-titre { font-size: 26px; }
+  :root .gg-etapes { grid-template-columns: 1fr; }
+  :root .gg-parcours { padding: 48px 0; }
+}
+:root .gg-f-extrait { flex: 1 1 0; min-height: calc(3 * 1.55em); overflow: hidden; font-size: 15px; line-height: 1.55; color: var(--t2); -webkit-mask-image: linear-gradient(#000 calc(100% - 2.6em), transparent); mask-image: linear-gradient(#000 calc(100% - 2.6em), transparent); }
+:root .gg-f-suite { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+:root .gg-f-suite svg { width: 16px; height: 16px; transition: translate .2s var(--courbe); }
+:root :is(.gg-f, .gg-une-lien):hover .gg-f-suite { text-decoration: underline; text-underline-offset: 3px; }
+:root :is(.gg-f, .gg-une-lien):hover .gg-f-suite svg { translate: 3px 0; }
+:root .gg-f-glace .gg-f-extrait { color: var(--nuit); }
+:root .gg-f-nuit .gg-f-extrait { color: var(--c2); }
+:root .gg-f-nuit .gg-f-suite { color: var(--glace); }
+:root .gg-f-image .gg-f-extrait { min-height: calc(2 * 1.55em); }
+@media (max-width: 720px) {
+  :root .gg-f-extrait { flex: none; height: calc(4 * 1.55em); }
+}
+:root .gg-f-bas { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; }
+:root .gg-f-bas > :first-child { min-width: 0; line-height: 1.4; }
+:root .gg-f-suite { flex: none; white-space: nowrap; }

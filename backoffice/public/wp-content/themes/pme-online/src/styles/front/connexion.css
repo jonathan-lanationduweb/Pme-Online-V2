@@ -1,0 +1,42 @@
+/* Styles repris du front V2 : pages/connexion.css. « :root » les place au-dessus des styles génériques d'Elementor. */
+.f-connexion .gco-scene { position: relative; min-height: calc(100vh - 68px); display: grid; place-items: center; padding: 64px 16px; overflow: hidden; isolation: isolate; }
+.f-connexion .gco-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.f-connexion .gco-scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgb(28 48 65 / .9), rgb(28 48 65 / .72) 55%, rgb(137 4 61 / .55)); }
+.f-connexion .gco-carte { width: min(440px, 100%); background: var(--neige); border-radius: var(--r-panneau); padding: 40px; box-shadow: 0 24px 64px rgb(28 48 65 / .35); display: grid; gap: 16px; }
+.f-connexion .gco-marque { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; color: var(--nuit); }
+.f-connexion .gco-marque .sceau { width: 22px; height: 22px; }
+.f-connexion .gco-carte h1 { font-size: 40px; margin-top: 8px; }
+.f-connexion .gco-form { display: grid; gap: 16px; margin-top: 8px; }
+.f-connexion .gco-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.f-connexion .gco-petit { font-size: 14px; }
+.f-connexion .gco-mdp { position: relative; }
+.f-connexion .gco-mdp .saisie { padding-right: 96px; }
+.f-connexion .gco-afficher { position: absolute; right: 6px; top: 50%; translate: 0 -50%; min-height: 32px; padding: 4px 12px; border: 0; border-radius: 8px; background: var(--glace-voile); font-size: 13px; font-weight: 600; cursor: pointer; }
+.f-connexion .gco-afficher:hover { background: var(--glace); }
+.f-connexion .gco-plein { width: 100%; }
+.f-connexion .gco-erreur { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--r-controle); background: rgb(137 4 61 / .08); color: var(--amarante); font-size: 14px; font-weight: 600; }
+.f-connexion .gco-erreur svg { width: 16px; height: 16px; }
+.f-connexion .gco-2fa { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 14px 16px; border-radius: var(--r-controle); background: var(--glace-voile); font-size: 14px; }
+.f-connexion .gco-2fa svg { width: 18px; height: 18px; margin-top: 3px; color: var(--nuit); }
+.f-connexion .gco-creer { text-align: center; font-size: 15px; padding-top: 16px; border-top: 1px solid var(--filet); }
+.f-connexion .gco-note { text-align: center; }
+@keyframes gco-secoue { 0%, 100% { translate: 0; } 25% { translate: -6px; } 75% { translate: 6px; } }
+.f-connexion .gco-secoue { animation: gco-secoue .3s var(--courbe); }
+body:has(.gco-scene) .pied { margin-top: 0; }
+@media (max-width: 720px) {
+  .f-connexion .gco-scene { padding: 32px 16px; min-height: 0; }
+  .f-connexion .gco-carte { padding: 28px 20px; }
+  .f-connexion .gco-carte h1 { font-size: 34px; }
+}
+.f-connexion .gco-demo { margin-top: 20px; padding: 16px; border-radius: var(--r-carte); background: var(--glace-voile); }
+.f-connexion .gco-demo-titre { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.f-connexion .gco-demo-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.f-connexion .gco-demo-btn { display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: var(--r-controle); border: 1px solid var(--filet-fort); background: var(--neige); cursor: pointer; transition: border-color .2s var(--courbe), transform .15s var(--courbe); }
+.f-connexion .gco-demo-btn:hover { border-color: var(--amarante); }
+.f-connexion .gco-demo-btn:active { transform: scale(.98); }
+.f-connexion .gco-demo-btn strong { display: block; font-size: 15px; }
+.f-connexion .gco-demo-btn small { display: block; font-size: 12px; color: var(--t2); line-height: 1.35; }
+.f-connexion .gco-demo-btn[data-demo="client"] .avatar { background: var(--amarante); color: var(--neige); }
+@media (max-width: 480px) {
+  .f-connexion .gco-demo-choix { grid-template-columns: 1fr; }
+}

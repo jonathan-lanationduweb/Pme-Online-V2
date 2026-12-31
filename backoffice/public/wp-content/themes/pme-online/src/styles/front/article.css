@@ -1,0 +1,76 @@
+/* Styles repris du front V2 : pages/article.css. « :root » les place au-dessus des styles génériques d'Elementor. */
+:root .gar-lecture { position: fixed; top: 68px; left: 0; right: 0; z-index: 40; height: 3px; pointer-events: none; }
+:root .gar-lecture span { display: block; height: 100%; background: var(--bleu); transform: scaleX(0); transform-origin: left; }
+:root .gar-tete { max-width: 860px; padding: 48px 0 40px; display: grid; gap: 16px; }
+:root .gar-fil { font-size: 14px; color: var(--t2); display: flex; gap: 8px; }
+:root .gar-fil a { color: var(--nuit); text-underline-offset: 3px; }
+:root .gar-type { font-size: 13px; font-weight: 600; color: var(--amarante); }
+:root .gar-titre { font-size: clamp(38px, 5.4vw, 64px); }
+:root .gar-chapo { font-size: 20px; line-height: 1.55; color: var(--t2); max-width: 60ch; }
+:root .gar-signature { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--filet); font-size: 15px; }
+:root .gar-signature .avatar { width: 44px; height: 44px; background: var(--nuit); color: var(--neige); }
+:root .gar-signature .mono { font-size: 12px; color: var(--t2); }
+:root .gar-plan { display: grid; grid-template-columns: 220px minmax(0, 68ch); gap: 72px; justify-content: center; align-items: start; }
+:root .gar-som { position: sticky; top: 100px; display: grid; gap: 12px; font-size: 14px; }
+:root .gar-som-titre { font-weight: 600; color: var(--t2); font-size: 13px; }
+:root .gar-som ol { display: grid; gap: 2px; border-left: 1px solid var(--filet); }
+:root .gar-som ol a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; color: var(--t2); text-decoration: none; }
+:root .gar-som ol a:hover { color: var(--nuit); }
+:root .gar-som ol a[aria-current="true"] { color: var(--nuit); font-weight: 600; border-left-color: var(--amarante); }
+:root .gar-som-actions { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--filet); }
+:root .gar-act { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; color: var(--nuit); text-decoration: none; font-weight: 500; }
+:root button.gar-act { border: 0; background: none; font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+:root .gar-act svg { width: 14px; height: 14px; color: var(--bleu); }
+:root .gar-act:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root .gar-texte { font-size: 18px; line-height: 1.75; }
+:root .gar-texte > * + * { margin-top: 20px; }
+:root .gar-texte h2 { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 32px; line-height: 1.2; margin-top: 56px; scroll-margin-top: 100px; }
+:root .gar-texte h2:first-child { margin-top: 0; }
+:root .gar-texte ul { display: grid; gap: 8px; }
+:root .gar-texte ul li { padding-left: 24px; position: relative; }
+:root .gar-texte ul li::before { content: ""; position: absolute; left: 4px; top: .78em; width: 8px; height: 2px; background: var(--bleu); }
+:root .gar-expert { margin-block: 32px; padding: 24px 24px 24px 28px; border-radius: 0 var(--r-carte) var(--r-carte) 0; background: var(--glace-voile); border-left: 4px solid var(--bleu); font-size: 17px; }
+:root .gar-expert-tete { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; line-height: 1.3; }
+:root .gar-expert-tete > span:last-child { display: grid; }
+:root .gar-expert-tete small { font-size: 13px; color: var(--t2); }
+:root .gar-expert .avatar { background: var(--nuit); color: var(--neige); }
+:root .gar-etapes { counter-reset: e; display: grid; gap: 0; }
+:root .gar-etapes li { counter-increment: e; position: relative; padding: 0 0 24px 64px; }
+:root .gar-etapes li::before { content: counter(e, decimal-leading-zero); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--nuit); color: var(--neige); font: 400 14px var(--mono); }
+:root .gar-etapes li::after { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--glace); }
+:root .gar-etapes li:last-child::after { display: none; }
+:root .gar-etapes h3 { font-size: 18px; font-weight: 600; line-height: 1.4; padding-top: 6px; }
+:root .gar-etapes p { font-size: 16px; color: var(--t2); line-height: 1.6; }
+:root .gar-chiffre { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-block: 32px; padding: 24px; border-radius: var(--r-carte); border: 1px solid var(--filet); font-size: 16px; line-height: 1.5; }
+:root .gar-chiffre > p { font-size: 32px; padding: 8px 16px; border-radius: var(--r-controle); background: var(--bleu); color: var(--nuit); }
+:root .gar-partage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 48px; padding: 20px 0; border-block: 1px solid var(--filet); }
+:root .gar-partage-titre { font-size: 15px; font-weight: 600; margin-right: 8px; }
+:root .gar-utile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+:root .gar-utile p { margin-right: 8px; }
+:root .gar-question { font-size: 16px; }
+:root .gar-lies { margin-top: 88px; padding: 56px 0; background: var(--surface); }
+:root .gar-lies-titre { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 32px; margin-bottom: 24px; }
+:root .gar-lies-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+:root .gar-lies-grille a { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: var(--r-carte); background: var(--neige); border: 1px solid var(--filet); text-decoration: none; transition: border-color .2s var(--courbe); }
+:root .gar-lies-grille a:hover { border-color: var(--nuit); }
+:root .gar-lies-type { font-size: 13px; font-weight: 600; color: var(--amarante); }
+:root .gar-lies-nom { font-weight: 600; line-height: 1.35; }
+:root .gar-lies-grille .mono { font-size: 12px; color: var(--t2); }
+:root .gar ~ .pied { margin-top: 0; }
+@media (max-width: 1000px) {
+  :root .gar-plan { grid-template-columns: minmax(0, 68ch); gap: 24px; }
+  :root .gar-som { position: static; padding: 16px; border-radius: var(--r-carte); background: var(--surface); }
+  :root .gar-lies-grille { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  :root .gar-tete { padding-top: 24px; }
+  :root .gar-chapo { font-size: 18px; }
+  :root .gar-texte { font-size: 17px; }
+  :root .gar-texte h2 { font-size: 27px; margin-top: 40px; }
+  :root .gar-etapes li { padding-left: 52px; }
+  :root .gar-chiffre { grid-template-columns: 1fr; }
+  :root .gar-chiffre > p { justify-self: start; font-size: 26px; }
+  :root .gar-lies-grille { grid-template-columns: 1fr; }
+}
+:root .gar-modele { padding: 20px 24px; border: 1px solid var(--filet-fort); border-radius: var(--r-carte); font-size: 16px; line-height: 1.6; }
+:root .gar-modele h3 { margin-bottom: 8px; font-size: 16px; font-weight: 600; }

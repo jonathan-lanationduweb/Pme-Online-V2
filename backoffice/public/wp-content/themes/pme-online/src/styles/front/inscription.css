@@ -1,0 +1,100 @@
+/* Styles repris du front V2 : pages/inscription.css. « :root » les place au-dessus des styles génériques d'Elementor. */
+.f-inscription .gi-scinde { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); min-height: calc(100vh - 68px); }
+.f-inscription .gi-form { display: flex; justify-content: center; padding: 56px 32px 64px; }
+.f-inscription .gi-form-int { width: min(560px, 100%); display: grid; gap: 20px; align-content: start; }
+.f-inscription .gi-form h1 { font-size: 48px; }
+.f-inscription .gi-intro { margin-top: -8px; }
+.f-inscription .gi-h2 { font-size: 20px; font-weight: 600; }
+.f-inscription .gi-etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.f-inscription .gi-etapes li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--t2); }
+.f-inscription .gi-etapes .mono { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--filet-fort); font-size: 13px; }
+.f-inscription .gi-etapes li[aria-current] { color: var(--nuit); font-weight: 600; }
+.f-inscription .gi-etapes li[aria-current] .mono { background: var(--nuit); color: var(--neige); border-color: var(--nuit); }
+.f-inscription .gi-etapes li[data-fait] .mono { background: var(--glace); border-color: var(--glace); color: var(--nuit); }
+.f-inscription .gi-jauge { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.f-inscription .gi-jauge span { display: block; height: 100%; width: 33%; background: var(--bleu); transition: width .5s var(--courbe); }
+.f-inscription .gi-etape { display: grid; gap: 20px; animation: monte .45s var(--courbe) both; }
+.f-inscription .gi-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.f-inscription .gi-mdp { position: relative; }
+.f-inscription .gi-mdp .saisie { padding-right: 96px; }
+.f-inscription .gi-afficher { position: absolute; right: 6px; top: 50%; translate: 0 -50%; min-height: 32px; padding: 4px 12px; border: 0; border-radius: 8px; background: var(--glace-voile); font-size: 13px; font-weight: 600; cursor: pointer; }
+.f-inscription .gi-afficher:hover { background: var(--glace); }
+.f-inscription .gi-solidite { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.f-inscription .gi-solidite span { height: 4px; border-radius: 4px; background: var(--surface-2); }
+.f-inscription .gi-solidite[data-niveau="1"] span:nth-child(-n+1), .f-inscription .gi-solidite[data-niveau="2"] span:nth-child(-n+2) { background: var(--amarante); }
+.f-inscription .gi-solidite[data-niveau="3"] span:nth-child(-n+3), .f-inscription .gi-solidite[data-niveau="4"] span { background: var(--bleu); }
+.f-inscription .gi-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; }
+.f-inscription .gi-lienbtn { background: none; border: 0; padding: 0; cursor: pointer; font-size: 15px; }
+.f-inscription .gi-creation { font-size: 15px; }
+.f-inscription .gi-recherche { display: flex; gap: 8px; }
+.f-inscription .gi-recherche .saisie { flex: 1; min-width: 0; }
+.f-inscription .gi-source { font-size: 12px; color: var(--t2); margin-bottom: 8px; }
+.f-inscription .gi-resultats ul { display: grid; gap: 8px; }
+.f-inscription .gi-res { width: 100%; display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); cursor: pointer; transition: border-color .2s var(--courbe), background-color .2s var(--courbe); }
+.f-inscription .gi-res:hover:not([disabled]) { border-color: var(--nuit); }
+.f-inscription .gi-res[aria-pressed="true"] { border-color: var(--nuit); background: var(--glace-voile); box-shadow: inset 3px 0 0 var(--bleu); }
+.f-inscription .gi-res[disabled] { cursor: not-allowed; background: var(--surface); }
+.f-inscription .gi-res[disabled] strong { color: var(--t2); }
+.f-inscription .gi-res > span:nth-child(2) { display: grid; min-width: 0; }
+.f-inscription .gi-res .mono { font-size: 12px; color: var(--t2); }
+.f-inscription .gi-meta { font-size: 13px; color: var(--t2); }
+.f-inscription .gi-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--nuit); color: var(--neige); font-size: 13px; font-weight: 700; }
+.f-inscription .gi-logo-am { background: var(--amarante); }
+.f-inscription .gi-recap { border-radius: var(--r-carte); background: var(--glace-voile); padding: 20px 24px; display: grid; gap: 12px; animation: monte .4s var(--courbe) both; }
+.f-inscription .gi-recap-sur { font-size: 12px; color: var(--t2); }
+.f-inscription .gi-recap h3 { font-size: 20px; font-weight: 600; }
+.f-inscription .gi-recap dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.f-inscription .gi-recap dt { font-size: 13px; color: var(--t2); }
+.f-inscription .gi-recap dd { font-weight: 500; }
+.f-inscription .gi-note { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.f-inscription .gi-note .sceau { margin-top: 4px; }
+.f-inscription .gi-cas { font-size: 14px; border-top: 1px solid var(--filet); padding-top: 12px; }
+.f-inscription .gi-cas summary { cursor: pointer; font-weight: 600; }
+.f-inscription .gi-cas ul { display: grid; gap: 6px; margin-top: 10px; color: var(--t2); }
+.f-inscription .gi-boite { width: 56px; height: 56px; border-radius: 50%; background: var(--glace); display: grid; place-items: center; color: var(--nuit); }
+.f-inscription .gi-boite svg { width: 28px; height: 28px; }
+.f-inscription .gi-conseils { display: grid; gap: 8px; padding-left: 16px; border-left: 2px solid var(--bleu); font-size: 15px; color: var(--t2); }
+.f-inscription .gi-demo { padding-top: 8px; border-top: 1px solid var(--filet); }
+body:has(.gi-scinde) .pied { margin-top: 0; }
+.f-inscription .gi-panneau { background: var(--nuit); color: var(--c1); display: grid; grid-template-rows: 280px auto; }
+.f-inscription .gi-panneau img { width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+.f-inscription .gi-panneau-int { padding: 40px 48px 48px; display: grid; gap: 24px; align-content: start; }
+.f-inscription .gi-panneau h2 { font-size: 34px; color: var(--neige); }
+.f-inscription .gi-gains { display: grid; gap: 18px; }
+.f-inscription .gi-gains li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; color: var(--c2); font-size: 15px; }
+.f-inscription .gi-gains svg { width: 22px; height: 22px; color: var(--glace); }
+.f-inscription .gi-gains .sceau { width: 22px; height: 22px; color: var(--bleu); --coche: var(--neige); }
+.f-inscription .gi-gains strong { display: block; color: var(--c1); font-weight: 600; }
+.f-inscription .gi-zero { padding-top: 20px; border-top: 1px solid var(--filet-clair); color: var(--c2); }
+.f-inscription .gi-zero .mono { font-size: 22px; color: var(--glace); margin-right: 6px; }
+@media (max-width: 960px) {
+  .f-inscription .gi-scinde { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .f-inscription .gi-panneau { grid-template-rows: 200px auto; }
+}
+@media (max-width: 720px) {
+  .f-inscription .gi-form { padding: 32px 16px 40px; }
+  .f-inscription .gi-form h1 { font-size: 36px; }
+  .f-inscription .gi-duo, .f-inscription .gi-recap dl { grid-template-columns: 1fr; }
+  .f-inscription .gi-etapes li { font-size: 13px; gap: 6px; }
+  .f-inscription .gi-recherche { flex-wrap: wrap; }
+  .f-inscription .gi-recherche .btn { width: 100%; }
+  .f-inscription .gi-panneau-int { padding: 28px 16px 36px; }
+  .f-inscription .gi-panneau h2 { font-size: 28px; }
+  .f-inscription .gi-actions .btn { flex: 1 1 auto; }
+}
+.f-inscription .requis { color: var(--amarante); font-weight: 700; margin-left: 2px; }
+.f-inscription .facultatif { font-size: 12px; font-weight: 500; color: var(--t2); margin-left: 4px; }
+.f-inscription .gi-legende { font-size: 13px; color: var(--t2); margin: -4px 0 4px; }
+.f-inscription .gi-type { border: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.f-inscription .gi-type legend { font-size: 14px; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.f-inscription .gi-type-choix { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--filet-fort); border-radius: var(--r-controle); cursor: pointer; transition: border-color .2s var(--courbe), background-color .2s var(--courbe); }
+.f-inscription .gi-type-choix:has(input:checked) { border-color: var(--amarante); background: var(--glace-voile); }
+.f-inscription .gi-type-choix input { margin-top: 3px; accent-color: var(--amarante); }
+.f-inscription .gi-type-choix strong { display: block; font-size: 15px; }
+.f-inscription .gi-type-choix small { display: block; font-size: 13px; color: var(--t2); line-height: 1.4; }
+.f-inscription #gi-mdp2-aide[data-etat="erreur"] { color: var(--amarante); font-weight: 600; }
+.f-inscription #gi-mdp2-aide[data-etat="ok"] { color: var(--nuit); }
+.f-inscription #gi-mdp2-aide[data-etat="ok"]::before { content: "✓ "; color: var(--bleu); font-weight: 700; }
+@media (max-width: 560px) {
+  .f-inscription .gi-type { grid-template-columns: 1fr; }
+}
