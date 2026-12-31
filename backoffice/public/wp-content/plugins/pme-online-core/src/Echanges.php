@@ -20,7 +20,7 @@ final class Reseau {
             if (self::bloques($uid, (int) $p['user_id'])) { throw Refus::absent('Publication introuvable.'); }
         }
         $id = Db::inserer('publications', ['parent_id' => $parent, 'user_id' => $uid, 'entreprise_id' => $e['id'], 'texte' => $texte, 'cree_le' => Temps::sql()]);
-        if ($parent && (int) $p['user_id'] !== $uid) { Avis::envoyer((int) $p['user_id'], 'reseau', 'Nouveau commentaire sur votre publication.', '/notifications/', "com|$id"); }
+        if ($parent && (int) $p['user_id'] !== $uid) { Avis::envoyer((int) $p['user_id'], 'reseau', 'Nouveau commentaire sur votre publication.', "/reseau/?pub=$parent#publication", "com|$id"); }
         return $id;
     }
     static function modifier(int $id, string $texte): void {
@@ -32,12 +32,13 @@ final class Reseau {
         });
     }
     static function supprimer(int $id): void { if (Db::exec("UPDATE {publications} SET etat='supprime' WHERE id=%d AND user_id=%d AND etat='publie'", $id, Membre::actif()) !== 1) { throw Refus::absent(); } }
-    static function fil(int $page, ?int $parent = null): array {
+    /** $vue « suivis » : mes publications, celles de mes relations et des entreprises que je suis. $seule : une publication précise. */
+    static function fil(int $page, ?int $parent = null, string $vue = '', int $seule = 0): array {
         $uid = Membre::actif();
         if ($parent && !Db::n("SELECT COUNT(*) FROM {publications} WHERE id=%d AND etat='publie'", $parent)) { throw Refus::absent(); }
-        $r = Liste::page('p.*', "FROM {publications} p JOIN {entreprises} e ON e.id=p.entreprise_id AND e.etat='active' WHERE p.etat='publie' AND " . ($parent ? 'p.parent_id=' . $parent : 'p.parent_id IS NULL') . ' AND NOT EXISTS (SELECT 1 FROM {blocages} b WHERE (b.user_id=%d AND b.bloque_id=p.user_id) OR (b.bloque_id=%d AND b.user_id=p.user_id))', [$uid, $uid], $page, 20, 'p.id DESC');
+        $r = Liste::page("p.*, (SELECT COUNT(*) FROM {publications} c WHERE c.parent_id=p.id AND c.etat='publie') commentaires", "FROM {publications} p JOIN {entreprises} e ON e.id=p.entreprise_id AND e.etat='active' WHERE p.etat='publie' AND " . ($parent ? 'p.parent_id=' . $parent : 'p.parent_id IS NULL') . ($seule ? ' AND p.id=' . $seule : '') . ($vue === 'suivis' ? " AND (p.user_id=$uid OR p.entreprise_id IN (SELECT entreprise_id FROM {suivis} WHERE user_id=$uid) OR EXISTS (SELECT 1 FROM {relations} r WHERE r.etat='acceptee' AND r.petit_id=LEAST(p.user_id,$uid) AND r.grand_id=GREATEST(p.user_id,$uid)))" : '') . ' AND NOT EXISTS (SELECT 1 FROM {blocages} b WHERE (b.user_id=%d AND b.bloque_id=p.user_id) OR (b.bloque_id=%d AND b.user_id=p.user_id))', [$uid, $uid], $page, 20, 'p.id DESC');
         $a = Membre::auteurs(array_column($r['elements'], 'user_id'));
-        $r['elements'] = array_map(static fn($p) => ['id' => (int) $p['id'], 'texte' => $p['texte'], 'auteur' => $a[(int) $p['user_id']] ?? null, 'cree_le' => Temps::iso($p['cree_le']), 'modifiee' => (bool) $p['modifie_le'], 'a_moi' => (int) $p['user_id'] === $uid], $r['elements']);
+        $r['elements'] = array_map(static fn($p) => ['id' => (int) $p['id'], 'texte' => $p['texte'], 'auteur' => $a[(int) $p['user_id']] ?? null, 'cree_le' => Temps::iso($p['cree_le']), 'modifiee' => (bool) $p['modifie_le'], 'a_moi' => (int) $p['user_id'] === $uid, 'commentaires' => (int) $p['commentaires']], $r['elements']);
         return $r;
     }
     /** Jours d'attente avant de solliciter de nouveau une personne qui a refusé. */
@@ -68,19 +69,35 @@ final class Reseau {
                 if ((int) $r['demandeur_id'] === $uid && $fin > time()) { throw new Refus('invitation_delai', "Votre invitation n'a pas été acceptée. Vous pourrez en envoyer une nouvelle à partir du " . wp_date('d/m/Y', $fin + 86399) . '.', 409); }
                 Db::modifier('relations', ['etat' => 'invitee', 'demandeur_id' => $uid, 'cree_le' => $n, 'repondu_le' => null], ['id' => $r['id']]);
             }
-            Avis::envoyer($autre, 'reseau', 'Vous avez reçu une invitation.', '/notifications/', "inv|$uid|$autre|" . microtime());
+            Avis::envoyer($autre, 'reseau', 'Vous avez reçu une invitation.', '/reseau/#relations', "inv|$uid|$autre|" . microtime());
         });
     }
     static function repondre(int $autre, bool $oui): void {
         $uid = Membre::actif();
         if (Db::exec("UPDATE {relations} SET etat=%s, repondu_le=%s WHERE petit_id=%d AND grand_id=%d AND demandeur_id=%d AND etat='invitee'", $oui ? 'acceptee' : 'refusee', Temps::sql(), min($uid, $autre), max($uid, $autre), $autre) !== 1) { throw Refus::absent('Invitation introuvable.'); }
-        if ($oui) { Avis::envoyer($autre, 'reseau', 'Votre invitation est acceptée.', '/notifications/', "invok|$uid|$autre|" . microtime()); }
+        if ($oui) { Avis::envoyer($autre, 'reseau', 'Votre invitation est acceptée.', '/reseau/#relations', "invok|$uid|$autre|" . microtime()); }
     }
     static function relations(): array {
         $uid = Membre::actif(); $l = Db::lignes("SELECT * FROM {relations} WHERE (petit_id=%d OR grand_id=%d) AND etat<>'refusee' ORDER BY id DESC LIMIT 200", $uid, $uid);
         $autre = static fn($r) => (int) ($r['petit_id'] == $uid ? $r['grand_id'] : $r['petit_id']); $a = Membre::auteurs(array_map($autre, $l));
         return array_map(static fn($r) => ['membre' => $a[$autre($r)] ?? null, 'etat' => $r['etat'], 'recue' => (int) $r['demandeur_id'] !== $uid], $l);
     }
+    /** Retirer une relation, ou reprendre une invitation. Une invitation reprise compte comme refusée : la renvoyer aussitôt contournerait le délai. */
+    static function retirer(int $autre): void {
+        $uid = Membre::actif(); $p = min($uid, $autre); $g = max($uid, $autre);
+        if (Db::exec("DELETE FROM {relations} WHERE petit_id=%d AND grand_id=%d AND etat='acceptee'", $p, $g) === 1) { return; }
+        if (Db::exec("UPDATE {relations} SET etat='refusee', repondu_le=%s WHERE petit_id=%d AND grand_id=%d AND etat='invitee' AND demandeur_id=%d", Temps::sql(), $p, $g, $uid) !== 1) { throw Refus::absent('Relation introuvable.'); }
+    }
+    static function mesBlocages(): array { $l = Db::lignes('SELECT bloque_id, cree_le FROM {blocages} WHERE user_id=%d ORDER BY cree_le DESC LIMIT 200', Membre::connecte()); $a = Membre::auteurs(array_column($l, 'bloque_id')); return array_map(static fn($b) => ['membre' => $a[(int) $b['bloque_id']] ?? null, 'cree_le' => Temps::iso($b['cree_le'])], $l); }
+    /** Personnes visibles d'entreprises vérifiées du même métier ou du même département. Jamais une personne bloquée ou déjà sollicitée. */
+    static function suggestions(): array {
+        $uid = Membre::actif(); $e = Membre::entreprise($uid); if (!$e) { return []; }
+        $l = array_column(Db::lignes("SELECT m.user_id FROM {membres} m JOIN {rattachements} t ON t.user_id=m.user_id AND t.etat='actif' JOIN {entreprises} e ON e.id=t.entreprise_id AND " . Entreprises::VERIFIEE . " WHERE m.visible=1 AND m.etat='actif' AND e.id<>%d AND (e.secteur_id=%d OR (%s<>'' AND LEFT(e.code_postal,2)=%s))
+            AND NOT EXISTS (SELECT 1 FROM {blocages} b WHERE (b.user_id=%d AND b.bloque_id=m.user_id) OR (b.bloque_id=%d AND b.user_id=m.user_id)) AND NOT EXISTS (SELECT 1 FROM {relations} r WHERE r.petit_id=LEAST(m.user_id,%d) AND r.grand_id=GREATEST(m.user_id,%d)) ORDER BY m.user_id DESC LIMIT 6",
+            $e['id'], (int) $e['secteur_id'], substr($e['code_postal'], 0, 2), substr($e['code_postal'], 0, 2), $uid, $uid, $uid, $uid), 'user_id');
+        return array_values(Membre::auteurs($l));
+    }
+    static function suivi(int $entreprise): bool { return ($u = get_current_user_id()) && Db::n('SELECT COUNT(*) FROM {suivis} WHERE user_id=%d AND entreprise_id=%d', $u, $entreprise) > 0; }
     static function suivre(int $entreprise, bool $oui): void {
         $uid = Membre::actif();
         if (!$oui) { Db::exec('DELETE FROM {suivis} WHERE user_id=%d AND entreprise_id=%d', $uid, $entreprise); return; }
@@ -108,9 +125,11 @@ final class Messagerie {
             if (Db::exec('INSERT IGNORE INTO {conversations} (petit_id,grand_id,ouvert_par,etat,cree_le,actif_le) VALUES (%d,%d,%d,%s,%s,%s)', min($uid, $autre), max($uid, $autre), $uid, $lies ? 'ouverte' : 'demande', Temps::sql(), Temps::sql()) !== 1) { throw Refus::conflit('Une conversation existe déjà avec ce membre.'); }
             $id = Db::n('SELECT id FROM {conversations} WHERE petit_id=%d AND grand_id=%d', min($uid, $autre), max($uid, $autre));
             Db::inserer('messages', ['conversation_id' => $id, 'user_id' => $uid, 'texte' => $texte, 'cree_le' => Temps::sql()]);
-            Avis::envoyer($autre, 'message', 'Vous avez reçu un message.', '/notifications/', "conv|$id"); return $id;
+            Avis::envoyer($autre, 'message', 'Vous avez reçu un message.', "/messages/?c=$id", "conv|$id"); return $id;
         });
     }
+    /** Numéro de la conversation déjà ouverte avec cette personne, ou 0. */
+    static function avec(int $autre): int { $u = Membre::actif(); return Db::n('SELECT id FROM {conversations} WHERE petit_id=%d AND grand_id=%d', min($u, $autre), max($u, $autre)); }
     static function envoyer(int $id, string $texte, int $fichier = 0): int {
         $uid = Membre::actif(); Frein::compter("message|$uid", 60, 600);
         return Db::tx(static function () use ($id, $uid, $texte, $fichier) {
@@ -122,7 +141,7 @@ final class Messagerie {
             $m = Db::inserer('messages', ['conversation_id' => $id, 'user_id' => $uid, 'texte' => $texte, 'fichier_id' => $fichier, 'cree_le' => Temps::sql()]);
             if ($fichier) { Fichiers::joindre($fichier, 'message', $m, $uid); }
             Db::modifier('conversations', ['actif_le' => Temps::sql()], ['id' => $id]);
-            Avis::envoyer($autre, 'message', 'Vous avez reçu un message.', '/notifications/', "msg|$m", false, !$deja); return $m;
+            Avis::envoyer($autre, 'message', 'Vous avez reçu un message.', "/messages/?c=$id", "msg|$m", false, !$deja); return $m;
         });
     }
     static function decider(int $id, bool $oui): void {
@@ -136,16 +155,19 @@ final class Messagerie {
         $r['elements'] = array_map(static fn($c) => ['id' => (int) $c['id'], 'avec' => $a[self::autre($c, $uid)] ?? null, 'etat' => $c['etat'], 'recue' => (int) $c['ouvert_par'] !== $uid, 'non_lus' => (int) $c['non_lus'], 'actif_le' => Temps::iso($c['actif_le'])], $r['elements']);
         return $r;
     }
-    /** Lecture par curseur : les messages après $apres, ou les 50 derniers. */
-    static function lire(int $id, int $apres = 0): array {
+    /** Lecture par curseur : les messages après $apres, les 50 d'avant $avant, ou les 50 derniers. */
+    static function lire(int $id, int $apres = 0, int $avant = 0): array {
         $uid = Membre::actif(); $c = self::mienne($id, $uid);
-        $l = $apres ? Db::lignes('SELECT * FROM {messages} WHERE conversation_id=%d AND id>%d ORDER BY id LIMIT 100', $id, $apres) : array_reverse(Db::lignes('SELECT * FROM {messages} WHERE conversation_id=%d ORDER BY id DESC LIMIT 50', $id));
+        $l = $apres ? Db::lignes('SELECT * FROM {messages} WHERE conversation_id=%d AND id>%d ORDER BY id LIMIT 100', $id, $apres) : array_reverse(Db::lignes('SELECT * FROM {messages} WHERE conversation_id=%d' . ($avant ? ' AND id<' . $avant : '') . ' ORDER BY id DESC LIMIT 50', $id));
         if ($l) { $col = $c['petit_id'] == $uid ? 'petit_lu' : 'grand_lu'; Db::exec("UPDATE {conversations} SET $col=GREATEST($col,%d) WHERE id=%d", end($l)['id'], $id); }
-        return ['etat' => $c['etat'], 'messages' => array_map(static fn($m) => ['id' => (int) $m['id'], 'a_moi' => (int) $m['user_id'] === $uid, 'texte' => $m['etat'] === 'publie' ? $m['texte'] : null, 'etat' => $m['etat'], 'fichier_id' => $m['etat'] === 'publie' ? (int) $m['fichier_id'] : 0, 'cree_le' => Temps::iso($m['cree_le'])], $l)];
+        $autre = self::autre($c, $uid);
+        return ['etat' => $c['etat'], 'recue' => (int) $c['ouvert_par'] !== $uid, 'avec' => Membre::auteurs([$autre])[$autre] ?? null, 'plus' => !$apres && $l && Db::n('SELECT COUNT(*) FROM {messages} WHERE conversation_id=%d AND id<%d', $id, $l[0]['id']) > 0, 'messages' => array_map(static fn($m) => ['id' => (int) $m['id'], 'a_moi' => (int) $m['user_id'] === $uid, 'texte' => $m['etat'] === 'publie' ? $m['texte'] : null, 'etat' => $m['etat'], 'fichier_id' => $m['etat'] === 'publie' ? (int) $m['fichier_id'] : 0, 'cree_le' => Temps::iso($m['cree_le'])], $l)];
     }
 }
 
 final class Forum {
+    static function titre(int $id): string { return (string) (Db::val("SELECT titre FROM {sujets} WHERE id=%d AND etat='publie'", $id) ?? throw Refus::absent('Sujet introuvable.')); }
+    static function categories(): array { return Db::lignes("SELECT c.id,c.code,c.nom,c.description,(SELECT COUNT(*) FROM {sujets} s WHERE s.categorie_id=c.id AND s.etat='publie') sujets FROM {categories} c WHERE c.actif=1 ORDER BY c.position,c.nom"); }
     static function creer(int $categorie, string $titre, string $texte): int {
         Membre::verifiee(); $uid = get_current_user_id(); Frein::compter("sujet|$uid", 10, 3600);
         if (!Db::n('SELECT COUNT(*) FROM {categories} WHERE id=%d AND actif=1', $categorie)) { throw new Refus('categorie', 'Catégorie non reconnue.'); }
@@ -157,21 +179,23 @@ final class Forum {
             $s = Db::ligne("SELECT * FROM {sujets} WHERE id=%d AND etat='publie' FOR UPDATE", $sujet) ?? throw Refus::absent('Sujet introuvable.');
             if ($s['verrouille']) { throw new Refus('verrouille', 'Ce sujet est fermé aux réponses.', 409); }
             $id = Db::inserer('reponses', ['sujet_id' => $sujet, 'user_id' => $uid, 'texte' => $texte, 'cree_le' => Temps::sql()]); self::compter($sujet, true);
-            if ((int) $s['user_id'] !== $uid) { Avis::envoyer((int) $s['user_id'], 'forum', 'Nouvelle réponse à votre sujet.', '/notifications/', "rep|$id"); } return $id;
+            if ((int) $s['user_id'] !== $uid) { Avis::envoyer((int) $s['user_id'], 'forum', 'Nouvelle réponse à votre sujet.', "/forum/$sujet/", "rep|$id"); } return $id;
         });
     }
     static function compter(int $sujet, bool $actif = false): void { Db::exec("UPDATE {sujets} SET reponses=(SELECT COUNT(*) FROM {reponses} WHERE sujet_id=%d AND etat='publie')" . ($actif ? ", actif_le='" . Temps::sql() . "'" : '') . ' WHERE id=%d', $sujet, $sujet); }
     static function modifier(string $objet, int $id, string $texte): void {
-        $t = ['sujet' => 'sujets', 'reponse' => 'reponses'][$objet]; $uid = Membre::actif(); Membre::verifiee();
+        $t = ['sujet' => 'sujets', 'reponse' => 'reponses'][$objet]; $uid = Membre::actif(); Membre::verifiee(); if ($objet === 'reponse' && mb_strlen($texte) > 5000) { throw new Refus('champ_invalide', 'Texte : trop long (5000 caractères au plus).'); }
         Db::tx(static function () use ($objet, $t, $id, $texte, $uid) {
             $o = Db::ligne("SELECT * FROM {{$t}} WHERE id=%d AND user_id=%d AND etat='publie' FOR UPDATE", $id, $uid) ?? throw Refus::absent();
             Db::inserer('revisions', ['objet' => $objet, 'objet_id' => $id, 'user_id' => $uid, 'texte' => $o['texte'], 'cree_le' => Temps::sql()]);
             Db::modifier($t, ['texte' => $texte, 'modifie_le' => Temps::sql()], ['id' => $id]);
         });
     }
+    /** Un sujet auquel d'autres ont répondu reste en ligne. */
+    static function supprimable(int $id, int $uid): bool { return !Db::n("SELECT COUNT(*) FROM {reponses} WHERE sujet_id=%d AND user_id<>%d AND etat='publie'", $id, $uid); }
     static function supprimer(string $objet, int $id): void {
         $t = ['sujet' => 'sujets', 'reponse' => 'reponses'][$objet]; $uid = Membre::actif();
-        if ($objet === 'sujet' && Db::n("SELECT COUNT(*) FROM {reponses} WHERE sujet_id=%d AND user_id<>%d AND etat='publie'", $id, $uid)) { throw Refus::conflit("Ce sujet a déjà des réponses : il ne peut plus être supprimé."); }
+        if ($objet === 'sujet' && !self::supprimable($id, $uid)) { throw Refus::conflit("Ce sujet a déjà des réponses : il ne peut plus être supprimé."); }
         if (Db::exec("UPDATE {{$t}} SET etat='supprime' WHERE id=%d AND user_id=%d AND etat='publie'", $id, $uid) !== 1) { throw Refus::absent(); }
         if ($objet === 'reponse') { self::compter(Db::n('SELECT sujet_id FROM {reponses} WHERE id=%d', $id)); }
     }
@@ -185,18 +209,19 @@ final class Forum {
         if (!in_array($champ, ['verrouille', 'epingle'], true)) { throw Refus::interdit(); }
         if (Db::modifier('sujets', [$champ => (int) $oui], ['id' => $sujet]) !== 1) { throw Refus::conflit(); } Journal::noter('sujet_' . $champ, 'sujet', $sujet, '', ['actif' => $oui]);
     }
-    static function liste(int $page, int $categorie = 0, string $q = ''): array {
+    static function liste(int $page, int $categorie = 0, string $q = '', string $filtre = ''): array {
         $ou = "s.etat='publie' AND c.actif=1"; $a = [];
         if ($categorie) { $ou .= ' AND s.categorie_id=%d'; $a[] = $categorie; }
         if ($q !== '') { $ou .= ' AND (s.titre LIKE %s OR s.texte LIKE %s)'; array_push($a, Liste::comme($q), Liste::comme($q)); }
+        $ou .= ['sans-reponse' => ' AND s.reponses=0', 'resolus' => ' AND s.solution_id>0'][$filtre] ?? '';
         $r = Liste::page('s.*, c.nom categorie', "FROM {sujets} s JOIN {categories} c ON c.id=s.categorie_id WHERE $ou", $a, $page, 20, 's.epingle DESC, s.actif_le DESC, s.id DESC');
         $au = Membre::auteurs(array_column($r['elements'], 'user_id')); $r['elements'] = array_map(static fn($s) => self::vue($s, $au), $r['elements']); return $r;
     }
-    private static function vue(array $s, array $au): array { return ['id' => (int) $s['id'], 'titre' => $s['titre'], 'extrait' => wp_html_excerpt($s['texte'], 200), 'categorie' => $s['categorie'] ?? null, 'auteur' => $au[(int) $s['user_id']] ?? null, 'reponses' => (int) $s['reponses'], 'resolu' => (int) $s['solution_id'] > 0, 'epingle' => (bool) $s['epingle'], 'verrouille' => (bool) $s['verrouille'], 'cree_le' => Temps::iso($s['cree_le']), 'actif_le' => Temps::iso($s['actif_le'])]; }
+    private static function vue(array $s, array $au): array { return ['id' => (int) $s['id'], 'titre' => $s['titre'], 'extrait' => wp_html_excerpt($s['texte'], 200), 'categorie' => $s['categorie'] ?? null, 'categorie_id' => (int) $s['categorie_id'], 'modifiee' => (bool) $s['modifie_le'], 'a_moi' => get_current_user_id() && (int) $s['user_id'] === get_current_user_id(), 'auteur' => $au[(int) $s['user_id']] ?? null, 'reponses' => (int) $s['reponses'], 'resolu' => (int) $s['solution_id'] > 0, 'epingle' => (bool) $s['epingle'], 'verrouille' => (bool) $s['verrouille'], 'cree_le' => Temps::iso($s['cree_le']), 'actif_le' => Temps::iso($s['actif_le'])]; }
     static function lire(int $id, int $page): array {
         $s = Db::ligne("SELECT s.*, c.nom categorie FROM {sujets} s JOIN {categories} c ON c.id=s.categorie_id WHERE s.id=%d AND s.etat='publie'", $id) ?? throw Refus::absent('Sujet introuvable.');
         $r = Liste::page('*', 'FROM {reponses} WHERE sujet_id=%d', [$id], $page, 30, 'id'); $au = Membre::auteurs([(int) $s['user_id'], ...array_column($r['elements'], 'user_id')]);
-        $r['elements'] = array_map(static fn($x) => ['id' => (int) $x['id'], 'etat' => $x['etat'], 'texte' => $x['etat'] === 'publie' ? $x['texte'] : null, 'auteur' => $x['etat'] === 'publie' ? $au[(int) $x['user_id']] ?? null : null, 'solution' => $x['etat'] === 'publie' && $x['id'] == $s['solution_id'], 'cree_le' => Temps::iso($x['cree_le']), 'modifiee' => (bool) $x['modifie_le']], $r['elements']);
+        $r['elements'] = array_map(static fn($x) => ['id' => (int) $x['id'], 'etat' => $x['etat'], 'texte' => $x['etat'] === 'publie' ? $x['texte'] : null, 'auteur' => $x['etat'] === 'publie' ? $au[(int) $x['user_id']] ?? null : null, 'solution' => $x['etat'] === 'publie' && $x['id'] == $s['solution_id'], 'cree_le' => Temps::iso($x['cree_le']), 'modifiee' => (bool) $x['modifie_le'], 'a_moi' => $x['etat'] === 'publie' && get_current_user_id() && (int) $x['user_id'] === get_current_user_id()], $r['elements']);
         return ['sujet' => self::vue($s, $au) + ['texte' => $s['texte']], 'reponses' => $r];
     }
 }
@@ -220,7 +245,7 @@ final class Devis {
                 Db::inserer('devis_reponses', ['devis_id' => $id, 'entreprise_id' => $e, 'message' => '']);
             }
             if (Db::exec("UPDATE {devis} SET etat='envoyee', envoye_le=%s, expire_le=%s, version=version+1 WHERE id=%d AND etat='brouillon'", Temps::sql(), Temps::sql(self::JOURS * 86400), $id) !== 1) { throw Refus::conflit(); }
-            foreach ($entreprises as $e) { foreach (Entreprises::membres($e) as $u) { Avis::envoyer($u, 'devis', 'Vous avez reçu une demande de devis.', '/notifications/', "dev|$id"); } }
+            foreach ($entreprises as $e) { foreach (Entreprises::membres($e) as $u) { Avis::envoyer($u, 'devis', 'Vous avez reçu une demande de devis.', "/mes-devis/?id=$id", "dev|$id"); } }
         });
     }
     static function repondre(int $id, bool $oui, ?int $montant, string $delai, string $message, int $fichier = 0): void {
@@ -232,7 +257,7 @@ final class Devis {
             if ($oui && ($montant === null || $message === '')) { throw new Refus('champ_requis', 'Indiquez un montant et un message.'); }
             Db::modifier('devis_reponses', ['etat' => $oui ? 'repondue' : 'declinee', 'montant' => $oui ? $montant : null, 'delai' => $delai, 'message' => $message, 'fichier_id' => $fichier, 'repondu_par' => $uid, 'repondu_le' => Temps::sql()], ['id' => $r['id']]);
             if ($fichier) { Fichiers::joindre($fichier, 'devis_reponse', (int) $r['id'], $uid); }
-            Avis::envoyer((int) $d['user_id'], 'devis', $oui ? 'Vous avez reçu une réponse à votre demande de devis.' : 'Une entreprise a décliné votre demande de devis.', '/notifications/', 'devr|' . $r['id']);
+            Avis::envoyer((int) $d['user_id'], 'devis', $oui ? 'Vous avez reçu une réponse à votre demande de devis.' : 'Une entreprise a décliné votre demande de devis.', "/mes-devis/?id=$id", 'devr|' . $r['id']);
         });
     }
     static function choisir(int $id, int $entreprise): void {
@@ -240,7 +265,7 @@ final class Devis {
             $d = self::mien($id, true);
             if ($d['etat'] !== 'envoyee' || Db::exec("UPDATE {devis_reponses} SET etat='retenue' WHERE devis_id=%d AND entreprise_id=%d AND etat='repondue'", $id, $entreprise) !== 1) { throw Refus::conflit(); }
             Db::exec("UPDATE {devis} SET etat='choisie', clos_le=%s, version=version+1 WHERE id=%d", Temps::sql(), $id);
-            foreach (Entreprises::membres($entreprise) as $u) { Avis::envoyer($u, 'devis', 'Votre devis est retenu.', '/notifications/', "devc|$id"); }
+            foreach (Entreprises::membres($entreprise) as $u) { Avis::envoyer($u, 'devis', 'Votre devis est retenu.', "/mes-devis/?id=$id", "devc|$id"); }
         });
     }
     static function clore(int $id): void { self::mien($id); if (Db::exec("UPDATE {devis} SET etat='close', clos_le=%s, version=version+1 WHERE id=%d AND etat IN ('brouillon','envoyee')", Temps::sql(), $id) !== 1) { throw Refus::conflit(); } }
@@ -279,7 +304,7 @@ final class Appels {
     static function finir(int $id, string $etat): void {
         self::mien($id); $de = $etat === 'annule' ? "'brouillon','publie','clos'" : "'publie'";
         if (Db::exec("UPDATE {appels} SET etat=%s, version=version+1 WHERE id=%d AND etat IN ($de)", $etat, $id) !== 1) { throw Refus::conflit(); } Journal::noter('appel_' . $etat, 'appel', $id);
-        foreach (Db::lignes("SELECT user_id FROM {offres} WHERE appel_id=%d AND etat IN ('envoyee','preselection')", $id) as $o) { Avis::envoyer((int) $o['user_id'], 'appel', $etat === 'annule' ? "Un appel d'offres auquel vous avez répondu est annulé." : "Un appel d'offres auquel vous avez répondu est clos.", '/notifications/', "ao|$id|$etat"); }
+        foreach (Db::lignes("SELECT user_id FROM {offres} WHERE appel_id=%d AND etat IN ('envoyee','preselection')", $id) as $o) { Avis::envoyer((int) $o['user_id'], 'appel', $etat === 'annule' ? "Un appel d'offres auquel vous avez répondu est annulé." : "Un appel d'offres auquel vous avez répondu est clos.", "/appels-d-offres/$id/", "ao|$id|$etat"); }
     }
     static function offrir(int $id, string $proposition, ?int $montant, bool $envoyer, int $fichier = 0): int {
         $e = Membre::verifiee(); $uid = get_current_user_id();
@@ -292,7 +317,7 @@ final class Appels {
             $d = ['proposition' => $proposition, 'montant' => $montant, 'etat' => $envoyer ? 'envoyee' : 'brouillon', 'user_id' => $uid, 'modifie_le' => Temps::sql()];
             if ($o) { Db::modifier('offres', $d, ['id' => $o['id']]); $oid = (int) $o['id']; } else { $oid = Db::inserer('offres', $d + ['appel_id' => $id, 'entreprise_id' => $e['id'], 'cree_le' => Temps::sql()]); }
             if ($fichier) { Fichiers::joindre($fichier, 'offre', $oid, $uid); Db::modifier('offres', ['fichier_id' => $fichier], ['id' => $oid]); }
-            if ($envoyer) { Avis::envoyer((int) $a['user_id'], 'appel', "Nouvelle réponse à votre appel d'offres.", '/notifications/', "of|$oid"); } return $oid;
+            if ($envoyer) { Avis::envoyer((int) $a['user_id'], 'appel', "Nouvelle réponse à votre appel d'offres.", "/appels-d-offres/$id/", "of|$oid"); } return $oid;
         });
     }
     static function retirerOffre(int $id): void { $e = Membre::verifiee(); if (Db::exec("UPDATE {offres} o JOIN {appels} a ON a.id=o.appel_id SET o.etat='retiree', o.modifie_le=%s WHERE o.appel_id=%d AND o.entreprise_id=%d AND o.etat IN ('brouillon','envoyee','preselection') AND a.etat='publie'", Temps::sql(), $id, $e['id']) !== 1) { throw Refus::conflit(); } }
@@ -305,7 +330,7 @@ final class Appels {
             if ($choix === 'retenue') {
                 Db::exec("UPDATE {offres} SET etat=IF(id=%d,'retenue','non_retenue'), modifie_le=%s WHERE appel_id=%d AND etat IN ('envoyee','preselection')", $offre, Temps::sql(), $id);
                 Db::exec("UPDATE {appels} SET etat='attribue', version=version+1 WHERE id=%d", $id); Journal::noter('appel_attribue', 'appel', $id);
-                foreach (Db::lignes("SELECT user_id,etat FROM {offres} WHERE appel_id=%d AND etat IN ('retenue','non_retenue')", $id) as $x) { Avis::envoyer((int) $x['user_id'], 'appel', $x['etat'] === 'retenue' ? "Votre réponse à l'appel d'offres est retenue." : "Votre réponse à l'appel d'offres n'est pas retenue.", '/notifications/', "aores|$id"); }
+                foreach (Db::lignes("SELECT user_id,etat FROM {offres} WHERE appel_id=%d AND etat IN ('retenue','non_retenue')", $id) as $x) { Avis::envoyer((int) $x['user_id'], 'appel', $x['etat'] === 'retenue' ? "Votre réponse à l'appel d'offres est retenue." : "Votre réponse à l'appel d'offres n'est pas retenue.", "/appels-d-offres/$id/", "aores|$id"); }
             } else { Db::modifier('offres', ['etat' => $choix === 'preselection' ? 'preselection' : 'non_retenue', 'modifie_le' => Temps::sql()], ['id' => $offre]); }
         });
     }
@@ -371,7 +396,7 @@ final class Moderation {
             if ($decision === 'suspension') { Comptes::suspendre((int) $s['auteur_id'], $motif); }
             Db::modifier('signalements', ['etat' => 'traite', 'decision' => $decision, 'decision_motif' => $motif, 'decide_par' => get_current_user_id(), 'decide_le' => Temps::sql(), 'version' => $s['version'] + 1], ['id' => $id]);
             Journal::noter('signalement_' . $decision, 'signalement', $id, $motif, ['objet' => $s['objet'], 'numero' => (int) $s['objet_id']]);
-            if ($decision !== 'rejet' && $s['auteur_id']) { Avis::envoyer((int) $s['auteur_id'], 'moderation', ['masquage' => 'Un de vos contenus a été masqué. Vous pouvez déposer un recours.', 'avertissement' => 'Vous avez reçu un avertissement. Vous pouvez déposer un recours.', 'suspension' => 'Votre compte est suspendu à la suite d\'un signalement. Vous pouvez déposer un recours.'][$decision], '/notifications/', "sig|$id", true); }
+            if ($decision !== 'rejet' && $s['auteur_id']) { Avis::envoyer((int) $s['auteur_id'], 'moderation', ['masquage' => 'Un de vos contenus a été masqué. Vous pouvez déposer un recours.', 'avertissement' => 'Vous avez reçu un avertissement. Vous pouvez déposer un recours.', 'suspension' => 'Votre compte est suspendu à la suite d\'un signalement. Vous pouvez déposer un recours.'][$decision], '/mon-compte/#decisions', "sig|$id", true); }
             $retour = $decision === 'rejet' ? 'Votre signalement a été examiné : aucune règle n\'est enfreinte.' : 'Votre signalement a été examiné et une mesure a été prise.';
             if ($s['user_id']) { Avis::envoyer((int) $s['user_id'], 'moderation', $retour, '/notifications/', "sigr|$id"); } elseif ($s['email']) { Avis::courriel($s['email'], 'Suite donnée à votre signalement', $retour, "sige|$id"); }
         });
@@ -400,7 +425,7 @@ final class Moderation {
             Db::modifier('recours', ['etat' => $oui ? 'accepte' : 'rejete', 'motif' => $motif, 'decide_par' => get_current_user_id(), 'decide_le' => Temps::sql()], ['id' => $id]);
             if ($oui) { if ($r['decision'] === 'suspension') { Db::exec("UPDATE {membres} SET etat='actif', suspendu_motif='' WHERE user_id=%d AND etat='suspendu'", $r['user_id']); } if ($r['decision'] === 'masquage' || ($r['decision'] === 'suspension' && !in_array($r['objet'], ['compte', 'entreprise'], true))) { self::masquer($r['objet'], (int) $r['objet_id'], false); } }
             Journal::noter($oui ? 'recours_accepte' : 'recours_rejete', 'recours', $id, $motif);
-            Avis::envoyer((int) $r['user_id'], 'moderation', $oui ? 'Votre recours est accepté : la décision est annulée.' : 'Votre recours est rejeté. Le motif est dans vos notifications.', '/notifications/', "rec|$id", true);
+            Avis::envoyer((int) $r['user_id'], 'moderation', $oui ? 'Votre recours est accepté : la décision est annulée.' : 'Votre recours est rejeté. Le motif est dans votre compte.', '/mon-compte/#decisions', "rec|$id", true);
         });
     }
 }

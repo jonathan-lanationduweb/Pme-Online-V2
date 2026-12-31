@@ -106,6 +106,8 @@ final class Editorial {
         $o += $g === 'guide' ? ['verifie_le' => $m('verifie_le')] : ['niveau' => $m('niveau'), 'duree' => (int) $m('duree'), 'modules' => array_map(static fn($x) => $complet ? ['code' => $x['code'], 'titre' => $x['titre'], 'html' => Texte::html($x['texte'])] : ['code' => $x['code'], 'titre' => $x['titre']], self::modules($m('modules')))];
         return $complet ? $o + ['html' => Texte::html($p->post_content)] + ($g === 'guide' ? ['sources' => array_values(array_filter(array_map('trim', explode("\n", $m('sources')))))] : []) : $o;
     }
+    /** Cours : modules déjà terminés par le membre connecté. */
+    static function faits(int $cours): array { $u = get_current_user_id(); return $u ? array_column(Db::lignes('SELECT module FROM {progressions} WHERE user_id=%d AND cours_id=%d', $u, $cours), 'module') : []; }
     static function publies(string $genre, int $page, string $q): array { $w = new \WP_Query(['post_type' => self::TYPES[$genre], 'post_status' => 'publish', 'posts_per_page' => 20, 'paged' => $page, 's' => $q, 'orderby' => 'title', 'order' => 'ASC']); return ['elements' => array_map(static fn($p) => self::vue($p, false), $w->posts), 'total' => $w->found_posts, 'page' => $page, 'pages' => max(1, $w->max_num_pages)]; }
     static function publie(string $genre, int $id): array { $p = self::charger($genre, $id); if ($p->post_status !== 'publish') { throw Refus::absent(); } return self::vue($p, true); }
     static function progresser(int $cours, string $module, bool $fait): array {
@@ -162,7 +164,7 @@ final class Taches {
     }
     /** Données purement techniques seulement. Aucune durée de conservation métier n'est appliquée tant qu'elle n'est pas validée. */
     static function menage(): string {
-        $n = Db::exec('DELETE FROM {freins} WHERE fin<%d', time() - 86400) + Db::exec('DELETE FROM {sessions} WHERE expire<%d', time()) + Db::exec('DELETE FROM {idempotence} WHERE cree_le<%d', time() - 86400) + Db::exec('DELETE FROM {jetons} WHERE expire_le<%s', Temps::sql(-7 * 86400)) + Db::exec('DELETE FROM {inscriptions} WHERE expire_le<%s', Temps::sql());
+        $n = Db::exec('DELETE FROM {freins} WHERE fin<%d', time() - 86400) + Db::exec('DELETE FROM {sessions} WHERE expire<%d', time()) + Db::exec('DELETE FROM {idempotence} WHERE cree_le<%d', time() - 86400) + Db::exec('DELETE FROM {jetons} WHERE expire_le<%s', Temps::sql(-7 * 86400)) + Db::exec('DELETE FROM {inscriptions} WHERE expire_le<%s', Temps::sql()) + Db::exec('DELETE FROM {adresses} WHERE expire_le<%s', Temps::sql());
         foreach (Db::lignes("SELECT id FROM {fichiers} WHERE usage_id=0 AND etat<>'efface' AND cree_le<%s LIMIT 100", Temps::sql(-86400)) as $f) { Fichiers::effacer((int) $f['id']); $n++; } return "$n élément(s)";
     }
     /** Un verrou MySQL par tâche : un passage trop long n'est jamais doublé. */

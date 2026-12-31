@@ -104,13 +104,13 @@ final class Comptes {
         $non = new Refus('lien_invalide', "Ce lien n'est plus valable. Demandez-en un nouveau.");
         if (!$u || Roles::equipe($u->ID) !== (PME_CONTEXTE === 'admin') || (Membre::charger($u->ID)['etat'] ?? '') === 'a_confirmer' || is_wp_error(check_password_reset_key($k, $u->user_login))) { throw $non; }
         self::mdpValide($mdp, $u->user_email);
-        reset_password($u, $mdp); Sessions::revoquer($u->ID);
+        reset_password($u, $mdp); Sessions::revoquer($u->ID); self::annulerAdresse($u->ID);
         Journal::noter('mot_de_passe_change', 'compte', $u->ID, '', [], $u->ID);
         Avis::courriel($u->user_email, 'Votre mot de passe a changé', "Le mot de passe de votre compte vient d'être modifié et tous vos appareils ont été déconnectés.\n\nSi ce n'était pas vous, demandez tout de suite un nouveau mot de passe.", 'mdp|' . $u->ID . '|' . microtime());
     }
     static function changerMdp(string $actuel, string $neuf): void {
         $u = wp_get_current_user(); self::reauth($actuel); self::mdpValide($neuf, $u->user_email);
-        wp_set_password($neuf, $u->ID); Sessions::revoquer($u->ID); Sessions::ouvrir(get_userdata($u->ID)); Journal::noter('mot_de_passe_change', 'compte', $u->ID);
+        wp_set_password($neuf, $u->ID); Sessions::revoquer($u->ID); self::annulerAdresse($u->ID); Sessions::ouvrir(get_userdata($u->ID)); Journal::noter('mot_de_passe_change', 'compte', $u->ID);
     }
     /** Confirmation du mot de passe avant une opération sensible. Ce n'est pas une double authentification. */
     static function reauth(string $mdp): void {
@@ -120,15 +120,46 @@ final class Comptes {
         Frein::oublier($k);
     }
 
+    /** Nouvelle adresse : rien ne change tant que son propriétaire n'a pas ouvert le lien. Réponse identique si elle est déjà prise. */
+    static function demanderAdresse(string $mdp, string $email): void {
+        $uid = Membre::actif(); $u = wp_get_current_user(); self::reauth($mdp); $email = strtolower(trim($email));
+        if ($email === strtolower($u->user_email)) { throw new Refus('adresse', 'Cette adresse est déjà celle de votre compte.'); }
+        Frein::compter("adresse|$uid", 5, 3600); Frein::compter('adresse|c|' . $email, 3, 3600);
+        if (get_user_by('email', $email)) { Avis::courriel($email, 'Votre adresse est déjà utilisée', "Une personne a voulu utiliser votre adresse pour un autre compte PME-Online. Votre compte n'a pas changé.\n\nSi c'était vous, connectez-vous avec cette adresse. Sinon, ignorez ce message.", 'adrd|' . $email . '|' . gmdate('YmdH')); return; }
+        $j = bin2hex(random_bytes(32)); $h = hash('sha256', $j);
+        Db::tx(static function () use ($uid, $u, $email, $j, $h): void {
+            Db::exec('INSERT INTO {adresses} (user_id,email,empreinte,expire_le,cree_le) VALUES (%d,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE email=VALUES(email), empreinte=VALUES(empreinte), expire_le=VALUES(expire_le), cree_le=VALUES(cree_le)', $uid, $email, $h, Temps::sql(86400), Temps::sql());
+            Avis::courriel($email, 'Confirmez votre nouvelle adresse', "Bonjour,\n\nOuvrez ce lien pour utiliser cette adresse avec votre compte PME-Online :\n" . PME_URL_PUBLIC . "/mon-compte/#adresse=$j\n\nIl est valable 24 heures et ne sert qu'une fois. Si vous n'avez rien demandé, ignorez ce message.", 'adr|' . $h);
+            Avis::courriel($u->user_email, "Changement d'adresse demandé", "Un changement d'adresse vient d'être demandé pour votre compte PME-Online. Il prendra effet quand la nouvelle adresse sera confirmée.\n\nSi ce n'était pas vous, changez tout de suite votre mot de passe : la demande sera annulée.", 'adra|' . $h);
+            Journal::noter('adresse_demandee', 'compte', $uid);
+        });
+    }
+    static function confirmerAdresse(string $j): void {
+        Frein::compter('confirmer|' . Frein::ip(), 30, 3600); $non = new Refus('lien_invalide', "Ce lien n'est plus valable. Demandez-en un nouveau.");
+        if (!preg_match('/^[a-f0-9]{64}$/D', $j)) { throw $non; }
+        Db::tx(static function () use ($j, $non): void {
+            $a = Db::ligne('SELECT * FROM {adresses} WHERE empreinte=%s AND expire_le>%s FOR UPDATE', hash('sha256', $j), Temps::sql()) ?? throw $non;
+            // Même adresse demandée ailleurs au même instant, ou inscription en cours : ces lignes sont verrouillées avant de vérifier qu'elle est libre.
+            Db::exec('DELETE FROM {adresses} WHERE email=%s', $a['email']); Db::exec('DELETE FROM {inscriptions} WHERE email=%s', $a['email']);
+            $uid = (int) $a['user_id']; $u = get_userdata($uid); if (!$u || Roles::equipe($uid) || (Membre::charger($uid)['etat'] ?? '') !== 'actif' || get_user_by('email', $a['email'])) { throw $non; }
+            $avant = $u->user_email; add_filter('send_email_change_email', '__return_false'); $r = wp_update_user(['ID' => $uid, 'user_email' => $a['email']]); remove_filter('send_email_change_email', '__return_false');
+            if (is_wp_error($r)) { throw $non; }
+            Journal::noter('adresse_changee', 'compte', $uid, '', [], $uid);
+            Avis::courriel($avant, "L'adresse de votre compte a changé", "Votre compte PME-Online utilise maintenant une autre adresse e-mail. Celle-ci ne permet plus de se connecter.\n\nSi ce n'était pas vous, contactez l'équipe PME-Online.", 'adrc|' . $a['empreinte']);
+        });
+    }
+    static function annulerAdresse(int $uid): void { Db::exec('DELETE FROM {adresses} WHERE user_id=%d', $uid); }
+    static function adresseEnAttente(int $uid): string { return (string) Db::val('SELECT email FROM {adresses} WHERE user_id=%d AND expire_le>%s', $uid, Temps::sql()); }
+
     static function suspendre(int $uid, string $motif): void {
         if (Roles::equipe($uid)) { throw Refus::interdit("Un compte d'équipe se gère dans Équipe."); }
         if (Db::exec("UPDATE {membres} SET etat='suspendu', suspendu_motif=%s WHERE user_id=%d AND etat IN ('actif','a_confirmer')", $motif, $uid) !== 1) { throw Refus::conflit(); }
         Journal::noter('compte_suspendu', 'compte', $uid, $motif);
-        Avis::envoyer($uid, 'compte', 'Votre compte est suspendu. Vous pouvez lire la décision et déposer un recours.', '/notifications/', 'susp|' . $uid . '|' . microtime(), true);
+        Avis::envoyer($uid, 'compte', 'Votre compte est suspendu. Vous pouvez lire la décision et déposer un recours.', '/mon-compte/#decisions', 'susp|' . $uid . '|' . microtime(), true);
     }
     static function reactiver(int $uid, string $motif): void {
         if (Db::exec("UPDATE {membres} SET etat='actif', suspendu_motif='' WHERE user_id=%d AND etat='suspendu'", $uid) !== 1) { throw Refus::conflit(); }
-        Journal::noter('compte_reactive', 'compte', $uid, $motif); Avis::envoyer($uid, 'compte', 'Votre compte est de nouveau actif.', '/notifications/', 'react|' . $uid . '|' . microtime(), true);
+        Journal::noter('compte_reactive', 'compte', $uid, $motif); Avis::envoyer($uid, 'compte', 'Votre compte est de nouveau actif.', '/mon-compte/', 'react|' . $uid . '|' . microtime(), true);
     }
     /** Effacement demandé par la personne : identité retirée, contributions gardées sous « ancien membre ». */
     static function effacer(int $uid): void {
@@ -138,9 +169,9 @@ final class Comptes {
             Db::exec("UPDATE {rattachements} SET etat='retire' WHERE user_id=%d", $uid);
             Db::exec("UPDATE {verifications} SET etat='annulee', decide_le=%s, version=version+1 WHERE user_id=%d AND etat IN (" . Verifications::OUVERTES . ')', Temps::sql(), $uid);
             Db::exec("UPDATE {messages} SET etat='supprime', texte='' WHERE user_id=%d", $uid);
-            foreach (['notifications', 'consentements', 'progressions', 'suivis', 'jetons'] as $t) { Db::exec("DELETE FROM {{$t}} WHERE user_id=%d", $uid); }
+            foreach (['notifications', 'consentements', 'progressions', 'suivis', 'jetons', 'adresses'] as $t) { Db::exec("DELETE FROM {{$t}} WHERE user_id=%d", $uid); }
             Db::exec('DELETE FROM {blocages} WHERE user_id=%d OR bloque_id=%d', $uid, $uid); Db::exec('DELETE FROM {relations} WHERE petit_id=%d OR grand_id=%d', $uid, $uid);
-            Db::exec("UPDATE {membres} SET etat='supprime', fonction='', preferences=NULL WHERE user_id=%d", $uid);
+            Db::exec("UPDATE {membres} SET etat='supprime', fonction='', preferences=NULL, visible=0 WHERE user_id=%d", $uid);
             $r = wp_update_user(['ID' => $uid, 'user_email' => 'efface-' . $uid . '@invalid.invalid', 'user_pass' => bin2hex(random_bytes(24)), 'first_name' => '', 'last_name' => '', 'nickname' => 'ancien membre', 'display_name' => 'Ancien membre']);
             if (is_wp_error($r)) { throw new \RuntimeException($r->get_error_code()); }
             Journal::noter('compte_efface', 'compte', $uid);
@@ -170,7 +201,7 @@ final class Membre {
     static function sansEmail(array $m): array { return array_keys(array_filter((array) (json_decode($m['preferences'] ?: '{}', true)['email'] ?? []), static fn($x) => $x === false)); }
     static function profil(int $uid): array {
         $u = get_userdata($uid); $m = self::charger($uid); $e = self::entreprise($uid);
-        return ['id' => $uid, 'nom' => $u->display_name, 'email' => $u->user_email, 'etat' => $m['etat'], 'suspension' => $m['etat'] === 'suspendu' ? $m['suspendu_motif'] : null, 'fonction' => $m['fonction'], 'nom_complet_public' => (bool) $m['nom_complet_public'], 'sans_email' => self::sansEmail($m),
+        return ['id' => $uid, 'nom' => $u->display_name, 'email' => $u->user_email, 'etat' => $m['etat'], 'suspension' => $m['etat'] === 'suspendu' ? $m['suspendu_motif'] : null, 'fonction' => $m['fonction'], 'nom_complet_public' => (bool) $m['nom_complet_public'], 'visible' => (bool) $m['visible'], 'sans_email' => self::sansEmail($m),
             'entreprise' => $e ? ['id' => (int) $e['id'], 'nom' => $e['nom'], 'role' => $e['role'], 'badge' => $e['badge']] : null, 'verifie' => self::badge($e)];
     }
     /** Nom affiché : abrégé pour les visiteurs, sauf choix contraire. */

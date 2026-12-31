@@ -28,7 +28,7 @@ final class Entreprises {
             }
             $id = (int) $e['id']; if (self::provenance($id) === Sources::AFG && !self::membres($id)) { throw new Refus('fiche_a_revendiquer', "Cette entreprise est déjà dans l'annuaire : ouvrez sa fiche et revendiquez-la.", 409); }
             Db::exec("INSERT INTO {rattachements} (entreprise_id,user_id,etat,cree_le) VALUES (%d,%d,'demande',%s) ON DUPLICATE KEY UPDATE etat='demande', role='membre', cree_le=VALUES(cree_le), decide_par=0", $id, $uid, Temps::sql());
-            foreach (self::membres($id, 'proprietaire') as $p) { Avis::envoyer($p, 'entreprise', 'Une personne demande à rejoindre votre entreprise.', '/notifications/', "rat|$id|$uid|" . gmdate('Ymd')); }
+            foreach (self::membres($id, 'proprietaire') as $p) { Avis::envoyer($p, 'entreprise', 'Une personne demande à rejoindre votre entreprise.', '/ma-fiche/#equipe', "rat|$id|$uid|" . gmdate('Ymd')); }
             Journal::noter('rattachement_demande', 'entreprise', $id, '', ['membre' => $uid]); return ['entreprise_id' => $id, 'etat' => 'demande'];
         });
     }
@@ -58,6 +58,17 @@ final class Entreprises {
             Journal::noter('membre_retire', 'entreprise', $entreprise, $motif, ['membre' => $uid]);
         });
         Avis::envoyer($uid, 'entreprise', "Vous n'êtes plus rattaché à l'entreprise.", '/mon-dossier/', "ret|$entreprise|$uid|" . microtime());
+    }
+    /** Rattachements d'une entreprise, pour son administrateur. */
+    static function equipe(int $id): array {
+        Membre::proprietaire($id); $l = Db::lignes("SELECT r.user_id,r.role,r.etat,m.fonction FROM {rattachements} r JOIN {membres} m ON m.user_id=r.user_id WHERE r.entreprise_id=%d AND r.etat IN ('demande','actif') ORDER BY r.etat='actif', r.role='membre', r.user_id", $id); $a = Membre::auteurs(array_column($l, 'user_id'));
+        return array_map(static fn($x) => ['membre' => $a[(int) $x['user_id']] ?? null, 'role' => $x['role'], 'etat' => $x['etat'], 'fonction' => $x['fonction']], $l);
+    }
+    /** Personnes qui ont choisi d'apparaître sur la fiche. Nom abrégé pour un visiteur, comme partout. */
+    static function equipeVisible(int $id): array {
+        self::fiche($id); $u = get_current_user_id();
+        $l = Db::lignes("SELECT r.user_id, m.fonction FROM {rattachements} r JOIN {membres} m ON m.user_id=r.user_id WHERE r.entreprise_id=%d AND r.etat='actif' AND m.etat='actif' AND m.visible=1 AND NOT EXISTS (SELECT 1 FROM {blocages} b WHERE (b.user_id=%d AND b.bloque_id=m.user_id) OR (b.bloque_id=%d AND b.user_id=m.user_id)) ORDER BY r.role='membre', r.user_id LIMIT 30", $id, $u, $u); $a = Membre::auteurs(array_column($l, 'user_id'));
+        return array_map(static fn($x) => ['id' => (int) $x['user_id'], 'nom' => $a[(int) $x['user_id']]['nom'], 'fonction' => $x['fonction']], $l);
     }
     /** Règle B-07 : sans administrateur, le badge est retiré. */
     static function departProprietaire(int $entreprise, int $uid): void {

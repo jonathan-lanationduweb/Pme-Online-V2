@@ -387,6 +387,9 @@
                                     "nom_complet_public": {
                                         "type": "boolean"
                                     },
+                                    "visible": {
+                                        "type": "boolean"
+                                    },
                                     "sans_email": {
                                         "type": "array",
                                         "maxItems": 9,
@@ -452,6 +455,229 @@
                                 ]
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/moi/adresse": {
+            "post": {
+                "summary": "Changement d'adresse : envoie un lien à la nouvelle adresse",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "mot_de_passe": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    }
+                                },
+                                "required": [
+                                    "mot_de_passe",
+                                    "email"
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Abandon du changement d'adresse",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/adresse/confirmation": {
+            "post": {
+                "summary": "Ouverture du lien reçu à la nouvelle adresse",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "jeton": {
+                                        "type": "string",
+                                        "writeOnly": true
+                                    }
+                                },
+                                "required": [
+                                    "jeton"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/moi/appareils": {
+            "get": {
+                "summary": "Appareils connectés",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Déconnecter les autres appareils",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/moi/appareils/{appareil}": {
+            "delete": {
+                "summary": "Déconnecter un appareil",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "appareil",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^a[a-f0-9]{16}$"
+                        }
+                    }
+                ]
+            }
+        },
+        "/moi/blocages": {
+            "get": {
+                "summary": "Personnes que je bloque",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
                     }
                 }
             }
@@ -1096,6 +1322,31 @@
                 ]
             }
         },
+        "/entreprises/{id}/equipe": {
+            "get": {
+                "summary": "Personnes visibles sur la fiche",
+                "x-acces": "public",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
         "/entreprises/{id}/suivi": {
             "put": {
                 "summary": "Suivre une entreprise",
@@ -1454,6 +1705,17 @@
                         "schema": {
                             "type": "integer"
                         }
+                    },
+                    {
+                        "name": "vue",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "suivis"
+                            ]
+                        }
                     }
                 ]
             },
@@ -1642,6 +1904,68 @@
         "/relations": {
             "get": {
                 "summary": "Mes relations",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                }
+            }
+        },
+        "/membres/{id}/relation": {
+            "delete": {
+                "summary": "Retirer une relation ou reprendre une invitation",
+                "x-acces": "membre",
+                "security": [
+                    {
+                        "session": [],
+                        "csrf": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Réussi"
+                    },
+                    "401": {
+                        "description": "Connexion requise"
+                    },
+                    "403": {
+                        "description": "Accès refusé"
+                    },
+                    "4XX": {
+                        "description": "Refus : code, message, data.status"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ]
+            }
+        },
+        "/suggestions": {
+            "get": {
+                "summary": "Personnes à connaître",
                 "x-acces": "membre",
                 "security": [
                     {
@@ -1935,6 +2259,14 @@
                         "schema": {
                             "type": "integer"
                         }
+                    },
+                    {
+                        "name": "avant",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
                     }
                 ]
             }
@@ -2105,6 +2437,18 @@
                         "required": false,
                         "schema": {
                             "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "filtre",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sans-reponse",
+                                "resolus"
+                            ]
                         }
                     }
                 ]
@@ -2286,7 +2630,7 @@
                                 "properties": {
                                     "texte": {
                                         "type": "string",
-                                        "maxLength": 5000
+                                        "maxLength": 10000
                                     }
                                 },
                                 "required": [

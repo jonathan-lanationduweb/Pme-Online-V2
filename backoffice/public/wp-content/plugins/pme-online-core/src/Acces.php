@@ -120,5 +120,19 @@ final class TableSessions extends \WP_Session_Tokens {
     static function toucher(int $uid, string $jeton): void { Db::exec('UPDATE {sessions} SET vu=%d WHERE user_id=%d AND verificateur=%s', time(), $uid, hash('sha256', $jeton)); }
     protected function destroy_other_sessions($verifier) { Db::exec('DELETE FROM {sessions} WHERE user_id=%d AND verificateur<>%s', $this->user_id, $verifier); }
     protected function destroy_all_sessions() { Db::exec('DELETE FROM {sessions} WHERE user_id=%d', $this->user_id); }
+    /** Appareils connectés d'un compte. L'empreinte de session ne sort jamais : un numéro court suffit à les distinguer. */
+    static function appareils(int $uid): array {
+        $moi = hash('sha256', wp_get_session_token()); $o = [];
+        foreach (Db::lignes('SELECT * FROM {sessions} WHERE user_id=%d AND expire>%d ORDER BY vu DESC', $uid, time()) as $l) {
+            $ua = (string) (json_decode($l['donnees'], true)['ua'] ?? ''); $nav = $sys = '';
+            foreach (['Edg' => 'Edge', 'OPR' => 'Opera', 'Firefox' => 'Firefox', 'Chrome' => 'Chrome', 'Safari' => 'Safari'] as $k => $n) { if (str_contains($ua, $k)) { $nav = $n; break; } }
+            foreach (['iPhone' => 'iPhone', 'iPad' => 'iPad', 'Android' => 'Android', 'Windows' => 'Windows', 'Mac OS' => 'Mac', 'Linux' => 'Linux'] as $k => $n) { if (str_contains($ua, $k)) { $sys = $n; break; } }
+            $o[] = ['id' => self::numero($l['verificateur']), 'nom' => $nav && $sys ? "$nav sur $sys" : ($nav ?: $sys ?: 'Appareil non reconnu'), 'vu_le' => gmdate('Y-m-d\TH:i:s\Z', (int) $l['vu']), 'actuel' => hash_equals($l['verificateur'], $moi)];
+        } return $o;
+    }
+    private static function numero(string $v): string { return 'a' . substr(hash_hmac('sha256', $v, wp_salt('nonce')), 0, 16); }
+    static function fermerAppareil(int $uid, string $id): void {
+        foreach (Db::lignes('SELECT verificateur FROM {sessions} WHERE user_id=%d', $uid) as $l) { if (hash_equals(self::numero($l['verificateur']), $id)) { Db::exec('DELETE FROM {sessions} WHERE user_id=%d AND verificateur=%s', $uid, $l['verificateur']); return; } } throw Refus::absent('Appareil introuvable.');
+    }
     public static function drop_sessions() { Db::exec('DELETE FROM {sessions}'); }
 }

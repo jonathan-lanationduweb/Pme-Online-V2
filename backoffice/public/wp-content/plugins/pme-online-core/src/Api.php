@@ -19,7 +19,14 @@ final class Api {
         ['POST', '/mot-de-passe/oubli', 'public', ['email' => ['type' => 'email', 'requis' => true]], $ok(static fn($d) => Comptes::oubli($d['email'])), 'Demande de nouveau mot de passe'],
         ['POST', '/mot-de-passe', 'public', ['cle' => ['type' => 'secret', 'requis' => true, 'nom' => 'clé'], 'mot_de_passe' => Comptes::MDP], $ok(static fn($d) => Comptes::reinitialiser($d['cle'], $d['mot_de_passe'])), 'Nouveau mot de passe'],
         ['PUT', '/moi/mot-de-passe', 'membre', ['actuel' => Comptes::MDP, 'mot_de_passe' => Comptes::MDP], $ok(static fn($d) => Comptes::changerMdp($d['actuel'], $d['mot_de_passe'])), 'Changement de mot de passe'],
-        ['PUT', '/moi', 'membre', ['prenom' => ['min' => 1, 'max' => 60, 'nom' => 'prénom'], 'nom' => ['min' => 1, 'max' => 60], 'fonction' => ['max' => 120, 'vide' => true], 'nom_complet_public' => ['type' => 'bool'], 'sans_email' => ['type' => 'liste', 'max' => 9, 'de' => ['type' => 'choix', 'parmi' => array_keys(Avis::GENRES)]]], static fn($d) => self::moi($d), 'Profil et préférences : un champ absent reste inchangé'],
+        ['PUT', '/moi', 'membre', ['prenom' => ['min' => 1, 'max' => 60, 'nom' => 'prénom'], 'nom' => ['min' => 1, 'max' => 60], 'fonction' => ['max' => 120, 'vide' => true], 'nom_complet_public' => ['type' => 'bool'], 'visible' => ['type' => 'bool'], 'sans_email' => ['type' => 'liste', 'max' => 9, 'de' => ['type' => 'choix', 'parmi' => array_keys(Avis::GENRES)]]], static fn($d) => self::moi($d), 'Profil et préférences : un champ absent reste inchangé'],
+        ['POST', '/moi/adresse', 'membre', ['mot_de_passe' => Comptes::MDP, 'email' => ['type' => 'email', 'requis' => true]], $ok(static fn($d) => Comptes::demanderAdresse($d['mot_de_passe'], $d['email'])), "Changement d'adresse : envoie un lien à la nouvelle adresse"],
+        ['DELETE', '/moi/adresse', 'membre', [], $ok(static fn() => Comptes::annulerAdresse(Membre::connecte())), "Abandon du changement d'adresse"],
+        ['POST', '/adresse/confirmation', 'public', ['jeton' => ['type' => 'secret', 'requis' => true]], $ok(static fn($d) => Comptes::confirmerAdresse($d['jeton'])), 'Ouverture du lien reçu à la nouvelle adresse'],
+        ['GET', '/moi/appareils', 'membre', [], static fn() => ['elements' => TableSessions::appareils(Membre::connecte())], 'Appareils connectés'],
+        ['DELETE', '/moi/appareils', 'membre', [], $ok(static fn() => wp_destroy_other_sessions()), 'Déconnecter les autres appareils'],
+        ['DELETE', '/moi/appareils/{appareil}', 'membre', [], $ok(static fn($d, $u) => TableSessions::fermerAppareil(Membre::connecte(), $u['appareil'])), 'Déconnecter un appareil'],
+        ['GET', '/moi/blocages', 'membre', [], static fn() => ['elements' => Reseau::mesBlocages()], 'Personnes que je bloque'],
         ['GET', '/moi/export', 'membre', [], static fn() => Donnees::exporter(Membre::connecte()), 'Copie de mes données'],
         ['DELETE', '/moi', 'membre', ['mot_de_passe' => Comptes::MDP], $ok(static function ($d) { $u = Membre::connecte(); Comptes::reauth($d['mot_de_passe']); Comptes::effacer($u); }), 'Suppression de mon compte'],
         ['GET', '/moi/decisions', 'membre', [], static fn() => ['elements' => Moderation::decisions()], 'Décisions de modération me concernant'],
@@ -31,9 +38,10 @@ final class Api {
         ['POST', '/entreprises/{id}/revendication', 'membre', ['methode' => ['type' => 'choix', 'parmi' => array_keys(Verifications::METHODES), 'requis' => true, 'nom' => 'méthode'], 'fichiers' => ['type' => 'liste', 'max' => 4, 'de' => ['type' => 'entier', 'min' => 1], 'defaut' => []]], static fn($d, $u) => ['id' => Verifications::revendiquer($u['id'], $d['methode'], $d['fichiers'])], "Revendication d'une fiche"],
         ['DELETE', '/moi/rattachement', 'membre', [], $ok(static fn() => Entreprises::annulerDemande()), "Renoncer à sa demande de rejoindre une entreprise"],
         ['PUT', '/entreprises/{id}', 'verifie', Entreprises::VITRINE + ['version' => ['type' => 'entier', 'requis' => true]], $ok(static function ($d, $u) { Membre::proprietaire($u['id']); $v = $d['version']; unset($d['version']); Entreprises::modifier($u['id'], $v, $d); }), "Vitrine de l'entreprise"],
-        ['GET', '/entreprises/{id}/membres', 'membre', [], static function ($d, $u) { Membre::proprietaire($u['id']); $l = Db::lignes("SELECT user_id,role,etat FROM {rattachements} WHERE entreprise_id=%d AND etat IN ('demande','actif')", $u['id']); $a = Membre::auteurs(array_column($l, 'user_id')); return ['elements' => array_map(static fn($x) => ['membre' => $a[(int) $x['user_id']] ?? null, 'role' => $x['role'], 'etat' => $x['etat']], $l)]; }, "Membres de l'entreprise"],
+        ['GET', '/entreprises/{id}/membres', 'membre', [], static fn($d, $u) => ['elements' => Entreprises::equipe($u['id'])], "Membres de l'entreprise"],
         ['POST', '/entreprises/{id}/membres/{membre}/decision', 'membre', ['accepter' => self::OUI], $ok(static function ($d, $u) { Membre::proprietaire($u['id']); Entreprises::deciderRattachement($u['id'], $u['membre'], (bool) $d['accepter']); }), 'Décision sur un rattachement'],
         ['DELETE', '/entreprises/{id}/membres/{membre}', 'membre', [], $ok(static function ($d, $u) { if ($u['membre'] !== Membre::actif()) { Membre::proprietaire($u['id']); } Entreprises::retirer($u['id'], $u['membre']); }), 'Retrait ou départ'],
+        ['GET', '/entreprises/{id}/equipe', 'public', [], static fn($d, $u) => ['elements' => Entreprises::equipeVisible($u['id'])], 'Personnes visibles sur la fiche'],
         ['PUT', '/entreprises/{id}/suivi', 'membre', ['suivre' => self::OUI], $ok(static fn($d, $u) => Reseau::suivre($u['id'], (bool) $d['suivre'])), 'Suivre une entreprise'],
         ['POST', '/fichiers', 'membre', ['usage' => ['type' => 'choix', 'parmi' => Fichiers::USAGES, 'requis' => true]], static fn($d, $u, $r) => ['id' => Fichiers::deposer(Membre::actif(), $d['usage'], $r->get_file_params()['fichier'] ?? [])], 'Dépôt de pièce (multipart, champ « fichier »)'],
         ['GET', '/fichiers/{id}', 'membre', [], static fn($d, $u) => Fichiers::envoyer(Fichiers::lire($u['id'])), 'Téléchargement de pièce'],
@@ -41,26 +49,28 @@ final class Api {
         ['POST', '/verifications', 'membre', ['methode' => ['type' => 'choix', 'parmi' => array_keys(Verifications::METHODES), 'requis' => true, 'nom' => 'méthode'], 'fichiers' => ['type' => 'liste', 'max' => 4, 'de' => ['type' => 'entier', 'min' => 1], 'defaut' => []]], static fn($d) => ['id' => Verifications::deposer($d['methode'], $d['fichiers'])], "Dépôt d'un dossier"],
         ['POST', '/verifications/{id}/complement', 'membre', ['fichiers' => ['type' => 'liste', 'max' => 4, 'de' => ['type' => 'entier', 'min' => 1], 'requis' => true]], $ok(static fn($d, $u) => Verifications::completer($u['id'], $d['fichiers'])), 'Complément'],
         ['DELETE', '/verifications/{id}', 'membre', [], $ok(static fn($d, $u) => Verifications::annuler($u['id'])), "Annulation d'un dossier"],
-        ['GET', '/publications', 'membre', self::PAGE, static fn($d) => Reseau::fil($d['page']), 'Fil du réseau'],
+        ['GET', '/publications', 'membre', self::PAGE + ['vue' => ['type' => 'choix', 'parmi' => ['suivis'], 'defaut' => '']], static fn($d) => Reseau::fil($d['page'], null, $d['vue']), 'Fil du réseau'],
         ['GET', '/publications/{id}/commentaires', 'membre', self::PAGE, static fn($d, $u) => Reseau::fil($d['page'], $u['id']), 'Commentaires'],
         ['POST', '/publications', 'verifie', ['texte' => ['max' => 3000] + self::LONG, 'parent_id' => ['type' => 'entier', 'min' => 1, 'defaut' => null]], static fn($d) => ['id' => Reseau::publier($d['texte'], $d['parent_id'])], 'Publier ou commenter'],
         ['PUT', '/publications/{id}', 'verifie', ['texte' => ['max' => 3000] + self::LONG], $ok(static fn($d, $u) => Reseau::modifier($u['id'], $d['texte'])), 'Modifier'],
         ['DELETE', '/publications/{id}', 'membre', [], $ok(static fn($d, $u) => Reseau::supprimer($u['id'])), 'Supprimer'],
         ['GET', '/relations', 'membre', [], static fn() => ['elements' => Reseau::relations()], 'Mes relations'],
+        ['DELETE', '/membres/{id}/relation', 'membre', [], $ok(static fn($d, $u) => Reseau::retirer($u['id'])), 'Retirer une relation ou reprendre une invitation'],
+        ['GET', '/suggestions', 'membre', [], static fn() => ['elements' => Reseau::suggestions()], 'Personnes à connaître'],
         ['POST', '/membres/{id}/invitation', 'membre', [], $ok(static fn($d, $u) => Reseau::inviter($u['id'])), 'Inviter'],
         ['POST', '/membres/{id}/invitation/reponse', 'membre', ['accepter' => self::OUI], $ok(static fn($d, $u) => Reseau::repondre($u['id'], (bool) $d['accepter'])), 'Répondre à une invitation'],
         ['PUT', '/membres/{id}/blocage', 'membre', ['bloquer' => self::OUI], $ok(static fn($d, $u) => Reseau::bloquer($u['id'], (bool) $d['bloquer'])), 'Bloquer ou débloquer'],
         ['GET', '/conversations', 'membre', self::PAGE, static fn($d) => Messagerie::liste($d['page']), 'Conversations'],
         ['POST', '/conversations', 'membre', ['membre_id' => ['type' => 'entier', 'min' => 1, 'requis' => true, 'nom' => 'membre'], 'texte' => self::LONG], static fn($d) => ['id' => Messagerie::ouvrir($d['membre_id'], $d['texte'])], 'Premier message'],
-        ['GET', '/conversations/{id}', 'membre', ['apres' => ['type' => 'entier', 'defaut' => 0]], static fn($d, $u) => Messagerie::lire($u['id'], $d['apres']), 'Messages'],
+        ['GET', '/conversations/{id}', 'membre', ['apres' => ['type' => 'entier', 'defaut' => 0], 'avant' => ['type' => 'entier', 'defaut' => 0]], static fn($d, $u) => Messagerie::lire($u['id'], $d['apres'], $d['avant']), 'Messages'],
         ['POST', '/conversations/{id}/messages', 'membre', ['texte' => self::LONG, 'fichier_id' => self::PIECE], static fn($d, $u) => ['id' => Messagerie::envoyer($u['id'], $d['texte'], $d['fichier_id'])], 'Envoyer'],
         ['POST', '/conversations/{id}/decision', 'membre', ['accepter' => self::OUI], $ok(static fn($d, $u) => Messagerie::decider($u['id'], (bool) $d['accepter'])), 'Accepter ou refuser'],
-        ['GET', '/forum/categories', 'public', [], static fn() => ['elements' => Db::lignes("SELECT c.id,c.code,c.nom,c.description,(SELECT COUNT(*) FROM {sujets} s WHERE s.categorie_id=c.id AND s.etat='publie') sujets FROM {categories} c WHERE c.actif=1 ORDER BY c.position,c.nom")], 'Catégories'],
-        ['GET', '/forum/sujets', 'public', self::PAGE + self::Q + ['categorie' => ['type' => 'entier', 'defaut' => 0]], static fn($d) => Forum::liste($d['page'], $d['categorie'], $d['q']), 'Sujets'],
+        ['GET', '/forum/categories', 'public', [], static fn() => ['elements' => Forum::categories()], 'Catégories'],
+        ['GET', '/forum/sujets', 'public', self::PAGE + self::Q + ['categorie' => ['type' => 'entier', 'defaut' => 0], 'filtre' => ['type' => 'choix', 'parmi' => ['sans-reponse', 'resolus'], 'defaut' => '']], static fn($d) => Forum::liste($d['page'], $d['categorie'], $d['q'], $d['filtre']), 'Sujets'],
         ['GET', '/forum/sujets/{id}', 'public', self::PAGE, static fn($d, $u) => Forum::lire($u['id'], $d['page']), 'Sujet et réponses'],
         ['POST', '/forum/sujets', 'verifie', ['categorie_id' => ['type' => 'entier', 'min' => 1, 'requis' => true, 'nom' => 'catégorie'], 'titre' => ['requis' => true, 'min' => 5], 'texte' => ['min' => 10, 'max' => 10000] + self::LONG], static fn($d) => ['id' => Forum::creer($d['categorie_id'], $d['titre'], $d['texte'])], 'Nouveau sujet'],
         ['POST', '/forum/sujets/{id}/reponses', 'verifie', ['texte' => self::LONG], static fn($d, $u) => ['id' => Forum::repondre($u['id'], $d['texte'])], 'Répondre'],
-        ['PUT', '/forum/{objet}/{id}', 'verifie', ['texte' => self::LONG], $ok(static fn($d, $u) => Forum::modifier($u['objet'] === 'sujets' ? 'sujet' : 'reponse', $u['id'], $d['texte'])), 'Modifier'],
+        ['PUT', '/forum/{objet}/{id}', 'verifie', ['texte' => ['max' => 10000] + self::LONG], $ok(static fn($d, $u) => Forum::modifier($u['objet'] === 'sujets' ? 'sujet' : 'reponse', $u['id'], $d['texte'])), 'Modifier'],
         ['DELETE', '/forum/{objet}/{id}', 'membre', [], $ok(static fn($d, $u) => Forum::supprimer($u['objet'] === 'sujets' ? 'sujet' : 'reponse', $u['id'])), 'Supprimer'],
         ['PUT', '/forum/sujets/{id}/solution', 'membre', ['reponse_id' => ['type' => 'entier', 'requis' => true, 'nom' => 'réponse']], $ok(static fn($d, $u) => Forum::solution($u['id'], $d['reponse_id'])), 'Marquer la solution'],
         ['GET', '/devis', 'membre', self::PAGE, static fn($d) => Devis::envoyees($d['page']), 'Mes demandes'],
@@ -91,7 +101,7 @@ final class Api {
         ['POST', '/notifications/lues', 'membre', ['id' => ['type' => 'entier', 'defaut' => 0]], $ok(static fn($d) => Avis::lues($d['id'])), 'Marquer comme lues'],
         ];
     }
-    const MOTIFS_URL = ['objet' => 'sujets|reponses', 'genre' => 'guide|academie', 'code' => 'conditions|confidentialite|mentions-legales'];
+    const MOTIFS_URL = ['objet' => 'sujets|reponses', 'genre' => 'guide|academie', 'code' => 'conditions|confidentialite|mentions-legales', 'appareil' => 'a[a-f0-9]{16}'];
 
     static function brancher(): void {
         $par = []; foreach (self::routes() as $r) { $par[$r[1]][] = $r; }
@@ -138,14 +148,14 @@ final class Api {
     private static function moi(array $d): array {
         $uid = Membre::connecte(); $u = get_userdata($uid); $m = [];
         if (isset($d['prenom']) || isset($d['nom'])) { $p = $d['prenom'] ?? $u->first_name; $n = $d['nom'] ?? $u->last_name; $r = wp_update_user(['ID' => $uid, 'first_name' => $p, 'last_name' => $n, 'display_name' => trim("$p $n")]); if (is_wp_error($r)) { throw new \RuntimeException($r->get_error_code()); } }
-        foreach (['fonction', 'nom_complet_public'] as $k) { if (array_key_exists($k, $d)) { $m[$k] = $d[$k]; } }
+        foreach (['fonction', 'nom_complet_public', 'visible'] as $k) { if (array_key_exists($k, $d)) { $m[$k] = $d[$k]; } }
         if (array_key_exists('sans_email', $d)) { $m['preferences'] = wp_json_encode(['email' => (object) array_fill_keys($d['sans_email'], false)]); }
         if ($m) { Db::modifier('membres', $m, ['user_id' => $uid]); } return Membre::profil($uid);
     }
     static function openapi(): array {
         $p = []; $j = static function (array $c) use (&$j): array { return match ($c['type'] ?? 'texte') { 'entier' => ['type' => 'integer'], 'bool' => ['type' => 'boolean'], 'liste' => ['type' => 'array', 'maxItems' => $c['max'] ?? 20, 'items' => $j($c['de'])], 'choix' => ['type' => 'string', 'enum' => $c['parmi']], 'date' => ['type' => 'string', 'format' => 'date'], 'email' => ['type' => 'string', 'format' => 'email'], 'url' => ['type' => 'string', 'format' => 'uri'], 'secret' => ['type' => 'string', 'writeOnly' => true], 'montant' => ['type' => 'string', 'description' => 'Euros, par exemple 1250,50'], 'siren' => ['type' => 'string', 'pattern' => '^[0-9]{9}$'], default => ['type' => 'string', 'maxLength' => $c['max'] ?? 160] }; };
         foreach (self::routes() as [$m, $c, $a, $champs, , $txt]) {
-            preg_match_all('/\{(\w+)\}/', $c, $v); $par = array_map(static fn($n) => ['name' => $n, 'in' => 'path', 'required' => true, 'schema' => isset(self::MOTIFS_URL[$n]) ? ['type' => 'string', 'enum' => explode('|', self::MOTIFS_URL[$n])] : ['type' => 'integer']], $v[1]);
+            preg_match_all('/\{(\w+)\}/', $c, $v); $par = array_map(static fn($n) => ['name' => $n, 'in' => 'path', 'required' => true, 'schema' => $n === 'appareil' ? ['type' => 'string', 'pattern' => '^' . self::MOTIFS_URL[$n] . '$'] : (isset(self::MOTIFS_URL[$n]) ? ['type' => 'string', 'enum' => explode('|', self::MOTIFS_URL[$n])] : ['type' => 'integer'])], $v[1]);
             $op = ['summary' => $txt, 'x-acces' => $a, 'security' => $a === 'public' ? [] : [['session' => [], 'csrf' => []]], 'responses' => ['200' => ['description' => 'Réussi']] + ($a === 'public' ? [] : ['401' => ['description' => 'Connexion requise'], '403' => ['description' => 'Accès refusé']]) + ['4XX' => ['description' => 'Refus : code, message, data.status']]];
             if ($m === 'GET') { foreach ($champs as $n => $x) { $par[] = ['name' => $n, 'in' => 'query', 'required' => !empty($x['requis']), 'schema' => $j($x)]; } }
             elseif ($champs || $c === '/fichiers') { $s = ['type' => 'object', 'additionalProperties' => false, 'properties' => array_map($j, $champs)]; if ($q = array_keys(array_filter($champs, static fn($x) => !empty($x['requis'])))) { $s['required'] = $q; } if ($c === '/fichiers') { $s['properties']['fichier'] = ['type' => 'string', 'format' => 'binary']; } $op['requestBody'] = ['required' => true, 'content' => [$c === '/fichiers' ? 'multipart/form-data' : 'application/json' => ['schema' => $s]]]; }
