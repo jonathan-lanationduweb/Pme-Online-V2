@@ -29,6 +29,17 @@ main:focus { outline: none; }
 @media (max-width: 1080px) { .entete .outils .btn, .outils-nom { display: none; } .menu-mobile { margin-left: auto; } .outils { display: none; } }
 @media (min-width: 1081px) { .menu-mobile { display: none; } }
 
+/* Bandeau des pages d'entrée et cartes, posés sur des sections Elementor (classes pme-bandeau et pme-carte). */
+.pme-bandeau { color: var(--c1); background-color: var(--nuit); }
+.pme-bandeau h1 { font-weight: 600; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.pme-bandeau p { max-width: 62ch; font-size: 18px; color: var(--c2); }
+.elementor-element.pme-carte { padding: 28px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: var(--neige); }
+.pme-carte h2 { font-weight: 600; line-height: 1.25; }
+.pme-carte p { max-width: 52ch; color: var(--t2); }
+.elementor-widget-heading h1 { font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
+.article-photo { width: 100%; max-height: 460px; object-fit: cover; border-radius: var(--r-carte); }
+@media (max-width: 720px) { .elementor-element.pme-carte { padding: 20px; } }
+
 /* Accueil : héros du front V2, posé sur une section Elementor modifiable (classe CSS pme-heros). */
 /* Le fond sombre reste sous la photo : le texte clair se lit même si elle ne charge pas. */
 .pme-heros { color: var(--c1); background-color: var(--nuit); }
@@ -37,6 +48,6 @@ main:focus { outline: none; }
 .pme-heros p { color: var(--c2); max-width: 60ch; }
 @media (max-width: 1080px) { .pme-heros p { color: var(--c1); } }
 /* Bouton Elementor aux couleurs du site. Une couleur choisie dans l'éditeur reste prioritaire. */
-.elementor-widget-button .elementor-button { min-height: 44px; padding: 12px 22px; border-radius: var(--r-controle); background-color: var(--amarante); color: var(--neige); font-weight: 600; font-size: 15px; }
+.elementor-widget-button .elementor-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: var(--r-controle); background-color: var(--amarante); color: var(--neige); font-weight: 600; font-size: 15px; }
 .elementor-widget-button .elementor-button:hover, .elementor-widget-button .elementor-button:focus { background-color: var(--nuit); color: var(--neige); }
 body:has(.pme-scene) .pied { margin-top: 0; }

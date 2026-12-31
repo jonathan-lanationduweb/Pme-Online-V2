@@ -9,12 +9,12 @@ final class Rendu {
         'lieu' => ['0 0 16 16', '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></g>'], 'fleche' => ['0 0 16 16', '<path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'],
         'coche' => ['0 0 16 16', '<path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'], 'cadenas' => ['0 0 16 16', '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g>'],
         'reglages' => ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></g>']];
-    private static bool $editeur = false;
+    static bool $editeur = false;
 
     static function bloc(string $bloc, array $s, bool $editeur = false): string {
         if (!isset(Catalogue::blocs()[$bloc])) { return ''; }
         self::$editeur = $editeur; $s = array_replace(Catalogue::defauts($bloc), array_filter($s, static fn($v) => $v !== null)); $f = lcfirst(str_replace(' ', '', ucwords(str_replace('-', ' ', $bloc))));
-        try { $h = self::$f($s); }
+        try { $h = is_callable([Espace::class, $f]) ? Espace::$f($s) : (is_callable([Affaires::class, $f]) ? Affaires::$f($s) : self::$f($s)); }
         catch (Refus $x) { $h = self::avis($x->getMessage(), 'erreur'); }
         catch (\Throwable $x) { $n = bin2hex(random_bytes(4)); error_log("PME bloc $n $bloc : " . $x->getMessage() . ' @ ' . basename($x->getFile()) . ':' . $x->getLine()); $h = self::avis("Cette partie de la page n'a pas pu être chargée. Rechargez la page dans un instant. Référence : $n.", 'erreur'); }
         return $h === '' ? '' : '<div class="pmew pmew-' . $bloc . '"' . ($editeur ? ' data-apercu' : '') . '>' . $h . '</div>';
@@ -38,14 +38,14 @@ final class Rendu {
     // --- Briques -----------------------------------------------------------
     private static function e(mixed $v): string { return esc_html((string) $v); }
     private static function ic(string $n, string $c = ''): string { [$b, $p] = self::ICONES[$n]; return '<svg' . ($c ? " class=\"$c\"" : '') . " viewBox=\"$b\" aria-hidden=\"true\" focusable=\"false\">$p</svg>"; }
-    private static function oui(array $s, string $k): bool { return ($s[$k] ?? '') === 'yes'; }
-    private static function avis(string $t, string $genre = 'info'): string { return '<p class="pme-avis pme-avis-' . $genre . '" role="' . ($genre === 'erreur' ? 'alert' : 'status') . '">' . self::e($t) . '</p>'; }
+    static function oui(array $s, string $k): bool { return ($s[$k] ?? '') === 'yes'; }
+    static function avis(string $t, string $genre = 'info'): string { return '<p class="pme-avis pme-avis-' . $genre . '" role="' . ($genre === 'erreur' ? 'alert' : 'status') . '">' . self::e($t) . '</p>'; }
     /** Adresse choisie par la mise en page : page du site ou https seulement. */
     private static function adresse(string $u): string { $u = trim($u); if ($u === '') { return ''; } return preg_match('#^/(?!/)#', $u) ? PME_URL_PUBLIC . $u : (str_starts_with($u, 'https://') ? $u : ''); }
-    private static function initiales(string $n): string { $m = array_values(array_filter(preg_split('/[\s-]+/u', $n) ?: [], static fn($x) => !in_array(mb_strtolower($x), ['les', 'des', 'de', 'la', 'le', 'du', 'et'], true))); return mb_strtoupper(mb_substr($m[0] ?? $n, 0, 1) . mb_substr($m[1] ?? '', 0, 1)); }
-    private static function siren(string $s): string { return implode("\u{202f}", str_split($s, 3)); }
+    static function initiales(string $n): string { $m = array_values(array_filter(preg_split('/[\s-]+/u', $n) ?: [], static fn($x) => !in_array(mb_strtolower($x), ['les', 'des', 'de', 'la', 'le', 'du', 'et'], true))); return mb_strtoupper(mb_substr($m[0] ?? $n, 0, 1) . mb_substr($m[1] ?? '', 0, 1)); }
+    static function siren(string $s): string { return implode("\u{202f}", str_split($s, 3)); }
     private static function jour(?string $iso): string { return $iso ? wp_date('d/m/Y', (int) strtotime($iso)) : ''; }
-    private static function sceau(string $t = 'Entreprise vérifiée'): string { return '<span class="pme-badge">' . self::ic('sceau', 'sceau') . '<span class="sr">' . self::e($t) . '</span></span>'; }
+    static function sceau(string $t = 'Entreprise vérifiée'): string { return '<span class="pme-badge">' . self::ic('sceau', 'sceau') . '<span class="sr">' . self::e($t) . '</span></span>'; }
 
     /** Filtres lus dans l'adresse. Une valeur inconnue est ignorée et signalée, jamais transmise. */
     static function criteres(): array {
@@ -65,9 +65,9 @@ final class Rendu {
         $i = '<input class="saisie" id="' . $id . '" name="' . ($o['nom'] ?? str_replace('pme-', '', $id)) . '" type="' . $type . '" autocomplete="' . $ac . '"' . (empty($o['libre']) ? ' required' : '') . ' maxlength="' . ($o['max'] ?? 100) . '"' . (isset($o['min']) ? ' minlength="' . $o['min'] . '"' : '') . (isset($o['aide']) ? ' aria-describedby="' . $id . '-a"' : '') . '>';
         return '<div class="champ"><label for="' . $id . '">' . self::e($label) . '</label>' . ($type === 'password' ? '<div class="pme-secret">' . $i . '<button type="button" class="pme-voir" data-pme-voir="' . $id . '" aria-pressed="false">Afficher</button></div>' : $i) . (isset($o['aide']) ? '<p class="aide" id="' . $id . '-a">' . self::e($o['aide']) . '</p>' : '') . '</div>';
     }
-    private static function formulaire(string $genre, string $dedans, string $bouton, array $data = []): string {
+    static function formulaire(string $genre, string $dedans, string $bouton, array $data = [], string $plus = ''): string {
         $d = ''; foreach ($data as $k => $v) { $d .= ' data-' . $k . '="' . esc_attr((string) $v) . '"'; }
-        return '<form class="pme-form" data-pme="' . $genre . '"' . $d . ' method="post" novalidate>' . $dedans . '<p class="pme-avis pme-avis-erreur" role="alert" hidden></p><button class="btn btn-action" type="submit"' . (self::$editeur ? ' disabled' : '') . '>' . self::e($bouton) . '</button><noscript><p class="pme-avis pme-avis-erreur">Activez JavaScript pour envoyer ce formulaire.</p></noscript></form>';
+        return '<form class="pme-form" data-pme="' . $genre . '"' . $d . ' method="post" novalidate>' . $dedans . '<p class="pme-avis pme-avis-erreur" role="alert" hidden></p>' . ($plus === '' ? '' : '<div class="gve-actions">') . '<button class="btn btn-action" type="submit"' . (self::$editeur ? ' disabled' : '') . '>' . self::e($bouton) . '</button>' . ($plus === '' ? '' : $plus . '</div>') . '<noscript><p class="pme-avis pme-avis-erreur">Activez JavaScript pour envoyer ce formulaire.</p></noscript></form>';
     }
 
     // --- Annuaire ----------------------------------------------------------

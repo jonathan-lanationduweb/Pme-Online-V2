@@ -15,6 +15,7 @@ document.addEventListener('click', async (e) => {
   try {
     const s = await (await fetch('/wp-json/pme/v1/session', { headers: { Accept: 'application/json' } })).json();
     if (s.connecte) { const r = await fetch('/wp-json/pme/v1/session', { method: 'DELETE', headers: { 'X-WP-Nonce': s.nonce } }); if (!r.ok) throw new Error(); }
+    try { Object.keys(localStorage).filter((k) => k.startsWith('pme-brouillon-')).forEach((k) => localStorage.removeItem(k)); } catch { /* stockage coupé */ }
     location.assign('/');
   } catch { b.disabled = false; b.textContent = 'Réessayer'; }
 });

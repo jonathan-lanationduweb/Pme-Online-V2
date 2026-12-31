@@ -1,5 +1,5 @@
 <?php
-/** Thème, extensions, menu et pages de départ. Appelé par installer.php et par le jeu de test. Ne remplace jamais une page existante. */
+/** Thème, extensions, menu et pages de départ. Appelé par installer.php et par le jeu de test. Une page modifiée dans WordPress ou Elementor n'est jamais remplacée. */
 declare(strict_types=1);
 function pme_site(): void {
     require_once ABSPATH . 'wp-admin/includes/plugin.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -11,17 +11,25 @@ function pme_site(): void {
     if (get_option('elementor_exclude_user_roles') === false) { update_option('elementor_exclude_user_roles', ['editor', 'author', 'contributor']); }
     foreach (['elementor/elementor.php', 'pme-online-widgets/pme-online-widgets.php'] as $p) { if (is_file(WP_PLUGIN_DIR . "/$p") && !is_plugin_active($p)) { $r = activate_plugin($p, '', false, true); echo is_wp_error($r) ? "$p : " . $r->get_error_message() . "\n" : "Extension activée : $p\n"; } }
     if (class_exists('Elementor\Core\Kits\Manager') && !get_post((int) get_option('elementor_active_kit'))) { delete_option('elementor_active_kit'); Elementor\Core\Kits\Manager::create_default_kit(); }
-    $f = WP_PLUGIN_DIR . '/pme-online-widgets/modeles/pages.php'; $image = pme_media('heros.webp', 'Atelier'); $n = 0; $ids = [];
+    $f = WP_PLUGIN_DIR . '/pme-online-widgets/modeles/pages.php'; $image = pme_media('heros.webp', 'Atelier'); $n = $maj = 0; $ids = [];
     foreach ((require $f)($image) as $nom => [$titre, $contenu]) {
-        if ($x = get_page_by_path($nom)) { $ids[$nom] = $x->ID; continue; }
+        if ($x = get_page_by_path($nom)) {
+            $ids[$nom] = $x->ID; $neuf = (string) wp_json_encode($contenu); $la = (string) get_post_meta($x->ID, '_elementor_data', true);
+            // Page de départ jamais retouchée : elle suit le modèle. Le moindre enregistrement la rend définitive.
+            if ($la !== '' && $la !== $neuf && $x->post_modified_gmt === $x->post_date_gmt && !wp_get_post_revisions($x->ID, ['posts_per_page' => 1])) { update_post_meta($x->ID, '_elementor_data', wp_slash($neuf)); delete_post_meta($x->ID, '_elementor_css'); $maj++; }
+            continue;
+        }
         $id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_name' => $nom, 'post_title' => $titre], true); if (is_wp_error($id)) { throw new RuntimeException($id->get_error_message()); } $ids[$nom] = $id; $n++;
         foreach (['_elementor_edit_mode' => 'builder', '_elementor_template_type' => 'wp-page', '_elementor_version' => defined('ELEMENTOR_VERSION') ? ELEMENTOR_VERSION : '4.4.5', '_elementor_data' => wp_slash((string) wp_json_encode($contenu))] as $k => $v) { update_post_meta($id, $k, $v); }
     }
-    if ($n) { echo "Pages créées : $n\n"; }
+    if ($n) { echo "Pages créées : $n\n"; } if ($maj) { echo "Pages de départ mises à jour : $maj\n"; }
     if (!get_post((int) get_option('page_on_front'))) { update_option('show_on_front', 'page'); update_option('page_on_front', $ids['accueil']); }
     $lieux = (array) get_theme_mod('nav_menu_locations', []); $sain = static fn($l) => !empty($lieux[$l]) && wp_get_nav_menu_items((int) $lieux[$l]);
-    foreach (['principal' => ['Menu principal', ['annuaire' => 'Annuaire']], 'pied' => ['Pied de page', ['annuaire' => 'Annuaire', 'inscription' => 'Créer un compte', 'connexion' => 'Connexion']]] as $lieu => [$titre, $liens]) {
-        if ($sain($lieu)) { continue; } $m = wp_get_nav_menu_object($titre); $m = $m ? $m->term_id : wp_create_nav_menu($titre); if (is_wp_error($m)) { continue; }
+    // Menu de départ encore intact : il reçoit les nouvelles pages. Un menu modifié n'est plus touché.
+    $origine = ['principal' => ['annuaire' => 'Annuaire'], 'pied' => ['annuaire' => 'Annuaire', 'inscription' => 'Créer un compte', 'connexion' => 'Connexion']];
+    $intact = static function (string $l) use ($lieux, $origine, $ids): bool { $a = array_map(static fn($i) => [(int) $i->object_id, $i->title], wp_get_nav_menu_items((int) $lieux[$l]) ?: []); $b = []; foreach ($origine[$l] as $p => $t) { $b[] = [(int) $ids[$p], $t]; } return array_values($a) === $b; };
+    foreach (['principal' => ['Menu principal', ['annuaire' => 'Annuaire', 'reseau' => 'Réseau', 'forum' => 'Forum', 'opportunites' => 'Opportunités', 'ressources' => 'Ressources']], 'pied' => ['Pied de page', ['annuaire' => 'Annuaire', 'forum' => 'Forum', 'appels-d-offres' => "Appels d'offres", 'guide' => 'Guide PME', 'academie' => 'Académie', 'blog' => 'Blog', 'questions-frequentes' => 'Questions fréquentes', 'inscription' => 'Créer un compte', 'connexion' => 'Connexion']]] as $lieu => [$titre, $liens]) {
+        if ($sain($lieu)) { if (!$intact($lieu)) { continue; } foreach (wp_get_nav_menu_items((int) $lieux[$lieu]) as $i) { wp_delete_post($i->ID, true); } } $m = wp_get_nav_menu_object($titre); $m = $m ? $m->term_id : wp_create_nav_menu($titre); if (is_wp_error($m)) { continue; }
         $i = 0; foreach ($liens as $p => $t) { wp_update_nav_menu_item($m, 0, ['menu-item-title' => $t, 'menu-item-object' => 'page', 'menu-item-object-id' => $ids[$p], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-position' => ++$i]); } $lieux[$lieu] = $m;
     }
     set_theme_mod('nav_menu_locations', $lieux); flush_rewrite_rules(false);
