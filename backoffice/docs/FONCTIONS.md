@@ -17,7 +17,7 @@ Tous les droits sont contrôlés côté serveur, à l'écran comme dans l'action
 | E14, E15, E16 | Appels d'offres | Suivi | `pme_echanges` | appels | Comparaison au seul demandeur, 10 jours |
 | E17, E17a | Guide | Liste, fiche | `pme_rediger`, `pme_publier` | contenus/guide | Conflit, date de vérification |
 | E18, E18a | Académie | Liste, cours et modules | `pme_rediger`, `pme_publier` | contenus/academie | Progression |
-| E24 | Notifications | Courriels, page publique `/notifications/` | `pme_technique` | notifications, moi | Envoi, relance, unicité |
+| E24 | Notifications | Courriels | `pme_technique` | notifications, moi | Envoi, relance, unicité |
 | E25 | Pages légales | Versions | `pme_legal` | pages | Versions, mot de passe |
 | E26 | Offres | État « non décidé » | `pme_equipe` | aucune | Rien d'actif |
 | E27, E28 | Signalements | Signalements, recours | `pme_moderer`, `pme_recours` | signalements, decisions | Décision, recours, juge et partie |
@@ -26,7 +26,27 @@ Tous les droits sont contrôlés côté serveur, à l'écran comme dans l'action
 
 Il n'y a pas de maquette E22.
 
-Présents dans le front mais absents de la mission, donc non faits : Cercles, Rendez-vous, Blog, Ressources, FAQ.
+Présents dans le front, non faits : Cercles et Rendez-vous.
+
+## Pages du site public
+
+Chaque page est une page WordPress modifiable dans Elementor. Les adresses des fiches (`/forum/12-titre/`, `/guide/4-titre/`…) affichent la page de détail correspondante.
+
+| Page | Adresse | Qui |
+|---|---|---|
+| Mon compte | `/mon-compte/` | Membre |
+| Ma fiche et mon équipe | `/ma-fiche/` | Membre ; modification par l'administrateur de l'entreprise |
+| Notifications | `/notifications/` | Membre |
+| Réseau | `/reseau/` | Membre ; publication réservée aux entreprises vérifiées |
+| Messages | `/messages/` | Membre |
+| Forum, sujet, nouveau sujet | `/forum/`, `/forum/<numéro>/`, `/nouveau-sujet/` | Lecture publique ; écriture réservée aux entreprises vérifiées |
+| Signaler | `/signaler/` | Tout public |
+| Devis, mes devis | `/devis/`, `/mes-devis/` | Membre |
+| Opportunités | `/opportunites/` | Tout public |
+| Appels d'offres | `/appels-d-offres/`, `/publier-un-appel/`, `/mes-appels/` | Membre ; publication et réponse réservées aux entreprises vérifiées |
+| Ressources, guide, académie, blog, questions fréquentes | `/ressources/`, `/guide/`, `/academie/`, `/blog/`, `/questions-frequentes/` | Tout public ; progression des cours pour les membres |
+
+Le guide et l'académie se rédigent dans leurs menus de wp-admin, le blog dans les articles de WordPress. Tant que rien n'est publié, la page le dit.
 
 ## Rôles
 
@@ -77,4 +97,4 @@ Côté membres : **membre** (compte confirmé), **vérifié** (entreprise au bad
 Deux modifications simultanées : la première gagne, la seconde reçoit « Cet élément a changé entre-temps ». Une création peut porter `Idempotency-Key` : renvoyée, elle ne crée rien de plus.
 
 ## Migrations
-`001-comptes-entreprises`, `002-echanges`, `003-contenus-notifications`, `004-sessions`, `005-sources-etablissements`, `006-inscriptions`, `007-avis-et-invitations`. Chacune a son retour arrière. Préfixe des tables : `pmeo_pme_`.
+`001-comptes-entreprises`, `002-echanges`, `003-contenus-notifications`, `004-sessions`, `005-sources-etablissements`, `006-inscriptions`, `007-avis-et-invitations`, `008-espace-membre`. Chacune a son retour arrière. Préfixe des tables : `pmeo_pme_`.

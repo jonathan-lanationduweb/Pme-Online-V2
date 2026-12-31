@@ -17,6 +17,9 @@
 | Registre API détourné vers le réseau interne | HTTPS public seulement, adresse résolue puis figée, redirections refusées, réponse limitée | Registre |
 | Clé d'API expirée ou fournisseur modifié | Appel et activation bloqués. Les données enregistrées sous une autre version du contrat ne sont plus servies | `fiabilite-tests.php` |
 | Écrire à un membre suspendu ou bloqué | Contrôle côté serveur au moment de l'envoi, y compris si la suspension arrive en même temps | `tests/membres.py` |
+| Prendre un compte en changeant son adresse | Mot de passe demandé, lien à usage unique envoyé à la nouvelle adresse, ancienne adresse prévenue. Un changement de mot de passe annule la demande | `tests/espace.mjs` |
+| Lire la page privée d'un autre | Conversation, devis, appel et brouillon répondent « introuvable ». Pages privées hors des moteurs de recherche et sans cache | `tests/espace.mjs` |
+| Exposer une personne sans son accord | Nom absent de la fiche et des suggestions tant qu'elle ne l'a pas choisi | `tests/espace.mjs` |
 | Contourner wp-admin par une ancienne adresse | Redirection sans contenu, aucune action acceptée, droit contrôlé à l'arrivée | Recette, anciennes adresses |
 | Abus d'un membre de l'équipe | Droits fins, journal en ajout seul, messages privés lisibles seulement s'ils sont signalés et pris en charge | Matrice, journal |
 | Extension ou thème piégé | Droit réservé à des personnes nommées, éditeur de code fermé, chaque action au journal | Écrans natifs, actions natives |

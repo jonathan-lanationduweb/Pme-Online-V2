@@ -1,4 +1,4 @@
-# Rapport de recette, lot 2, 30/12/2026
+# Rapport de recette, lot 2, 31/12/2026
 
 Poste local, Windows 11, Apache 2.4.65, PHP 8.3.28, MySQL 8.4.7, WordPress 7.2, Elementor 4.4.5 gratuit, Vite 8.4.6. Données fictives, base jetable `pme_online_v2_test`, instance séparée sur le port 9443. TLS vérifié dans tous les tests. Aucun fournisseur d'API contacté.
 
@@ -8,25 +8,30 @@ Poste local, Windows 11, Apache 2.4.65, PHP 8.3.28, MySQL 8.4.7, WordPress 7.2, 
 |---|---|---|
 | `recette.py ecrans` : 9 rôles × 41 écrans dans wp-admin, puis leurs anciennes adresses | 1498 | 0 |
 | `recette.py actions` : 9 rôles × 46 actions, jeton absent ou faux, essais par les anciennes adresses | 895 | 0 |
-| `recette.py hotes` : hôtes, TLS, sessions, 79 routes d'API, injections | 408 | 0 |
+| `recette.py hotes` : hôtes, TLS, sessions, 89 routes d'API, injections | 433 | 0 |
 | `recette.py natif` : écrans natifs × rôles, extensions, comptes, REST, profil, session | 584 | 0 |
 | `recette.py parcours` : accès croisés, fichiers, parcours, équipe, registre API, concurrence | 202 | 0 |
 | `inscription.py` : liens expirés, réutilisés, falsifiés, révoqués, demandes simultanées, connexion avant confirmation | 39 | 0 |
 | `rattachement.py` : rejoindre, ajouter, renoncer, justificatif, refus et doublons | 50 | 0 |
-| `membres.py` : liens des avis, messages, suspension, invitations, blocage, préférences | 95 | 0 |
+| `membres.py` : liens des avis, messages, suspension, invitations, blocage, préférences | 105 | 0 |
 | `site.mjs parcours` : inscription, annuaire → badge, refus, doublons, panne | 83 | 0 |
-| `site.mjs editeur` : 13 blocs insérés, réglés, publiés ; droits ; Elementor coupé puis remis | 48 | 0 |
-| `site.mjs pages` : 22 pages en 3 largeurs, clavier, contraste mesuré, sans JavaScript | 126 | 0 |
+| `site.mjs editeur` : 44 blocs insérés et affichés, réglage publié ; droits ; Elementor coupé puis remis | 79 | 0 |
+| `site.mjs pages` : pages publiques et pages de l'espace membre en 3 largeurs, clavier, contraste mesuré, sans JavaScript | 271 | 0 |
+| `espace.mjs` : chaque action de l'espace membre dans un navigateur, et ses refus | 146 | 0 |
 | `ecrans.mjs` : écrans d'administration en 1366 et 390 px, clavier, étiquettes, contrastes | 89 | 0 |
 | `vite.mjs` : construction, développement HTTPS, rechargement, manifeste cassé | 13 | 0 |
 | `metier.php` : échéances, sources, NAF, migrations dans les deux sens | 52 | 0 |
 | Registre API : unitaires 61, intégration 48, migration 13, fiabilité 0.3.1 58 | 180 | 0 |
 | `front.py` : fichiers du front statique identiques à `5805d49` | 133 | 0 |
-| **Total** | **4495** | **0** |
+| **Total** | **4852** | **0** |
 
 Quelques vérifications de connexion sont communes à plusieurs séries et comptées dans chacune. L'ancienne interface étant retirée, ses séries ont disparu : elles comptaient 1 802 vérifications en double au lot 1. L'accueil et la déconnexion sont désormais ceux de WordPress, d'où 41 écrans et 46 actions métier au lieu de 42 et 47.
 
-Autres contrôles : installation neuve du thème (`npm ci`, construction identique, 0 vulnérabilité), sauvegarde restaurée à l'identique, planificateur suspendu (54 tables, deux essais), historique Git sans secret trouvé.
+Dans la série complète, `site.mjs parcours` a d'abord eu 4 échecs et `hotes` s'est arrêtée. Le poste était surchargé par d'autres vérifications pour la première, l'identifiant d'appareil manquait au test pour la seconde. Rejouées seules, sur une base neuve, elles passent.
+
+Elementor est passé en 4.4.6 sur le poste après cette recette. Rejoués avec cette version, sans échec : `site.mjs editeur`, `site.mjs pages`, `espace.mjs` et `recette.py natif`. `outils/elementor.php` pose toujours la 4.4.5, dont l'empreinte est contrôlée.
+
+Autres contrôles, faits à l'étape 3 et non rejoués : installation neuve du thème (`npm ci`, construction identique, 0 vulnérabilité), sauvegarde restaurée à l'identique, planificateur suspendu (54 tables, deux essais), historique Git sans secret trouvé.
 
 ## Rejouer
 Depuis `backoffice/`, avec `PME_ENV=test` : `php outils/preparer.php`, une instance Apache sur 9443 utilisant `apache/pme-online-https.conf`, Mailpit lancé, puis :
@@ -41,6 +46,12 @@ Python avec Pillow est nécessaire pour la mesure de contraste. Ces scripts refu
 Planificateur PME-Online suspendu : 54 tables identiques, deux fois. Planificateur en marche : trois tables diffèrent. `options` et `taches` gardent l'heure du dernier passage, `sessions` celle de la dernière activité d'une personne connectée. Aucune table métier n'est touchée.
 
 ## Défauts trouvés et corrigés
+### Lot 2, espace membre
+- Le bouton « Supprimer » d'un sujet s'affichait même quand d'autres avaient répondu, alors que le serveur refuse. Il ne s'affiche plus.
+- Une liste sans choix par défaut n'était pas signalée comme obligatoire avant l'envoi.
+- La mesure de contraste prenait un fond transparent pour un fond plein. Elle mélange maintenant les couches.
+- Sept protections retirées une à une : chaque retrait est détecté.
+
 ### Lot 2, inscription et rattachement
 - Après correction de l'adresse, le bouton de renvoi se débloquait trop tôt.
 - Neuf protections retirées une à une, chacune sur une base neuve : chaque retrait est détecté.
@@ -65,7 +76,8 @@ Planificateur PME-Online suspendu : 54 tables identiques, deux fois. Planificate
 ## Réserves
 - **Elementor 4.4.5 laisse deux avertissements PHP** quand une personne non responsable enregistre une page contenant un titre. Sans effet constaté. Code tiers, non modifié, ignoré précisément par la recette.
 - Elementor charge l'éditeur de code de son bloc « HTML » depuis un site extérieur. Notre politique de contenu le bloque : ce champ reste un texte simple, sans coloration.
-- Pages Message et Devis non faites : leurs boutons sont masqués sur la fiche.
+- Guide, académie et blog sont vides tant que l'équipe n'a rien publié.
+- Messages et publications : texte seul, sans pièce jointe ni image.
 - Annuaire France Gratuit : aucune API publique trouvée, données fictives seulement. Recherche d'Entreprises et Google : aucun appel réel.
 - Les encarts promotionnels d'Elementor restent affichés dans wp-admin, comme toute fonction native.
 - Antivirus : la détection d'un virus est testée par simulation.
@@ -89,5 +101,5 @@ Rien de ce qui suit n'est actif.
 6. Devis : la maquette E12 montre une entreprise, le front en accepte cinq. Le backoffice suit le front.
 7. Un document antérieur rend la double authentification obligatoire pour l'équipe. La consigne du 30/12/2026, inactive, a été suivie.
 8. Le compte client de démonstration du front possède un appel d'offres, alors que la v98 réserve la publication aux entreprises vérifiées.
-9. Cercles, Rendez-vous, Blog, Ressources et FAQ : dans le front, sans module demandé.
+9. Cercles et Rendez-vous : dans le front, sans module demandé.
 10. Adresse canonique de production.
