@@ -37,13 +37,13 @@ Chaque page est une page WordPress modifiable dans Elementor. Les adresses des f
 | Mon compte | `/mon-compte/` | Membre |
 | Ma fiche et mon équipe | `/ma-fiche/` | Membre ; modification par l'administrateur de l'entreprise |
 | Notifications | `/notifications/` | Membre |
-| Réseau | `/reseau/` | Membre ; publication réservée aux entreprises vérifiées |
+| Réseau | `/reseau/` | Contenus déjà publics (forum, appels, guide) pour tous ; publications lisibles par les membres ; publication réservée aux entreprises vérifiées |
 | Messages | `/messages/` | Membre |
 | Forum, sujet, nouveau sujet | `/forum/`, `/forum/<numéro>/`, `/nouveau-sujet/` | Lecture publique ; écriture réservée aux entreprises vérifiées |
 | Signaler | `/signaler/` | Tout public |
-| Devis, mes devis | `/devis/`, `/mes-devis/` | Membre |
+| Devis, mes devis | `/devis/`, `/mes-devis/` | Demande préparée sans compte, gardée dans le navigateur ; envoi et suivi réservés aux membres |
 | Opportunités | `/opportunites/` | Tout public |
-| Appels d'offres | `/appels-d-offres/`, `/publier-un-appel/`, `/mes-appels/` | Membre ; publication et réponse réservées aux entreprises vérifiées |
+| Appels d'offres | `/appels-d-offres/`, `/publier-un-appel/`, `/mes-appels/` | Liste résumée publique ; dossier réservé aux membres ; publication et réponse réservées aux entreprises vérifiées |
 | Ressources, guide, académie, blog, questions fréquentes | `/ressources/`, `/guide/`, `/academie/`, `/blog/`, `/questions-frequentes/` | Tout public ; progression des cours pour les membres |
 
 Le guide et l'académie se rédigent dans leurs menus de wp-admin, le blog dans les articles de WordPress. Tant que rien n'est publié, la page le dit.
